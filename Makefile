@@ -1,0 +1,51 @@
+# Switchback task runner. Every target is re-runnable from scratch (BigQuery sandbox
+# tables expire, so nothing may depend on state that was built by hand).
+SHELL := /bin/bash
+.SHELLFLAGS := -o pipefail -ec
+DATAFORM := npx --yes @dataform/cli@3.1.5
+
+.PHONY: setup ingest models backtest simulate evaluate export site deploy test lint feasibility doctor
+
+setup:  ## Install Python and site dependencies
+	uv sync
+	cd site && npm ci
+
+doctor:  ## Check prerequisites (prints key names only, never values)
+	uv run switchback doctor
+
+feasibility:  ## Phase 0 spikes: BigQuery sandbox, BigQuery ML, Dataform, openFDA, Gemini
+	uv run switchback feasibility
+
+ingest:  ## Phase 2
+	@echo "ingest: implemented in Phase 2"; exit 1
+
+models:  ## Phase 3: build all Dataform tables from scratch
+	@echo "models: implemented in Phase 3"; exit 1
+
+backtest:  ## Phase 5
+	@echo "backtest: implemented in Phase 5"; exit 1
+
+simulate:  ## Phase 6
+	@echo "simulate: implemented in Phase 6"; exit 1
+
+evaluate:  ## Phase 6
+	@echo "evaluate: implemented in Phase 6"; exit 1
+
+export:  ## Phase 8
+	@echo "export: implemented in Phase 8"; exit 1
+
+site:  ## Build the static site
+	cd site && npm run build
+
+deploy:  ## Phase 8
+	@echo "deploy: implemented in Phase 8"; exit 1
+
+test:  ## Unit tests (no network)
+	uv run pytest
+
+lint:  ## Python, SQL and site linters
+	uv run ruff format --check .
+	uv run ruff check .
+	uv run mypy
+	cd dataform && $(DATAFORM) compile .
+	cd site && npm run lint && npm run format:check
