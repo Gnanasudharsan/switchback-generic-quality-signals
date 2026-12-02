@@ -1,0 +1,13 @@
+config {
+  type: "table",
+  description: "Phase 0 spike: proves Dataform core can build a table in the BigQuery sandbox.",
+  assertions: {
+    nonNull: ["week"],
+    uniqueKey: ["week"]
+  }
+}
+
+SELECT
+  week,
+  20 AS reports
+FROM UNNEST(GENERATE_DATE_ARRAY(DATE '2024-01-01', DATE '2024-03-25', INTERVAL 1 WEEK)) AS week
