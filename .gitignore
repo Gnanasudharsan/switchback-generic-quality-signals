@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets (keys live in ~/.switchback/keys.env, outside the repo)
+.env
+.env.*
+!.env.example
+*.pem
+*credentials*.json
+.df-credentials.json
+keys.env
+
+# Data and caches (raw data is downloaded locally, never committed)
+data/raw/
+data/cache/
+data/interim/
+.cache/
+sim/output/
+synthea/
+
+# Dataform
+dataform/node_modules/
+dataform/.df-credentials.json
+
+# Site
+site/node_modules/
+site/.next/
+site/out/
+site/next-env.d.ts
+site/*.tsbuildinfo
+site/test-results/
+site/playwright-report/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
