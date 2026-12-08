@@ -28,7 +28,7 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 
 | Phase | Name | Status |
 |---|---|---|
-| 0 | Foundation and feasibility spikes | in progress |
+| 0 | Foundation and feasibility spikes | **done** ([feasibility](docs/feasibility.md)) |
 | 1 | Landscape, literature, pre-registered protocol | not started |
 | 2 | Ingestion | not started |
 | 3 | Identity resolution and Dataform models | not started |
@@ -64,7 +64,13 @@ make doctor       # checks prerequisites; prints key NAMES only
 make test lint
 ```
 
-Keys go in `~/.switchback/keys.env` (see `.env.example`), never in the repo.
+Keys go in `~/.switchback/keys.env` (see `.env.example`), never in the repo. BigQuery needs a Google
+Cloud project **with no billing account linked** (sandbox) and Application Default Credentials:
+
+```bash
+gcloud auth application-default login --scopes=https://www.googleapis.com/auth/cloud-platform
+make feasibility  # proves sandbox mode, BigQuery ML and Dataform; writes results/feasibility.json
+```
 
 ## Docs
 [Responsible use](docs/responsible-use.md) · [Feasibility](docs/feasibility.md) ·
