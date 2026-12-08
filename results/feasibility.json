@@ -1,0 +1,104 @@
+{
+  "provenance": {
+    "git_commit": "e7b4b8c0187de447ad0b55220c922fe37847b291",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-07T21:12:42+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "gcp_project_id": "switchback-sbx-12012012",
+  "bq_location": "US",
+  "spikes": [
+    {
+      "name": "openfda_key",
+      "passed": true,
+      "detail": "HTTP 200",
+      "data": {
+        "status_code": 200
+      }
+    },
+    {
+      "name": "gemini_key",
+      "passed": true,
+      "detail": "HTTP 200; 50 models listed",
+      "data": {
+        "status_code": 200,
+        "flash_models": [
+          "models/gemini-2.5-flash",
+          "models/gemini-2.5-flash-image",
+          "models/gemini-2.5-flash-lite",
+          "models/gemini-2.5-flash-preview-tts",
+          "models/gemini-3-flash-preview",
+          "models/gemini-3.1-flash-image",
+          "models/gemini-3.1-flash-image-preview",
+          "models/gemini-3.1-flash-lite",
+          "models/gemini-3.1-flash-lite-image",
+          "models/gemini-3.1-flash-lite-preview",
+          "models/gemini-3.1-flash-tts-preview",
+          "models/gemini-3.5-flash",
+          "models/gemini-3.5-flash-lite",
+          "models/gemini-3.6-flash",
+          "models/gemini-3.7-flash"
+        ]
+      }
+    },
+    {
+      "name": "bq_create_dataset",
+      "passed": true,
+      "detail": "dataset sb_spike ready; default table expiration = 60.0 days",
+      "data": {
+        "default_table_expiration_days": 60.0,
+        "location": "US"
+      }
+    },
+    {
+      "name": "bq_batch_load",
+      "passed": true,
+      "detail": "load job loaded 5 rows; table expires 2027-02-05T21:12:13.575000+00:00",
+      "data": {
+        "rows": 5,
+        "table_expires": "2027-02-05T21:12:13.575000+00:00"
+      }
+    },
+    {
+      "name": "bq_dml_blocked",
+      "passed": true,
+      "detail": "DML rejected: 403 Billing has not been enabled for this project. Enable billing at https://console.cloud.google.com/billing. DML queries are not allowed in the free tier. Set up a billing account to remove this res",
+      "data": {
+        "blocked": true
+      }
+    },
+    {
+      "name": "bq_create_or_replace",
+      "passed": true,
+      "detail": "CTAS produced 5 rows; bytes billed 10485760",
+      "data": {
+        "rows": 5,
+        "total_bytes_billed": 10485760
+      }
+    },
+    {
+      "name": "bqml_arima_plus",
+      "passed": true,
+      "detail": "ARIMA_PLUS trained; DETECT_ANOMALIES flagged 3 week(s): ['2024-05-20T00:00:00+00:00', '2024-05-27T00:00:00+00:00', '2024-06-03T00:00:00+00:00']",
+      "data": {
+        "anomaly_weeks": [
+          "2024-05-20T00:00:00+00:00",
+          "2024-05-27T00:00:00+00:00",
+          "2024-06-03T00:00:00+00:00"
+        ],
+        "planted_spike_week": "2024-05-20"
+      }
+    },
+    {
+      "name": "dataform_run",
+      "passed": true,
+      "detail": "exit 0: ning...\n\n\u001b[32mTable created: \u001b[0m \u001b[36msb_spike.spike_dataform_table\u001b[0m [table] \n \t jobId: dataform-be914b80-c16f-4b48-8b75-60752f28fe3c,\n \t Bytes billed: 0 B\n\u001b[32mAssertion passed: \u001b[0m \u001b[36msb_assertions.sb_spike_spike_dataform_table_assertions_un",
+      "data": {
+        "exit_code": 0
+      }
+    }
+  ]
+}
