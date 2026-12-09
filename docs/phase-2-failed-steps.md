@@ -1,0 +1,17 @@
+# Phase 2 — every failed step
+
+Each step that ended with a non-zero exit code, or a request class that failed, during Phase 2.
+"Exit 144" means the process was stopped on purpose (SIGTERM) so it could be restarted with a fix.
+This file is finalized with the Phase 2 release commit.
+
+| # | Step (command) | Cause | Effect on data or commits | Fix |
+|---|---|---|---|---|
+| 1 | RxNorm, first run (`switchback ingest --source rxnorm`) | Stopped on purpose (exit 144): one request at a time against ~3 s RxNav latency, about 1.5–2 requests per second | None. Responses already fetched stayed in the HTTP cache (verified by re-hashing); nothing was staged, loaded or committed | Per-host slot reservation and a thread pool; 12 workers for rxnav (`switchback/ingest/http.py`, `rxnorm.py`) |
+| 2 | RxNorm, restart with concurrency (shown as "Restart RxNorm ingestion with concurrency — Failed") | Stopped on purpose (exit 144) to apply a further fix before it finished | None, as above. The next run finished at about 13:43 EST: 5 tables, 0 rejected | Rerun from cache |
+| 3 | SDUD, first run (`switchback ingest --source sdud`) | Stopped on purpose (exit 144): it held about 30.7 million kept rows in memory and would have run out | None. Yearly extracts already written stayed; each year has a completion marker, and no partial extract was found | Chunked Parquet staging from a lazy generator; dropped three wide columns not needed downstream (D-007) |
+| 4 | FAERS, first run (`switchback ingest --source openfda_faers --source labels`) | Stopped on purpose (exit 144): the planned "listed" series would have added about 100 million daily rows | None. Cached counts were kept; the listed series were dropped before any of their counts were examined | D-009 |
+| 5 | Import alerts, first parser (`switchback ingest --source fda_import_alerts`) | Stopped on purpose (exit 144): the parser assumed a table layout the real page does not use, and was very slow on the large saved page | None. Nothing was staged or loaded | Parser rewritten for the real layout, with a fixture cut from the real page (D-008) |
+| 6 | Timed rebuild of the smaller sources (`switchback ingest --source openfda_enforcement … --source fda_import_alerts`) | Exit 1: DNS lookup for `bigquery.googleapis.com` failed (`NameResolutionError`) while loading `raw_fda.inspections` | None lasting. The 9 tables loaded before it were complete (each load job is atomic); `inspections` kept its previous contents; `red_list` was not reached | Network check, then a full rerun: exit 0 in 132 s, all 11 tables loaded |
+| 7 | Watcher for the reload and rebuild (a `tail`/`grep` monitor, not part of the pipeline) | Exit 1, because it matched the traceback from step 6 | None | Not needed; replaced by a wait on the rerun's `elapsed_seconds` line |
+| 8 | FAERS unique-attribution requests for acetaminophen (639 requests so far; no other request failed) | HTTP 414 (URI too long): the `AND NOT` list of other labelers exceeds openFDA's URL limit | These series have no counts. The running process records them as `error`; the rerun from cache records them as `query_too_long` | D-011: not split (splitting double-counts or is just as long); treated as a final, cached answer; reported as not computable |
+| 9 | Pinning dependencies with `UV_EXCLUDE_NEWER` | Failed: `typer` was published after the chosen cutoff | None | Release dates checked per package on PyPI; every new dependency is at least two weeks old |

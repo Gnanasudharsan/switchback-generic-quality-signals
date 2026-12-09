@@ -55,15 +55,31 @@ Credentials, new keys, and the keys file. Status: **done** (given in session; ca
 | R-005.3 | Unbuffered logs, and progress reported from files on disk | done: `make ingest` sets `PYTHONUNBUFFERED=1`; `switchback ingest-status` (`make ingest-status`) counts finished requests in the HTTP cache | phase-2 |
 | R-005.4 | Log which steps are still running and when they should finish | see below | |
 
-### Long-running steps (status at 2026-12-09 14:05 EST)
+### Long-running steps (status at 2026-12-09 14:41 EST; first estimate at 14:05 was too early)
 
-RxNorm is **not** running: it finished at about 13:43 EST (5 tables, 0 rejected rows).
+RxNorm finished at about 13:43 EST (5 tables, 0 rejected rows).
 
-| Step | Progress (from `switchback ingest-status`) | Measured rate | Expected finish (EST) |
+| Step | Progress (from `switchback ingest-status`) | Measured rate, 14:05–14:41 | Expected finish (EST) |
 |---|---|---|---|
-| FAERS count queries (`openfda_faers`) | 3,996 / 52,166 (8%) | about 200 per minute (openFDA allows 240) | about 18:10 |
-| Labels + DailyMed (`labels`, runs after FAERS in the same process) | not started | — | about 19:00 |
-| Warning-letter full text (`fda_warning_letters`) | 104 / 638 (16%) | 1 per 30 s (fda.gov Crawl-delay) | about 18:35 |
+| FAERS count queries (`openfda_faers`) | 6,157 / 52,166 (12%) | about 60 per minute (below the 200 measured earlier; openFDA latency, 4 workers) | about 03:30 on 2026-12-10 |
+| Labels + DailyMed (`labels`, runs after FAERS in the same process) | not started | — | about 04:30 on 2026-12-10 |
+| Warning-letter full text (`fda_warning_letters`) | 132 / 638 (21%) | about 1 per 77 s (crawl delay 30 s plus page latency) | about 01:30 on 2026-12-10 |
 
 The finish times are estimates from the measured rates; the step is done only when the source
 appears as complete in `data/MANIFEST.json`.
+
+## R-006 — BigQuery limits, table expiry, push without tag, 2026-12-09
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-006.1 | Report storage per dataset and largest tables; confirm SDUD filtered before load; partition and cluster large tables; report query bytes this month | done: SDUD was filtered to the NDCs of the 308 scope ingredients (every labeler, so study firms and same-ingredient controls). Large tables use integer-range partitions on year (D-010) and clustering by ingredient/labeler/NDC. Numbers in `results/ingest_summary.json` | (this commit) |
+| R-006.2 | Report expiry per dataset; time a full rebuild; warn 14 days before expiry; runbook | done: `switchback check-expiry` (`make check-expiry`), `docs/runbook.md`. Measured: SDUD 1,448 s, other cached sources 132 s; FAERS, labels and letters are timed when their first runs finish; `make models` arrives in Phase 3 | (this commit) |
+| R-006.3 | Push local commits now, no tag | done: pushed through `bfd45c0`, CI green | bfd45c0 |
+
+## R-007 — FAERS 414 method, re-read spec, failed-steps table, 2026-12-09
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-007.1 | If long FAERS queries are split, do not double-count; mutually exclusive splits or report-ID dedup; test with a report matching two splits; state the method in D-011 | done: queries are not split (exclusive splits are as long as the original; report-ID dedup needs report downloads, which the spec forbids). A 414 is stored as `query_too_long` with no counts. Tests in `tests/unit/test_faers_split.py` | (this commit) |
+| R-007.2 | Re-read CLAUDE.md and requests.md after compaction; confirm open items | done (in session) | — |
+| R-007.3 | At the end of Phase 2, one table of every failed step | in progress: `docs/phase-2-failed-steps.md`, finalized with the release commit | |
