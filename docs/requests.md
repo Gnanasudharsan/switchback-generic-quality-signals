@@ -92,3 +92,12 @@ appears as complete in `data/MANIFEST.json`.
 | R-008.2 | Approved limited exception: exact counts for `query_too_long` series from FDA's public quarterly FAERS files, processed locally, deduplicated by report id (latest version), same attribution rules, aggregate counts only to BigQuery, validated on other ingredients within a stated tolerance; D-012; data catalog | in progress: method and tolerance logged in D-012 before running; code in f472c44; extraction started 15:12 EST; counting, validation and load run automatically after the API run ends (`data/logs/overnight_chain.log`) | 3ea3b1f, f472c44 |
 | R-008.3 | If not feasible: keep `query_too_long` and report Phase 5 with and without the affected events | committed for Phase 5 in either case (D-012) | 3ea3b1f |
 
+## R-009 — Same release, version handling, failure diagnosis, disk guard, 2026-12-09
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-009.1 | Compare the API's `meta.last_updated` with the bulk export date; record both; wait or report the expected mismatch | done: 2026-10-28 vs 2026-12-07, both 21,054,159 records, so the same release. The run re-checks the totals and loads nothing if they differ (D-012) | (this commit) |
+| R-009.2 | Confirm whether the API exposes only the latest version of each report; state it in D-012 | done: openFDA's field definitions say latest only, which holds for versioned reports; legacy unversioned duplicates are returned and counted twice. Both counting rules are computed and labeled (D-012) | (this commit) |
+| R-009.3 | On validation failure, diagnose and report before deciding | done: the run loads nothing on failure and does not fall back; diagnosis comes first | (this commit) |
+| R-009.4 | Stop extraction if free disk falls below 10 GiB | done: a guard checks every 20 s (28.1 GiB free at 15:20 EST) | — |
+

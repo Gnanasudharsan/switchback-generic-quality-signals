@@ -159,3 +159,28 @@ def test_tolerance_is_per_year() -> None:
     assert not series_agrees(Counter({"20200101": 300, "20210101": 8}), api)
     result = validate({1: api}, {1: api})
     assert result["passed"] and result["series_identical_daily"] == 1
+
+
+def test_release_check_compares_record_totals(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    from types import SimpleNamespace
+
+    import httpx
+
+    from switchback.ingest.common import IngestContext
+    from switchback.ingest.http import HostPolicy, PoliteClient
+    from switchback.ingest.sources.faers_bulk import release_check
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        meta = {"last_updated": "2026-10-28", "results": {"total": 30}}
+        return httpx.Response(200, json={"meta": meta, "results": []})
+
+    client = PoliteClient(
+        cache_dir=tmp_path / "cache",
+        policies={"api.fda.gov": HostPolicy(min_interval_s=0.0)},
+        sleep=lambda _s: None,
+        transport=httpx.MockTransport(handler),
+    )
+    settings: Any = SimpleNamespace(openfda_api_key=None)
+    ctx = IngestContext(settings=settings, http=client, load=False, log=lambda _m: None)
+    assert release_check(ctx, [{"records": 10}, {"records": 20}])["aligned"]
+    assert not release_check(ctx, [{"records": 10}])["aligned"]

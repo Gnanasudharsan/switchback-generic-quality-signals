@@ -23,6 +23,7 @@ reports do not establish causation.
 
 from __future__ import annotations
 
+import datetime as dt
 import gzip
 import hashlib
 import json
@@ -48,7 +49,6 @@ from switchback.ingest.sources.faers import (
     EVENT_URL,
     QUALITY_PTS,
     VARIANT_CLAUSES,
-    FaersDaily,
     plan_series,
 )
 from switchback.ingest.sources.rxnorm import _read_staged
@@ -512,6 +512,39 @@ class FaersBulkSeries(BaseModel):
     n_days: int
 
 
+class FaersBulkDaily(BaseModel):
+    """Like ``FaersDaily``, plus ``counting``: ``api_equivalent`` or ``latest_version_dedup``."""
+
+    series_id: int
+    ingredient_rxcui: str
+    counting: str
+    receive_year: int
+    receive_date: dt.date
+    reports: int
+
+
+def release_check(ctx: IngestContext, extracts: list[dict[str, Any]]) -> dict[str, Any]:
+    """Is the API serving the same FAERS release as the bulk files? (D-012)
+
+    openFDA's ``meta.last_updated`` and the bulk index's ``export_date`` are different kinds of
+    date, so the test is the record count: the API's total must equal the number of records
+    streamed from the bulk files.
+    """
+    params = {"limit": "1"}
+    key = ctx.openfda_key()
+    if key:
+        params["api_key"] = key
+    meta = ctx.http.get(EVENT_URL, params, use_cache=False).json()["meta"]
+    bulk_total = sum(int(r["records"]) for r in extracts)
+    api_total = int(meta["results"]["total"])
+    return {
+        "api_last_updated": meta.get("last_updated"),
+        "api_total_records": api_total,
+        "bulk_total_records": bulk_total,
+        "aligned": api_total == bulk_total,
+    }
+
+
 def _api_series() -> tuple[dict[int, str], dict[int, Counter[str]]]:
     """API status and daily counts of every series, from the staged ``openfda_faers`` tables."""
     statuses = {
@@ -546,53 +579,60 @@ def ingest_faers_bulk(ctx: IngestContext) -> SourceRecord:
     if outside:
         raise RuntimeError(f"query_too_long series for ingredients not extracted: {outside}")
 
+    release = release_check(ctx, extracts)
+    ctx.log(f"  release: {release}")
+
     kept = list(read_extracts(extracts))
     latest_all = latest_versions(kept, max_versions(extracts, {r.safetyreportid for r in kept}))
-    duplicates = len(kept) - len(latest_all)
-    ctx.log(f"  {len(kept)} kept reports, {len(latest_all)} after keeping latest versions")
-    local: dict[int, Counter[str]] = {}
+    ctx.log(f"  {len(kept)} kept records, {len(latest_all)} after keeping one per report id")
+    counted = {
+        # Every record, as the API counts them (it keeps legacy duplicate records, D-012).
+        "api_equivalent": kept,
+        # One record per safetyreportid, the highest version in the whole export.
+        "latest_version_dedup": list(latest_all.values()),
+    }
+    local: dict[str, dict[int, Counter[str]]] = {name: {} for name in counted}
     for rxcui in wanted:
         ingredient = by_rxcui[rxcui]
         subs = frozenset(ingredient["substance_names"])
-        latest = {
-            rid: r for rid, r in latest_all.items() if any(d.substances & subs for d in r.drugs)
-        }
+        makers_i = frozenset(ingredient["manufacturer_names"])
         ingredient_jobs = [j for j in jobs if j["ingredient_rxcui"] == rxcui]
-        local.update(
-            daily_counts(
-                latest.values(), ingredient_jobs, subs, frozenset(ingredient["manufacturer_names"])
-            )
-        )
-        ctx.log(f"  {ingredient['ingredient_name']}: {len(latest)} reports after dedup")
+        for name, records in counted.items():
+            local[name].update(daily_counts(records, ingredient_jobs, subs, makers_i))
 
-    answered = {sid for sid in local if statuses.get(sid) in ("ok", "no_matches")}
-    check = validate(
-        {sid: local[sid] for sid in answered},
-        {sid: api_daily.get(sid, Counter()) for sid in answered},
-    )
+    answered = {sid for sid in local["api_equivalent"] if statuses.get(sid) in ("ok", "no_matches")}
+    api_answered = {sid: api_daily.get(sid, Counter()) for sid in answered}
+    checks = {
+        name: validate({sid: local[name][sid] for sid in answered}, api_answered)
+        for name in counted
+    }
+    check = checks["api_equivalent"]  # the method check (D-012); dedup is reported beside it
     write_results(
         REPO_ROOT / "results" / "faers_bulk_validation.json",
         {
             "method": "D-012",
             "bulk_export_date": export_date,
+            "release": release,
             "targets": {k: v for k, v in targets.items() if k != "longest_url_bytes"},
             "partitions": len(extracts),
             "reports_seen": sum(r["records"] for r in extracts),
-            "reports_kept": sum(r["kept"] for r in extracts),
-            "duplicate_versions_removed": duplicates,
+            "reports_kept": len(kept),
+            "reports_kept_after_dedup": len(latest_all),
             "query_too_long_series": len(too_long),
-            "validation": check,
+            "validation": checks,
         },
         current_provenance(source_versions={"openfda drug/event bulk export": export_date}),
     )
-    ctx.log(
-        f"  validation: {check['series_within_tolerance']}/{check['series_compared']} series "
-        f"within tolerance; passed={check['passed']}"
-    )
-    if not check["passed"]:
+    for name, result in checks.items():
+        ctx.log(
+            f"  validation [{name}]: {result['series_within_tolerance']}/"
+            f"{result['series_compared']} series within tolerance; passed={result['passed']}"
+        )
+    if not (release["aligned"] and check["passed"]):
         raise RuntimeError(
-            "bulk counts did not reproduce the API within the D-012 tolerance; "
-            "query_too_long series stay not computable (see results/faers_bulk_validation.json)"
+            "bulk counts did not reproduce the API within the D-012 tolerance (or the releases "
+            "differ). Nothing was loaded. Diagnose before deciding: release, versions, "
+            "attribution or a bug (results/faers_bulk_validation.json)"
         )
 
     by_id = {j["series_id"]: j for j in jobs}
@@ -606,23 +646,24 @@ def ingest_faers_bulk(ctx: IngestContext) -> SourceRecord:
                 "api_status": "query_too_long",
                 "method": "openfda_bulk_local",
                 "bulk_export_date": export_date,
-                "n_days": len(local[sid]),
+                "n_days": len(local["api_equivalent"][sid]),
             }
         )
-        for day, n in sorted(local[sid].items()):
-            date = parse_yyyymmdd(day)
-            daily_rows.append(
-                {
-                    "series_id": sid,
-                    "ingredient_rxcui": job["ingredient_rxcui"],
-                    "receive_year": int(day[:4]),
-                    "receive_date": date,
-                    "reports": n,
-                }
-            )
+        for name in counted:
+            for day, n in sorted(local[name][sid].items()):
+                daily_rows.append(
+                    {
+                        "series_id": sid,
+                        "ingredient_rxcui": job["ingredient_rxcui"],
+                        "counting": name,
+                        "receive_year": int(day[:4]),
+                        "receive_date": parse_yyyymmdd(day),
+                        "reports": n,
+                    }
+                )
     stages = [
         validate_and_stage(SOURCE, "faers_bulk_series", FaersBulkSeries, series_rows),
-        validate_and_stage(SOURCE, "faers_bulk_daily", FaersDaily, daily_rows),
+        validate_and_stage(SOURCE, "faers_bulk_daily", FaersBulkDaily, daily_rows),
     ]
     files = [
         FileRecord(
