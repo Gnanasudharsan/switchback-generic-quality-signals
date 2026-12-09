@@ -8,8 +8,9 @@ module runs ``count=receivedate`` queries, each returning a full daily series in
 * per manufacturer M of the ingredient, **unique attribution** (protocol Section 6): the report
   names M and names *no other* manufacturer of the ingredient (``AND NOT``), in variants
   ``all``, ``quality``, ``serious`` (SA7), ``consumer`` (SA7), and quality x serious/consumer;
-* per manufacturer, **listed attribution** (``listed_all``, ``listed_quality``): the report
-  names M, whatever else it names (input for the SA6 fractional-attribution analysis).
+* per manufacturer, **listed attribution** was planned as input for SA6 and dropped (D-009):
+  count queries cannot give the number of firms on each report, so SA6's fractional weights
+  cannot be computed, and the series would have added ~100 million daily rows.
 
 openFDA evaluates each clause against the report as a whole (nested drug fields are not
 correlated), so "suspect", "substance" and "manufacturer" may come from different drugs on the
@@ -62,7 +63,7 @@ VARIANT_CLAUSES: dict[str, tuple[str, ...]] = {
     "quality_consumer": ("QUALITY", "primarysource.qualification:5"),
 }
 UNIQUE_VARIANTS = tuple(VARIANT_CLAUSES)
-LISTED_VARIANTS = ("all", "quality")
+LISTED_VARIANTS: tuple[str, ...] = ()  # dropped before any outcome data was seen (D-009)
 INGREDIENT_VARIANTS = ("all", "quality")
 
 
@@ -181,7 +182,7 @@ def ingest_faers(ctx: IngestContext) -> SourceRecord:
         ]
         for maker in ingredient["manufacturer_names"]:
             plan += [("unique", variant, maker) for variant in UNIQUE_VARIANTS]
-            plan += [("listed", variant, maker) for variant in LISTED_VARIANTS]
+            plan += [("listed", variant, maker) for variant in LISTED_VARIANTS]  # empty
         for attribution, variant, maker in plan:
             others = (
                 [m for m in ingredient["manufacturer_names"] if m != maker]

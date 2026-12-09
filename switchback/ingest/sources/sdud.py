@@ -20,6 +20,7 @@ import gzip
 import hashlib
 import json
 from collections import defaultdict
+from collections.abc import Iterator
 from typing import Any
 
 from pydantic import BaseModel
@@ -43,17 +44,18 @@ HEADER = (
 
 
 class SdudRow(BaseModel):
-    """One SDUD row (state x quarter x NDC x utilization type) for a study NDC."""
+    """One SDUD row (state x quarter x NDC x utilization type) for a study NDC.
+
+    Labeler code, product code and package size are the NDC's own segments, and the product
+    name is in ``ndc_year_totals``; they are left out of this table to save sandbox storage
+    (the verbatim extract on disk keeps every column).
+    """
 
     year: int
     quarter: int
     state: str
     utilization_type: str
     ndc11: str
-    labeler_code: str
-    product_code: str
-    package_size: str
-    product_name: str | None
     suppression_used: bool
     units_reimbursed: float | None
     number_of_prescriptions: int | None
@@ -91,13 +93,9 @@ def sdud_row(fields: list[str]) -> dict[str, Any]:
         "utilization_type": fields[0].strip(),
         "state": fields[1].strip(),
         "ndc11": fields[2].strip().zfill(11),
-        "labeler_code": fields[3].strip(),
-        "product_code": fields[4].strip(),
-        "package_size": fields[5].strip(),
         "year": int(fields[6]),
         "quarter": int(fields[7]),
         "suppression_used": fields[8].strip().lower() == "true",
-        "product_name": fields[9].strip() or None,
         "units_reimbursed": _number(fields[10]),
         "number_of_prescriptions": _integer(fields[11]),
         "total_amount_reimbursed": _number(fields[12]),
@@ -199,7 +197,6 @@ def ingest_sdud(ctx: IngestContext) -> SourceRecord:
     ctx.log(f"  study NDC list: {len(study_ndcs):,} NDCs")
     urls = year_urls(ctx)
     files: list[FileRecord] = []
-    rows: list[dict[str, Any]] = []
     totals_rows: list[dict[str, Any]] = []
     versions = []
     for year in YEARS:
@@ -210,11 +207,6 @@ def ingest_sdud(ctx: IngestContext) -> SourceRecord:
         raw, extract, stats = filter_year(ctx, year, url, study_ndcs)
         files += [raw, extract]
         ctx.log(f"  {year}: {stats['raw_rows']:,} rows, {stats['kept_rows']:,} kept")
-        extract_path = raw_dir("sdud") / f"sdud_{year}_study_ndcs.csv.gz"
-        with gzip.open(extract_path, "rt", encoding="utf-8", newline="") as handle:
-            reader = csv.reader(handle)
-            next(reader)
-            rows.extend(sdud_row(fields) for fields in reader)
         totals_path = raw_dir("sdud") / f"sdud_{year}_ndc_totals.json.gz"
         with gzip.open(totals_path, "rt", encoding="utf-8") as handle:
             for ndc11, total in json.load(handle).items():
@@ -231,8 +223,18 @@ def ingest_sdud(ctx: IngestContext) -> SourceRecord:
                         "number_of_prescriptions": total["rx"],
                     }
                 )
+
+    def extract_rows() -> Iterator[dict[str, Any]]:
+        for year in YEARS:
+            extract_path = raw_dir("sdud") / f"sdud_{year}_study_ndcs.csv.gz"
+            with gzip.open(extract_path, "rt", encoding="utf-8", newline="") as handle:
+                reader = csv.reader(handle)
+                next(reader)
+                for fields in reader:
+                    yield sdud_row(fields)
+
     stages = [
-        validate_and_stage(source, "utilization", SdudRow, rows),
+        validate_and_stage(source, "utilization", SdudRow, extract_rows()),
         validate_and_stage(source, "ndc_year_totals", SdudNdcYearTotal, totals_rows),
     ]
     return finish(

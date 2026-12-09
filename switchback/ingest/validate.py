@@ -73,16 +73,35 @@ def validate_and_stage(
     rows: Iterable[dict[str, Any]],
     rejected_dir: Path = REJECTED_DIR,
     out_dir: Path | None = None,
+    chunk_rows: int = 200_000,
 ) -> StageResult:
-    """Validate ``rows`` against ``model``; write valid rows to Parquet and rejects to JSONL."""
-    valid: list[dict[str, Any]] = []
+    """Validate ``rows`` against ``model``; write valid rows to Parquet and rejects to JSONL.
+
+    ``rows`` is consumed lazily and written in row groups of ``chunk_rows``, so memory stays
+    bounded even for tens of millions of rows (SDUD).
+    """
     rejected_dir.mkdir(parents=True, exist_ok=True)
     rejected_path = rejected_dir / f"{table}.jsonl"
-    n_rejected = 0
-    with rejected_path.open("w", encoding="utf-8") as rejects:
+    schema = arrow_schema(model)
+    target_dir = out_dir or staged_dir(source)
+    target_dir.mkdir(parents=True, exist_ok=True)
+    staged_path = target_dir / f"{table}.parquet"
+    n_valid = n_rejected = 0
+    buffer: list[dict[str, Any]] = []
+
+    def flush(writer: pq.ParquetWriter) -> None:
+        columns = {name: [row[name] for row in buffer] for name in schema.names}
+        writer.write_table(pa.Table.from_pydict(columns, schema=schema))
+        buffer.clear()
+
+    with (
+        rejected_path.open("w", encoding="utf-8") as rejects,
+        pq.ParquetWriter(staged_path, schema) as writer,
+    ):
         for index, row in enumerate(rows):
             try:
-                valid.append(model.model_validate(row).model_dump())
+                buffer.append(model.model_validate(row).model_dump())
+                n_valid += 1
             except ValidationError as exc:
                 n_rejected += 1
                 entry = {
@@ -91,17 +110,15 @@ def validate_and_stage(
                     "row": row,
                 }
                 rejects.write(json.dumps(entry, default=str) + "\n")
+            if len(buffer) >= chunk_rows:
+                flush(writer)
+        if buffer or n_valid == 0:
+            flush(writer)
     if n_rejected == 0:
         rejected_path.unlink()
-    schema = arrow_schema(model)
-    target_dir = out_dir or staged_dir(source)
-    target_dir.mkdir(parents=True, exist_ok=True)
-    staged_path = target_dir / f"{table}.parquet"
-    columns = {name: [row[name] for row in valid] for name in schema.names}
-    pq.write_table(pa.Table.from_pydict(columns, schema=schema), staged_path)
     return StageResult(
         table=table,
-        rows_valid=len(valid),
+        rows_valid=n_valid,
         rows_rejected=n_rejected,
         staged_path=staged_path,
         rejected_path=rejected_path if n_rejected else None,
