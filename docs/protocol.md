@@ -276,3 +276,15 @@ Phase 2 checks only that each term exists *verbatim* as a value of `patient.reac
 (an existence check by exact name, not by examining counts). A term that does not exist is fixed to
 the nearest exact MedDRA PT name and logged as a deviation. No term is added or removed on the basis
 of counts or results.
+
+## Deviations (pointers only; full text in `docs/deviations.md`)
+
+Every entry was logged before any outcome data was examined.
+
+| ID | Section | Pointer |
+|---|---|---|
+| D-006 | 6 | FAERS unique attribution implemented with count queries (`AND NOT`), clauses evaluated per report |
+| D-008 | 6 (S5) | S5 import alerts = 66-40 and 99-32; manual access |
+| D-009 | 9 (SA6) | SA6 not computable from aggregate FAERS; listed series dropped |
+| D-011 | 3, 4, 6 | FAERS series rejected by the API as too long (ibuprofen, acetaminophen `quality` variants); affected events and controls listed in `docs/faers-query-too-long-impact.md` |
+| D-012 | 6, 9 | Those series computed from openFDA bulk files. **Decided by the owner on 2026-12-09, before any outcome data was examined:** the primary analysis uses `api_equivalent` counts (every record, as the API counts). One-record-per-`safetyreportid` dedup is a new sensitivity analysis, **SA11**. Phase 5 reports whether any conclusion for the affected events changes between the two rules |

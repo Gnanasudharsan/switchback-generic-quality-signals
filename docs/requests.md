@@ -101,3 +101,10 @@ appears as complete in `data/MANIFEST.json`.
 | R-009.3 | On validation failure, diagnose and report before deciding | done: the run loads nothing on failure and does not fall back; diagnosis comes first | (this commit) |
 | R-009.4 | Stop extraction if free disk falls below 10 GiB | done: a guard checks every 20 s (28.1 GiB free at 15:20 EST) | — |
 
+## R-010 — Counting rule for bulk FAERS series, 2026-12-09
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-010.1 | `api_equivalent` primary, dedup as the sensitivity analysis; record in D-012 and protocol.md's deviations section as decided before outcome data | done: D-012 updated; pointer-only Deviations section added to `docs/protocol.md` (SA11) | (this commit) |
+| R-010.2 | In Phase 5, report whether any conclusion changes between the two rules for the affected events | pending (Phase 5) | |
+
