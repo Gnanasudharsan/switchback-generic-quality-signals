@@ -128,7 +128,10 @@ def ingest_report(
     from switchback.ingest.report import build_summary, sdud_latest_available
 
     settings = load_settings()
-    storage = bq.storage_report(bq.client_for(settings))
+    bq_client = bq.client_for(settings)
+    storage = bq.storage_report(bq_client)
+    storage["expiries"] = bq.table_expiries(bq_client)
+    storage["month_query_bytes"] = bq.month_query_bytes(bq_client)
     client = PoliteClient()
     try:
         live = sdud_latest_available(client, dt.date.today())
@@ -162,6 +165,33 @@ def ingest_status() -> None:
         item = report[name]
         share = item["cached"] / item["planned"] if item["planned"] else 0.0
         typer.echo(f"{name}: {item['cached']:,}/{item['planned']:,} ({share:.0%})")
+
+
+@app.command("check-expiry")
+def check_expiry(
+    warn_days: Annotated[int, typer.Option(help="Warn when a table expires within N days.")] = 14,
+) -> None:
+    """List raw_* table expiry dates; exit 1 if any table expires within ``warn_days``.
+
+    Sandbox tables expire 60 days after their last load. Rebuild with ``make ingest``
+    (see docs/runbook.md) when this warns.
+    """
+    import datetime as dt
+
+    from switchback.ingest import bq
+
+    client = bq.client_for(load_settings())
+    expiries = bq.table_expiries(client)
+    for row in expiries:
+        typer.echo(f"{row['expires_utc'] or 'never':<34} {row['table']}")
+    flagged = bq.expiry_warnings(expiries, dt.datetime.now(dt.UTC), warn_days)
+    if flagged:
+        for row in flagged:
+            typer.echo(f"WARNING: {row['table']} expires in {row['days_left']} days", err=True)
+        typer.echo("Rebuild with `make ingest` (docs/runbook.md).", err=True)
+        raise typer.Exit(code=1)
+    soonest = expiries[0]["expires_utc"] if expiries else None
+    typer.echo(f"ok: no table expires within {warn_days} days (soonest {soonest})")
 
 
 if __name__ == "__main__":

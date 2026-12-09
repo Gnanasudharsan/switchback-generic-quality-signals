@@ -101,6 +101,7 @@ def finish(
     access: str = "automated",
     notes: list[str] | None = None,
     descriptions: dict[str, str] | None = None,
+    layouts: dict[str, bq.TableLayout] | None = None,
 ) -> SourceRecord:
     """Load staged tables (if ``ctx.load``) and write the source's manifest entry."""
     tables: list[TableRecord] = []
@@ -115,6 +116,7 @@ def finish(
                 dataset,
                 stage.table,
                 (descriptions or {}).get(stage.table, ""),
+                (layouts or {}).get(stage.table),
             )
             table_id = result["table_id"]
             ctx.log(f"  loaded {table_id}: {result['rows']} rows, {result['bytes']} bytes")

@@ -1,0 +1,60 @@
+# Runbook
+
+Operational procedures for the BigQuery sandbox. The warehouse is disposable: every table is
+rebuilt from local files plus code (ADR 0001, ADR 0003).
+
+## Limits to watch
+
+| Limit | Sandbox value | How to check |
+|---|---|---|
+| Storage | 10 GiB | `uv run switchback ingest-report` → `bigquery_storage` in `results/ingest_summary.json` (per dataset and largest tables) |
+| Queries | 1 TiB billed per month | Same file, `bigquery_storage.month_query_bytes` (reads `INFORMATION_SCHEMA.JOBS_BY_PROJECT`) |
+| Table lifetime | 60 days after the last load | `make check-expiry` |
+
+Large tables use integer-range partitions on a year column, never date partitions, because the
+sandbox expires date partitions by their partition date (D-010). Filter on `year` (SDUD) or
+`receive_year` (FAERS), and on the clustering columns, to keep scans small.
+
+## Table expiry: warning and rebuild
+
+`make check-expiry` lists every `raw_*` table's expiry and **exits 1 if any table expires within
+14 days**. Run it at the start of each work session (it is also part of the rebuild below).
+
+When it warns, or after tables have expired:
+
+1. `make doctor`: checks that the keys file and tools are present.
+2. `make ingest`: rebuilds every `raw_*` table from the local cache and raw files.
+   - Nothing is downloaded again: openFDA bulk files, the SDUD extracts and every API or page
+     response are already on disk. The one exception is the openFDA download index, which is
+     re-read to check the export date.
+   - Each load resets the table's expiry to 60 days.
+3. `make models`: rebuilds the Dataform models (Phase 3 onward; not yet implemented).
+4. `make check-expiry`: confirm every table now expires about 60 days out.
+5. `uv run switchback ingest-report`: refresh `results/ingest_summary.json`.
+
+If the local `data/` directory is lost, step 2 downloads everything again. That takes much longer
+(FAERS and the fda.gov 30-second crawl delay dominate; see the timings below), and the snapshot
+date changes. That is a protocol deviation and must be logged before any results are produced.
+
+### Measured rebuild time (from the local cache)
+
+| Part | Time | Notes |
+|---|---|---|
+| SDUD: re-stage about 30.7M rows from the 14 yearly extracts, then load | 24 min 8 s (1,448 s) | dominant step; includes the drop and re-create for the new layout |
+| Enforcement, NDC directory, Orange Book, RxNorm, inspections, import alerts | 2 min 12 s (132 s) | from cache; 11 tables |
+| FAERS, labels, warning letters | measured when those first runs finish | all from cache |
+| `make models` | not yet implemented (Phase 3) | |
+
+Timings were measured on the build machine on 2026-12-09. The logs are in `data/logs/`
+(`sdud_reload.log`, `rebuild_small.log`).
+
+## Manual sources
+
+Two sources come from files saved by hand, because the sites block scripts (D-008). The steps
+are in `docs/data-catalog.md`. Their files live in `data/manual/` and are reused by every rebuild.
+
+## Long first-time fetches
+
+`make ingest-status` shows progress of the FAERS count queries and the warning-letter text,
+counted from the HTTP cache. A run that is stopped resumes where it left off: cached responses
+are never fetched again.

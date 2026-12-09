@@ -4,7 +4,7 @@ SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -ec
 DATAFORM := npx --yes @dataform/cli@3.1.5
 
-.PHONY: setup ingest ingest-status test-integration models backtest simulate evaluate export site deploy test lint feasibility doctor
+.PHONY: setup ingest check-expiry ingest-status test-integration models backtest simulate evaluate export site deploy test lint feasibility doctor
 
 setup:  ## Install Python and site dependencies
 	uv sync
@@ -18,6 +18,9 @@ feasibility:  ## Phase 0 spikes: BigQuery sandbox, BigQuery ML, Dataform, openFD
 
 ingest:  ## Phase 2: download, validate, stage and batch-load every source (re-runnable, cached)
 	PYTHONUNBUFFERED=1 uv run switchback ingest
+
+check-expiry:  ## Warn if any raw_* table expires within 14 days (sandbox 60-day expiry)
+	uv run switchback check-expiry --warn-days 14
 
 ingest-status:  ## Progress of long ingest runs, measured from files on disk
 	uv run switchback ingest-status

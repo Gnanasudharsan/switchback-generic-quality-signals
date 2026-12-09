@@ -25,6 +25,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from switchback.ingest.bq import TableLayout
 from switchback.ingest.common import IngestContext, finish
 from switchback.ingest.manifest import FileRecord, SourceRecord, file_record
 from switchback.ingest.paths import raw_dir
@@ -46,7 +47,7 @@ HEADER = (
 class SdudRow(BaseModel):
     """One SDUD row (state x quarter x NDC x utilization type) for a study NDC.
 
-    Labeler code, product code and package size are the NDC's own segments, and the product
+    Product code and package size are the NDC's own segments, and the product
     name is in ``ndc_year_totals``; they are left out of this table to save sandbox storage
     (the verbatim extract on disk keeps every column).
     """
@@ -56,6 +57,8 @@ class SdudRow(BaseModel):
     state: str
     utilization_type: str
     ndc11: str
+    labeler_code: str
+    ingredient_rxcui: str | None  # from raw_nlm.ingredient_ndcs, for clustering and joins
     suppression_used: bool
     units_reimbursed: float | None
     number_of_prescriptions: int | None
@@ -87,9 +90,12 @@ def _integer(text: str) -> int | None:
     return int(value) if value is not None else None
 
 
-def sdud_row(fields: list[str]) -> dict[str, Any]:
+def sdud_row(fields: list[str], ingredients: dict[str, str] | None = None) -> dict[str, Any]:
     """Map one CSV record (in ``HEADER`` order) to an ``SdudRow`` dict."""
+    ndc11 = fields[2].strip().zfill(11)
     return {
+        "labeler_code": fields[3].strip().zfill(5),
+        "ingredient_rxcui": (ingredients or {}).get(ndc11),
         "utilization_type": fields[0].strip(),
         "state": fields[1].strip(),
         "ndc11": fields[2].strip().zfill(11),
@@ -193,7 +199,13 @@ def filter_year(
 def ingest_sdud(ctx: IngestContext) -> SourceRecord:
     """Filter every SDUD year to the study NDC list, then stage and load the extract."""
     source = "sdud"
-    study_ndcs = {r["ndc11"] for r in _read_staged("rxnorm", "ingredient_ndcs")}
+    ingredient_rows = _read_staged("rxnorm", "ingredient_ndcs")
+    study_ndcs = {r["ndc11"] for r in ingredient_rows}
+    # Single-ingredient products only, so each NDC has one ingredient; the smallest RxCUI is
+    # taken if RxNorm ever links an NDC to two (deterministic).
+    ndc_ingredient: dict[str, str] = {}
+    for row in sorted(ingredient_rows, key=lambda r: r["ingredient_rxcui"]):
+        ndc_ingredient.setdefault(row["ndc11"], row["ingredient_rxcui"])
     ctx.log(f"  study NDC list: {len(study_ndcs):,} NDCs")
     urls = year_urls(ctx)
     files: list[FileRecord] = []
@@ -231,7 +243,7 @@ def ingest_sdud(ctx: IngestContext) -> SourceRecord:
                 reader = csv.reader(handle)
                 next(reader)
                 for fields in reader:
-                    yield sdud_row(fields)
+                    yield sdud_row(fields, ndc_ingredient)
 
     stages = [
         validate_and_stage(source, "utilization", SdudRow, extract_rows()),
@@ -250,6 +262,14 @@ def ingest_sdud(ctx: IngestContext) -> SourceRecord:
             "State 'XX' rows are CMS national totals; they are kept in utilization but "
             "excluded from ndc_year_totals.",
         ],
+        layouts={
+            "utilization": TableLayout(
+                range_field="year",
+                range_start=2012,
+                range_end=2026,
+                clustering=("ingredient_rxcui", "labeler_code", "ndc11"),
+            )
+        },
         descriptions={
             "utilization": "Medicaid SDUD rows for study-ingredient NDCs, 2012-2025",
             "ndc_year_totals": "Yearly SDUD totals for every NDC (coverage checks)",
