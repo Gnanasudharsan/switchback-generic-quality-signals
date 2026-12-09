@@ -151,5 +151,18 @@ def ingest_report(
     typer.echo(f"wrote {output}")
 
 
+@app.command("ingest-status")
+def ingest_status() -> None:
+    """Show ingest progress measured from files on disk (manifest and HTTP cache)."""
+    from switchback.ingest.status import status
+
+    report = status()
+    typer.echo(f"complete: {', '.join(report['complete_sources'])}")
+    for name in ("openfda_faers_queries", "warning_letter_texts"):
+        item = report[name]
+        share = item["cached"] / item["planned"] if item["planned"] else 0.0
+        typer.echo(f"{name}: {item['cached']:,}/{item['planned']:,} ({share:.0%})")
+
+
 if __name__ == "__main__":
     app()

@@ -198,67 +198,64 @@ def ingest_inspections(ctx: IngestContext) -> SourceRecord:
 
 
 class ImportAlertEntry(BaseModel):
-    """One firm listed on an import alert's Red List, with the date it was published there."""
+    """One firm on an import alert's Red List, with the date it was published there."""
 
     import_alert: str
     alert_title: str | None
     firm_name: str
-    fei_number: str | None
+    address: str | None
     country: str | None
     date_published: dt.date | None
-    products_text: str | None
+    fei_number: str | None  # not shown on the saved pages; kept for later enrichment
     source_file: str
 
 
 ALERT_NUMBER = re.compile(r"Import Alert\s*#?\s*(\d{2}-\d{2,3})", re.IGNORECASE)
+DATE_PUBLISHED = re.compile(r"Date Published\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})", re.IGNORECASE)
 
 
 def import_alert_rows(html: str, source_file: str) -> list[dict[str, Any]]:
-    """Firms on one saved import-alert page.
+    """Firms on one saved import-alert page (accessdata.fda.gov ``cms_ia`` layout).
 
-    The page lists each firm as a block that contains the firm name, an ``FEI #`` and a
-    ``Date Published``. Blocks are found by locating every ``Date Published`` label and taking
-    the surrounding container's text, so small layout changes do not break the parser.
+    The Red List is a sequence of country headings (``div.center > h4``) and firm blocks
+    (``div.div-info``). Each firm block holds the name (``div.div-name.floatleft``), the
+    firm-level "Date Published" (``div.div-name.floatright``) and the address (``div.clear``).
+    Product lines below a firm carry their own dates and are not rows here.
     """
     soup = BeautifulSoup(html, "html.parser")
-    text = soup.get_text("\n", strip=True)
-    number = ALERT_NUMBER.search(text)
-    title_tag = soup.find(["h1", "h2", "title"])
+    title = soup.find("h1") or soup.find("title")
+    title_text = clean_text(title.get_text(" ", strip=True)) if title else None
+    number = ALERT_NUMBER.search(title_text or "")
     rows: list[dict[str, Any]] = []
-    seen: set[tuple[str, str | None, str | None]] = set()
-    for label in soup.find_all(string=re.compile(r"Date Published", re.IGNORECASE)):
-        block = label.find_parent(["div", "tr", "li", "p", "table"]) or label.parent
-        while block is not None and "FEI" not in block.get_text(" ") and block.parent is not None:
-            block = block.parent
-        if block is None:
+    country: str | None = None
+    for element in soup.select("div.center h4, div.div-info"):
+        if element.name == "h4":
+            text = clean_text(element.get_text(" ", strip=True))
+            # Section headings ("List of firms ...") are longer than country names.
+            if text and not text.lower().startswith("list of"):
+                country = text
             continue
-        lines = [ln for ln in block.get_text("\n", strip=True).splitlines() if ln.strip()]
-        joined = "\n".join(lines)
-        fei = re.search(r"FEI\s*#?\s*:?\s*(\d{5,12})", joined)
-        published = re.search(r"Date Published\s*:?\s*(\d{1,2}/\d{1,2}/\d{4})", joined)
-        name = next(
-            (ln for ln in lines if not re.match(r"(FEI|Date Published|Product|Desc)", ln, re.I)),
-            None,
+        name_tag = element.select_one("div.div-name.floatleft")
+        date_tag = element.select_one("div.div-name.floatright")
+        address_tag = element.select_one("div.clear")
+        name = clean_text(name_tag.get_text(" ", strip=True)) if name_tag else None
+        if not name:
+            continue
+        published = DATE_PUBLISHED.search(date_tag.get_text(" ", strip=True)) if date_tag else None
+        address = (
+            re.sub(r"\s*,\s*", ", ", " ".join(address_tag.get_text(" ", strip=True).split()))
+            if address_tag
+            else None
         )
-        key = (name or "", fei.group(1) if fei else None, published.group(1) if published else None)
-        if key in seen or not name:
-            continue
-        seen.add(key)
-        country = None
-        country_heading = block.find_previous(["h3", "h4", "strong"])
-        if country_heading is not None:
-            country = clean_text(country_heading.get_text(" ", strip=True))
         rows.append(
             {
                 "import_alert": number.group(1) if number else "unknown",
-                "alert_title": clean_text(title_tag.get_text(" ", strip=True))
-                if title_tag
-                else None,
+                "alert_title": title_text,
                 "firm_name": name,
-                "fei_number": fei.group(1) if fei else None,
+                "address": clean_text(address),
                 "country": country,
                 "date_published": parse_us_date(published.group(1)) if published else None,
-                "products_text": clean_text(joined[:2000]),
+                "fei_number": None,
                 "source_file": source_file,
             }
         )
@@ -268,7 +265,7 @@ def import_alert_rows(html: str, source_file: str) -> list[dict[str, Any]]:
 def ingest_import_alerts(ctx: IngestContext) -> SourceRecord:
     """Parse import-alert pages saved by hand from accessdata.fda.gov."""
     source = "fda_import_alerts"
-    paths = sorted(manual_dir(source).glob("*.htm*"))
+    paths = sorted(p for p in manual_dir(source).glob("*.htm*") if p.is_file())
     if not paths:
         raise ManualFilesMissingError(
             f"save the drug import-alert pages (see docs/data-catalog.md) into {manual_dir(source)}"
@@ -291,6 +288,8 @@ def ingest_import_alerts(ctx: IngestContext) -> SourceRecord:
             "Saved by hand: accessdata.fda.gov blocks automated clients.",
             "Only firms currently on each alert's Red List are visible; firms already removed "
             "are not listed on the current page.",
+            "The saved pages show no FEI numbers; firms are matched by name and address in "
+            "Phase 3.",
         ],
         descriptions={"red_list": "Firms on drug import alerts with date published"},
     )

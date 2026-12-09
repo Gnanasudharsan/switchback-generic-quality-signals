@@ -220,14 +220,20 @@ class PoliteClient:
     def _write_cache(self, url: str, params: Mapping[str, Any] | None, resp: Response) -> None:
         body_path, meta_path = self._cache_paths(cache_key(url, params))
         body_path.parent.mkdir(parents=True, exist_ok=True)
-        body_path.write_bytes(gzip.compress(resp.content))
+        # Write to temporary names and rename, body first and metadata last: an interrupted
+        # run can leave at most an orphan body, which is ignored and fetched again.
+        body_tmp = body_path.with_suffix(".tmp")
+        body_tmp.write_bytes(gzip.compress(resp.content))
+        body_tmp.replace(body_path)
         meta = {
             "url": resp.url,
             "status": resp.status,
             "fetched_at_utc": resp.fetched_at_utc,
             "sha256": hashlib.sha256(resp.content).hexdigest(),
         }
-        meta_path.write_text(json.dumps(meta), encoding="utf-8")
+        meta_tmp = meta_path.with_suffix(".tmp")
+        meta_tmp.write_text(json.dumps(meta), encoding="utf-8")
+        meta_tmp.replace(meta_path)
 
     # ----- requests ---------------------------------------------------------------------
 

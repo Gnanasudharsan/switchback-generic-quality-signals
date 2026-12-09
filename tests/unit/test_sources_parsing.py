@@ -264,17 +264,14 @@ def test_inspection_rows_require_key_columns() -> None:
         manual.inspection_rows(["Legal Name"], [])
 
 
-def test_import_alert_rows_on_synthetic_layout() -> None:
-    # Synthetic markup (accessdata.fda.gov cannot be fetched by script); the parser only relies
-    # on the "Import Alert #", "FEI #" and "Date Published" labels.
-    html = """<html><head><title>Import Alert 66-40</title></head><body>
-    <h1>Import Alert # 66-40</h1>
-    <h3>INDIA</h3>
-    <div><b>Example Pharma Ltd</b><br/>Plot 1, Some Road<br/>FEI #: 3002807420<br/>
-    Date Published : 04/15/2019<br/>Desc: All drugs</div>
-    </body></html>"""
-    (row,) = manual.import_alert_rows(html, "66-40.html")
-    assert row["import_alert"] == "66-40"
-    assert row["firm_name"] == "Example Pharma Ltd"
-    assert row["fei_number"] == "3002807420"
-    assert row["date_published"] == dt.date(2019, 4, 15)
+def test_import_alert_rows_on_recorded_excerpt() -> None:
+    # Trimmed from a page the owner saved from accessdata.fda.gov (Import Alert 66-40).
+    html = (FIXTURES / "fda_import_alert_66-40_excerpt.html").read_text()
+    rows = manual.import_alert_rows(html, "66-40.html")
+    assert len(rows) == 3
+    first = rows[0]
+    assert first["import_alert"] == "66-40"
+    assert first["country"] == "ARMENIA"
+    assert first["firm_name"] == "BABIKIAN HEALTHCARE PRODUCTS"
+    assert first["date_published"] == dt.date(2026, 6, 22)
+    assert "Yerevan" in first["address"]
