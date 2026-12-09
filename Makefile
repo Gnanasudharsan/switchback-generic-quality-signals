@@ -4,7 +4,7 @@ SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -ec
 DATAFORM := npx --yes @dataform/cli@3.1.5
 
-.PHONY: setup ingest models backtest simulate evaluate export site deploy test lint feasibility doctor
+.PHONY: setup ingest test-integration models backtest simulate evaluate export site deploy test lint feasibility doctor
 
 setup:  ## Install Python and site dependencies
 	uv sync
@@ -16,8 +16,11 @@ doctor:  ## Check prerequisites (prints key names only, never values)
 feasibility:  ## Phase 0 spikes: BigQuery sandbox, BigQuery ML, Dataform, openFDA, Gemini
 	uv run switchback feasibility
 
-ingest:  ## Phase 2
-	@echo "ingest: implemented in Phase 2"; exit 1
+ingest:  ## Phase 2: download, validate, stage and batch-load every source (re-runnable, cached)
+	uv run switchback ingest
+
+test-integration:  ## Load a fixture into a scratch BigQuery dataset, then drop it
+	uv run pytest -m integration
 
 models:  ## Phase 3: build all Dataform tables from scratch
 	@echo "models: implemented in Phase 3"; exit 1

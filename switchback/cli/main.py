@@ -73,5 +73,83 @@ def feasibility(
         raise typer.Exit(code=1)
 
 
+@app.command()
+def ingest(
+    source: Annotated[
+        list[str] | None, typer.Option(help="Source name(s) to run; default: all, in order.")
+    ] = None,
+    load: Annotated[bool, typer.Option(help="Batch-load staged tables into BigQuery.")] = True,
+) -> None:
+    """Download, validate, stage and load every data source (Phase 2)."""
+    from switchback.ingest.common import IngestContext
+    from switchback.ingest.http import PoliteClient
+    from switchback.ingest.registry import SOURCES
+
+    names = source or list(SOURCES)
+    unknown = [name for name in names if name not in SOURCES]
+    if unknown:
+        typer.echo(
+            f"unknown source(s): {', '.join(unknown)}; known: {', '.join(SOURCES)}", err=True
+        )
+        raise typer.Exit(code=2)
+    settings = load_settings()
+    client = PoliteClient()
+    ctx = IngestContext(settings=settings, http=client, load=load, log=typer.echo)
+    from switchback.ingest.sources.manual import ManualFilesMissingError
+
+    waiting: list[str] = []
+    try:
+        for name in names:
+            typer.echo(f"[{name}]")
+            try:
+                SOURCES[name](ctx)
+            except ManualFilesMissingError as exc:
+                typer.echo(f"  WAITING FOR MANUAL FILES: {exc}", err=True)
+                waiting.append(name)
+    finally:
+        client.close()
+    if waiting:
+        typer.echo(f"manual sources not yet ingested: {', '.join(waiting)}", err=True)
+        raise typer.Exit(code=3)
+
+
+@app.command("ingest-report")
+def ingest_report(
+    output: Annotated[Path, typer.Option(help="Results JSON path.")] = REPO_ROOT
+    / "results"
+    / "ingest_summary.json",
+) -> None:
+    """Write row counts, BigQuery storage and measured publication lags (with provenance)."""
+    import datetime as dt
+
+    from switchback.ingest import bq
+    from switchback.ingest.http import PoliteClient
+    from switchback.ingest.manifest import load_manifest
+    from switchback.ingest.report import build_summary, sdud_latest_available
+
+    settings = load_settings()
+    storage = bq.storage_report(bq.client_for(settings))
+    client = PoliteClient()
+    try:
+        live = sdud_latest_available(client, dt.date.today())
+    finally:
+        client.close()
+    summary = build_summary(storage, live)
+    manifest = load_manifest()
+    write_results(
+        output,
+        summary,
+        current_provenance(
+            data_snapshot_date=(manifest.snapshot_started_utc or "")[:10] or None,
+            source_versions={
+                name: record.source_version or "" for name, record in manifest.sources.items()
+            },
+        ),
+    )
+    share = storage["share_of_limit"]
+    typer.echo(f"BigQuery raw_* storage: {storage['total_bytes']:,} bytes ({share:.1%} of 10 GiB)")
+    typer.echo(f"wrote {output}")
+
+
 if __name__ == "__main__":
     app()

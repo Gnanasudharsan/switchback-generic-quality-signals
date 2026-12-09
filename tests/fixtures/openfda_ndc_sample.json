@@ -1,0 +1,68 @@
+{
+ "results": [
+  {
+   "product_ndc": "71093-136",
+   "generic_name": "Quetiapine",
+   "labeler_name": "ACI Healthcare USA, Inc.",
+   "brand_name": "Quetiapine Extended Release",
+   "brand_name_suffix": "Extended Release",
+   "active_ingredients": [
+    {
+     "name": "QUETIAPINE FUMARATE",
+     "strength": "150 mg/1"
+    }
+   ],
+   "finished": true,
+   "packaging": [
+    {
+     "package_ndc": "71093-136-02",
+     "description": "60 TABLET, FILM COATED, EXTENDED RELEASE in 1 BOTTLE (71093-136-02)",
+     "marketing_start_date": "20180201",
+     "sample": false
+    }
+   ],
+   "listing_expiration_date": "20271231",
+   "openfda": {
+    "manufacturer_name": [
+     "ACI Healthcare USA, Inc."
+    ],
+    "rxcui": [
+     "721791",
+     "721794",
+     "721796",
+     "853201",
+     "895670"
+    ],
+    "spl_set_id": [
+     "07e4f3f4-42cb-4b22-bf8d-8c3279d26e97"
+    ],
+    "is_original_packager": [
+     true
+    ],
+    "upc": [
+     "0371093135024",
+     "0371093137028",
+     "0371093136021",
+     "0371093138025"
+    ],
+    "unii": [
+     "2S3PL1B6UJ"
+    ]
+   },
+   "marketing_category": "ANDA",
+   "dosage_form": "TABLET, FILM COATED, EXTENDED RELEASE",
+   "spl_id": "8a3515c7-6fc7-4150-a898-23443e4802fd",
+   "product_type": "HUMAN PRESCRIPTION DRUG",
+   "route": [
+    "ORAL"
+   ],
+   "marketing_start_date": "20171129",
+   "product_id": "71093-136_8a3515c7-6fc7-4150-a898-23443e4802fd",
+   "application_number": "ANDA209635",
+   "brand_name_base": "Quetiapine",
+   "pharm_class": [
+    "Atypical Antipsychotic [EPC]"
+   ]
+  }
+ ]
+}

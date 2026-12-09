@@ -1,0 +1,117 @@
+{
+ "results": [
+  {
+   "status": "Ongoing",
+   "city": "Berkeley Heights",
+   "state": "NJ",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {
+    "application_number": [
+     "ANDA078703"
+    ],
+    "brand_name": [
+     "PROPRANOLOL HYDROCHLORIDE"
+    ],
+    "generic_name": [
+     "PROPRANOLOL HYDROCHLORIDE"
+    ],
+    "manufacturer_name": [
+     "Breckenridge Pharmaceutical, Inc."
+    ],
+    "product_ndc": [
+     "51991-817",
+     "51991-818",
+     "51991-819",
+     "51991-820"
+    ],
+    "product_type": [
+     "HUMAN PRESCRIPTION DRUG"
+    ],
+    "route": [
+     "ORAL"
+    ],
+    "substance_name": [
+     "PROPRANOLOL HYDROCHLORIDE"
+    ],
+    "rxcui": [
+     "856460",
+     "856481",
+     "856535",
+     "856569"
+    ],
+    "spl_id": [
+     "f7b4203a-c93c-47a2-9ad0-41df7d7a2c26"
+    ],
+    "spl_set_id": [
+     "179e31a7-9956-4fba-9e9a-2ca28d37d42b"
+    ],
+    "package_ndc": [
+     "51991-817-01",
+     "51991-817-05",
+     "51991-818-01",
+     "51991-818-05",
+     "51991-819-01",
+     "51991-819-05",
+     "51991-820-01",
+     "51991-820-05"
+    ],
+    "is_original_packager": [
+     true
+    ],
+    "upc": [
+     "0351991819011",
+     "0351991818014",
+     "0351991820017"
+    ],
+    "unii": [
+     "F8A3652H1V"
+    ]
+   },
+   "product_type": "Drugs",
+   "event_id": "100387",
+   "recalling_firm": "Breckenridge Pharmaceutical, Inc.",
+   "address_1": "200 Connell Dr Ste 4200",
+   "address_2": "",
+   "postal_code": "07922-2805",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Two or more of the following: Email, Fax, Letter, Press Release, Telephone, Visit",
+   "distribution_pattern": "Distributed nationwide within the United States",
+   "recall_number": "D-0194-2027",
+   "product_description": "Propranolol Hydrochloride, 60 mg, Extended-Release Capsules, USP, 100-count bottles, Rx only, Manufactured by: Adare Pharmaceuticals Inc., Vandalia, OH 04377; Distributed by: Breckenridge Pharmaceutical, Inc., Berkeley Heights, NJ 07922. NDC: 51991-817-01",
+   "product_quantity": "",
+   "reason_for_recall": "Presence of Foreign Substance: metal contamination identified as austenitic stainless steel",
+   "recall_initiation_date": "20261116",
+   "center_classification_date": "20261123",
+   "report_date": "20261202",
+   "code_info": "Lot #: PK25110035, Exp Date: 05/2029",
+   "more_code_info": ""
+  },
+  {
+   "status": "Ongoing",
+   "city": "Dallas",
+   "state": "TX",
+   "country": "United States",
+   "classification": "Class II",
+   "openfda": {},
+   "product_type": "Drugs",
+   "event_id": "100153",
+   "recalling_firm": "BioMed Laboratories, LLC.",
+   "address_1": "8181 Eastpoint Dr Ste 100-500",
+   "address_2": "",
+   "postal_code": "75227-2074",
+   "voluntary_mandated": "Voluntary: Firm initiated",
+   "initial_firm_notification": "Letter",
+   "distribution_pattern": "TX only",
+   "recall_number": "D-0159-2027",
+   "product_description": "Tychasis Coats Aloe Lotion (Allantoin 0.5%) packaged in a)0.5 oz, b)8 oz (NDC 70211-704-08), and c)33 oz (NDC 70211-704-33) bottles, Manufactured for: Tychasis Corporation, Dallas, TX 75227. There is no NDC for the 0.5 oz given that it is a sample size used as a professional sample.",
+   "product_quantity": "13,128 bottles",
+   "reason_for_recall": "Failed Stability Specifications: OOS stability results included viscosity and appearance results that did not align with the established specifications.",
+   "recall_initiation_date": "20261015",
+   "center_classification_date": "20261102",
+   "report_date": "20261111",
+   "code_info": "Lot #:a) 011636, Exp. Date Nov-30-2026; b) 0001882604, Exp. Date Aug-31-2027; 0001987649, Exp. Date Apr-30-2028; 008943, Exp. Date Nov-30-2026; c) 0001893936, Exp. Date Aug-31-2027",
+   "more_code_info": ""
+  }
+ ]
+}
