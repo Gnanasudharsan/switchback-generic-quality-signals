@@ -83,3 +83,12 @@ appears as complete in `data/MANIFEST.json`.
 | R-007.1 | If long FAERS queries are split, do not double-count; mutually exclusive splits or report-ID dedup; test with a report matching two splits; state the method in D-011 | done: queries are not split (exclusive splits are as long as the original; report-ID dedup needs report downloads, which the spec forbids). A 414 is stored as `query_too_long` with no counts. Tests in `tests/unit/test_faers_split.py` | (this commit) |
 | R-007.2 | Re-read CLAUDE.md and requests.md after compaction; confirm open items | done (in session) | — |
 | R-007.3 | At the end of Phase 2, one table of every failed step | in progress: `docs/phase-2-failed-steps.md`, finalized with the release commit | |
+
+## R-008 — Acetaminophen/ibuprofen FAERS: impact check, bulk-file exception, 2026-12-09
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-008.1 | Check whether pre-registered recall or control events are affected by `query_too_long`; list them; log as protocol-relevant before outcome data | done: ibuprofen (all unique series) and acetaminophen (the `quality` variants) are affected, covering up to 19 recall event ids (36 records) and their same-ingredient controls. Listed in `docs/faers-query-too-long-impact.md`, logged as D-011 before any count was examined | 3ea3b1f |
+| R-008.2 | Approved limited exception: exact counts for `query_too_long` series from FDA's public quarterly FAERS files, processed locally, deduplicated by report id (latest version), same attribution rules, aggregate counts only to BigQuery, validated on other ingredients within a stated tolerance; D-012; data catalog | in progress: method and tolerance logged in D-012 before running; code in f472c44; extraction started 15:12 EST; counting, validation and load run automatically after the API run ends (`data/logs/overnight_chain.log`) | 3ea3b1f, f472c44 |
+| R-008.3 | If not feasible: keep `query_too_long` and report Phase 5 with and without the affected events | committed for Phase 5 in either case (D-012) | 3ea3b1f |
+

@@ -95,11 +95,25 @@ kept in `raw_nlm.scope_decisions`.
 | Granularity | Daily report counts per series |
 | Series | Per scope ingredient: `ingredient/all`, `ingredient/quality`. Per manufacturer of the ingredient: `unique/{all, quality, serious, consumer, quality_serious, quality_consumer}` (the planned `listed` series were dropped, D-009). The exact `search` expression of every series is stored |
 | Tables | `raw_openfda.faers_series`, `raw_openfda.faers_daily` (non-zero days only) |
-| Known issues | openFDA's `openfda.manufacturer_name` on a generic drug lists every labeler whose product matches the drug name, so unique attribution is rare. openFDA does not correlate nested drug fields within a report (D-006) |
+| Known issues | openFDA's `openfda.manufacturer_name` on a generic drug lists every labeler whose product matches the drug name, so unique attribution is rare. openFDA does not correlate nested drug fields within a report (D-006). Request URLs over 8,192 bytes get HTTP 414: 2,181 ibuprofen and acetaminophen unique series are stored as `query_too_long` and computed from the bulk files instead (D-011, D-012) |
 | Used for | Signals S1–S3, SA3, SA7 (SA6 is not computable from aggregates, D-009) |
 
 Appendix B preferred terms were checked for existence by exact name (a yes/no per term; counts
 were not recorded). The result is in the manifest note for `openfda_faers`.
+
+### openFDA FAERS bulk files (only for `query_too_long` series)
+
+| | |
+|---|---|
+| Fetch | `https://download.open.fda.gov/drug/event/<quarter>/drug-event-NNNN-of-NNNN.json.zip`, listed in `https://api.fda.gov/download.json` (export 2026-12-07: 1,799 partitions, ~115 GB zipped, 21.05M reports). Polite interval 1 s per worker, 4 workers |
+| Terms | Same as the openFDA API (public domain, CC0; no warranty). **Reports do not establish causation** |
+| Coverage | All quarters in the export (2004 Q1 onward); counts use receive dates 2004-01-01 to 2025-12-31, as the API series do |
+| Granularity | Report (processed locally only) → daily counts per series (loaded) |
+| Local processing | Each zip is streamed once: SHA-256, size and record count (checked against the index) go to the manifest. A compact record is kept for each report naming a target substance (acetaminophen, ibuprofen, plus three validation ingredients), plus the id and version of every report. Then the zip is deleted. The extracts stay in `data/raw/openfda_faers_bulk/` (gitignored) |
+| Key fields | `safetyreportid`, `safetyreportversion`, `receivedate`, `serious`, `primarysource.qualification`, `patient.reaction.reactionmeddrapt`, `patient.drug.drugcharacterization`, `patient.drug.openfda.substance_name`, `patient.drug.openfda.manufacturer_name` |
+| Tables | `raw_openfda.faers_bulk_series`, `raw_openfda.faers_bulk_daily`: **aggregate counts only**, same `series_id` and schema as the API tables, only for the API's `query_too_long` series |
+| Known issues | Latest version of each `safetyreportid` across the whole export. The export date differs slightly from the API's data date, which the validation tolerance allows for. FDA's FAERS ASCII files were not used because they lack the `openfda` fields the attribution rule needs (D-012) |
+| Used for | Signals S1–S3 for ibuprofen events and S2 for acetaminophen events, but only if validation passes (`results/faers_bulk_validation.json`, D-012) |
 
 ### Product labels: openFDA drug labels and DailyMed SPL
 
