@@ -176,17 +176,15 @@ def latest_receivedate(ctx: IngestContext) -> str | None:
     return max((r["time"] for r in results), default=None)
 
 
-def ingest_faers(ctx: IngestContext) -> SourceRecord:
-    """Daily FAERS count series for every scope ingredient and its manufacturers."""
-    source = "openfda_faers"
-    terms = check_preferred_terms(ctx)
-    missing = [t for t, ok in terms.items() if not ok]
-    ctx.log(f"  Appendix B terms found: {sum(terms.values())}/{len(terms)}; missing: {missing}")
-    scope = _read_staged("rxnorm", "scope_ingredients")
+def plan_series(scope: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every planned count series, in a fixed order; ``series_id`` is the 1-based position.
+
+    The bulk-file method (``faers_bulk``) calls this too, so a series has the same id and the
+    same definition whichever method produced its counts.
+    """
     jobs: list[dict[str, Any]] = []
     for ingredient in scope:
         if not ingredient["substance_names"]:
-            ctx.log(f"  skip {ingredient['ingredient_name']}: no openFDA substance name")
             continue
         plan: list[tuple[str, str, str | None]] = [
             ("ingredient", variant, None) for variant in INGREDIENT_VARIANTS
@@ -212,6 +210,20 @@ def ingest_faers(ctx: IngestContext) -> SourceRecord:
                     "search": build_query(ingredient["substance_names"], variant, maker, others),
                 }
             )
+    return jobs
+
+
+def ingest_faers(ctx: IngestContext) -> SourceRecord:
+    """Daily FAERS count series for every scope ingredient and its manufacturers."""
+    source = "openfda_faers"
+    terms = check_preferred_terms(ctx)
+    missing = [t for t, ok in terms.items() if not ok]
+    ctx.log(f"  Appendix B terms found: {sum(terms.values())}/{len(terms)}; missing: {missing}")
+    scope = _read_staged("rxnorm", "scope_ingredients")
+    for ingredient in scope:
+        if not ingredient["substance_names"]:
+            ctx.log(f"  skip {ingredient['ingredient_name']}: no openFDA substance name")
+    jobs = plan_series(scope)
     ctx.log(f"  {len(scope)} ingredients, {len(jobs)} count queries")
 
     done = 0

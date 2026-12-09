@@ -10,6 +10,7 @@ dependencies = [
     "beautifulsoup4>=4.15.0",
     "google-cloud-bigquery>=3.47.0",
     "httpx>=0.29.0",
+    "ijson==3.6.0",
     "openpyxl>=3.1.5",
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
@@ -45,7 +46,7 @@ strict = true
 packages = ["switchback"]
 
 [[tool.mypy.overrides]]
-module = ["google.*", "pyarrow.*", "openpyxl.*"]
+module = ["google.*", "pyarrow.*", "openpyxl.*", "ijson.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

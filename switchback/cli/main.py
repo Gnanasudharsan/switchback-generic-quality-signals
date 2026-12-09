@@ -113,6 +113,40 @@ def ingest(
         raise typer.Exit(code=3)
 
 
+@app.command("faers-bulk-extract")
+def faers_bulk_extract() -> None:
+    """Stream openFDA's FAERS bulk files and keep compact target-ingredient extracts (D-012).
+
+    Resumable (a marker per partition) and needs no API results, so it can run while the API
+    series are still being fetched. ``switchback ingest --source openfda_faers_bulk`` then
+    counts, validates and loads.
+    """
+    from switchback.ingest.common import IngestContext
+    from switchback.ingest.http import PoliteClient
+    from switchback.ingest.sources import faers_bulk
+    from switchback.ingest.sources.rxnorm import _read_staged
+
+    client = PoliteClient()
+    ctx = IngestContext(settings=load_settings(), http=client, load=False, log=typer.echo)
+    try:
+        scope = _read_staged("rxnorm", "scope_ingredients")
+        by_rxcui = {row["ingredient_rxcui"]: row for row in scope}
+        targets = faers_bulk.target_ingredients(ctx, scope)
+        wanted = targets["affected"] + targets["validation_extra"]
+        names = [by_rxcui[r]["ingredient_name"] for r in wanted]
+        typer.echo(f"affected: {targets['affected']}; validation: {targets['validation_extra']}")
+        typer.echo(f"ingredients: {names}")
+        substances = sorted({s for r in wanted for s in by_rxcui[r]["substance_names"]})
+        makers = sorted({m for r in wanted for m in by_rxcui[r]["manufacturer_names"]})
+        export_date, records = faers_bulk.run_extract(ctx, substances, makers)
+    finally:
+        client.close()
+    typer.echo(
+        f"export {export_date}: {len(records)} partitions, "
+        f"{sum(r['records'] for r in records)} reports, {sum(r['kept'] for r in records)} kept"
+    )
+
+
 @app.command("ingest-report")
 def ingest_report(
     output: Annotated[Path, typer.Option(help="Results JSON path.")] = REPO_ROOT

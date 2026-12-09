@@ -11,7 +11,16 @@ from collections.abc import Callable
 
 from switchback.ingest.common import IngestContext
 from switchback.ingest.manifest import SourceRecord
-from switchback.ingest.sources import faers, fda_web, labels, manual, openfda_bulk, rxnorm, sdud
+from switchback.ingest.sources import (
+    faers,
+    faers_bulk,
+    fda_web,
+    labels,
+    manual,
+    openfda_bulk,
+    rxnorm,
+    sdud,
+)
 
 Ingestor = Callable[[IngestContext], SourceRecord]
 
@@ -22,6 +31,7 @@ SOURCES: dict[str, Ingestor] = {
     "rxnorm": rxnorm.ingest_rxnorm,
     "sdud": sdud.ingest_sdud,
     "openfda_faers": faers.ingest_faers,
+    "openfda_faers_bulk": faers_bulk.ingest_faers_bulk,  # only the API's query_too_long series
     "labels": labels.ingest_labels,
     "fda_warning_letters": fda_web.ingest_warning_letters,
     "fda_inspections": manual.ingest_inspections,
