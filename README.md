@@ -29,7 +29,7 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 | Phase | Name | Status |
 |---|---|---|
 | 0 | Foundation and feasibility spikes | **done** ([feasibility](docs/feasibility.md)) |
-| 1 | Landscape, literature, pre-registered protocol | not started |
+| 1 | Landscape, literature, pre-registered protocol | **done** ([protocol](docs/protocol.md), tag `protocol-v1`) |
 | 2 | Ingestion | not started |
 | 3 | Identity resolution and Dataform models | not started |
 | 4 | Warning-letter extraction (auto-evaluated) | not started |
@@ -73,7 +73,8 @@ make feasibility  # proves sandbox mode, BigQuery ML and Dataform; writes result
 ```
 
 ## Docs
-[Responsible use](docs/responsible-use.md) · [Feasibility](docs/feasibility.md) ·
+[Responsible use](docs/responsible-use.md) · [Landscape](docs/landscape.md) ·
+[Literature](docs/literature.md) · [Backtest protocol](docs/protocol.md) · [Feasibility](docs/feasibility.md) ·
 [ADRs](docs/adr/) · [Deviations](docs/deviations.md) · [Requests ledger](docs/requests.md) ·
 [Security](SECURITY.md) · [Changelog](CHANGELOG.md)
 

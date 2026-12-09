@@ -17,7 +17,7 @@ with acceptance criteria (6), and the start instruction (7). `CLAUDE.md` holds t
 | R-001.0d | CLAUDE.md, requests.md, responsible-use.md, SECURITY.md, README, CHANGELOG, LICENSE | done | phase-0 |
 | R-001.0e | Feasibility spikes: dataset, load, CTAS, DML blocked, expiration, BQML ARIMA_PLUS + DETECT_ANOMALIES, Dataform run, openFDA + Gemini status codes; docs/feasibility.md + ADR 0001 | done: all 8 spikes pass (docs/feasibility.md, ADR 0001) | phase-0 |
 | R-001.0f | Create public GitHub repo with description + topics; commit, tag phase-0, push, CI green | done | phase-0 |
-| R-001.1 | Phase 1 — landscape, literature, pre-registered protocol (tag protocol-v1) | pending | |
+| R-001.1 | Phase 1 — landscape, literature, pre-registered protocol (tag protocol-v1) | done: landscape 21 sources, literature 45, protocol tagged before outcome data | protocol-v1, phase-1 |
 | R-001.2 | Phase 2 — ingestion | pending | |
 | R-001.3 | Phase 3 — identity resolution + Dataform models | pending | |
 | R-001.4 | Phase 4 — warning-letter extraction, auto-evaluated | pending | |

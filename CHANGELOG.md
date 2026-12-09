@@ -5,6 +5,15 @@ phases are tagged `phase-N`.
 
 ## [Unreleased]
 
+## phase-1 — 2026-12-08 — Landscape, literature, pre-registered protocol
+- `docs/landscape.md`: 21 sources on existing tools and research, with the gap stated neutrally and
+  what was not verified listed.
+- `docs/literature.md`: 45 verified methods references, each with the basis it was read on
+  (full text, abstract or metadata).
+- `docs/protocol.md` (tag `protocol-v1`): pre-registered backtest, committed before any outcome
+  data was downloaded, with prior exposure to two pre-2014 episodes disclosed.
+- ADR 0002: shrinkage IC as the primary disproportionality method, with published test oracles.
+
 ## phase-0 — 2026-12-08 — Foundation and feasibility spikes
 - Repository layout, `switchback` Typer CLI (`version`, `doctor`, `feasibility`), uv project.
 - Secret handling: `~/.switchback/keys.env` parsed in-process, `SecretStr`, names-only reporting,
