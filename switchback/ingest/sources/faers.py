@@ -25,6 +25,7 @@ from typing import Any
 
 from pydantic import BaseModel
 
+from switchback.ingest.bq import TableLayout
 from switchback.ingest.common import IngestContext, finish, parse_yyyymmdd
 from switchback.ingest.http import FetchError
 from switchback.ingest.manifest import SourceRecord
@@ -114,7 +115,7 @@ class FaersSeries(BaseModel):
     manufacturer_name: str | None
     n_other_manufacturers_excluded: int
     search: str
-    status: str  # ok | no_matches | error
+    status: str  # ok | no_matches | query_too_long | error
     n_days: int
 
 
@@ -122,23 +123,33 @@ class FaersDaily(BaseModel):
     """Reports received on one day for one series (zero days are absent)."""
 
     series_id: int
+    ingredient_rxcui: str  # repeated from faers_series, for clustering
+    receive_year: int  # integer partition key (date partitions would expire, D-010)
     receive_date: dt.date
     reports: int
 
 
 def fetch_series(ctx: IngestContext, search: str) -> tuple[str, list[dict[str, Any]]]:
-    """Run one ``count=receivedate`` query; openFDA's 404 means "no matching reports"."""
+    """Run one ``count=receivedate`` query.
+
+    openFDA's 404 means "no matching reports". A 414 means the search string is longer than
+    the API accepts: this happens for unique-attribution queries on ingredients with hundreds
+    of labelers (each other labeler is an ``AND NOT`` clause). That answer is final, so it is
+    cached like a 404 and the series is recorded as ``query_too_long`` (not computable).
+    """
     params = {"search": search, "count": "receivedate"}
     key = ctx.openfda_key()
     if key:
         params["api_key"] = key
     try:
-        response = ctx.http.get(EVENT_URL, params, ok_statuses=frozenset({200, 404}))
+        response = ctx.http.get(EVENT_URL, params, ok_statuses=frozenset({200, 404, 414}))
     except FetchError as exc:
         ctx.log(f"  error: {exc}")
         return "error", []
     if response.status == 404:
         return "no_matches", []
+    if response.status == 414:
+        return "query_too_long", []
     return "ok", list(response.json().get("results") or [])
 
 
@@ -220,6 +231,8 @@ def ingest_faers(ctx: IngestContext) -> SourceRecord:
         daily.extend(
             {
                 "series_id": job["series_id"],
+                "ingredient_rxcui": job["ingredient_rxcui"],
+                "receive_year": int(str(item.get("time"))[:4]),
                 "receive_date": parse_yyyymmdd(item.get("time")),
                 "reports": item.get("count"),
             }
@@ -228,6 +241,7 @@ def ingest_faers(ctx: IngestContext) -> SourceRecord:
 
     latest = latest_receivedate(ctx)
     errors = sum(s["status"] == "error" for s in series)
+    too_long = sum(s["status"] == "query_too_long" for s in series)
     stages = [
         validate_and_stage(source, "faers_series", FaersSeries, series),
         validate_and_stage(source, "faers_daily", FaersDaily, daily),
@@ -242,9 +256,18 @@ def ingest_faers(ctx: IngestContext) -> SourceRecord:
         notes=[
             f"Appendix B existence check: {terms}",
             f"series with errors: {errors}",
+            f"series not computable (query longer than openFDA accepts, HTTP 414): {too_long}",
             "Counts only; no individual reports were downloaded. Reports do not establish "
             "causation.",
         ],
+        layouts={
+            "faers_daily": TableLayout(
+                range_field="receive_year",
+                range_start=2004,
+                range_end=2027,
+                clustering=("ingredient_rxcui", "series_id"),
+            )
+        },
         descriptions={
             "faers_series": "FAERS count series definitions (one openFDA query each)",
             "faers_daily": "FAERS reports per receive date per series (nonzero days)",
