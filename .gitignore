@@ -22,6 +22,9 @@ keys.env
 data/raw/
 data/cache/
 data/interim/
+data/staged/
+data/rejected/
+data/manual/
 .cache/
 sim/output/
 synthea/
@@ -43,3 +46,7 @@ site/playwright-report/
 .DS_Store
 .idea/
 .vscode/
+
+# Ingest run logs and locks
+data/logs/
+data/.manifest.lock

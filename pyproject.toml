@@ -7,8 +7,11 @@ license = "MIT"
 authors = [{ name = "Gnanasudharsan Ashokumar" }]
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "google-cloud-bigquery>=3.47.0",
     "httpx>=0.29.0",
+    "openpyxl>=3.1.5",
+    "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
     "typer>=0.29.3",
 ]
@@ -42,7 +45,7 @@ strict = true
 packages = ["switchback"]
 
 [[tool.mypy.overrides]]
-module = ["google.*"]
+module = ["google.*", "pyarrow.*", "openpyxl.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
