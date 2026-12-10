@@ -113,6 +113,53 @@ def ingest(
         raise typer.Exit(code=3)
 
 
+@app.command("resolve-firms")
+def resolve_firms(
+    load: Annotated[
+        bool, typer.Option(help="Batch-load the identity tables into BigQuery.")
+    ] = True,
+) -> None:
+    """Phase 3: resolve firm mentions across sources, evaluate, write results, load tables."""
+    from switchback.identity.pipeline import run
+    from switchback.ingest.common import IngestContext
+    from switchback.ingest.http import PoliteClient
+
+    client = PoliteClient()
+    ctx = IngestContext(settings=load_settings(), http=client, load=load, log=typer.echo)
+    try:
+        summary = run(ctx)
+    finally:
+        client.close()
+    test = summary["evaluation"]["test"]["all"]["same_characters"]
+    typer.echo(
+        f"firms {summary['firms']} from {summary['mentions']} mentions; fuzzy threshold "
+        f"{summary['fuzzy_threshold']}; test B-cubed precision {test['bcubed_precision']:.3f}, "
+        f"recall {test['bcubed_recall']:.3f}"
+    )
+
+
+@app.command("measure-name-variants")
+def measure_name_variants(
+    load: Annotated[bool, typer.Option(help="Batch-load the impact table into BigQuery.")] = True,
+) -> None:
+    """R-016.2: firm-level vs per-name FAERS unique counts (run after resolve-firms)."""
+    from switchback.identity.variants import run_measurement
+    from switchback.ingest.common import IngestContext
+    from switchback.ingest.http import PoliteClient
+
+    client = PoliteClient()
+    ctx = IngestContext(settings=load_settings(), http=client, load=load, log=typer.echo)
+    try:
+        summary = run_measurement(ctx)
+    finally:
+        client.close()
+    typer.echo(
+        f"pairs {summary['pairs']}; changed {summary['pairs_changed']} "
+        f"({summary['pairs_changed_10pct_and_5_reports']} by >=10% and >=5 reports); "
+        f"too long {summary['pairs_query_too_long']}"
+    )
+
+
 @app.command("faers-bulk-extract")
 def faers_bulk_extract() -> None:
     """Stream openFDA's FAERS bulk files and keep compact target-ingredient extracts (D-012).

@@ -1,0 +1,851 @@
+{
+  "provenance": {
+    "git_commit": "f58b10f6a93ae78f7b11899a682796a487636dfc",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-10T20:20:18+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "method": "Phase 3 firm resolution (switchback/identity)",
+  "mentions": 43437,
+  "firms": 25806,
+  "fuzzy_threshold": 0.95,
+  "link_rules": {
+    "identifier": 12052,
+    "none": 19847,
+    "name_exact": 11352,
+    "name_compact": 113,
+    "fuzzy": 68,
+    "ambiguous": 5
+  },
+  "coverage_by_source": {
+    "faers_manufacturer": {
+      "mentions": 3642,
+      "mentions_linked_to_another_source": 3642,
+      "records": 3642,
+      "records_linked_to_another_source": 3642,
+      "link_rules": {
+        "identifier": 3477,
+        "name_exact": 165
+      }
+    },
+    "import_alert": {
+      "mentions": 561,
+      "mentions_linked_to_another_source": 382,
+      "records": 576,
+      "records_linked_to_another_source": 393,
+      "link_rules": {
+        "name_exact": 391,
+        "none": 165,
+        "name_compact": 3,
+        "fuzzy": 2
+      }
+    },
+    "inspection": {
+      "mentions": 19128,
+      "mentions_linked_to_another_source": 5462,
+      "records": 53326,
+      "records_linked_to_another_source": 22854,
+      "link_rules": {
+        "none": 12849,
+        "name_exact": 5843,
+        "identifier": 380,
+        "name_compact": 56
+      }
+    },
+    "ndc_labeler": {
+      "mentions": 10389,
+      "mentions_linked_to_another_source": 7114,
+      "records": 138906,
+      "records_linked_to_another_source": 125802,
+      "link_rules": {
+        "identifier": 6388,
+        "none": 2464,
+        "name_exact": 1523,
+        "name_compact": 14
+      }
+    },
+    "orange_book": {
+      "mentions": 1955,
+      "mentions_linked_to_another_source": 1126,
+      "records": 48990,
+      "records_linked_to_another_source": 39380,
+      "link_rules": {
+        "name_exact": 1119,
+        "none": 789,
+        "fuzzy": 32,
+        "ambiguous": 3,
+        "name_compact": 12
+      }
+    },
+    "recall": {
+      "mentions": 1693,
+      "mentions_linked_to_another_source": 1135,
+      "records": 18204,
+      "records_linked_to_another_source": 14110,
+      "link_rules": {
+        "name_exact": 1118,
+        "none": 538,
+        "name_compact": 11,
+        "fuzzy": 25,
+        "ambiguous": 1
+      }
+    },
+    "spl": {
+      "mentions": 2324,
+      "mentions_linked_to_another_source": 2232,
+      "records": 47592,
+      "records_linked_to_another_source": 47308,
+      "link_rules": {
+        "identifier": 1422,
+        "none": 62,
+        "name_exact": 839,
+        "name_compact": 1
+      }
+    },
+    "warning_letter": {
+      "mentions": 3745,
+      "mentions_linked_to_another_source": 690,
+      "records": 3874,
+      "records_linked_to_another_source": 720,
+      "link_rules": {
+        "none": 2980,
+        "name_exact": 354,
+        "identifier": 385,
+        "name_compact": 16,
+        "fuzzy": 9,
+        "ambiguous": 1
+      }
+    }
+  },
+  "faers_observed_names": {
+    "rows": 302590,
+    "distinct_names": 3108,
+    "ingredients_truncated_at_1000": [
+      "1012892",
+      "10237",
+      "103",
+      "1037042",
+      "10395",
+      "1040028",
+      "10438",
+      "10454",
+      "10572",
+      "10582",
+      "10689",
+      "10737",
+      "10753",
+      "10814",
+      "1091643",
+      "11124",
+      "1116632",
+      "11170",
+      "11289",
+      "114477",
+      "1148495",
+      "114979",
+      "115698",
+      "1191",
+      "1202",
+      "1243041",
+      "1307298",
+      "1307404",
+      "134748",
+      "135447",
+      "136198",
+      "136411",
+      "1364430",
+      "1369713",
+      "1373478",
+      "141626",
+      "1492727",
+      "1520",
+      "153970",
+      "1545653",
+      "1546438",
+      "1547099",
+      "1592254",
+      "1594675",
+      "15996",
+      "1601374",
+      "161",
+      "16681",
+      "167",
+      "17128",
+      "1722365",
+      "17300",
+      "1739745",
+      "1760",
+      "17767",
+      "1808",
+      "1819",
+      "1827",
+      "183379",
+      "18631",
+      "1876597",
+      "187832",
+      "1886",
+      "1897",
+      "18993",
+      "194000",
+      "19484",
+      "19831",
+      "1991302",
+      "1992672",
+      "1998",
+      "2002",
+      "20352",
+      "20489",
+      "2049846",
+      "2105628",
+      "2106338",
+      "21212",
+      "21241",
+      "214342",
+      "21949",
+      "2231",
+      "2261783",
+      "2282307",
+      "228790",
+      "231049",
+      "233272",
+      "234416",
+      "2353",
+      "236778",
+      "2400",
+      "2403",
+      "2409",
+      "2410",
+      "2418",
+      "24941",
+      "25025",
+      "25033",
+      "25480",
+      "2556",
+      "25789",
+      "2582",
+      "2596",
+      "2597",
+      "2598",
+      "2599",
+      "26225",
+      "2626",
+      "2683",
+      "275635",
+      "275891",
+      "276237",
+      "28031",
+      "281",
+      "282388",
+      "282446",
+      "283742",
+      "28439",
+      "29046",
+      "3002",
+      "3008",
+      "301542",
+      "306266",
+      "31555",
+      "31914",
+      "321064",
+      "322167",
+      "3251",
+      "32624",
+      "3264",
+      "32675",
+      "3288",
+      "32937",
+      "32968",
+      "33272",
+      "3361",
+      "33738",
+      "337525",
+      "3389",
+      "3407",
+      "342369",
+      "3443",
+      "3498",
+      "35208",
+      "3521",
+      "35296",
+      "357977",
+      "358255",
+      "358263",
+      "35829",
+      "36108",
+      "3640",
+      "36437",
+      "36567",
+      "36676",
+      "37418",
+      "37776",
+      "3827",
+      "38404",
+      "38413",
+      "39786",
+      "39993",
+      "39998",
+      "40114",
+      "40254",
+      "4053",
+      "40575",
+      "40790",
+      "407990",
+      "4083",
+      "4110",
+      "41127",
+      "4135",
+      "41493",
+      "42316",
+      "42319",
+      "42347",
+      "42351",
+      "42463",
+      "4278",
+      "44281",
+      "4450",
+      "4452",
+      "4493",
+      "4511",
+      "4603",
+      "46041",
+      "461016",
+      "475342",
+      "4821",
+      "484348",
+      "4917",
+      "49247",
+      "49276",
+      "5093",
+      "51272",
+      "519",
+      "52175",
+      "52582",
+      "53654",
+      "5470",
+      "5487",
+      "54993",
+      "5553",
+      "5640",
+      "5691",
+      "57258",
+      "5781",
+      "591622",
+      "596",
+      "596724",
+      "60307",
+      "6038",
+      "6058",
+      "6064",
+      "613391",
+      "61381",
+      "614373",
+      "6185",
+      "620",
+      "623033",
+      "623400",
+      "6373",
+      "6468",
+      "6472",
+      "6475",
+      "662281",
+      "6676",
+      "6719",
+      "679314",
+      "6809",
+      "68099",
+      "6854",
+      "6876",
+      "6883",
+      "6901",
+      "6902",
+      "69036",
+      "6918",
+      "6922",
+      "69749",
+      "6980",
+      "700810",
+      "7052",
+      "711942",
+      "7145",
+      "72143",
+      "7226",
+      "723",
+      "72302",
+      "7243",
+      "7258",
+      "72625",
+      "72965",
+      "7299",
+      "734064",
+      "73494",
+      "73645",
+      "73689",
+      "73710",
+      "7393",
+      "7417",
+      "7454",
+      "746741",
+      "7531",
+      "7646",
+      "7715",
+      "77492",
+      "7804",
+      "784649",
+      "7975",
+      "7984",
+      "8120",
+      "8134",
+      "8152",
+      "8163",
+      "8183",
+      "82003",
+      "82122",
+      "83367",
+      "83818",
+      "84857",
+      "85762",
+      "8591",
+      "861634",
+      "8629",
+      "8638",
+      "8640",
+      "8703",
+      "8727",
+      "8745",
+      "87636",
+      "8787",
+      "88014",
+      "88249",
+      "89013",
+      "8987",
+      "9143",
+      "9384",
+      "9947",
+      "9997"
+    ]
+  },
+  "evaluation": {
+    "units": 26793,
+    "strict_true_firms": 23242,
+    "dev_units": 13407,
+    "test_units": 13386,
+    "threshold_grid_dev": [
+      {
+        "threshold": 0.84,
+        "pairwise_precision": 0.8478625314333613,
+        "pairwise_recall": 0.751904850399554,
+        "f05": 0.8267603906984347
+      },
+      {
+        "threshold": 0.85,
+        "pairwise_precision": 0.8563242784380306,
+        "pairwise_recall": 0.7498606207024716,
+        "f05": 0.83267984646498
+      },
+      {
+        "threshold": 0.86,
+        "pairwise_precision": 0.864951084644832,
+        "pairwise_recall": 0.7558074707303475,
+        "f05": 0.8406713795526891
+      },
+      {
+        "threshold": 0.87,
+        "pairwise_precision": 0.8738388420825233,
+        "pairwise_recall": 0.7517190113361829,
+        "f05": 0.8463405448382643
+      },
+      {
+        "threshold": 0.88,
+        "pairwise_precision": 0.8760655737704918,
+        "pairwise_recall": 0.7448429659914514,
+        "f05": 0.8462480469574765
+      },
+      {
+        "threshold": 0.89,
+        "pairwise_precision": 0.8878276321634829,
+        "pairwise_recall": 0.7427987362943691,
+        "f05": 0.8544614989952541
+      },
+      {
+        "threshold": 0.9,
+        "pairwise_precision": 0.8904017857142857,
+        "pairwise_recall": 0.7413120237874001,
+        "f05": 0.8559718467018583
+      },
+      {
+        "threshold": 0.91,
+        "pairwise_precision": 0.8946654611211573,
+        "pairwise_recall": 0.7355510128228954,
+        "f05": 0.8575638081206395
+      },
+      {
+        "threshold": 0.92,
+        "pairwise_precision": 0.8983012457531144,
+        "pairwise_recall": 0.7370377253298643,
+        "f05": 0.8606397291784211
+      },
+      {
+        "threshold": 0.93,
+        "pairwise_precision": 0.9020277967646388,
+        "pairwise_recall": 0.7357368518862665,
+        "f05": 0.8630160875441426
+      },
+      {
+        "threshold": 0.94,
+        "pairwise_precision": 0.9075649574614854,
+        "pairwise_recall": 0.7335067831258131,
+        "f05": 0.8664442200465381
+      },
+      {
+        "threshold": 0.95,
+        "pairwise_precision": 0.9083428571428571,
+        "pairwise_recall": 0.7385244378368333,
+        "f05": 0.8684061011319436
+      },
+      {
+        "threshold": 0.96,
+        "pairwise_precision": 0.9088404133180252,
+        "pairwise_recall": 0.7355510128228954,
+        "f05": 0.8679443884040172
+      },
+      {
+        "threshold": 0.97,
+        "pairwise_precision": 0.9097813578826237,
+        "pairwise_recall": 0.7346218175060397,
+        "f05": 0.868371336935987
+      }
+    ],
+    "chosen_threshold": 0.95,
+    "test": {
+      "exact": {
+        "strict": {
+          "pairwise_precision": 0.7289369210410234,
+          "pairwise_recall": 0.4314058216942958,
+          "bcubed_precision": 0.9562718657407159,
+          "bcubed_recall": 0.9597050021418817,
+          "true_pairs": 7661.0,
+          "predicted_pairs": 4534.0,
+          "ci95": {
+            "pairwise_precision": [
+              0.6724098843799592,
+              0.788380250022484
+            ],
+            "pairwise_recall": [
+              0.2908576954548836,
+              0.6799199084668193
+            ],
+            "bcubed_precision": [
+              0.9531761656705554,
+              0.9591597082398071
+            ],
+            "bcubed_recall": [
+              0.946313489956062,
+              0.9708146655061732
+            ]
+          }
+        },
+        "same_characters": {
+          "pairwise_precision": 0.860829289810322,
+          "pairwise_recall": 0.4648642210576465,
+          "bcubed_precision": 0.986726003713902,
+          "bcubed_recall": 0.9580555002423513,
+          "true_pairs": 8396.0,
+          "predicted_pairs": 4534.0,
+          "ci95": {
+            "pairwise_precision": [
+              0.7784742120343839,
+              0.9431503050471437
+            ],
+            "pairwise_recall": [
+              0.3196357878068092,
+              0.6873538788522848
+            ],
+            "bcubed_precision": [
+              0.9846411478141955,
+              0.9886363718408293
+            ],
+            "bcubed_recall": [
+              0.9480793349638215,
+              0.9692171643908944
+            ]
+          }
+        }
+      },
+      "exact+compact": {
+        "strict": {
+          "pairwise_precision": 0.7349703640982218,
+          "pairwise_recall": 0.45320454248792585,
+          "bcubed_precision": 0.9553217508233803,
+          "bcubed_recall": 0.9621345346709208,
+          "true_pairs": 7661.0,
+          "predicted_pairs": 4724.0,
+          "ci95": {
+            "pairwise_precision": [
+              0.6795548849490758,
+              0.8014981273408239
+            ],
+            "pairwise_recall": [
+              0.3284757422157857,
+              0.6796678409662809
+            ],
+            "bcubed_precision": [
+              0.9518153855283467,
+              0.9583780311452198
+            ],
+            "bcubed_recall": [
+              0.9509509950015921,
+              0.9708793533027694
+            ]
+          }
+        },
+        "same_characters": {
+          "pairwise_precision": 0.8649449618966977,
+          "pairwise_recall": 0.48666031443544544,
+          "bcubed_precision": 0.9863748906106599,
+          "bcubed_recall": 0.9611343647528138,
+          "true_pairs": 8396.0,
+          "predicted_pairs": 4724.0,
+          "ci95": {
+            "pairwise_precision": [
+              0.7795973557692307,
+              0.9450918870461676
+            ],
+            "pairwise_recall": [
+              0.35060230814590176,
+              0.7327663384064458
+            ],
+            "bcubed_precision": [
+              0.9838267153060225,
+              0.9884016414334508
+            ],
+            "bcubed_recall": [
+              0.9473163654443119,
+              0.9715233086552485
+            ]
+          }
+        }
+      },
+      "all": {
+        "strict": {
+          "pairwise_precision": 0.7410855784469097,
+          "pairwise_recall": 0.4883174520297611,
+          "bcubed_precision": 0.9527740425320003,
+          "bcubed_recall": 0.9680027834809067,
+          "true_pairs": 7661.0,
+          "predicted_pairs": 5048.0,
+          "ci95": {
+            "pairwise_precision": [
+              0.6905615292712067,
+              0.7995161112944023
+            ],
+            "pairwise_recall": [
+              0.3402309913378248,
+              0.7303343166175025
+            ],
+            "bcubed_precision": [
+              0.9494474810726672,
+              0.9558370024578713
+            ],
+            "bcubed_recall": [
+              0.9569028114921394,
+              0.9769429398272014
+            ]
+          }
+        },
+        "same_characters": {
+          "pairwise_precision": 0.8641045958795562,
+          "pairwise_recall": 0.5195331110052406,
+          "bcubed_precision": 0.983822472661559,
+          "bcubed_recall": 0.9671115001010099,
+          "true_pairs": 8396.0,
+          "predicted_pairs": 5048.0,
+          "ci95": {
+            "pairwise_precision": [
+              0.7918446066951371,
+              0.9352378646652948
+            ],
+            "pairwise_recall": [
+              0.391562182311081,
+              0.7758014477766287
+            ],
+            "bcubed_precision": [
+              0.98097683977885,
+              0.985925154213253
+            ],
+            "bcubed_recall": [
+              0.9545986012498046,
+              0.9761580460646545
+            ]
+          }
+        }
+      },
+      "examples_false_positive": [
+        [
+          "60 Degrees Pharmaceuticals, INC",
+          "60 Degrees Pharmaceuticals, LLC"
+        ],
+        [
+          "60 Degrees Pharmaceuticals, INC.",
+          "60 Degrees Pharmaceuticals, LLC"
+        ],
+        [
+          "A & S Pharmaceutical Corporation",
+          "A & Z Pharmaceutical Corporation"
+        ],
+        [
+          "A & Z Pharmaceutical Corporation",
+          "A&Z Pharmaceutical Inc"
+        ],
+        [
+          "A-OX Welding Supply, LLC",
+          "A-Ox Welding Supply Co., Inc."
+        ],
+        [
+          "AARTI DRUGS LTD",
+          "Aarti Drugs Limited"
+        ],
+        [
+          "AGC Biologics A/S",
+          "AGC Biologics GmbH"
+        ],
+        [
+          "AGC Biologics GmbH",
+          "AGC Biologics Inc."
+        ],
+        [
+          "AMOL PHARMACEUTICALS PRIVATE LIMITED",
+          "Amol Pharmaceuticals Private Ltd."
+        ],
+        [
+          "Amol Pharmaceuticals Private Limited",
+          "Amol Pharmaceuticals Private Ltd."
+        ],
+        [
+          "APNAR PHARMA LP",
+          "Apnar Pharma LLP"
+        ],
+        [
+          "Apnar Pharma LLP",
+          "Apnar Pharma LP"
+        ],
+        [
+          "ARS Pharmaceuticals Operations",
+          "ARS Pharmaceuticals Operations, Inc."
+        ],
+        [
+          "ASCENDIS PHARMA",
+          "Ascendis Pharma LLC"
+        ],
+        [
+          "AVANTHI INC.",
+          "Avanthi, LLC"
+        ],
+        [
+          "Avanthi, Inc.",
+          "Avanthi, LLC"
+        ],
+        [
+          "Accutest Research Laboratories (I) Pvt. Ltd.",
+          "Accutest Research Laboratories Pvt. Ltd"
+        ],
+        [
+          "Airgas USA",
+          "Airgas USA LLC"
+        ],
+        [
+          "Airgas USA LLC",
+          "Airgas USA, Inc."
+        ],
+        [
+          "Airgas USA, Inc.",
+          "Airgas, USA, LLC"
+        ]
+      ],
+      "examples_false_negative": [
+        [
+          "1226 W AESTHETICS",
+          "W Aesthetics"
+        ],
+        [
+          "ABX Advanced Biochemical Compounds Biomedizinische Forschungsreagenzien GmbH",
+          "ABX advanced biochemical compounds Biochemische Forschungsreagenzien GmbH"
+        ],
+        [
+          "ABX advanced biochemical compounds Biochemische Forschungsreagenzien GmbH",
+          "ABX advanced biochemical compounds Biomedizinische Forschungsreagenzien GmbH"
+        ],
+        [
+          "ADVANCED RX OF TENNESSEE, LLC",
+          "ADVANCED RX PHARMACY OF TENNESSEE, LLC"
+        ],
+        [
+          "ADVANCED RX PHARMACY OF TENNESSEE, LLC",
+          "Advanced Rx Pharmacy of Tennseess, LLC"
+        ],
+        [
+          "Advanced Rx Pharmacy of Tennessee",
+          "Advanced Rx Pharmacy of Tennseess, LLC"
+        ],
+        [
+          "Advanced Rx Pharmacy of Tennessee, LLC",
+          "Advanced Rx Pharmacy of Tennseess, LLC"
+        ],
+        [
+          "Advanced Rx Pharmacy of Tennseess, LLC",
+          "Advanced Rx of Tennessee, LLC"
+        ],
+        [
+          "AFFLAB, Affiliated Laboratories, a Division of AFFLINK",
+          "Afflink, Inc."
+        ],
+        [
+          "AMAZON.COM SERVICES LLC",
+          "Amazon"
+        ],
+        [
+          "Amazon",
+          "Amazon.Com Services LLC"
+        ],
+        [
+          "Amazon.Com Services LLC",
+          "Amazon.com"
+        ],
+        [
+          "Amazon.com",
+          "Amazon.com Service LLC"
+        ],
+        [
+          "AMBI ENTERPRISES, LLC",
+          "Ambi, LLC"
+        ],
+        [
+          "AMBI Enterprises LLC",
+          "Ambi, LLC"
+        ],
+        [
+          "AMBI Enterprises, llc",
+          "Ambi, LLC"
+        ],
+        [
+          "Ambi Enterprise LLC",
+          "Ambi, LLC"
+        ],
+        [
+          "Ambi Enterprises LLC",
+          "Ambi, LLC"
+        ],
+        [
+          "Ambi Enterprises, LLC",
+          "Ambi, LLC"
+        ],
+        [
+          "AMCOL Health & Beauty Solutions, Inc DBA AMCOL Household and Personal Care",
+          "AMCOL Health & Beauty Solutions, Inc. DBA"
+        ]
+      ]
+    }
+  }
+}
