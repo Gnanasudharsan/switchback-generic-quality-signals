@@ -108,3 +108,22 @@ appears as complete in `data/MANIFEST.json`.
 | R-010.1 | `api_equivalent` primary, dedup as the sensitivity analysis; record in D-012 and protocol.md's deviations section as decided before outcome data | done: D-012 updated; pointer-only Deviations section added to `docs/protocol.md` (SA11) | (this commit) |
 | R-010.2 | In Phase 5, report whether any conclusion changes between the two rules for the affected events | pending (Phase 5) | |
 
+## R-011 — Bulk extraction looked stalled overnight, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-011.1 | Parts per hour over the last 9 hours, from markers | done: 15:00 524 · 16:00 59 · 17:00 0 · 18:00 3 · 19:00 18 · 20:00 28 · 21:00 4 · 22:00 23 · 23:00 78 · 00:00 1 · 01:00 14 (to 01:00); 752 complete at 01:00, not 385 | — |
+| R-011.2 | Process alive and making progress; retry/backoff/throttling in the log | done: all alive, 4 workers active while awake; no retry, backoff or throttle lines; 9 FAERS `ConnectError`s during sleep | — |
+| R-011.3 | Did the Mac sleep; are jobs competing for bandwidth | done: yes. `pmset -g log` is empty on this macOS; the unified log shows "Entering Sleep state due to 'Clamshell Sleep'" at 16:09, then dark wakes only. No competition: awake throughput 25–27 MB/s, the same as at the start | — |
+| R-011.4 | Fix the cause; revised finish times | done: caffeinate until the chain exits; failed-steps row 10. Times below assume the lid stays open and the Mac is on power | (this commit) |
+
+### Revised finish times (measured at 01:06 EST, Mac awake)
+
+| Step | Progress | Rate | Expected finish (EST, 2026-12-10) |
+|---|---|---|---|
+| Bulk extraction | 844 / 1,799 partitions, 61.3 GiB left | 25 MB/s | about 01:50 |
+| FAERS API queries | 26,986 / 52,166 | about 200 per minute | about 03:15 |
+| Labels (same process, after FAERS) | not started | — | about 04:15 |
+| Warning-letter text | 358 / 638 | 2 per minute (30 s crawl delay) | about 03:25 |
+| Overnight chain: FAERS re-run from cache, then bulk counts and validation | waits for FAERS+labels and extraction | — | about 05:00–05:30 |
+
