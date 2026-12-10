@@ -19,13 +19,29 @@ with acceptance criteria (6), and the start instruction (7). `CLAUDE.md` holds t
 | R-001.0f | Create public GitHub repo with description + topics; commit, tag phase-0, push, CI green | done | phase-0 |
 | R-001.1 | Phase 1 — landscape, literature, pre-registered protocol (tag protocol-v1) | done: landscape 21 sources, literature 45, protocol tagged before outcome data | protocol-v1, phase-1 |
 | R-001.2 | Phase 2 — ingestion | done (R-005 to R-015) | phase-2 |
-| R-001.3 | Phase 3 — identity resolution + Dataform models | pending | |
+| R-001.3 | Phase 3 — identity resolution + Dataform models (full text below) | in progress (R-016) | |
 | R-001.4 | Phase 4 — warning-letter extraction, auto-evaluated | pending | |
 | R-001.5 | Phase 5 — historical backtest | pending | |
 | R-001.6 | Phase 6 — synthetic members + behavioral signals | pending | |
 | R-001.7 | Phase 7 — recall response, FHIR, CDS Hooks, AI drafts | pending | |
 | R-001.8 | Phase 8 — website, dashboard, deployment | pending | |
 | R-001.9 | Phase 9 — hardening, docs, v1.0.0 | pending | |
+
+### R-001.3 full text (Phase 3, from the master spec)
+
+- Product identity: NDC -> labeler -> product -> ingredient/RxCUI -> dosage form/strength -> Orange
+  Book TE code. Distinguish manufacturers vs repackagers/relabelers/distributors where data allows,
+  and document what can't be resolved.
+- Firm entity resolution across recalls, warning letters, import alerts, inspections, FAERS
+  manufacturer fields, and NDC labelers: normalization + fuzzy matching with transparent rules;
+  evaluate on a held-out set created from exact identifier matches (FEI/DUNS/labeler codes where
+  present), report precision/recall, and keep ambiguous matches unlinked.
+- Dataform models (tables only, with assertions): staging, intermediate, marts: dim_product,
+  dim_firm, fct_recall_events, fct_warning_letters, fct_import_alerts, fct_inspections,
+  fct_faers_weekly_by_firm_product, fct_sdud_quarterly_share, mart_regulatory_timeline.
+- Assertions: unique keys, not null, accepted values, date sanity, referential integrity.
+- Acceptance: `make models` builds all tables from scratch; all assertions pass; entity-resolution
+  metrics reported.
 
 ## R-002 — Use a new no-billing GCP project for the sandbox, 2026-12-01
 
@@ -161,3 +177,19 @@ appears as complete in `data/MANIFEST.json`.
 | R-015.1 | Keep the stale tables and let them expire | done | — |
 | R-015.2 | Data catalog limitation: exact, case-sensitive name matching makes attribution coverage a lower bound | done (with the unique-attribution exception and measured variant counts) | fbb02fb, 8027331, (this commit) |
 | R-015.3 | Raw-file scan after the rerun, validation, Phase 2 release | done: scan (no further fix), validation 3,931/3,931 in every variant under both rules, release tagged `phase-2` | phase-2 |
+
+## R-016 — Start Phase 3; measure manufacturer-name variants first, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-016.1 | Continue to Phase 3 | in progress | |
+| R-016.2 | Before deciding how FAERS handles manufacturer-name variant spellings, measure per firm how many reports the variants add and how many unique-attribution reports fail to exclude a variant-named firm; owner decides with those numbers, before any outcome data | pending (needs firm resolution first) | |
+
+### Phase 3 plan
+
+1. **Firm mentions** from staged Phase 2 files: NDC labelers (labeler code), FAERS manufacturer names (via NDC products), recalls (firm name; labeler code from product NDCs), warning letters (company; FEI numbers quoted in letter text), import alerts and inspections (FEI), SPL labelers/registrants (DUNS), Orange Book applicants (application number).
+2. **Resolution rules, in order:** (a) exact identifiers: same labeler code, FEI or DUNS held by the named entity itself; (b) normalized-name equality (case, punctuation, spacing, legal suffixes); (c) fuzzy name match only when one candidate firm clearly wins; otherwise unlinked. Every link stores its rule.
+3. **Evaluation:** truth = clusters formed by exact identifiers plus identical raw names; split by identifier hash into dev (tune the fuzzy threshold) and test (report). Pairwise precision and recall of the name rules on test, with bootstrap 95% CIs; false-positive examples listed (truth is incomplete, so precision is a lower bound).
+4. **Variant measurement (R-016.2):** count queries per ingredient for every manufacturer name openFDA reports, resolved to firms; per firm the reports under variant spellings and the unique-attribution reports that also name another firm's variant. Results file, then the owner decides (D-015 if anything changes).
+5. **Dataform** (tables + assertions): staging, intermediate and the nine marts in R-001.3; `make models` builds from scratch.
+6. **Product identity:** `dim_product` at product-NDC grain with labeler, firm, ingredient RxCUI, dose-form family, strength, Orange Book TE code via application number, and role (manufacturer vs repackager/relabeler) from NDC `is_original_packager` and SPL establishment operations; what can't be resolved is documented.
