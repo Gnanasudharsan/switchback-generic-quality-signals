@@ -230,7 +230,7 @@ appears as complete in `data/MANIFEST.json`.
 Owner's answer to "Adopt firm-level FAERS attribution (D-015) before tagging phase-3?". The
 handling of the 15 ingredients whose queries are too long was not chosen explicitly; the default
 in D-015 (not assessable for S1–S3 in the primary, per-name counts kept in SA12) applies unless
-the owner extends the D-012 exception before Phase 5.
+the owner extends the D-012 exception before Phase 5 (decided in R-022.1: default kept).
 
 ## R-021 — One-place D-015 summary; run log location, 2026-12-10
 
@@ -238,3 +238,11 @@ the owner extends the D-012 exception before Phase 5.
 |---|---|---|---|
 | R-021.1 | Before the release, summarize in one place: the R-016.2 results (pairs with variants, size of change, most affected ingredients/firms); why D-015 was chosen, who approved it and when, and confirmation it was logged before any firm-level series was fetched; whether D-015 changes the primary or adds a sensitivity analysis, and how Phase 5 reports it | done: `docs/faers-attribution-d015.md` | |
 | R-021.2 | Move the run log from `logs/` to `data/logs/` and gitignore `logs/` before the next commit | done | |
+
+## R-022 — Too-long ingredients decided; push; finish run, rebuild, summary, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-022.1 | Keep the default for the 15 too-long ingredients: firm-level series not assessable for S1–S3 in the primary (37 of 684 events), per-name counts stay in SA12. Phase 5 reports primary results with and without those 37 events, and notes in limitations that the excluded ingredients are mostly multi-manufacturer OTC products, so the exclusion is not random. Log in D-015 and the ledger | done (D-015) | |
+| R-022.2 | Push 9b2f65d now (no tag) | done | 9b2f65d |
+| R-022.3 | Continue the firm-level run, then rebuild, then the Phase 3 summary before tagging | in progress | |

@@ -110,13 +110,12 @@ Re-querying at firm level applies the protocol's own definition:
 The owner approved it on 2026-12-10. Asked "Adopt firm-level FAERS attribution (D-015) before
 tagging phase-3?", the owner answered "Yes, before the tag" (ledger R-020.1).
 
-The owner did not explicitly choose how to handle the 15 ingredients whose queries are too
-long. D-015 therefore applies the default that needs no new exception:
-- those firm-level series are not assessable for S1–S3 in the primary analysis;
-- their per-name counts remain in SA12.
-
-The other option is to extend the D-012 bulk exception. It needs a new ~115 GB extraction,
-because the saved extracts kept only current names. The owner can still choose it before Phase 5.
+For the 15 ingredients whose queries are too long, the owner decided on 2026-12-10 (R-022.1)
+to keep the default:
+- those firm-level series are not assessable for S1–S3 in the primary analysis (37 of the
+  684 primary events);
+- their per-name counts stay in SA12;
+- the D-012 bulk exception is not extended.
 
 ### Logged before any firm-level series was fetched
 
@@ -150,6 +149,9 @@ Ingredient-level series (`attribution = 'ingredient'`) are unchanged.
   - the primary composite result.
 - the events whose firm-level series were too long for the API, as not assessable for S1–S3 in
   the primary analysis. Their per-name results appear under SA12.
+- the primary results both with and without the 37 events in the too-long ingredients. The
+  limitations state that these ingredients are mostly multi-manufacturer OTC products, so the
+  exclusion is not random.
 - the D-012 counting rule (`api_equivalent`; SA11 dedup) for per-name bulk series, unchanged.
 
 Firm-level counts inherit firm-resolution error. Test B-cubed precision is 0.984 and recall is
