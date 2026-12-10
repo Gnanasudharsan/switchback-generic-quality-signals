@@ -24,6 +24,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import logging
 import random
 import threading
 import time
@@ -40,6 +41,8 @@ import httpx
 
 from switchback import __version__
 from switchback.ingest.paths import CACHE_DIR
+
+log = logging.getLogger(__name__)
 
 USER_AGENT = (
     f"switchback-research/{__version__} "
@@ -251,16 +254,42 @@ class PoliteClient:
         exponential: float = self.backoff_base_s * 2.0**attempt
         return min(exponential * random.uniform(1.0, 1.5), 300.0)  # noqa: S311
 
-    def _backoff(self, attempt: int, retry_after: str | None, waited: list[float]) -> bool:
+    def _backoff(
+        self,
+        attempt: int,
+        retry_after: str | None,
+        waited: list[float],
+        reason: str,
+        shown: str,
+    ) -> bool:
         """Sleep before the next attempt; False (no sleep) if that would pass the time cap.
 
         ``waited`` holds this request's total backoff so far (a one-item list, updated here).
+        Every retry and every give-up is logged (WARNING) with its reason and wait, so a
+        stalled run can be diagnosed from its log. ``shown`` never contains secrets.
         """
         if attempt >= self.max_retries:
+            log.warning("giving up on %s: %s after %d attempts", shown, reason, attempt + 1)
             return False
         delay = self._retry_delay(attempt, retry_after)
         if waited[0] + delay > self.max_retry_time_s:
+            log.warning(
+                "giving up on %s: %s; next wait %.0f s would pass the %.0f s retry cap",
+                shown,
+                reason,
+                delay,
+                self.max_retry_time_s,
+            )
             return False
+        log.warning(
+            "retry %d/%d for %s: %s; waiting %.0f s (Retry-After: %s)",
+            attempt + 1,
+            self.max_retries,
+            shown,
+            reason,
+            delay,
+            retry_after or "none",
+        )
         waited[0] += delay
         self.sleep(delay)
         return True
@@ -294,7 +323,7 @@ class PoliteClient:
             except httpx.HTTPError as exc:
                 # The exception text may embed the full URL with the key; never surface it.
                 last_problem = type(exc).__name__
-                if self._backoff(attempt, None, waited):
+                if self._backoff(attempt, None, waited, last_problem, shown):
                     continue
                 break
             if reply.status_code in ok_statuses:
@@ -310,7 +339,7 @@ class PoliteClient:
                 return resp
             last_problem = f"HTTP {reply.status_code}"
             if reply.status_code in RETRY_STATUSES and self._backoff(
-                attempt, reply.headers.get("Retry-After"), waited
+                attempt, reply.headers.get("Retry-After"), waited, last_problem, shown
             ):
                 continue
             break
@@ -337,7 +366,7 @@ class PoliteClient:
                     if reply.status_code != 200:
                         last_problem = f"HTTP {reply.status_code}"
                         if reply.status_code in RETRY_STATUSES and self._backoff(
-                            attempt, reply.headers.get("Retry-After"), waited
+                            attempt, reply.headers.get("Retry-After"), waited, last_problem, url
                         ):
                             continue
                         break
@@ -348,7 +377,7 @@ class PoliteClient:
                             size += len(chunk)
             except httpx.HTTPError as exc:
                 last_problem = type(exc).__name__
-                if self._backoff(attempt, None, waited):
+                if self._backoff(attempt, None, waited, last_problem, url):
                     continue
                 break
             partial.replace(dest)

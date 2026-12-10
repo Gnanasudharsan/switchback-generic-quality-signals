@@ -123,3 +123,19 @@ def test_backoff_is_exponential_with_bounded_jitter(tmp_path: Path) -> None:
         delay = client._retry_delay(attempt, None)
         assert exponential <= delay <= 1.5 * exponential
     assert client._retry_delay(0, "12") == 12.0
+
+
+def test_every_retry_and_give_up_is_logged(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(429, headers={"Retry-After": "400"})
+
+    client, _ = make_client(tmp_path, handler)
+    with caplog.at_level("WARNING"), pytest.raises(FetchError):
+        client.get("https://api.example.org/w", params={"api_key": SECRET}, use_cache=False)
+    lines = [r.getMessage() for r in caplog.records]
+    retries = [line for line in lines if line.startswith("retry ")]
+    assert len(retries) == 2 and all("HTTP 429" in r and "400 s" in r for r in retries)
+    assert any("giving up" in line and "retry cap" in line for line in lines)
+    assert not any(SECRET in line for line in lines)
