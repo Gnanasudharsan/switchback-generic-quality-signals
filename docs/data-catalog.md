@@ -209,3 +209,7 @@ and regulatory actions at 0 weeks. The measured lags are in `results/ingest_summ
   attribution excludes other manufacturers by exact name, so a report naming another firm
   under a variant spelling is not excluded and can be credited to *F* alone. Reaction terms
   differ: openFDA ignores their case, and so does the local method (D-013).
+  Measured on a 4-partition sample (48,000 reports, `results/faers_match_audit.json`): 213
+  manufacturer mentions use 28 variant spellings of target firm names (for example
+  `Northstar Rx LLC` and `NORTHSTAR RX LLC` for `NorthStar Rx LLC`); no substance-name variants
+  were found.

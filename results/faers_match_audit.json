@@ -1,0 +1,167 @@
+{
+  "provenance": {
+    "git_commit": "7bf996186686ed35f79913a2d4f87f024612d159",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-10T19:57:43+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {
+      "openfda drug/event bulk export": "see partitions"
+    },
+    "seeds": {}
+  },
+  "method": "D-013 match audit",
+  "api_probe": {
+    "manufacturer_used": "Lil' Drug Store Products, Inc.",
+    "totals": {
+      "substance_name": {
+        "ASPIRIN": 546163,
+        "aspirin": 0,
+        "leading space": 0,
+        "trailing space": 0,
+        "trailing period": 0
+      },
+      "manufacturer_name": {
+        "as listed": 510543,
+        "lower case": 0,
+        "upper case": 0,
+        "punctuation removed": 0,
+        "double space": 0,
+        "trailing space": 0
+      },
+      "reactionmeddrapt": {
+        "Drug ineffective": 26283,
+        "drug ineffective": 26283,
+        "DRUG INEFFECTIVE": 26283,
+        "leading space": 0,
+        "trailing space": 0,
+        "double space": 0,
+        "hyphen": 0
+      },
+      "drugcharacterization": {
+        "1": 544325,
+        "\"1\"": 544325
+      },
+      "serious": {
+        "1": 381412,
+        "\"1\"": 381412
+      },
+      "primarysource.qualification": {
+        "5": 210753,
+        "\"5\"": 210753
+      }
+    }
+  },
+  "raw_scan": {
+    "partitions": [
+      "https://download.open.fda.gov/drug/event/2004q1/drug-event-0002-of-0005.json.zip",
+      "https://download.open.fda.gov/drug/event/2012q3/drug-event-0003-of-0010.json.zip",
+      "https://download.open.fda.gov/drug/event/2019q2/drug-event-0006-of-0030.json.zip",
+      "https://download.open.fda.gov/drug/event/2025q3/drug-event-0014-of-0033.json.zip"
+    ],
+    "records": 48000,
+    "target_substances": 10,
+    "target_manufacturers": 466,
+    "fields": {
+      "drugcharacterization": {
+        "distinct": 4,
+        "counts": {
+          "'1'": 63539,
+          "'2'": 10263,
+          "'3'": 119,
+          "'4'": 1
+        }
+      },
+      "serious": {
+        "distinct": 2,
+        "counts": {
+          "'1'": 26261,
+          "'2'": 21739
+        }
+      },
+      "primarysource.qualification": {
+        "distinct": 6,
+        "counts": {
+          "'5'": 21421,
+          "'1'": 9454,
+          "'3'": 8589,
+          "None": 4165,
+          "'2'": 3926,
+          "'4'": 445
+        }
+      },
+      "receivedate format": {
+        "distinct": 1,
+        "counts": {
+          "YYYYMMDD": 48000
+        }
+      },
+      "safetyreportid format": {
+        "distinct": 1,
+        "counts": {
+          "clean": 48000
+        }
+      },
+      "safetyreportversion format": {
+        "distinct": 2,
+        "counts": {
+          "digits": 30276,
+          "None": 17724
+        }
+      },
+      "reaction: case-only variant (matched since D-013)": {
+        "distinct": 10,
+        "counts": {
+          "DRUG INEFFECTIVE": 826,
+          "DRUG EFFECT DECREASED": 77,
+          "PRODUCT QUALITY ISSUE": 56,
+          "THERAPEUTIC RESPONSE DECREASED": 26,
+          "PRODUCT SUBSTITUTION ISSUE": 22,
+          "DRUG LEVEL INCREASED": 15,
+          "DRUG LEVEL DECREASED": 10,
+          "PRODUCT ODOUR ABNORMAL": 3,
+          "PRODUCT CONTAMINATION": 2,
+          "PRODUCT COLOUR ISSUE": 1
+        }
+      },
+      "reaction: space/punctuation variant (API does not match)": {
+        "distinct": 0,
+        "counts": {}
+      },
+      "substance: near-miss of a target": {
+        "distinct": 0,
+        "counts": {}
+      },
+      "manufacturer: near-miss of a target": {
+        "distinct": 28,
+        "counts": {
+          "'Northstar Rx LLC' ~ 'NorthStar Rx LLC'": 70,
+          "'NorthStar RxLLC' ~ 'NorthStar Rx LLC'": 36,
+          "'TruPharma, LLC' ~ 'TruPharma LLC'": 12,
+          "'Walgreens Co.' ~ 'WALGREENS CO.'": 11,
+          "'Exelan Pharmaceuticals Inc.' ~ 'Exelan Pharmaceuticals, Inc.'": 11,
+          "'NORTHSTAR RX LLC' ~ 'NorthStar Rx LLC'": 11,
+          "'Chartwell RX, LLC.' ~ 'Chartwell RX, LLC'": 10,
+          "'Dr. Reddys Laboratories Inc' ~ \"Dr. Reddy's Laboratories Inc.\"": 8,
+          "'EPIC PHARMA, LLC' ~ 'Epic Pharma, LLC'": 8,
+          "'Bayer Healthcare LLC.' ~ 'Bayer HealthCare LLC'": 5,
+          "'Dr.Reddys Laboratories Inc' ~ \"Dr. Reddy's Laboratories Inc.\"": 5,
+          "'North Star Rx LLC' ~ 'NorthStar Rx LLC'": 4,
+          "'Marlex Pharmaceuticals, Inc.' ~ 'Marlex Pharmaceuticals Inc'": 4,
+          "\"Dr.Reddy's Laboratories Inc.,\" ~ \"Dr. Reddy's Laboratories Inc.\"": 3,
+          "'ScieGen Pharmaceuticals Inc' ~ 'ScieGen Pharmaceuticals, Inc.'": 2,
+          "'Apnar Pharma LP' ~ 'APNAR PHARMA LP'": 2,
+          "'Cardinal Health' ~ 'CARDINAL HEALTH'": 2,
+          "'BluePoint Laboratories.' ~ 'BluePoint Laboratories'": 2,
+          "\"Dr. Reddy's Laboratories, Inc.\" ~ \"Dr. Reddy's Laboratories Inc.\"": 1,
+          "'Cipla USA Inc.,' ~ 'Cipla USA Inc.'": 1,
+          "'Chartwell RX LLC' ~ 'Chartwell RX, LLC'": 1,
+          "'Dr Reddys Laboratories Inc' ~ \"Dr. Reddy's Laboratories Inc.\"": 1,
+          "'WAL-MART STORES, INC' ~ 'Wal-Mart Stores Inc'": 1,
+          "'Rite Aid' ~ 'RITE AID'": 1,
+          "'PERRIGO DIRECT INC.' ~ 'Perrigo Direct, Inc.'": 1
+        }
+      }
+    }
+  }
+}
