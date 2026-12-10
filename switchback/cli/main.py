@@ -160,6 +160,28 @@ def measure_name_variants(
     )
 
 
+@app.command("ndc-history")
+def ndc_history(
+    load: Annotated[bool, typer.Option(help="Batch-load raw_nlm.ndc_properties.")] = True,
+) -> None:
+    """R-017.1: RxNav properties of recall NDCs (incl. inactive); validate ANDA agreement."""
+    from switchback.identity.ndc_history import run
+    from switchback.ingest.common import IngestContext
+    from switchback.ingest.http import PoliteClient
+
+    client = PoliteClient()
+    ctx = IngestContext(settings=load_settings(), http=client, load=load, log=typer.echo)
+    try:
+        summary = run(ctx)
+    finally:
+        client.close()
+    check = summary["validation"]
+    typer.echo(
+        f"queries {summary['queries']}; agreement {check['agreement']} on "
+        f"{check['ndcs_in_both_with_known_history']} NDCs; passes {check['passes']}"
+    )
+
+
 @app.command("build-models")
 def build_models() -> None:
     """Phase 3: rebuild every Dataform table and assertion from scratch; write results."""

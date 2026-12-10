@@ -2,10 +2,12 @@ config {
   type: "table",
   schema: "sb_intermediate",
   tags: ["models"],
-  description: "Protocol Section 3, steps 1-6 and 8, per recall record and product unit (ingredient x dosage-form family). Records in the index period whose cited NDCs give no unit keep one row with NULL unit columns, so the exclusion flowchart can count them. eligible = all step flags TRUE.",
+  description: "Protocol Section 3, steps 1-6 and 8, per recall record and product unit (ingredient x dosage-form family). Records in the index period whose cited NDCs give no unit keep one row with NULL unit columns, so the exclusion flowchart can count them. Two eligibility sets (D-017): *current* uses the current NDC directory for generic status and dosage form, as protocol-v1 states; *recovered* adds, for NDCs the directory no longer lists, generic status from RxNav NDC history (R-017.1) and the dosage-form family from RxNorm. eligible is the primary set (workflow var primary_recall_set); eligible_sensitivity is the other.",
   columns: {
-    step2_generic: "Application numbers (openFDA on the record, else the NDC directory for the unit) all begin ANDA",
-    step3_oral_solid: "Oral tablet or capsule family from the NDC directory",
+    step2_generic: "Current: application numbers (openFDA on the record, else the NDC directory for the unit) all begin ANDA",
+    step2_generic_recovered: "As step2_generic when that has application numbers; otherwise every cited NDC with a known RxNav marketing category is ANDA (at least one known, none conflicting)",
+    step3_oral_solid: "Current: oral tablet or capsule family from the NDC directory",
+    step3_oral_solid_recovered: "Family from the NDC directory where it lists the NDC, else from RxNorm",
     step4_single_ingredient: "Exactly one RxNorm ingredient for the unit, and one active ingredient in the NDC directory where it lists the product",
     step5_quality_reason: "Not labeling/packaging text only (Appendix A)",
     step6_multisource: "At least 2 other firms with SDUD use of the ingredient and family in the 4 quarters before the index quarter",
@@ -13,10 +15,14 @@ config {
   },
   assertions: {
     uniqueKey: ["unit_key"],
-    nonNull: ["unit_key", "recall_number", "fda_event_id", "firm_id", "recall_initiation_date", "eligible"],
+    nonNull: ["unit_key", "recall_number", "fda_event_id", "firm_id", "recall_initiation_date", "eligible",
+              "eligible_current", "eligible_recovered", "eligible_sensitivity"],
     rowConditions: [
       "(ingredient_rxcui IS NULL) = (dose_form_family IS NULL)",
-      "NOT eligible OR (step2_generic AND step3_oral_solid AND step4_single_ingredient AND step5_quality_reason AND step6_multisource)",
+      "NOT eligible_current OR (step2_generic AND step3_oral_solid AND step4_single_ingredient AND step5_quality_reason AND step6_multisource)",
+      "NOT eligible_recovered OR (step2_generic_recovered AND step3_oral_solid_recovered AND step4_single_ingredient AND step5_quality_reason AND step6_multisource)",
+      "NOT eligible_current OR eligible_recovered",
+      "eligible != eligible_sensitivity OR eligible_current = eligible_recovered",
       "firm_link IN ('linked', 'unlinked', 'ambiguous')",
       "recall_initiation_date BETWEEN DATE '2014-01-01' AND DATE '2024-12-31'"
     ]
@@ -30,6 +36,7 @@ ndc AS (
   SELECT
     c.recall_number,
     c.cited_ndc,
+    c.product_ndc,
     p.product_ndc IS NOT NULL AS in_ndc_directory,
     IF(p.is_oral, p.dose_form_family, NULL) AS family_ndc,
     p.application_number,
@@ -41,6 +48,8 @@ ndc AS (
     ON p.product_ndc = c.product_ndc AND p.is_primary_listing
 ),
 ndc11s AS (
+  -- Every 11-digit NDC behind a cited NDC: the NDC itself, else the packages of a cited
+  -- product NDC from the current directory or from RxNav history.
   SELECT recall_number, cited_ndc, ndc11
   FROM ${ref("stg_recall_ndcs")}
   WHERE ndc11 IS NOT NULL
@@ -49,6 +58,11 @@ ndc11s AS (
   FROM ${ref("stg_recall_ndcs")} AS c
   JOIN ${ref("stg_ndc_packages")} AS k USING (product_ndc)
   WHERE c.ndc11 IS NULL AND k.ndc11 IS NOT NULL
+  UNION DISTINCT
+  SELECT c.recall_number, c.cited_ndc, h.ndc11
+  FROM ${ref("stg_recall_ndcs")} AS c
+  JOIN ${ref("stg_ndc_history")} AS h USING (product_ndc)
+  WHERE c.ndc11 IS NULL
 ),
 ing AS (
   SELECT
@@ -61,24 +75,47 @@ ing AS (
   JOIN ${ref("stg_ndc_ingredients")} AS i USING (ndc11)
   GROUP BY 1, 2
 ),
+hist AS (
+  SELECT
+    n.recall_number,
+    n.cited_ndc,
+    COUNTIF(h.history_status IN ('anda', 'not_anda')) AS n_known,
+    COUNTIF(h.history_status = 'not_anda') AS n_not_anda,
+    COUNTIF(h.history_status = 'conflict') AS n_conflict,
+    ARRAY_CONCAT_AGG(h.application_numbers_all) AS history_applications
+  FROM ndc11s AS n
+  JOIN ${ref("stg_ndc_history")} AS h USING (ndc11)
+  GROUP BY 1, 2
+),
 cited AS (
   SELECT
     ndc.*,
     IF(ing.single AND COALESCE(ndc.n_active_ingredients, 1) = 1, ing.ingredient_rxcui, NULL) AS ingredient_rxcui,
-    ing.family_rxnorm
+    ing.family_rxnorm,
+    -- The directory decides the family when it lists the NDC; RxNorm only otherwise.
+    IF(ndc.in_ndc_directory, ndc.family_ndc, ing.family_rxnorm) AS family_any,
+    IFNULL(hist.n_known, 0) AS n_hist_known,
+    IFNULL(hist.n_not_anda, 0) AS n_hist_not_anda,
+    IFNULL(hist.n_conflict, 0) AS n_hist_conflict,
+    IFNULL(hist.history_applications, []) AS history_applications
   FROM ndc
   LEFT JOIN ing USING (recall_number, cited_ndc)
+  LEFT JOIN hist USING (recall_number, cited_ndc)
 ),
 units AS (
   SELECT
     recall_number,
     ingredient_rxcui,
-    family_ndc AS dose_form_family,
+    family_any AS dose_form_family,
+    LOGICAL_OR(family_ndc IS NOT NULL) AS family_from_directory,
     ARRAY_AGG(DISTINCT cited_ndc ORDER BY cited_ndc) AS cited_ndcs,
     ARRAY_AGG(DISTINCT labeler_code IGNORE NULLS ORDER BY labeler_code) AS labeler_codes,
-    ARRAY_AGG(DISTINCT application_number IGNORE NULLS ORDER BY application_number) AS directory_applications
+    ARRAY_AGG(DISTINCT application_number IGNORE NULLS ORDER BY application_number) AS directory_applications,
+    SUM(n_hist_known) AS n_hist_known,
+    SUM(n_hist_not_anda) AS n_hist_not_anda,
+    SUM(n_hist_conflict) AS n_hist_conflict
   FROM cited
-  WHERE ingredient_rxcui IS NOT NULL AND family_ndc IS NOT NULL
+  WHERE ingredient_rxcui IS NOT NULL AND family_any IS NOT NULL
   GROUP BY 1, 2, 3
 ),
 record_diag AS (
@@ -87,11 +124,14 @@ record_diag AS (
     COUNT(c.cited_ndc) AS n_cited_ndcs,
     COUNTIF(c.in_ndc_directory) AS n_cited_in_directory,
     LOGICAL_OR(c.family_ndc IS NOT NULL) AS any_oral_solid,
-    LOGICAL_OR(c.ingredient_rxcui IS NOT NULL) AS any_single_ingredient,
+    LOGICAL_OR(c.family_any IS NOT NULL) AS any_oral_solid_recovered,
     LOGICAL_OR(c.family_ndc IS NULL AND c.family_rxnorm IS NOT NULL AND c.ingredient_rxcui IS NOT NULL)
       AS any_rxnorm_only_unit,
     ARRAY_AGG(DISTINCT c.application_number IGNORE NULLS ORDER BY c.application_number) AS directory_applications,
-    ARRAY_AGG(DISTINCT c.labeler_code IGNORE NULLS ORDER BY c.labeler_code) AS labeler_codes
+    ARRAY_AGG(DISTINCT c.labeler_code IGNORE NULLS ORDER BY c.labeler_code) AS labeler_codes,
+    SUM(c.n_hist_known) AS n_hist_known,
+    SUM(c.n_hist_not_anda) AS n_hist_not_anda,
+    SUM(c.n_hist_conflict) AS n_hist_conflict
   FROM rec AS r
   LEFT JOIN cited AS c USING (recall_number)
   GROUP BY 1
@@ -110,7 +150,11 @@ unit_rows AS (
               IF(u.recall_number IS NULL, d.directory_applications, u.directory_applications)), [])
       AS application_numbers,
     IF(ARRAY_LENGTH(IFNULL(r.openfda_application_number, [])) > 0, 'openfda', 'ndc_directory') AS application_source,
-    IF(u.recall_number IS NULL, d.any_oral_solid, TRUE) AS step3_oral_solid,
+    IFNULL(IF(u.recall_number IS NULL, d.n_hist_known, u.n_hist_known), 0) AS n_hist_known,
+    IFNULL(IF(u.recall_number IS NULL, d.n_hist_not_anda, u.n_hist_not_anda), 0) AS n_hist_not_anda,
+    IFNULL(IF(u.recall_number IS NULL, d.n_hist_conflict, u.n_hist_conflict), 0) AS n_hist_conflict,
+    IF(u.recall_number IS NULL, d.any_oral_solid, u.family_from_directory) AS step3_oral_solid,
+    IF(u.recall_number IS NULL, d.any_oral_solid_recovered, TRUE) AS step3_oral_solid_recovered,
     u.recall_number IS NOT NULL AS step4_single_ingredient
   FROM rec AS r
   JOIN record_diag AS d USING (recall_number)
@@ -163,8 +207,9 @@ multisource AS (
     AND s.quarter_index BETWEEN u.index_quarter_index - 4 AND u.index_quarter_index - 1
   WHERE u.ingredient_rxcui IS NOT NULL
   GROUP BY 1, 2, 3
-)
-SELECT
+),
+flagged AS (
+  SELECT
   CONCAT(f.recall_number, '|', IFNULL(f.ingredient_rxcui, '-'), '|', IFNULL(f.dose_form_family, '-')) AS unit_key,
   f.recall_number,
   f.event_id AS fda_event_id,
@@ -188,6 +233,9 @@ SELECT
   f.labeler_firm_keys,
   f.application_numbers,
   f.application_source,
+  f.n_hist_known,
+  f.n_hist_not_anda,
+  f.n_hist_conflict,
   f.n_cited_ndcs,
   f.n_cited_in_directory,
   f.any_rxnorm_only_unit,
@@ -196,15 +244,33 @@ SELECT
   ARRAY_LENGTH(f.application_numbers) > 0
     AND NOT EXISTS (SELECT 1 FROM UNNEST(f.application_numbers) AS a WHERE NOT STARTS_WITH(a, 'ANDA'))
     AS step2_generic,
+  IF(ARRAY_LENGTH(f.application_numbers) > 0,
+     NOT EXISTS (SELECT 1 FROM UNNEST(f.application_numbers) AS a WHERE NOT STARTS_WITH(a, 'ANDA')),
+     f.n_hist_known > 0 AND f.n_hist_not_anda = 0 AND f.n_hist_conflict = 0) AS step2_generic_recovered,
+  CASE
+    WHEN ARRAY_LENGTH(f.application_numbers) > 0 THEN f.application_source
+    WHEN f.n_hist_known > 0 THEN 'rxnav_history'
+  END AS generic_source,
   COALESCE(f.step3_oral_solid, FALSE) AS step3_oral_solid,
+  COALESCE(f.step3_oral_solid_recovered, FALSE) AS step3_oral_solid_recovered,
   f.step4_single_ingredient,
   f.quality_reason AS step5_quality_reason,
-  COALESCE(m.n_other_sdud_firms >= 2, FALSE) AS step6_multisource,
-  ARRAY_LENGTH(f.application_numbers) > 0
-    AND NOT EXISTS (SELECT 1 FROM UNNEST(f.application_numbers) AS a WHERE NOT STARTS_WITH(a, 'ANDA'))
-    AND COALESCE(f.step3_oral_solid, FALSE)
-    AND f.step4_single_ingredient
-    AND f.quality_reason
-    AND COALESCE(m.n_other_sdud_firms >= 2, FALSE) AS eligible
-FROM firmed AS f
-LEFT JOIN multisource AS m USING (recall_number, ingredient_rxcui, dose_form_family)
+  COALESCE(m.n_other_sdud_firms >= 2, FALSE) AS step6_multisource
+  FROM firmed AS f
+  LEFT JOIN multisource AS m USING (recall_number, ingredient_rxcui, dose_form_family)
+),
+sets AS (
+  SELECT
+    *,
+    step2_generic AND step3_oral_solid AND step4_single_ingredient AND step5_quality_reason
+      AND step6_multisource AS eligible_current,
+    step2_generic_recovered AND step3_oral_solid_recovered AND step4_single_ingredient
+      AND step5_quality_reason AND step6_multisource AS eligible_recovered
+  FROM flagged
+)
+SELECT
+  *,
+  '${dataform.projectConfig.vars.primary_recall_set}' AS primary_recall_set,
+  IF('${dataform.projectConfig.vars.primary_recall_set}' = 'recovered', eligible_recovered, eligible_current) AS eligible,
+  IF('${dataform.projectConfig.vars.primary_recall_set}' = 'recovered', eligible_current, eligible_recovered) AS eligible_sensitivity
+FROM sets

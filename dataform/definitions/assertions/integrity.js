@@ -3,6 +3,7 @@
 const checks = [
   ["dim_product", "firm_id", "dim_firm", "firm_id"],
   ["fct_recall_events", "firm_id", "dim_firm", "firm_id"],
+  ["fct_recall_events_sensitivity", "firm_id", "dim_firm", "firm_id"],
   ["fct_warning_letters", "firm_id", "dim_firm", "firm_id"],
   ["fct_import_alerts", "firm_id", "dim_firm", "firm_id"],
   ["fct_inspections", "firm_id", "dim_firm", "firm_id"],
@@ -10,6 +11,7 @@ const checks = [
   ["fct_sdud_quarterly_share", "firm_id", "dim_firm", "firm_id"],
   ["mart_regulatory_timeline", "firm_id", "dim_firm", "firm_id"],
   ["fct_recall_events", "ingredient_rxcui", "stg_scope_ingredients", "ingredient_rxcui"],
+  ["fct_recall_events_sensitivity", "ingredient_rxcui", "stg_scope_ingredients", "ingredient_rxcui"],
   ["fct_faers_weekly_by_firm_product", "ingredient_rxcui", "stg_scope_ingredients", "ingredient_rxcui"],
   ["fct_sdud_quarterly_share", "ingredient_rxcui", "stg_scope_ingredients", "ingredient_rxcui"],
 ];
@@ -25,22 +27,25 @@ for (const [table, column, parent, key] of checks) {
     WHERE c.${column} IS NOT NULL AND p.${key} IS NULL`);
 }
 
-// Every recall event's records are eligible units, and each eligible unit lands in one event.
-assert("recall_units_in_one_event", {
-  schema: "sb_assertions",
-  tags: ["models"],
-  description: "Each eligible recall unit belongs to exactly one event",
-}).query((ctx) => `
-  WITH unit_events AS (
-    SELECT u.unit_key, COUNT(e.event_key) AS n_events
-    FROM ${ctx.ref("int_recall_units")} AS u
-    LEFT JOIN ${ctx.ref("fct_recall_events")} AS e
-      ON e.firm_id = u.firm_id AND e.ingredient_rxcui = u.ingredient_rxcui
-      AND e.dose_form_family = u.dose_form_family AND u.recall_number IN UNNEST(e.recall_numbers)
-    WHERE u.eligible
-    GROUP BY 1
-  )
-  SELECT * FROM unit_events WHERE n_events != 1`);
+// Every eligible unit lands in exactly one event, for the primary and the sensitivity set.
+for (const [name, table, flag] of [["recall_units_in_one_event", "fct_recall_events", "eligible"],
+                                   ["recall_units_in_one_event_sensitivity", "fct_recall_events_sensitivity", "eligible_sensitivity"]]) {
+  assert(name, {
+    schema: "sb_assertions",
+    tags: ["models"],
+    description: `Each unit with ${flag} belongs to exactly one row of ${table}`,
+  }).query((ctx) => `
+    WITH unit_events AS (
+      SELECT u.unit_key, COUNT(e.event_key) AS n_events
+      FROM ${ctx.ref("int_recall_units")} AS u
+      LEFT JOIN ${ctx.ref(table)} AS e
+        ON e.firm_id = u.firm_id AND e.ingredient_rxcui = u.ingredient_rxcui
+        AND e.dose_form_family = u.dose_form_family AND u.recall_number IN UNNEST(e.recall_numbers)
+      WHERE u.${flag}
+      GROUP BY 1
+    )
+    SELECT * FROM unit_events WHERE n_events != 1`);
+}
 
 // A FAERS manufacturer name resolves to one firm (the attribution rule needs a single firm).
 assert("faers_name_single_firm", {

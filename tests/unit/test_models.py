@@ -36,3 +36,21 @@ def test_redact_keeps_full_text() -> None:
     text = "x" * 500 + " proj-1 k123"
     out = redact(text, settings)
     assert out == "x" * 500 + " [redacted] [redacted]"
+
+
+def test_wilson_interval_brackets_the_rate() -> None:
+    from switchback.models import wilson
+
+    low, high = wilson(20, 12064) or [0.0, 0.0]
+    assert low < 20 / 12064 < high
+    assert round(low, 4) == 0.0011 and round(high, 4) == 0.0026
+    assert wilson(0, 0) is None
+
+
+def test_recovered_set_is_primary_only_if_both_checks_pass() -> None:
+    from switchback.models import choose_primary
+
+    assert choose_primary(True, True) == "recovered"
+    assert choose_primary(True, False) == "current"
+    assert choose_primary(False, True) == "current"
+    assert choose_primary(False, False) == "current"

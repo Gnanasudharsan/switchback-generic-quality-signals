@@ -41,6 +41,7 @@ SELECT
   IF(COALESCE(d.n_active_ingredients, 1) = 1, i.ingredient_rxcui, NULL) AS ingredient_rxcui,
   COALESCE(i.is_single_ingredient, FALSE) AND COALESCE(d.n_active_ingredients, 1) = 1 AS is_single_ingredient,
   d.family_ndc,
+  i.rxnorm_dose_form,
   i.family_rxnorm,
   COALESCE(d.family_ndc, i.family_rxnorm) AS family,
   CASE WHEN d.family_ndc IS NOT NULL THEN 'ndc_directory'

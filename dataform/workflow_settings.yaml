@@ -6,3 +6,8 @@ defaultLocation: US
 defaultDataset: sb_marts
 defaultAssertionDataset: sb_assertions
 dataformCoreVersion: 3.1.5
+vars:
+  # D-017 / R-017.1: which recall eligibility set feeds fct_recall_events ("current" = current NDC
+  # directory only, as protocol-v1 states; "recovered" = plus RxNav NDC history and RxNorm forms).
+  # The other set goes to fct_recall_events_sensitivity.
+  primary_recall_set: current

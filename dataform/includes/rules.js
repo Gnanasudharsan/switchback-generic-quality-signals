@@ -13,18 +13,6 @@ function ndcFamily(dosageForm) {
   END`;
 }
 
-// RxNorm dose form or clinical drug name -> the same families. Sublingual, buccal and vaginal
-// tablets are not oral solids.
-function rxnormFamily(text) {
-  return `CASE
-    WHEN ${text} IS NULL OR NOT REGEXP_CONTAINS(${text}, r'\\b(Tablet|Capsule)')
-      OR REGEXP_CONTAINS(${text}, r'\\b(Sublingual|Buccal|Vaginal)\\b') THEN NULL
-    WHEN REGEXP_CONTAINS(${text}, r'(Extended|Delayed) Release')
-      THEN CONCAT(UPPER(REGEXP_EXTRACT(${text}, r'\\b(Tablet|Capsule)')), '_MR')
-    ELSE CONCAT(UPPER(REGEXP_EXTRACT(${text}, r'\\b(Tablet|Capsule)')), '_IR')
-  END`;
-}
-
 // Hyphenated 10-digit package NDC (4-4-2, 5-3-2, 5-4-1) or 5-4-2 -> 11 digits; 11 bare digits
 // pass through; anything else (product-level NDCs, malformed text) -> NULL.
 // Mirrors switchback.ingest.sources.rxnorm.normalize_ndc11.
@@ -53,4 +41,4 @@ function quarterIndex(year, quarter) {
   return `(${year} * 4 + ${quarter} - 1)`;
 }
 
-module.exports = { ndcFamily, rxnormFamily, ndc11, productNdc, quarterIndex };
+module.exports = { ndcFamily, ndc11, productNdc, quarterIndex };

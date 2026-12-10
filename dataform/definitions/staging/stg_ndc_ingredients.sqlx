@@ -2,7 +2,7 @@ config {
   type: "table",
   schema: "sb_staging",
   tags: ["models"],
-  description: "11-digit NDC -> RxNorm ingredient and dose-form family. Sources: RxNav ndcstatus for NDCs cited by recalls (current and historical RxCUIs, obsolete concepts followed to their remap target), and RxNorm NDC lists of the scope ingredients. is_single_ingredient is FALSE when any concept of the NDC has more than one ingredient or the concepts disagree.",
+  description: "11-digit NDC -> RxNorm ingredient, dose form and dosage-form family (mapping: docs/rxnorm-dose-form-families.md). Sources: RxNav ndcstatus for NDCs cited by recalls (current and historical RxCUIs, obsolete concepts followed to their remap target), and RxNorm NDC lists of the scope ingredients. is_single_ingredient is FALSE when any concept of the NDC has more than one ingredient or the concepts disagree.",
   assertions: {
     uniqueKey: ["ndc11"],
     nonNull: ["ndc11", "is_single_ingredient"],
@@ -36,25 +36,31 @@ from_status AS (
     s.ndc11,
     ing AS ingredient_rxcui,
     COALESCE(c.is_multiple_ingredient, FALSE) OR ARRAY_LENGTH(c.ingredient_rxcuis) > 1 AS multi,
-    ${rules.rxnormFamily("COALESCE(ARRAY_TO_STRING(c.dose_form_names, ' '), c.name)")} AS family_rxnorm
+    COALESCE(
+      (SELECT IF(COUNT(DISTINCT df) = 1, MAX(df), NULL) FROM UNNEST(c.dose_form_names) AS df),
+      ${dose_form_families.doseFormOfName("c.name")}) AS rxnorm_dose_form
   FROM status_rxcuis AS s
   JOIN concept AS c USING (rxcui)
   LEFT JOIN UNNEST(c.ingredient_rxcuis) AS ing
 ),
 from_lists AS (
-  SELECT ndc11, ingredient_rxcui, FALSE AS multi, ${rules.rxnormFamily("product_name")} AS family_rxnorm
+  SELECT ndc11, ingredient_rxcui, FALSE AS multi,
+    ${dose_form_families.doseFormOfName("product_name")} AS rxnorm_dose_form
   FROM ${ref("raw_nlm", "ingredient_ndcs")}
 ),
 all_rows AS (
-  SELECT * FROM from_status
+  SELECT *, ${dose_form_families.familyOfDoseForm("rxnorm_dose_form")} AS family_rxnorm FROM from_status
   UNION ALL
-  SELECT * FROM from_lists
+  SELECT *, ${dose_form_families.familyOfDoseForm("rxnorm_dose_form")} AS family_rxnorm FROM from_lists
 )
 SELECT
   ndc11,
   NOT LOGICAL_OR(multi) AND COUNT(DISTINCT ingredient_rxcui) = 1 AS is_single_ingredient,
   IF(NOT LOGICAL_OR(multi) AND COUNT(DISTINCT ingredient_rxcui) = 1, MAX(ingredient_rxcui), NULL) AS ingredient_rxcui,
   ARRAY_AGG(DISTINCT ingredient_rxcui IGNORE NULLS ORDER BY ingredient_rxcui) AS ingredient_rxcuis,
-  IF(COUNT(DISTINCT family_rxnorm) = 1, MAX(family_rxnorm), NULL) AS family_rxnorm
+  IF(COUNT(DISTINCT rxnorm_dose_form) = 1, MAX(rxnorm_dose_form), NULL) AS rxnorm_dose_form,
+  -- One family only when every known dose form of the NDC maps to the same family.
+  IF(COUNT(DISTINCT IFNULL(family_rxnorm, 'NONE')) = 1 AND COUNT(rxnorm_dose_form) > 0,
+     MAX(family_rxnorm), NULL) AS family_rxnorm
 FROM all_rows
 GROUP BY ndc11

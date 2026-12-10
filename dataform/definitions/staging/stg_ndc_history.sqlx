@@ -1,0 +1,31 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "RxNav NDC properties (archived SPL data, incl. inactive NDCs) per 11-digit NDC, for NDCs cited by recalls (R-017.1). history_status: anda (every entry says ANDA), not_anda, conflict (entries disagree) or unknown (no marketing category).",
+  assertions: {
+    uniqueKey: ["ndc11"],
+    nonNull: ["ndc11", "history_status"],
+    rowConditions: [
+      "history_status IN ('anda', 'not_anda', 'conflict', 'unknown')",
+      "LENGTH(ndc11) = 11"
+    ]
+  }
+}
+
+SELECT
+  ndc11,
+  ANY_VALUE(product_ndc) AS product_ndc,
+  CASE
+    WHEN COUNTIF(marketing_category IS NOT NULL) = 0 THEN 'unknown'
+    WHEN LOGICAL_AND(marketing_category = 'ANDA' OR marketing_category IS NULL) THEN 'anda'
+    WHEN LOGICAL_OR(marketing_category = 'ANDA') THEN 'conflict'
+    ELSE 'not_anda'
+  END AS history_status,
+  ARRAY_AGG(DISTINCT marketing_category IGNORE NULLS ORDER BY marketing_category) AS marketing_categories,
+  ARRAY_CONCAT_AGG(application_numbers) AS application_numbers_all,
+  ARRAY_AGG(DISTINCT rxcui IGNORE NULLS ORDER BY rxcui) AS rxcuis,
+  ARRAY_AGG(DISTINCT labeler IGNORE NULLS ORDER BY labeler) AS labelers
+FROM ${ref("raw_nlm", "ndc_properties")}
+WHERE ndc11 IS NOT NULL AND REGEXP_CONTAINS(ndc11, r'^\d{11}$')
+GROUP BY ndc11

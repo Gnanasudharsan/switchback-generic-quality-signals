@@ -182,7 +182,7 @@ appears as complete in `data/MANIFEST.json`.
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-016.1 | Continue to Phase 3 | in progress | |
+| R-016.1 | Continue to Phase 3 | in progress (models built, pushed without tag) | a874c83 |
 | R-016.2 | Before deciding how FAERS handles manufacturer-name variant spellings, measure per firm how many reports the variants add and how many unique-attribution reports fail to exclude a variant-named firm; owner decides with those numbers, before any outcome data | pending (needs firm resolution first) | |
 
 ### Phase 3 plan
@@ -193,3 +193,13 @@ appears as complete in `data/MANIFEST.json`.
 4. **Variant measurement (R-016.2):** count queries per ingredient for every manufacturer name openFDA reports, resolved to firms; per firm the reports under variant spellings and the unique-attribution reports that also name another firm's variant. Results file, then the owner decides (D-015 if anything changes).
 5. **Dataform** (tables + assertions): staging, intermediate and the nine marts in R-001.3; `make models` builds from scratch.
 6. **Product identity:** `dim_product` at product-NDC grain with labeler, firm, ingredient RxCUI, dose-form family, strength, Orange Book TE code via application number, and role (manufacturer vs repackager/relabeler) from NDC `is_original_packager` and SPL establishment operations; what can't be resolved is documented.
+
+## R-017 — Recall eligibility recovery, repackager check, inspection timing, push, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-017.1 | For the 4,889 records citing NDCs missing from the current directory, recover generic (ANDA) status from historical NDC data in sources already in the pipeline (RxNav NDC properties/history incl. inactive NDCs; archived SPL marketing category where available). No new source, no free-text parsing. Validate first: agreement on ANDA status on NDCs present in both the current directory and the historical source; use recovered records only if agreement >= 98%. Leave the 5,930 no-NDC records excluded. Report events by recall year before and after recovery. Log D-017 before any Phase 5 analysis, stating which set is primary (recovered, if validation passes) and which is the sensitivity analysis | in progress | |
+| R-017.2 | Validate "missing is_original_packager means repackager" on products with a known answer (e.g. Orange Book applicant / labeler = application holder); report the error rate; above 5%, flag those products role-unknown | pending | |
+| R-017.3 | Make "S5 without inspections" a required Phase 5 analysis; note in D-016 that the inspection end date biases regulatory signals toward looking earlier | done (D-016 resolution and protocol pointer updated) | |
+| R-017.4 | Push the local Phase 3 commits now (no tag) | done | a874c83 |
+| R-017.5 | Report the FAERS variant numbers when the measurement finishes | pending | |

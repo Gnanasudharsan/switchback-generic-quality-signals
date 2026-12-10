@@ -1,0 +1,20 @@
+config {
+  type: "table",
+  schema: "sb_marts",
+  tags: ["models"],
+  description: "Protocol recall events (Section 3, step 7) from units passing steps 1-6: records grouped by FDA event_id and (recalling firm, ingredient, dosage-form family); groups of the same firm and product whose initiation dates are within 180 days of the previous group are chained into one event. t0 = earliest recall_initiation_date. s5_assessable follows step 8. Built from the sensitivity eligibility set (int_recall_units.eligible_sensitivity, D-017); the primary set is in fct_recall_events. Recalls are public factual records, each linked to its FDA source; an event is a signal for review, not evidence of a quality defect.",
+  assertions: {
+    uniqueKey: ["event_key"],
+    nonNull: ["event_key", "firm_id", "ingredient_rxcui", "dose_form_family", "t0", "n_records", "s5_assessable"],
+    rowConditions: [
+      "t0 BETWEEN DATE '2014-01-01' AND DATE '2024-12-31'",
+      "last_initiation_date >= t0",
+      "n_records = ARRAY_LENGTH(recall_numbers)",
+      "most_severe_class IN ('Class I', 'Class II')",
+      "dose_form_family IN ('TABLET_IR', 'TABLET_MR', 'CAPSULE_IR', 'CAPSULE_MR')"
+    ]
+  }
+}
+
+
+${events.recallEvents(ref, "eligible_sensitivity", dataform.projectConfig.vars.primary_recall_set === "recovered" ? "current" : "recovered")}
