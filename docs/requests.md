@@ -135,3 +135,10 @@ appears as complete in `data/MANIFEST.json`.
 | R-012.1 | Make reaction-term matching case-insensitive (as the API), with a test; log as D-013 before outcome data | done: D-013, protocol pointer, catalog, failed-steps row 14 | (this commit) |
 | R-012.2 | Validation must also pass within every variant (99%), not only overall | done: `validate` reports `by_variant` and `series_outside_tolerance`; gate requires every variant | (this commit) |
 | R-012.3 | Re-extract all partitions and rerun validation and load | in progress | |
+
+## R-013 — Quarantine stale rows; audit every string match, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-013.1 | Mark the undercounted quality-variant rows stale now so Phase 3 can't read them; confirm replaced or removed after validation passes | done (quarantine): 1,440 series / 27,014 daily rows moved to `*_stale_pre_d013`; live tables hold 741 / 30,727. Confirmation after the rerun: pending | (this commit) |
+| R-013.2 | Audit every string match in the bulk pipeline (case, whitespace, punctuation) against openFDA; test and log any fix under D-013 | in progress: API behavior probed; sample-partition scan waits for the rerun's downloads to finish | |
