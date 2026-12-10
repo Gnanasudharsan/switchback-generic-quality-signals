@@ -18,7 +18,7 @@ with acceptance criteria (6), and the start instruction (7). `CLAUDE.md` holds t
 | R-001.0e | Feasibility spikes: dataset, load, CTAS, DML blocked, expiration, BQML ARIMA_PLUS + DETECT_ANOMALIES, Dataform run, openFDA + Gemini status codes; docs/feasibility.md + ADR 0001 | done: all 8 spikes pass (docs/feasibility.md, ADR 0001) | phase-0 |
 | R-001.0f | Create public GitHub repo with description + topics; commit, tag phase-0, push, CI green | done | phase-0 |
 | R-001.1 | Phase 1 — landscape, literature, pre-registered protocol (tag protocol-v1) | done: landscape 21 sources, literature 45, protocol tagged before outcome data | protocol-v1, phase-1 |
-| R-001.2 | Phase 2 — ingestion | in progress (see R-005) | |
+| R-001.2 | Phase 2 — ingestion | done (R-005 to R-015) | phase-2 |
 | R-001.3 | Phase 3 — identity resolution + Dataform models | pending | |
 | R-001.4 | Phase 4 — warning-letter extraction, auto-evaluated | pending | |
 | R-001.5 | Phase 5 — historical backtest | pending | |
@@ -82,14 +82,14 @@ appears as complete in `data/MANIFEST.json`.
 |---|---|---|---|
 | R-007.1 | If long FAERS queries are split, do not double-count; mutually exclusive splits or report-ID dedup; test with a report matching two splits; state the method in D-011 | done: queries are not split (exclusive splits are as long as the original; report-ID dedup needs report downloads, which the spec forbids). A 414 is stored as `query_too_long` with no counts. Tests in `tests/unit/test_faers_split.py` | (this commit) |
 | R-007.2 | Re-read CLAUDE.md and requests.md after compaction; confirm open items | done (in session) | — |
-| R-007.3 | At the end of Phase 2, one table of every failed step | in progress: `docs/phase-2-failed-steps.md`, finalized with the release commit | |
+| R-007.3 | At the end of Phase 2, one table of every failed step | done: `docs/phase-2-failed-steps.md` (15 rows) | phase-2 |
 
 ## R-008 — Acetaminophen/ibuprofen FAERS: impact check, bulk-file exception, 2026-12-09
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-008.1 | Check whether pre-registered recall or control events are affected by `query_too_long`; list them; log as protocol-relevant before outcome data | done: ibuprofen (all unique series) and acetaminophen (the `quality` variants) are affected, covering up to 19 recall event ids (36 records) and their same-ingredient controls. Listed in `docs/faers-query-too-long-impact.md`, logged as D-011 before any count was examined | 3ea3b1f |
-| R-008.2 | Approved limited exception: exact counts for `query_too_long` series from FDA's public quarterly FAERS files, processed locally, deduplicated by report id (latest version), same attribution rules, aggregate counts only to BigQuery, validated on other ingredients within a stated tolerance; D-012; data catalog | in progress: method and tolerance logged in D-012 before running; code in f472c44; extraction started 15:12 EST; counting, validation and load run automatically after the API run ends (`data/logs/overnight_chain.log`) | 3ea3b1f, f472c44 |
+| R-008.2 | Approved limited exception: exact counts for `query_too_long` series from FDA's public quarterly FAERS files, processed locally, deduplicated by report id (latest version), same attribution rules, aggregate counts only to BigQuery, validated on other ingredients within a stated tolerance; D-012; data catalog | done: method and tolerance logged in D-012 before running; after the D-013 fix, validation reproduced all 3,931 sampled series exactly per day (`api_equivalent`) and within tolerance under dedup; 2,181 series / 62,125 daily rows loaded | 3ea3b1f, f472c44, cd54384 |
 | R-008.3 | If not feasible: keep `query_too_long` and report Phase 5 with and without the affected events | committed for Phase 5 in either case (D-012) | 3ea3b1f |
 
 ## R-009 — Same release, version handling, failure diagnosis, disk guard, 2026-12-09
@@ -134,7 +134,7 @@ appears as complete in `data/MANIFEST.json`.
 |---|---|---|---|
 | R-012.1 | Make reaction-term matching case-insensitive (as the API), with a test; log as D-013 before outcome data | done: D-013, protocol pointer, catalog, failed-steps row 14 | (this commit) |
 | R-012.2 | Validation must also pass within every variant (99%), not only overall | done: `validate` reports `by_variant` and `series_outside_tolerance`; gate requires every variant | (this commit) |
-| R-012.3 | Re-extract all partitions and rerun validation and load | in progress | |
+| R-012.3 | Re-extract all partitions and rerun validation and load | done: 1,799/1,799 partitions; validation passed in every variant; tables replaced 14:55 EST | phase-2 |
 
 ## R-013 — Quarantine stale rows; audit every string match, 2026-12-10
 
@@ -160,4 +160,4 @@ appears as complete in `data/MANIFEST.json`.
 |---|---|---|---|
 | R-015.1 | Keep the stale tables and let them expire | done | — |
 | R-015.2 | Data catalog limitation: exact, case-sensitive name matching makes attribution coverage a lower bound | done (with the unique-attribution exception and measured variant counts) | fbb02fb, 8027331, (this commit) |
-| R-015.3 | Raw-file scan after the rerun, validation, Phase 2 release | scan and validation done (3,931/3,931 per variant, both rules); release in progress | |
+| R-015.3 | Raw-file scan after the rerun, validation, Phase 2 release | done: scan (no further fix), validation 3,931/3,931 in every variant under both rules, release tagged `phase-2` | phase-2 |

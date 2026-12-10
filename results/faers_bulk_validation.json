@@ -1,0 +1,243 @@
+{
+  "provenance": {
+    "git_commit": "c3ad4d060445c85f3a66c4fe214ad98504724f6e",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-10T19:54:53+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {
+      "openfda drug/event bulk export": "2026-12-07"
+    },
+    "seeds": {}
+  },
+  "method": "D-012, D-013",
+  "bulk_export_date": "2026-12-07",
+  "release": {
+    "api_last_updated": "2026-10-28",
+    "api_total_records": 21054159,
+    "bulk_total_records": 21054159,
+    "aligned": true
+  },
+  "targets": {
+    "affected": [
+      "161",
+      "5640"
+    ],
+    "validation_extra": [
+      "3498",
+      "1191",
+      "7258"
+    ]
+  },
+  "partitions": 1799,
+  "reports_seen": 21054159,
+  "reports_kept": 1559647,
+  "reports_kept_after_dedup": 1559466,
+  "query_too_long_series": 2181,
+  "validation": {
+    "api_equivalent": {
+      "series_compared": 3931,
+      "series_within_tolerance": 3931,
+      "share_within_tolerance": 1.0,
+      "required_share": 0.99,
+      "passed": true,
+      "by_variant": {
+        "all": {
+          "series_compared": 775,
+          "series_within_tolerance": 775,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "consumer": {
+          "series_compared": 770,
+          "series_within_tolerance": 770,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "quality": {
+          "series_compared": 542,
+          "series_within_tolerance": 542,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "quality_consumer": {
+          "series_compared": 537,
+          "series_within_tolerance": 537,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "quality_serious": {
+          "series_compared": 537,
+          "series_within_tolerance": 537,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "serious": {
+          "series_compared": 770,
+          "series_within_tolerance": 770,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        }
+      },
+      "series_outside_tolerance": [],
+      "series_identical_daily": 3931,
+      "reports_local": 2782571,
+      "reports_api": 2782571,
+      "largest_total_differences": [
+        {
+          "series_id": 2593,
+          "local": 544325,
+          "api": 544325
+        },
+        {
+          "series_id": 2594,
+          "local": 33147,
+          "api": 33147
+        },
+        {
+          "series_id": 2595,
+          "local": 0,
+          "api": 0
+        },
+        {
+          "series_id": 2596,
+          "local": 0,
+          "api": 0
+        },
+        {
+          "series_id": 2597,
+          "local": 0,
+          "api": 0
+        },
+        {
+          "series_id": 2598,
+          "local": 0,
+          "api": 0
+        },
+        {
+          "series_id": 2599,
+          "local": 0,
+          "api": 0
+        },
+        {
+          "series_id": 2600,
+          "local": 0,
+          "api": 0
+        },
+        {
+          "series_id": 2601,
+          "local": 6,
+          "api": 6
+        },
+        {
+          "series_id": 2602,
+          "local": 0,
+          "api": 0
+        }
+      ],
+      "tolerance": "every year |local - API| <= max(2, 1% of API)"
+    },
+    "latest_version_dedup": {
+      "series_compared": 3931,
+      "series_within_tolerance": 3931,
+      "share_within_tolerance": 1.0,
+      "required_share": 0.99,
+      "passed": true,
+      "by_variant": {
+        "all": {
+          "series_compared": 775,
+          "series_within_tolerance": 775,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "consumer": {
+          "series_compared": 770,
+          "series_within_tolerance": 770,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "quality": {
+          "series_compared": 542,
+          "series_within_tolerance": 542,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "quality_consumer": {
+          "series_compared": 537,
+          "series_within_tolerance": 537,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "quality_serious": {
+          "series_compared": 537,
+          "series_within_tolerance": 537,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        },
+        "serious": {
+          "series_compared": 770,
+          "series_within_tolerance": 770,
+          "share_within_tolerance": 1.0,
+          "passed": true
+        }
+      },
+      "series_outside_tolerance": [],
+      "series_identical_daily": 3903,
+      "reports_local": 2782266,
+      "reports_api": 2782571,
+      "largest_total_differences": [
+        {
+          "series_id": 33201,
+          "local": 487235,
+          "api": 487314
+        },
+        {
+          "series_id": 2593,
+          "local": 544250,
+          "api": 544325
+        },
+        {
+          "series_id": 5609,
+          "local": 655348,
+          "api": 655403
+        },
+        {
+          "series_id": 21265,
+          "local": 374081,
+          "api": 374126
+        },
+        {
+          "series_id": 41929,
+          "local": 161155,
+          "api": 161166
+        },
+        {
+          "series_id": 33202,
+          "local": 48413,
+          "api": 48421
+        },
+        {
+          "series_id": 6283,
+          "local": 49186,
+          "api": 49189
+        },
+        {
+          "series_id": 6285,
+          "local": 17398,
+          "api": 17401
+        },
+        {
+          "series_id": 21266,
+          "local": 33544,
+          "api": 33547
+        },
+        {
+          "series_id": 2594,
+          "local": 33145,
+          "api": 33147
+        }
+      ],
+      "tolerance": "every year |local - API| <= max(2, 1% of API)"
+    }
+  }
+}

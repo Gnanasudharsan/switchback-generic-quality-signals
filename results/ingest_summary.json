@@ -1,0 +1,417 @@
+{
+  "provenance": {
+    "git_commit": "7bf996186686ed35f79913a2d4f87f024612d159",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-10T19:58:00+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": "2026-12-09",
+    "source_versions": {
+      "fda_import_alerts": "accessdata.fda.gov import alert pages (manual save)",
+      "fda_inspections": "FDA Data Dashboard inspections dataset (manual download)",
+      "fda_warning_letters": "fda.gov listing, 3874 letters reported",
+      "labels": "openFDA drug/label and DailyMed SPL (current versions)",
+      "openfda_enforcement": "openFDA export 2026-12-08",
+      "openfda_faers": "openFDA drug/event, latest receivedate 20260930",
+      "openfda_faers_bulk": "openFDA drug/event bulk export 2026-12-07",
+      "openfda_ndc": "openFDA export 2026-12-09",
+      "orange_book": "Orange Book data files dated 2026-11-13",
+      "rxnorm": "RxNav REST (live), see retrieved_at_utc",
+      "sdud": "2012:2026-04-03T16:08:16+00:00; 2013:2026-04-03T16:17:41+00:00; 2014:2026-04-03T04:31:11+00:00; 2015:2026-04-03T16:44:56+00:00; 2016:2026-04-03T17:28:43+00:00; 2017:2026-04-03T11:59:02+00:00; 2018:2026-04-03T13:49:18+00:00; 2019:2026-04-03T13:29:08+00:00; 2020:2026-11-24T17:16:50+00:00; 2021:2026-11-24T17:12:19+00:00; 2022:2026-11-24T16:54:01+00:00; 2023:2026-11-24T16:43:41+00:00; 2024:2026-11-24T16:37:28+00:00; 2025:2026-11-24T16:28:32+00:00"
+    },
+    "seeds": {}
+  },
+  "sources": {
+    "fda_import_alerts": {
+      "access": "manual",
+      "source_version": "accessdata.fda.gov import alert pages (manual save)",
+      "retrieved_at_utc": "2026-12-09T19:41:09+00:00",
+      "tables": {
+        "red_list": {
+          "rows_valid": 576,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    },
+    "fda_inspections": {
+      "access": "manual",
+      "source_version": "FDA Data Dashboard inspections dataset (manual download)",
+      "retrieved_at_utc": "2026-12-09T19:41:02+00:00",
+      "tables": {
+        "inspections": {
+          "rows_valid": 347201,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    },
+    "fda_warning_letters": {
+      "access": "automated",
+      "source_version": "fda.gov listing, 3874 letters reported",
+      "retrieved_at_utc": "2026-12-10T08:31:14+00:00",
+      "tables": {
+        "listing": {
+          "rows_valid": 3874,
+          "rows_rejected": 0
+        },
+        "letter_text": {
+          "rows_valid": 638,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    },
+    "labels": {
+      "access": "automated",
+      "source_version": "openFDA drug/label and DailyMed SPL (current versions)",
+      "retrieved_at_utc": "2026-12-10T11:26:15+00:00",
+      "tables": {
+        "openfda_labels": {
+          "rows_valid": 29736,
+          "rows_rejected": 0
+        },
+        "spl_establishments": {
+          "rows_valid": 59155,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    },
+    "openfda_enforcement": {
+      "access": "automated",
+      "source_version": "openFDA export 2026-12-08",
+      "retrieved_at_utc": "2026-12-09T19:39:05+00:00",
+      "tables": {
+        "enforcement": {
+          "rows_valid": 18204,
+          "rows_rejected": 1
+        }
+      },
+      "complete": true
+    },
+    "openfda_faers": {
+      "access": "automated",
+      "source_version": "openFDA drug/event, latest receivedate 20260930",
+      "retrieved_at_utc": "2026-12-10T11:38:38+00:00",
+      "tables": {
+        "faers_series": {
+          "rows_valid": 52166,
+          "rows_rejected": 0
+        },
+        "faers_daily": {
+          "rows_valid": 3930021,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    },
+    "openfda_faers_bulk": {
+      "access": "automated",
+      "source_version": "openFDA drug/event bulk export 2026-12-07",
+      "retrieved_at_utc": "2026-12-10T19:55:05+00:00",
+      "tables": {
+        "faers_bulk_series": {
+          "rows_valid": 2181,
+          "rows_rejected": 0
+        },
+        "faers_bulk_daily": {
+          "rows_valid": 62125,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    },
+    "openfda_ndc": {
+      "access": "automated",
+      "source_version": "openFDA export 2026-12-09",
+      "retrieved_at_utc": "2026-12-09T19:39:25+00:00",
+      "tables": {
+        "ndc_products": {
+          "rows_valid": 138906,
+          "rows_rejected": 0
+        },
+        "ndc_packages": {
+          "rows_valid": 255992,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    },
+    "orange_book": {
+      "access": "automated",
+      "source_version": "Orange Book data files dated 2026-11-13",
+      "retrieved_at_utc": "2026-12-09T19:39:38+00:00",
+      "tables": {
+        "products": {
+          "rows_valid": 48990,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    },
+    "rxnorm": {
+      "access": "automated",
+      "source_version": "RxNav REST (live), see retrieved_at_utc",
+      "retrieved_at_utc": "2026-12-09T19:40:29+00:00",
+      "tables": {
+        "ndc_status": {
+          "rows_valid": 11699,
+          "rows_rejected": 0
+        },
+        "concepts": {
+          "rows_valid": 4636,
+          "rows_rejected": 0
+        },
+        "scope_decisions": {
+          "rows_valid": 12252,
+          "rows_rejected": 0
+        },
+        "scope_ingredients": {
+          "rows_valid": 308,
+          "rows_rejected": 0
+        },
+        "ingredient_ndcs": {
+          "rows_valid": 303485,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    },
+    "sdud": {
+      "access": "automated",
+      "source_version": "2012:2026-04-03T16:08:16+00:00; 2013:2026-04-03T16:17:41+00:00; 2014:2026-04-03T04:31:11+00:00; 2015:2026-04-03T16:44:56+00:00; 2016:2026-04-03T17:28:43+00:00; 2017:2026-04-03T11:59:02+00:00; 2018:2026-04-03T13:49:18+00:00; 2019:2026-04-03T13:29:08+00:00; 2020:2026-11-24T17:16:50+00:00; 2021:2026-11-24T17:12:19+00:00; 2022:2026-11-24T16:54:01+00:00; 2023:2026-11-24T16:43:41+00:00; 2024:2026-11-24T16:37:28+00:00; 2025:2026-11-24T16:28:32+00:00",
+      "retrieved_at_utc": "2026-12-09T19:37:14+00:00",
+      "tables": {
+        "utilization": {
+          "rows_valid": 30711214,
+          "rows_rejected": 0
+        },
+        "ndc_year_totals": {
+          "rows_valid": 654048,
+          "rows_rejected": 0
+        }
+      },
+      "complete": true
+    }
+  },
+  "bigquery_storage": {
+    "datasets": {
+      "raw_fda": 89403821,
+      "raw_labels": 14002606,
+      "raw_medicaid": 2249923947,
+      "raw_nlm": 29678572,
+      "raw_openfda": 398430931
+    },
+    "largest_tables": {
+      "raw_medicaid.utilization": 2202441004,
+      "raw_openfda.faers_daily": 153005616,
+      "raw_openfda.faers_series": 126042678,
+      "raw_fda.inspections": 68024461,
+      "raw_openfda.ndc_products": 62866227,
+      "raw_medicaid.ndc_year_totals": 47482943,
+      "raw_openfda.ndc_packages": 33842037,
+      "raw_nlm.ingredient_ndcs": 26717531,
+      "raw_openfda.enforcement": 16096892,
+      "raw_fda.letter_text": 11337038
+    },
+    "tables": {
+      "raw_fda.inspections": 68024461,
+      "raw_fda.letter_text": 11337038,
+      "raw_fda.listing": 1163795,
+      "raw_fda.products": 8779788,
+      "raw_fda.red_list": 98739,
+      "raw_labels.openfda_labels": 8243106,
+      "raw_labels.spl_establishments": 5759500,
+      "raw_medicaid.ndc_year_totals": 47482943,
+      "raw_medicaid.utilization": 2202441004,
+      "raw_nlm.concepts": 705031,
+      "raw_nlm.ingredient_ndcs": 26717531,
+      "raw_nlm.ndc_status": 1322937,
+      "raw_nlm.scope_decisions": 691020,
+      "raw_nlm.scope_ingredients": 242053,
+      "raw_openfda.enforcement": 16096892,
+      "raw_openfda.faers_bulk_daily": 3516806,
+      "raw_openfda.faers_bulk_daily_stale_pre_d013": 2517738,
+      "raw_openfda.faers_bulk_series": 292695,
+      "raw_openfda.faers_bulk_series_stale_pre_d013": 250242,
+      "raw_openfda.faers_daily": 153005616,
+      "raw_openfda.faers_series": 126042678,
+      "raw_openfda.ndc_packages": 33842037,
+      "raw_openfda.ndc_products": 62866227
+    },
+    "total_bytes": 2781439877,
+    "sandbox_limit_bytes": 10737418240,
+    "share_of_limit": 0.25904177473858,
+    "expiries": [
+      {
+        "table": "raw_medicaid.utilization",
+        "expires_utc": "2027-02-07T19:32:07.910000+00:00",
+        "bytes": 2202441004
+      },
+      {
+        "table": "raw_medicaid.ndc_year_totals",
+        "expires_utc": "2027-02-07T19:32:14.427000+00:00",
+        "bytes": 47482943
+      },
+      {
+        "table": "raw_openfda.enforcement",
+        "expires_utc": "2027-02-07T19:34:05.632000+00:00",
+        "bytes": 16096892
+      },
+      {
+        "table": "raw_openfda.ndc_products",
+        "expires_utc": "2027-02-07T19:34:18.115000+00:00",
+        "bytes": 62866227
+      },
+      {
+        "table": "raw_openfda.ndc_packages",
+        "expires_utc": "2027-02-07T19:34:25.619000+00:00",
+        "bytes": 33842037
+      },
+      {
+        "table": "raw_fda.products",
+        "expires_utc": "2027-02-07T19:34:32.105000+00:00",
+        "bytes": 8779788
+      },
+      {
+        "table": "raw_nlm.ndc_status",
+        "expires_utc": "2027-02-07T19:34:56.224000+00:00",
+        "bytes": 1322937
+      },
+      {
+        "table": "raw_nlm.concepts",
+        "expires_utc": "2027-02-07T19:35:01.178000+00:00",
+        "bytes": 705031
+      },
+      {
+        "table": "raw_nlm.scope_decisions",
+        "expires_utc": "2027-02-07T19:35:05.657000+00:00",
+        "bytes": 691020
+      },
+      {
+        "table": "raw_nlm.scope_ingredients",
+        "expires_utc": "2027-02-07T19:35:24.205000+00:00",
+        "bytes": 242053
+      },
+      {
+        "table": "raw_nlm.ingredient_ndcs",
+        "expires_utc": "2027-02-07T19:35:29.245000+00:00",
+        "bytes": 26717531
+      },
+      {
+        "table": "raw_fda.inspections",
+        "expires_utc": "2027-02-07T19:36:02.654000+00:00",
+        "bytes": 68024461
+      },
+      {
+        "table": "raw_fda.red_list",
+        "expires_utc": "2027-02-07T19:36:08.765000+00:00",
+        "bytes": 98739
+      },
+      {
+        "table": "raw_fda.listing",
+        "expires_utc": "2027-02-08T08:26:08.388000+00:00",
+        "bytes": 1163795
+      },
+      {
+        "table": "raw_fda.letter_text",
+        "expires_utc": "2027-02-08T08:26:14.092000+00:00",
+        "bytes": 11337038
+      },
+      {
+        "table": "raw_labels.openfda_labels",
+        "expires_utc": "2027-02-08T11:26:09.726000+00:00",
+        "bytes": 8243106
+      },
+      {
+        "table": "raw_labels.spl_establishments",
+        "expires_utc": "2027-02-08T11:26:14.512000+00:00",
+        "bytes": 5759500
+      },
+      {
+        "table": "raw_openfda.faers_series",
+        "expires_utc": "2027-02-08T11:33:30.350000+00:00",
+        "bytes": 126042678
+      },
+      {
+        "table": "raw_openfda.faers_daily",
+        "expires_utc": "2027-02-08T11:33:38.243000+00:00",
+        "bytes": 153005616
+      },
+      {
+        "table": "raw_openfda.faers_bulk_series_stale_pre_d013",
+        "expires_utc": "2027-02-08T16:20:48.784000+00:00",
+        "bytes": 250242
+      },
+      {
+        "table": "raw_openfda.faers_bulk_daily_stale_pre_d013",
+        "expires_utc": "2027-02-08T16:20:49.208000+00:00",
+        "bytes": 2517738
+      },
+      {
+        "table": "raw_openfda.faers_bulk_series",
+        "expires_utc": "2027-02-08T19:50:00.080000+00:00",
+        "bytes": 292695
+      },
+      {
+        "table": "raw_openfda.faers_bulk_daily",
+        "expires_utc": "2027-02-08T19:50:04.668000+00:00",
+        "bytes": 3516806
+      }
+    ],
+    "month_query_bytes": {
+      "jobs": 31,
+      "bytes_billed": 335544320,
+      "monthly_free_bytes": 1099511627776,
+      "share_of_allowance": 0.00030517578125
+    }
+  },
+  "publication_lags": {
+    "faers": {
+      "latest_receivedate": "2026-09-30",
+      "retrieved": "2026-12-10",
+      "lag_weeks_at_retrieval": 10.1,
+      "assumed_weeks": 13,
+      "note": "openFDA republishes FAERS quarterly, so the lag at retrieval varies between about one and two quarters depending on the day of retrieval."
+    },
+    "sdud": {
+      "latest_quarter_in_snapshot": "2025Q4",
+      "quarter_end": "2025-12-31",
+      "file_modified": "2026-11-24",
+      "lag_weeks_quarter_end_to_file": 46.9,
+      "assumed_weeks": 26,
+      "note": "Measured on the last year ingested (2025). CMS restates files, so a quarter can change after its first appearance."
+    },
+    "sdud_live": {
+      "checked_on": "2026-12-10",
+      "latest_published_quarter": "2026Q2",
+      "quarter_end": "2026-06-30",
+      "file_modified": "2026-11-24",
+      "weeks_since_quarter_end": 23.3,
+      "next_quarter_published": false,
+      "assumed_weeks": 26
+    },
+    "regulatory": {
+      "assumed_weeks": 0,
+      "warning_letters_posted_minus_issued_weeks": {
+        "n": 3874,
+        "p25": 0.5714285714285714,
+        "median": 1.5714285714285714,
+        "p75": 3.0,
+        "max": 50.714285714285715
+      },
+      "warning_letters_issue_date_range": [
+        "2021-01-04",
+        "2026-12-01"
+      ],
+      "recalls_report_minus_initiation_weeks": {
+        "n": 18204,
+        "p25": 3.857142857142857,
+        "median": 6.714285714285714,
+        "p75": 14.714285714285714,
+        "max": 350.7142857142857
+      },
+      "import_alerts": "date_published is itself the posting date (lag 0 by definition)"
+    }
+  }
+}

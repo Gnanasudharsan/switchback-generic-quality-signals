@@ -2,7 +2,7 @@
 
 Each step that ended with a non-zero exit code, or a request class that failed, during Phase 2.
 "Exit 144" means the process was stopped on purpose (SIGTERM) so it could be restarted with a fix.
-This file is finalized with the Phase 2 release commit.
+Finalized with the Phase 2 release commit (2026-12-10).
 
 | # | Step (command) | Cause | Effect on data or commits | Fix |
 |---|---|---|---|---|

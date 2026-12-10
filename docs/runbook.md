@@ -42,10 +42,13 @@ date changes. That is a protocol deviation and must be logged before any results
 |---|---|---|
 | SDUD: re-stage about 30.7M rows from the 14 yearly extracts, then load | 24 min 8 s (1,448 s) | dominant step; includes the drop and re-create for the new layout |
 | Enforcement, NDC directory, Orange Book, RxNorm, inspections, import alerts | 2 min 12 s (132 s) | from cache; 11 tables |
-| FAERS, labels, warning letters | measured when those first runs finish | all from cache |
+| FAERS API series (52,166 queries) | 11 min 46 s (706 s) | from cache; 9 requests that failed during sleep were fetched again |
+| FAERS bulk counts (`openfda_faers_bulk`) from local extracts | 4 min 40 s (280 s) | no download while the extract markers match; release check, counts, validation, load |
+| Labels (openFDA labels + DailyMed SPL) | 49 s | from cache; the 13 DailyMed set IDs that return 404 or an empty body are requested again |
+| Warning letters (listing + 638 letter texts) | 47 s | from cache; measured on the rerun that fetched the one missing letter |
 | `make models` | not yet implemented (Phase 3) | |
 
-Timings were measured on the build machine on 2026-12-09. The logs are in `data/logs/`
+Timings were measured on the build machine on 2026-12-09 and 2026-12-10. The logs are in `data/logs/`
 (`sdud_reload.log`, `rebuild_small.log`).
 
 ## Manual sources
@@ -58,3 +61,7 @@ are in `docs/data-catalog.md`. Their files live in `data/manual/` and are reused
 `make ingest-status` shows progress of the FAERS count queries and the warning-letter text,
 counted from the HTTP cache. A run that is stopped resumes where it left off: cached responses
 are never fetched again.
+
+## First-time downloads (for reference)
+
+A full re-download of the openFDA FAERS bulk files (1,799 partitions, about 120 GB) took 2 h 50 min (10,223 s) on 2026-12-10 with 2 parallel downloads. `download.open.fda.gov` paused the run for about 10 minutes roughly every 30–40 minutes (failed-steps row 15), so throughput averaged about 12 MB/s. Use at most 2 parallel downloads, and never run a second download job against the host at the same time.

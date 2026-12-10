@@ -30,7 +30,7 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 |---|---|---|
 | 0 | Foundation and feasibility spikes | **done** ([feasibility](docs/feasibility.md)) |
 | 1 | Landscape, literature, pre-registered protocol | **done** ([protocol](docs/protocol.md), tag `protocol-v1`) |
-| 2 | Ingestion | not started |
+| 2 | Ingestion | **done** ([data catalog](docs/data-catalog.md), [failed steps](docs/phase-2-failed-steps.md)) |
 | 3 | Identity resolution and Dataform models | not started |
 | 4 | Warning-letter extraction (auto-evaluated) | not started |
 | 5 | Historical backtest | not started |
