@@ -183,7 +183,7 @@ appears as complete in `data/MANIFEST.json`.
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-016.1 | Continue to Phase 3 | in progress (models built, pushed without tag) | a874c83 |
-| R-016.2 | Before deciding how FAERS handles manufacturer-name variant spellings, measure per firm how many reports the variants add and how many unique-attribution reports fail to exclude a variant-named firm; owner decides with those numbers, before any outcome data | pending (needs firm resolution first) | |
+| R-016.2 | Before deciding how FAERS handles manufacturer-name variant spellings, measure per firm how many reports the variants add and how many unique-attribution reports fail to exclude a variant-named firm; owner decides with those numbers, before any outcome data | measured (`results/faers_name_variants.json`); owner decision pending | |
 
 ### Phase 3 plan
 
@@ -212,3 +212,11 @@ appears as complete in `data/MANIFEST.json`.
 | R-018.2 | Measure family-level agreement on NDCs in both sources; same 98% bar; reported separately from ANDA agreement | done: 98.95% (75,554/76,359) | |
 | R-018.3 | Recovered set primary only if BOTH checks pass; otherwise current primary and recovered the sensitivity analysis | done: both pass, recovered primary (enforced in `make models`) | |
 | R-018.4 | Log the mapping and both agreement rates in D-017 before any Phase 5 analysis | done | |
+
+## R-019 — Recovered set primary; variants, then the Phase 3 summary, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-019.1 | Recovered set primary (pre-committed rule); keep the 377-event current set as the sensitivity analysis; in Phase 5 report whether any conclusion changes between the two sets | done (D-017); Phase 5 requirement recorded | |
+| R-019.2 | Finish the FAERS variant measurement; report the numbers and a recommendation | done: reported; recommendation firm-level attribution (D-015 if approved) | |
+| R-019.3 | Then the full Phase 3 summary, including the phase's failed-steps table, before tagging phase-3 | pending | |

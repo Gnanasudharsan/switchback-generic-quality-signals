@@ -1,0 +1,349 @@
+{
+  "provenance": {
+    "git_commit": "6879aff0c533b069a34bc409beb100dd18960dc3",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-10T22:10:30+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "method": "R-016.2 (switchback/identity/variants.py)",
+  "pairs": 7447,
+  "pairs_with_variant_names": 3421,
+  "pairs_measured": 5946,
+  "pairs_query_too_long": 1501,
+  "pairs_changed": 795,
+  "pairs_changed_10pct_and_5_reports": 362,
+  "reports_current": 3371317,
+  "reports_firm_level": 3297014,
+  "reports_variant_only": 36523,
+  "reports_not_excluded": 142243,
+  "ingredients_query_too_long": [
+    "acetaminophen",
+    "aspirin",
+    "calcium carbonate",
+    "diphenhydramine",
+    "docusate",
+    "esomeprazole",
+    "famotidine",
+    "fexofenadine",
+    "ibuprofen",
+    "lansoprazole",
+    "loperamide",
+    "meclizine",
+    "naproxen",
+    "omeprazole",
+    "phenazopyridine"
+  ],
+  "largest_changes": [
+    {
+      "ingredient_name": "apixaban",
+      "firm_id": "F6c9e20761e",
+      "current": 156490,
+      "firm_level": 125082,
+      "variant_only": 0,
+      "not_excluded": 31408,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "finasteride",
+      "firm_id": "F8b71304a3c",
+      "current": 26575,
+      "firm_level": 0,
+      "variant_only": 0,
+      "not_excluded": 26575,
+      "variant_names": [
+        "SUN PHARMACEUTICAL INDUSTRIES INC",
+        "SUN PHARMACEUTICAL INDUSTRIES, INC.",
+        "Sun Pharmaceutical Industries Inc.",
+        "Sun Pharmaceutical Industries, Inc"
+      ]
+    },
+    {
+      "ingredient_name": "metoprolol",
+      "firm_id": "F39bc3180b8",
+      "current": 0,
+      "firm_level": 22780,
+      "variant_only": 0,
+      "not_excluded": 1133,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "emtricitabine",
+      "firm_id": "F10d733a4e1",
+      "current": 25445,
+      "firm_level": 45280,
+      "variant_only": 19838,
+      "not_excluded": 3,
+      "variant_names": [
+        "Gilead Sciences, Inc"
+      ]
+    },
+    {
+      "ingredient_name": "phenylephrine",
+      "firm_id": "F3dfe87a8b9",
+      "current": 94277,
+      "firm_level": 87242,
+      "variant_only": 0,
+      "not_excluded": 7035,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "metoprolol",
+      "firm_id": "F24a95656ef",
+      "current": 0,
+      "firm_level": 4283,
+      "variant_only": 0,
+      "not_excluded": 152,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "emtricitabine",
+      "firm_id": "Fb0ba228cce",
+      "current": 3502,
+      "firm_level": 96,
+      "variant_only": 0,
+      "not_excluded": 3406,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "levothyroxine",
+      "firm_id": "F8aa785b07c",
+      "current": 64867,
+      "firm_level": 61599,
+      "variant_only": 0,
+      "not_excluded": 3268,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "oxycodone",
+      "firm_id": "F223343a0d0",
+      "current": 61036,
+      "firm_level": 57898,
+      "variant_only": 0,
+      "not_excluded": 3138,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "caffeine",
+      "firm_id": "Fd74ded6fcd",
+      "current": 9295,
+      "firm_level": 12266,
+      "variant_only": 3057,
+      "not_excluded": 86,
+      "variant_names": [
+        "Lil Drug Store Products, Inc",
+        "Lil' Drug Store Products, Inc",
+        "Lil' Drug Store products, Inc."
+      ]
+    },
+    {
+      "ingredient_name": "amlodipine",
+      "firm_id": "F83e8567549",
+      "current": 4032,
+      "firm_level": 2109,
+      "variant_only": 0,
+      "not_excluded": 1923,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "pregabalin",
+      "firm_id": "F7aa1595a0e",
+      "current": 98088,
+      "firm_level": 96187,
+      "variant_only": 0,
+      "not_excluded": 1901,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "oxycodone",
+      "firm_id": "Fc9f1702afe",
+      "current": 24744,
+      "firm_level": 22883,
+      "variant_only": 0,
+      "not_excluded": 1861,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "folic acid",
+      "firm_id": "Fad9bdbf5ce",
+      "current": 2523,
+      "firm_level": 814,
+      "variant_only": 1,
+      "not_excluded": 1710,
+      "variant_names": [
+        "RISING PHARMA HOLDINGS, INC.",
+        "Rising Pharma Holdings, Inc"
+      ]
+    },
+    {
+      "ingredient_name": "sertraline",
+      "firm_id": "F83e8567549",
+      "current": 35034,
+      "firm_level": 33367,
+      "variant_only": 0,
+      "not_excluded": 1667,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "lenalidomide",
+      "firm_id": "F4606960cb1",
+      "current": 215977,
+      "firm_level": 214430,
+      "variant_only": 0,
+      "not_excluded": 1547,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "tadalafil",
+      "firm_id": "F6418d76e3e",
+      "current": 25340,
+      "firm_level": 23838,
+      "variant_only": 0,
+      "not_excluded": 1502,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "amlodipine",
+      "firm_id": "F7e72e1597e",
+      "current": 0,
+      "firm_level": 1306,
+      "variant_only": 1306,
+      "not_excluded": 0,
+      "variant_names": [
+        "Pfizer Laboratories Div Pfizer Inc"
+      ]
+    },
+    {
+      "ingredient_name": "atorvastatin",
+      "firm_id": "F83e8567549",
+      "current": 68205,
+      "firm_level": 66970,
+      "variant_only": 0,
+      "not_excluded": 1235,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "deferasirox",
+      "firm_id": "Fa989a4b49b",
+      "current": 18971,
+      "firm_level": 17816,
+      "variant_only": 0,
+      "not_excluded": 1155,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "lamotrigine",
+      "firm_id": "Fc79d3f4046",
+      "current": 33563,
+      "firm_level": 32510,
+      "variant_only": 0,
+      "not_excluded": 1053,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "lisdexamfetamine",
+      "firm_id": "F14d47b6173",
+      "current": 17465,
+      "firm_level": 16419,
+      "variant_only": 0,
+      "not_excluded": 1046,
+      "variant_names": [
+        "TAKEDA PHARMACEUTICALS AMERICA, INC."
+      ]
+    },
+    {
+      "ingredient_name": "dextroamphetamine",
+      "firm_id": "F6cff026839",
+      "current": 14975,
+      "firm_level": 13990,
+      "variant_only": 10,
+      "not_excluded": 995,
+      "variant_names": [
+        "TEVA PHARMACEUTICALS, INC.",
+        "TEVA Pharmaceuticals USA Inc",
+        "Teva Pharmaceuticals, Inc."
+      ]
+    },
+    {
+      "ingredient_name": "azilsartan",
+      "firm_id": "F72583501db",
+      "current": 1227,
+      "firm_level": 2088,
+      "variant_only": 878,
+      "not_excluded": 17,
+      "variant_names": [
+        "Arbor Pharmaceuticals, Inc.",
+        "Azurity Pharmaceuticals, Inc",
+        "Azurity Pharmaceuticals, Inc. (formerly Arbor Pharmaceuticals)"
+      ]
+    },
+    {
+      "ingredient_name": "clopidogrel",
+      "firm_id": "Fbdc969d470",
+      "current": 30662,
+      "firm_level": 29816,
+      "variant_only": 0,
+      "not_excluded": 846,
+      "variant_names": [
+        "sanofi-aventis U.S. LLC"
+      ]
+    },
+    {
+      "ingredient_name": "aripiprazole",
+      "firm_id": "Ff69414a500",
+      "current": 46252,
+      "firm_level": 45421,
+      "variant_only": 152,
+      "not_excluded": 983,
+      "variant_names": [
+        "Otsuka America Pharmaceutical, Inc"
+      ]
+    },
+    {
+      "ingredient_name": "propranolol",
+      "firm_id": "F37827ceff1",
+      "current": 750,
+      "firm_level": 1546,
+      "variant_only": 895,
+      "not_excluded": 99,
+      "variant_names": [
+        "Amneal Pharmaceuticals LLC",
+        "Amneal Pharmaceuticals Private Limited",
+        "Amneal Pharmaceuticals of New York LLC"
+      ]
+    },
+    {
+      "ingredient_name": "amlodipine",
+      "firm_id": "Fb0ba228cce",
+      "current": 1713,
+      "firm_level": 921,
+      "variant_only": 0,
+      "not_excluded": 792,
+      "variant_names": []
+    },
+    {
+      "ingredient_name": "topiramate",
+      "firm_id": "F06ca4ced16",
+      "current": 18927,
+      "firm_level": 18136,
+      "variant_only": 0,
+      "not_excluded": 791,
+      "variant_names": [
+        "Janssen Pharmaceuticals, Inc"
+      ]
+    },
+    {
+      "ingredient_name": "olanzapine",
+      "firm_id": "Fee4b21e21a",
+      "current": 23854,
+      "firm_level": 23082,
+      "variant_only": 14,
+      "not_excluded": 786,
+      "variant_names": [
+        "H2-Pharma, LLC"
+      ]
+    }
+  ]
+}
