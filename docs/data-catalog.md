@@ -196,3 +196,14 @@ Protocol-v1 assumed FAERS is available 13 weeks after receipt, SDUD 26 weeks aft
 and regulatory actions at 0 weeks. The measured lags are in `results/ingest_summary.json`
 (`publication_lags`). Any difference from those assumptions is logged in
 `docs/deviations.md`.
+
+## Limitations
+
+- **FAERS attribution coverage is a lower bound.** openFDA matches `openfda.substance_name` and
+  `openfda.manufacturer_name` exactly and case-sensitively, with no trimming of spaces and no
+  handling of punctuation (probed on 2026-12-10, `results/faers_match_audit.json`). A report whose
+  substance or manufacturer is spelled differently from the target list is missed by the API
+  series and by the local bulk method alike (D-013 keeps the two identical). So firm-attributed
+  and ingredient FAERS counts can undercount, and never overcount, the reports that truly
+  concern a firm or ingredient. Reaction terms are the exception: openFDA ignores their case,
+  and so does the local method (D-013).
