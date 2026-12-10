@@ -1,0 +1,30 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "FDA warning letters (listing) with letter text facts where the letter page was fetched. One listing row has a posting date 24 days before its issue date (source as published); the date check allows 31 days.",
+  assertions: {
+    uniqueKey: ["letter_url"],
+    nonNull: ["letter_url", "company_name", "letter_issue_date"],
+    rowConditions: [
+      "letter_issue_date BETWEEN DATE '1990-01-01' AND CURRENT_DATE()",
+      "posted_date IS NULL OR posted_date >= DATE_SUB(letter_issue_date, INTERVAL 31 DAY)"
+    ]
+  }
+}
+
+SELECT
+  l.letter_url,
+  TRIM(l.company_name) AS company_name,
+  l.letter_issue_date,
+  l.posted_date,
+  l.issuing_office,
+  l.subject,
+  l.drug_quality,
+  l.response_letter_url,
+  l.closeout_letter_url,
+  t.letter_url IS NOT NULL AS has_text,
+  t.cfr_sections,
+  t.marcs_cms_number
+FROM ${ref("raw_fda", "listing")} AS l
+LEFT JOIN ${ref("raw_fda", "letter_text")} AS t USING (letter_url)

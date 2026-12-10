@@ -1,7 +1,8 @@
 # Dataform core settings. The project id is NOT committed: pass it at run time with
 # --default-database (make models / switchback feasibility do this from keys.env).
+# Each table sets its own dataset (sb_staging, sb_intermediate, sb_marts); see docs/adr/0005.
 defaultProject: switchback-placeholder
 defaultLocation: US
-defaultDataset: sb_spike
+defaultDataset: sb_marts
 defaultAssertionDataset: sb_assertions
 dataformCoreVersion: 3.1.5

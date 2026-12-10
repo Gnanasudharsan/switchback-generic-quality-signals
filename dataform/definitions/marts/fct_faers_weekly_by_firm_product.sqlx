@@ -1,0 +1,29 @@
+config {
+  type: "table",
+  schema: "sb_marts",
+  tags: ["models"],
+  description: "FAERS report counts per firm x ingredient x attribution x variant x calendar week (Monday start). firm_key 'ALL' holds ingredient-level totals. Counts are reports with the ingredient as a suspect drug, attributed when the report's manufacturer names include exactly one of the ingredient's current manufacturers. Reports do not establish causation. Signal weeks relative to t0 are built from int_faers_daily_by_firm in Phase 5.",
+  assertions: {
+    uniqueKey: ["firm_key", "ingredient_rxcui", "attribution", "variant", "week_start"],
+    nonNull: ["firm_key", "ingredient_rxcui", "attribution", "variant", "week_start", "reports"],
+    rowConditions: [
+      "EXTRACT(DAYOFWEEK FROM week_start) = 2",
+      "reports > 0",
+      "(firm_id IS NULL) = (firm_key = 'ALL')"
+    ]
+  }
+}
+
+SELECT
+  d.firm_key,
+  IF(d.firm_key = 'ALL', NULL, d.firm_key) AS firm_id,
+  d.ingredient_rxcui,
+  s.ingredient_name,
+  d.attribution,
+  d.variant,
+  DATE_TRUNC(d.receive_date, WEEK(MONDAY)) AS week_start,
+  SUM(d.reports) AS reports,
+  COUNT(*) AS n_days_with_reports
+FROM ${ref("int_faers_daily_by_firm")} AS d
+LEFT JOIN ${ref("stg_scope_ingredients")} AS s USING (ingredient_rxcui)
+GROUP BY 1, 2, 3, 4, 5, 6, 7

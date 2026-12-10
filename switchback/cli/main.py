@@ -160,6 +160,23 @@ def measure_name_variants(
     )
 
 
+@app.command("build-models")
+def build_models() -> None:
+    """Phase 3: rebuild every Dataform table and assertion from scratch; write results."""
+    from switchback.models import build
+
+    try:
+        summary = build(load_settings(), typer.echo)
+    except RuntimeError as error:
+        typer.echo(str(error), err=True)
+        raise typer.Exit(code=1) from error
+    actions = summary["actions"]
+    typer.echo(
+        f"tables {actions['tables_created']}, assertions passed {actions['assertions_passed']}; "
+        f"recall events {summary['recall_events']['events']}"
+    )
+
+
 @app.command("faers-bulk-extract")
 def faers_bulk_extract() -> None:
     """Stream openFDA's FAERS bulk files and keep compact target-ingredient extracts (D-012).

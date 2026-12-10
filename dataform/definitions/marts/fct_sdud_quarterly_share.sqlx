@@ -1,0 +1,22 @@
+config {
+  type: "table",
+  schema: "sb_marts",
+  tags: ["models"],
+  description: "Medicaid SDUD units and market share per firm x ingredient x dosage-form family x quarter (signal S4; multisource rule). share = firm units / all firms' units for the ingredient and family in the quarter, summed over states. Suppressed cells carry no units, so shares cover reported units only.",
+  assertions: {
+    uniqueKey: ["firm_key", "ingredient_rxcui", "family", "year", "quarter"],
+    nonNull: ["firm_key", "ingredient_rxcui", "family", "year", "quarter", "units_reimbursed", "n_firms_used"],
+    rowConditions: [
+      "share IS NULL OR share BETWEEN 0 AND 1.000001",
+      "(share IS NULL) = (market_units = 0)"
+    ]
+  }
+}
+
+SELECT
+  q.*,
+  SUM(q.units_reimbursed) OVER market AS market_units,
+  SAFE_DIVIDE(q.units_reimbursed, SUM(q.units_reimbursed) OVER market) AS share,
+  COUNTIF(q.used) OVER market AS n_firms_used
+FROM ${ref("int_sdud_product_quarters")} AS q
+WINDOW market AS (PARTITION BY q.ingredient_rxcui, q.family, q.year, q.quarter)

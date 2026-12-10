@@ -1,0 +1,55 @@
+config {
+  type: "table",
+  schema: "sb_marts",
+  tags: ["models"],
+  description: "One row per resolved firm (ADR 0004), with identifiers and record counts per source. A firm is a company-level entity: sites (FEIs) of one company are one firm when their names resolve together.",
+  assertions: {
+    uniqueKey: ["firm_id"],
+    nonNull: ["firm_id", "firm_name", "n_sources", "n_recall_records", "n_warning_letters", "n_inspections", "n_import_alert_entries", "n_ndc_products"],
+    rowConditions: ["n_sources >= 1", "n_oai_inspections <= n_inspections"]
+  }
+}
+
+WITH counts AS (
+  SELECT
+    firm_id,
+    COUNTIF(source = 'recall') AS n_recall_records,
+    COUNTIF(source = 'warning_letter') AS n_warning_letters,
+    COUNTIF(source = 'inspection') AS n_inspections,
+    COUNTIF(source = 'import_alert') AS n_import_alert_entries,
+    COUNTIF(source = 'ndc_labeler') AS n_ndc_products
+  FROM ${ref("stg_record_firms")}
+  GROUP BY firm_id
+),
+oai AS (
+  SELECT firm_id, COUNTIF(is_drug_oai) AS n_oai_inspections
+  FROM ${ref("fct_inspections")}
+  GROUP BY 1
+),
+rules AS (
+  SELECT firm_id, ARRAY_AGG(DISTINCT link_rule ORDER BY link_rule) AS link_rules
+  FROM ${ref("stg_firm_mentions")}
+  GROUP BY firm_id
+)
+SELECT
+  f.firm_id,
+  f.firm_name,
+  f.sources,
+  ARRAY_LENGTH(f.sources) AS n_sources,
+  f.n_mentions,
+  f.n_name_keys,
+  f.labeler_codes,
+  f.fei_numbers,
+  f.duns_numbers,
+  r.link_rules,
+  'ambiguous' IN UNNEST(r.link_rules) AS has_ambiguous_mention,
+  IFNULL(c.n_recall_records, 0) AS n_recall_records,
+  IFNULL(c.n_warning_letters, 0) AS n_warning_letters,
+  IFNULL(c.n_inspections, 0) AS n_inspections,
+  IFNULL(o.n_oai_inspections, 0) AS n_oai_inspections,
+  IFNULL(c.n_import_alert_entries, 0) AS n_import_alert_entries,
+  IFNULL(c.n_ndc_products, 0) AS n_ndc_products
+FROM ${ref("stg_firms")} AS f
+LEFT JOIN counts AS c USING (firm_id)
+LEFT JOIN oai AS o USING (firm_id)
+LEFT JOIN rules AS r USING (firm_id)

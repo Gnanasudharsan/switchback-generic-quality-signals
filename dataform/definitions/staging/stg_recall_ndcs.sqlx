@@ -1,0 +1,37 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "Every NDC a recall record cites (text, openFDA package or product NDC), normalized. Product NDC comes from the hyphenated form, else from the NDC directory package list.",
+  assertions: {
+    uniqueKey: ["recall_number", "cited_ndc"],
+    nonNull: ["recall_number", "cited_ndc"]
+  }
+}
+
+WITH cited AS (
+  SELECT recall_number, TRIM(ndc) AS cited_ndc
+  FROM ${ref("stg_enforcement")},
+    UNNEST(ARRAY_CONCAT(IFNULL(ndcs_in_text, []), IFNULL(openfda_package_ndc, []),
+                        IFNULL(openfda_product_ndc, []))) AS ndc
+),
+normalized AS (
+  SELECT DISTINCT
+    recall_number,
+    cited_ndc,
+    ${rules.ndc11("cited_ndc")} AS ndc11,
+    ${rules.productNdc("cited_ndc")} AS product_ndc_from_text
+  FROM cited
+)
+SELECT
+  n.recall_number,
+  n.cited_ndc,
+  n.ndc11,
+  COALESCE(n.product_ndc_from_text, p.product_ndc) AS product_ndc
+FROM normalized AS n
+LEFT JOIN (
+  SELECT ndc11, ANY_VALUE(product_ndc) AS product_ndc
+  FROM ${ref("stg_ndc_packages")}
+  GROUP BY ndc11
+) AS p
+  ON n.product_ndc_from_text IS NULL AND p.ndc11 = n.ndc11

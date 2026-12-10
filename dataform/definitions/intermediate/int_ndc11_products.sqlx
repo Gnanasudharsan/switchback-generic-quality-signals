@@ -1,0 +1,50 @@
+config {
+  type: "table",
+  schema: "sb_intermediate",
+  tags: ["models"],
+  description: "11-digit NDC -> product attributes. NDC directory first (current listings); RxNorm for NDCs the directory no longer lists. family is the directory family when the product is oral, else the RxNorm family (family_source says which). An NDC is single-ingredient only if RxNorm gives one ingredient and the NDC directory (where it lists the product) gives one active ingredient: RxNorm NDC lists map some two-ingredient products (e.g. levothyroxine with liothyronine) to one ingredient.",
+  assertions: {
+    uniqueKey: ["ndc11"],
+    nonNull: ["ndc11", "labeler_code"],
+    rowConditions: [
+      "family IS NULL OR family IN ('TABLET_IR', 'TABLET_MR', 'CAPSULE_IR', 'CAPSULE_MR')",
+      "(family IS NULL) = (family_source IS NULL)"
+    ]
+  }
+}
+
+WITH dir AS (
+  SELECT
+    k.ndc11,
+    ANY_VALUE(p.product_ndc) AS product_ndc,
+    ANY_VALUE(IF(p.is_oral, p.dose_form_family, NULL)) AS family_ndc,
+    ANY_VALUE(p.application_type) AS application_type,
+    ANY_VALUE(p.application_number) AS application_number,
+    MAX(p.n_active_ingredients) AS n_active_ingredients
+  FROM ${ref("stg_ndc_packages")} AS k
+  JOIN ${ref("stg_ndc_products")} AS p USING (product_ndc)
+  WHERE k.ndc11 IS NOT NULL AND p.is_primary_listing
+  GROUP BY k.ndc11
+),
+keys AS (
+  SELECT ndc11 FROM dir
+  UNION DISTINCT
+  SELECT ndc11 FROM ${ref("stg_ndc_ingredients")}
+)
+SELECT
+  ndc11,
+  d.product_ndc,
+  SUBSTR(ndc11, 1, 5) AS labeler_code,
+  d.product_ndc IS NOT NULL AS in_ndc_directory,
+  d.application_type,
+  d.application_number,
+  IF(COALESCE(d.n_active_ingredients, 1) = 1, i.ingredient_rxcui, NULL) AS ingredient_rxcui,
+  COALESCE(i.is_single_ingredient, FALSE) AND COALESCE(d.n_active_ingredients, 1) = 1 AS is_single_ingredient,
+  d.family_ndc,
+  i.family_rxnorm,
+  COALESCE(d.family_ndc, i.family_rxnorm) AS family,
+  CASE WHEN d.family_ndc IS NOT NULL THEN 'ndc_directory'
+       WHEN i.family_rxnorm IS NOT NULL THEN 'rxnorm' END AS family_source
+FROM keys
+LEFT JOIN dir AS d USING (ndc11)
+LEFT JOIN ${ref("stg_ndc_ingredients")} AS i USING (ndc11)

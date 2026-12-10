@@ -1,0 +1,210 @@
+config {
+  type: "table",
+  schema: "sb_intermediate",
+  tags: ["models"],
+  description: "Protocol Section 3, steps 1-6 and 8, per recall record and product unit (ingredient x dosage-form family). Records in the index period whose cited NDCs give no unit keep one row with NULL unit columns, so the exclusion flowchart can count them. eligible = all step flags TRUE.",
+  columns: {
+    step2_generic: "Application numbers (openFDA on the record, else the NDC directory for the unit) all begin ANDA",
+    step3_oral_solid: "Oral tablet or capsule family from the NDC directory",
+    step4_single_ingredient: "Exactly one RxNorm ingredient for the unit, and one active ingredient in the NDC directory where it lists the product",
+    step5_quality_reason: "Not labeling/packaging text only (Appendix A)",
+    step6_multisource: "At least 2 other firms with SDUD use of the ingredient and family in the 4 quarters before the index quarter",
+    s5_assessable: "Recalling firm is linked to at least one non-recall source and is not ambiguous (step 8)"
+  },
+  assertions: {
+    uniqueKey: ["unit_key"],
+    nonNull: ["unit_key", "recall_number", "fda_event_id", "firm_id", "recall_initiation_date", "eligible"],
+    rowConditions: [
+      "(ingredient_rxcui IS NULL) = (dose_form_family IS NULL)",
+      "NOT eligible OR (step2_generic AND step3_oral_solid AND step4_single_ingredient AND step5_quality_reason AND step6_multisource)",
+      "firm_link IN ('linked', 'unlinked', 'ambiguous')",
+      "recall_initiation_date BETWEEN DATE '2014-01-01' AND DATE '2024-12-31'"
+    ]
+  }
+}
+
+WITH rec AS (
+  SELECT * FROM ${ref("stg_enforcement")} WHERE in_index_period
+),
+ndc AS (
+  SELECT
+    c.recall_number,
+    c.cited_ndc,
+    p.product_ndc IS NOT NULL AS in_ndc_directory,
+    IF(p.is_oral, p.dose_form_family, NULL) AS family_ndc,
+    p.application_number,
+    p.n_active_ingredients,
+    COALESCE(LPAD(SPLIT(c.product_ndc, '-')[SAFE_OFFSET(0)], 5, '0'), SUBSTR(c.ndc11, 1, 5)) AS labeler_code
+  FROM ${ref("stg_recall_ndcs")} AS c
+  JOIN rec USING (recall_number)
+  LEFT JOIN ${ref("stg_ndc_products")} AS p
+    ON p.product_ndc = c.product_ndc AND p.is_primary_listing
+),
+ndc11s AS (
+  SELECT recall_number, cited_ndc, ndc11
+  FROM ${ref("stg_recall_ndcs")}
+  WHERE ndc11 IS NOT NULL
+  UNION DISTINCT
+  SELECT c.recall_number, c.cited_ndc, k.ndc11
+  FROM ${ref("stg_recall_ndcs")} AS c
+  JOIN ${ref("stg_ndc_packages")} AS k USING (product_ndc)
+  WHERE c.ndc11 IS NULL AND k.ndc11 IS NOT NULL
+),
+ing AS (
+  SELECT
+    n.recall_number,
+    n.cited_ndc,
+    LOGICAL_AND(i.is_single_ingredient) AND COUNT(DISTINCT i.ingredient_rxcui) = 1 AS single,
+    MAX(i.ingredient_rxcui) AS ingredient_rxcui,
+    IF(COUNT(DISTINCT i.family_rxnorm) = 1, MAX(i.family_rxnorm), NULL) AS family_rxnorm
+  FROM ndc11s AS n
+  JOIN ${ref("stg_ndc_ingredients")} AS i USING (ndc11)
+  GROUP BY 1, 2
+),
+cited AS (
+  SELECT
+    ndc.*,
+    IF(ing.single AND COALESCE(ndc.n_active_ingredients, 1) = 1, ing.ingredient_rxcui, NULL) AS ingredient_rxcui,
+    ing.family_rxnorm
+  FROM ndc
+  LEFT JOIN ing USING (recall_number, cited_ndc)
+),
+units AS (
+  SELECT
+    recall_number,
+    ingredient_rxcui,
+    family_ndc AS dose_form_family,
+    ARRAY_AGG(DISTINCT cited_ndc ORDER BY cited_ndc) AS cited_ndcs,
+    ARRAY_AGG(DISTINCT labeler_code IGNORE NULLS ORDER BY labeler_code) AS labeler_codes,
+    ARRAY_AGG(DISTINCT application_number IGNORE NULLS ORDER BY application_number) AS directory_applications
+  FROM cited
+  WHERE ingredient_rxcui IS NOT NULL AND family_ndc IS NOT NULL
+  GROUP BY 1, 2, 3
+),
+record_diag AS (
+  SELECT
+    r.recall_number,
+    COUNT(c.cited_ndc) AS n_cited_ndcs,
+    COUNTIF(c.in_ndc_directory) AS n_cited_in_directory,
+    LOGICAL_OR(c.family_ndc IS NOT NULL) AS any_oral_solid,
+    LOGICAL_OR(c.ingredient_rxcui IS NOT NULL) AS any_single_ingredient,
+    LOGICAL_OR(c.family_ndc IS NULL AND c.family_rxnorm IS NOT NULL AND c.ingredient_rxcui IS NOT NULL)
+      AS any_rxnorm_only_unit,
+    ARRAY_AGG(DISTINCT c.application_number IGNORE NULLS ORDER BY c.application_number) AS directory_applications,
+    ARRAY_AGG(DISTINCT c.labeler_code IGNORE NULLS ORDER BY c.labeler_code) AS labeler_codes
+  FROM rec AS r
+  LEFT JOIN cited AS c USING (recall_number)
+  GROUP BY 1
+),
+unit_rows AS (
+  SELECT
+    r.*,
+    d.n_cited_ndcs,
+    d.n_cited_in_directory,
+    d.any_rxnorm_only_unit,
+    u.ingredient_rxcui,
+    u.dose_form_family,
+    IFNULL(u.cited_ndcs, []) AS cited_ndcs,
+    IF(u.recall_number IS NULL, d.labeler_codes, u.labeler_codes) AS labeler_codes,
+    IFNULL(IF(ARRAY_LENGTH(IFNULL(r.openfda_application_number, [])) > 0, r.openfda_application_number,
+              IF(u.recall_number IS NULL, d.directory_applications, u.directory_applications)), [])
+      AS application_numbers,
+    IF(ARRAY_LENGTH(IFNULL(r.openfda_application_number, [])) > 0, 'openfda', 'ndc_directory') AS application_source,
+    IF(u.recall_number IS NULL, d.any_oral_solid, TRUE) AS step3_oral_solid,
+    u.recall_number IS NOT NULL AS step4_single_ingredient
+  FROM rec AS r
+  JOIN record_diag AS d USING (recall_number)
+  LEFT JOIN units AS u USING (recall_number)
+),
+labeler_keys AS (
+  -- Firm (or 'L' + labeler code) of every labeler code a unit cites.
+  SELECT
+    u.recall_number,
+    u.ingredient_rxcui,
+    u.dose_form_family,
+    ARRAY_AGG(DISTINCT COALESCE(lf.firm_id, CONCAT('L', code)) ORDER BY COALESCE(lf.firm_id, CONCAT('L', code))) AS labeler_firm_keys
+  FROM unit_rows AS u, UNNEST(u.labeler_codes) AS code
+  LEFT JOIN ${ref("int_labeler_firms")} AS lf ON lf.labeler_code = code
+  GROUP BY 1, 2, 3
+),
+firmed AS (
+  SELECT
+    unit_rows.*,
+    x.firm_id,
+    x.link_rule AS firm_link_rule,
+    CASE
+      WHEN x.link_rule = 'ambiguous' THEN 'ambiguous'
+      WHEN EXISTS (SELECT 1 FROM UNNEST(f.sources) AS s WHERE s != 'recall') THEN 'linked'
+      ELSE 'unlinked'
+    END AS firm_link,
+    IFNULL(lk.labeler_firm_keys, []) AS labeler_firm_keys,
+    ${rules.quarterIndex("EXTRACT(YEAR FROM unit_rows.recall_initiation_date)", "EXTRACT(QUARTER FROM unit_rows.recall_initiation_date)")} AS index_quarter_index
+  FROM unit_rows
+  JOIN ${ref("stg_record_firms")} AS x
+    ON x.source = 'recall' AND x.record_key = unit_rows.recall_number AND x.raw_name = unit_rows.recalling_firm
+  JOIN ${ref("stg_firms")} AS f ON f.firm_id = x.firm_id
+  LEFT JOIN labeler_keys AS lk
+    ON lk.recall_number = unit_rows.recall_number
+    AND IFNULL(lk.ingredient_rxcui, '-') = IFNULL(unit_rows.ingredient_rxcui, '-')
+    AND IFNULL(lk.dose_form_family, '-') = IFNULL(unit_rows.dose_form_family, '-')
+),
+multisource AS (
+  SELECT
+    u.recall_number,
+    u.ingredient_rxcui,
+    u.dose_form_family,
+    COUNT(DISTINCT IF(s.firm_key != u.firm_id AND s.firm_key NOT IN UNNEST(u.labeler_firm_keys),
+                      s.firm_key, NULL)) AS n_other_sdud_firms
+  FROM firmed AS u
+  LEFT JOIN ${ref("int_sdud_product_quarters")} AS s
+    ON s.ingredient_rxcui = u.ingredient_rxcui
+    AND s.family = u.dose_form_family
+    AND s.used
+    AND s.quarter_index BETWEEN u.index_quarter_index - 4 AND u.index_quarter_index - 1
+  WHERE u.ingredient_rxcui IS NOT NULL
+  GROUP BY 1, 2, 3
+)
+SELECT
+  CONCAT(f.recall_number, '|', IFNULL(f.ingredient_rxcui, '-'), '|', IFNULL(f.dose_form_family, '-')) AS unit_key,
+  f.recall_number,
+  f.event_id AS fda_event_id,
+  f.recalling_firm,
+  f.firm_id,
+  f.firm_link_rule,
+  f.firm_link,
+  f.firm_link = 'linked' AS s5_assessable,
+  f.classification,
+  f.recall_initiation_date,
+  f.index_quarter_index,
+  f.report_date,
+  f.reason_categories,
+  f.reason_primary_category,
+  f.product_description,
+  f.source_url,
+  f.ingredient_rxcui,
+  f.dose_form_family,
+  f.cited_ndcs,
+  f.labeler_codes,
+  f.labeler_firm_keys,
+  f.application_numbers,
+  f.application_source,
+  f.n_cited_ndcs,
+  f.n_cited_in_directory,
+  f.any_rxnorm_only_unit,
+  m.n_other_sdud_firms,
+  TRUE AS step1_records,
+  ARRAY_LENGTH(f.application_numbers) > 0
+    AND NOT EXISTS (SELECT 1 FROM UNNEST(f.application_numbers) AS a WHERE NOT STARTS_WITH(a, 'ANDA'))
+    AS step2_generic,
+  COALESCE(f.step3_oral_solid, FALSE) AS step3_oral_solid,
+  f.step4_single_ingredient,
+  f.quality_reason AS step5_quality_reason,
+  COALESCE(m.n_other_sdud_firms >= 2, FALSE) AS step6_multisource,
+  ARRAY_LENGTH(f.application_numbers) > 0
+    AND NOT EXISTS (SELECT 1 FROM UNNEST(f.application_numbers) AS a WHERE NOT STARTS_WITH(a, 'ANDA'))
+    AND COALESCE(f.step3_oral_solid, FALSE)
+    AND f.step4_single_ingredient
+    AND f.quality_reason
+    AND COALESCE(m.n_other_sdud_firms >= 2, FALSE) AS eligible
+FROM firmed AS f
+LEFT JOIN multisource AS m USING (recall_number, ingredient_rxcui, dose_form_family)

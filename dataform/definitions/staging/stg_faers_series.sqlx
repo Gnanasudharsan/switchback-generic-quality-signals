@@ -1,0 +1,33 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "FAERS count series (Phase 2): one per ingredient, attribution, variant and manufacturer name. source says where the daily counts come from: api, bulk (api_equivalent counting, D-012, for queries too long for the API) or none.",
+  assertions: {
+    uniqueKey: ["series_id"],
+    nonNull: ["series_id", "ingredient_rxcui", "attribution", "variant", "status", "source"],
+    rowConditions: [
+      "attribution IN ('ingredient', 'unique')",
+      "variant IN ('all', 'quality', 'serious', 'consumer', 'quality_serious', 'quality_consumer')",
+      "status IN ('ok', 'no_matches', 'query_too_long')",
+      "(attribution = 'unique') = (manufacturer_name IS NOT NULL)"
+    ]
+  }
+}
+
+SELECT
+  s.series_id,
+  s.ingredient_rxcui,
+  s.ingredient_name,
+  s.attribution,
+  s.variant,
+  s.manufacturer_name,
+  s.n_other_manufacturers_excluded,
+  s.status,
+  CASE
+    WHEN s.status = 'ok' THEN 'api'
+    WHEN s.status = 'query_too_long' AND b.series_id IS NOT NULL THEN 'bulk'
+    ELSE 'none'
+  END AS source
+FROM ${ref("raw_openfda", "faers_series")} AS s
+LEFT JOIN ${ref("raw_openfda", "faers_bulk_series")} AS b USING (series_id)

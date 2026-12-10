@@ -1,0 +1,19 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "SPL labeler, registrant and establishment entries with upper-cased operations. name is NULL where the SPL gives none.",
+  assertions: {
+    nonNull: ["set_id", "role"],
+    rowConditions: ["role IN ('labeler', 'registrant', 'establishment')"]
+  }
+}
+
+SELECT
+  set_id,
+  spl_version,
+  role,
+  NULLIF(TRIM(name), '') AS name,
+  duns,
+  ARRAY(SELECT DISTINCT UPPER(op) FROM UNNEST(operations) AS op ORDER BY 1) AS operations
+FROM ${ref("raw_labels", "spl_establishments")}

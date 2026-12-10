@@ -1,0 +1,24 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "Primary FAERS daily counts per series: API counts, plus bulk api_equivalent counts for series whose query was too long for the API (D-012). Zero days are absent.",
+  bigquery: { partitionBy: "RANGE_BUCKET(receive_year, GENERATE_ARRAY(2004, 2027, 1))" },
+  assertions: {
+    uniqueKey: ["series_id", "receive_date"],
+    nonNull: ["series_id", "receive_date", "reports"],
+    rowConditions: [
+      "reports > 0",
+      "receive_date BETWEEN DATE '2004-01-01' AND DATE '2025-12-31'"
+    ]
+  }
+}
+
+SELECT d.series_id, d.receive_year, d.receive_date, d.reports, 'api' AS source
+FROM ${ref("raw_openfda", "faers_daily")} AS d
+JOIN ${ref("stg_faers_series")} AS s ON s.series_id = d.series_id AND s.source = 'api'
+UNION ALL
+SELECT b.series_id, b.receive_year, b.receive_date, b.reports, 'bulk' AS source
+FROM ${ref("raw_openfda", "faers_bulk_daily")} AS b
+JOIN ${ref("stg_faers_series")} AS s ON s.series_id = b.series_id AND s.source = 'bulk'
+WHERE b.counting = 'api_equivalent'

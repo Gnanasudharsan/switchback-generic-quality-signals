@@ -1,0 +1,33 @@
+config {
+  type: "table",
+  schema: "sb_intermediate",
+  tags: ["models"],
+  description: "Primary FAERS daily counts per firm (unique attribution, summed over the firm's exact manufacturer names; per-name unique series are disjoint) and per ingredient (attribution 'ingredient', firm_key 'ALL'). FAERS names no dosage form, so counts are per ingredient, not per dosage-form family.",
+  bigquery: { partitionBy: "RANGE_BUCKET(receive_year, GENERATE_ARRAY(2004, 2027, 1))" },
+  assertions: {
+    uniqueKey: ["firm_key", "ingredient_rxcui", "attribution", "variant", "receive_date"],
+    nonNull: ["firm_key", "ingredient_rxcui", "attribution", "variant", "receive_date", "reports"],
+    rowConditions: ["reports > 0", "(attribution = 'ingredient') = (firm_key = 'ALL')"]
+  }
+}
+
+WITH faers_firm AS (
+  SELECT raw_name AS manufacturer_name, ANY_VALUE(firm_id) AS firm_id
+  FROM ${ref("stg_firm_mentions")}
+  WHERE source = 'faers_manufacturer'
+  GROUP BY raw_name
+)
+SELECT
+  IF(s.attribution = 'ingredient', 'ALL', m.firm_id) AS firm_key,
+  s.ingredient_rxcui,
+  s.attribution,
+  s.variant,
+  d.receive_year,
+  d.receive_date,
+  SUM(d.reports) AS reports,
+  ARRAY_AGG(DISTINCT d.source ORDER BY d.source) AS sources,
+  COUNT(DISTINCT s.series_id) AS n_series
+FROM ${ref("stg_faers_daily")} AS d
+JOIN ${ref("stg_faers_series")} AS s USING (series_id)
+LEFT JOIN faers_firm AS m ON m.manufacturer_name = s.manufacturer_name
+GROUP BY 1, 2, 3, 4, 5, 6

@@ -1,0 +1,12 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "Study-scope ingredients (Phase 2 fetch scope, a superset of protocol eligibility).",
+  assertions: {
+    uniqueKey: ["ingredient_rxcui"],
+    nonNull: ["ingredient_rxcui", "ingredient_name"]
+  }
+}
+
+SELECT * FROM ${ref("raw_nlm", "scope_ingredients")}

@@ -1,0 +1,56 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "openFDA NDC directory products (one row per product_id) with protocol dosage-form family, oral route and application type. A product NDC can be listed more than once (e.g. finished drug and drug for further processing); is_primary_listing marks one listing per product NDC: finished first, then human prescription, then human OTC, then the latest marketing start.",
+  columns: {
+    dose_form_family: "TABLET_IR, TABLET_MR, CAPSULE_IR, CAPSULE_MR or NULL (protocol step 3; MR = extended or delayed release)",
+    application_type: "ANDA, NDA, BLA or OTHER from the application number prefix"
+  },
+  assertions: {
+    uniqueKey: ["product_id"],
+    nonNull: ["product_id", "product_ndc", "labeler_code", "is_primary_listing"],
+    rowConditions: [
+      "dose_form_family IS NULL OR dose_form_family IN ('TABLET_IR', 'TABLET_MR', 'CAPSULE_IR', 'CAPSULE_MR')",
+      "application_type IN ('ANDA', 'NDA', 'BLA', 'OTHER')"
+    ]
+  }
+}
+
+SELECT
+  product_ndc,
+  product_id,
+  labeler_code,
+  TRIM(labeler_name) AS labeler_name,
+  brand_name,
+  generic_name,
+  active_ingredient_names,
+  active_ingredient_strengths,
+  ARRAY_LENGTH(active_ingredient_names) AS n_active_ingredients,
+  ARRAY_TO_STRING(active_ingredient_strengths, '; ') AS strength,
+  dosage_form,
+  ${rules.ndcFamily("dosage_form")} AS dose_form_family,
+  'ORAL' IN UNNEST(IFNULL(route, [])) AS is_oral,
+  route,
+  marketing_category,
+  application_number,
+  CASE REGEXP_EXTRACT(application_number, r'^(ANDA|NDA|BLA)')
+    WHEN 'ANDA' THEN 'ANDA' WHEN 'NDA' THEN 'NDA' WHEN 'BLA' THEN 'BLA' ELSE 'OTHER'
+  END AS application_type,
+  REGEXP_EXTRACT(application_number, r'(\d+)$') AS application_digits,
+  marketing_start_date,
+  marketing_end_date,
+  product_type,
+  finished,
+  openfda_rxcui,
+  openfda_spl_set_id,
+  openfda_is_original_packager,
+  openfda_manufacturer_name,
+  ROW_NUMBER() OVER (
+    PARTITION BY product_ndc
+    ORDER BY COALESCE(finished, FALSE) DESC,
+             product_type = 'HUMAN PRESCRIPTION DRUG' DESC,
+             product_type = 'HUMAN OTC DRUG' DESC,
+             marketing_start_date DESC, product_id
+  ) = 1 AS is_primary_listing
+FROM ${ref("raw_openfda", "ndc_products")}

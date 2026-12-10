@@ -1,0 +1,16 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "Firm mentions (source, raw name, identifier) with firm id and the rule that linked them.",
+  assertions: {
+    uniqueKey: ["mention_id"],
+    nonNull: ["mention_id", "source", "raw_name", "firm_id", "link_rule"],
+    rowConditions: [
+      "source IN ('ndc_labeler', 'faers_manufacturer', 'spl', 'inspection', 'warning_letter', 'recall', 'import_alert', 'orange_book')",
+      "link_rule IN ('identifier', 'name_exact', 'name_compact', 'fuzzy', 'ambiguous', 'none')"
+    ]
+  }
+}
+
+SELECT * EXCEPT (examples) FROM ${ref("raw_identity", "firm_mentions")}

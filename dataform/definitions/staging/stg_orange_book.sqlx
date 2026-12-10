@@ -1,0 +1,29 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "Orange Book products (one row per application and product number) with TE code.",
+  assertions: {
+    uniqueKey: ["appl_type", "appl_no", "product_no"],
+    nonNull: ["appl_type", "appl_no", "product_no", "ingredient"],
+    rowConditions: ["appl_type IN ('A', 'N')"]
+  }
+}
+
+SELECT
+  appl_type,
+  appl_no,
+  product_no,
+  application_number,
+  ingredient,
+  dosage_form,
+  route,
+  strength,
+  trade_name,
+  TRIM(applicant_full_name) AS applicant_full_name,
+  te_code,
+  rld,
+  rs,
+  market_type,
+  approval_date
+FROM ${ref("raw_fda", "products")}

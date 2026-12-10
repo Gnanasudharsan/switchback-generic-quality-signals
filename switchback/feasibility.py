@@ -272,6 +272,7 @@ def spike_dataform(settings: Settings) -> SpikeResult:
         f"--default-database={settings.gcp_project_id}",
         f"--default-location={settings.bq_location}",
         f"--credentials={credentials}",
+        "--tags=spike",
     ]
     completed = subprocess.run(  # noqa: S603 - fixed argv built above
         command, capture_output=True, text=True, check=False, timeout=600

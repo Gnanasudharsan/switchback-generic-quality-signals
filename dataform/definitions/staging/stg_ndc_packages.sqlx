@@ -1,0 +1,20 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "openFDA NDC directory packages with the 11-digit NDC.",
+  assertions: {
+    nonNull: ["package_ndc", "product_ndc"],
+    rowConditions: ["ndc11 IS NULL OR LENGTH(ndc11) = 11"]
+  }
+}
+
+SELECT
+  package_ndc,
+  product_ndc,
+  ${rules.ndc11("package_ndc")} AS ndc11,
+  description,
+  marketing_start_date,
+  marketing_end_date,
+  sample
+FROM ${ref("raw_openfda", "ndc_packages")}

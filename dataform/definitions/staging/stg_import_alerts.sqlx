@@ -1,0 +1,21 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "FDA import alert Red List entries (firm on an alert, with publish date). Current lists only: firms already removed do not appear.",
+  assertions: {
+    nonNull: ["import_alert", "firm_name", "date_published"],
+    rowConditions: ["date_published BETWEEN DATE '1990-01-01' AND CURRENT_DATE()"]
+  }
+}
+
+SELECT
+  import_alert,
+  alert_title,
+  TRIM(firm_name) AS firm_name,
+  address,
+  country,
+  date_published,
+  fei_number,
+  CONCAT('https://www.accessdata.fda.gov/cms_ia/ialist.html#', import_alert) AS alert_list_url
+FROM ${ref("raw_fda", "red_list")}

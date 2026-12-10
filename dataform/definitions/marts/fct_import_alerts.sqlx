@@ -1,0 +1,24 @@
+config {
+  type: "table",
+  schema: "sb_marts",
+  tags: ["models"],
+  description: "Firms on FDA import alert Red Lists with resolved firm. Action date = date published on the list. Current lists only (removed firms are absent).",
+  assertions: {
+    uniqueKey: ["entry_key"],
+    nonNull: ["entry_key", "firm_id", "import_alert", "firm_name", "date_published"]
+  }
+}
+
+WITH entries AS (
+  SELECT DISTINCT import_alert, alert_title, firm_name, address, country, date_published, fei_number, alert_list_url
+  FROM ${ref("stg_import_alerts")}
+)
+SELECT
+  TO_HEX(SHA256(CONCAT(e.import_alert, '|', e.firm_name, '|', IFNULL(e.address, ''), '|',
+                       CAST(e.date_published AS STRING), '|', IFNULL(e.alert_title, '')))) AS entry_key,
+  x.firm_id,
+  x.link_rule AS firm_link_rule,
+  e.*
+FROM entries AS e
+JOIN ${ref("stg_record_firms")} AS x
+  ON x.source = 'import_alert' AND x.record_key = e.import_alert AND x.raw_name = e.firm_name

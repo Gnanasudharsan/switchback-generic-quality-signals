@@ -1,0 +1,23 @@
+config {
+  type: "table",
+  schema: "sb_intermediate",
+  tags: ["models"],
+  description: "NDC labeler code (5 digits, zero-padded as in the 11-digit NDC) -> firm. A code whose labeler names resolved to more than one firm keeps the firm with the most products and records n_firms.",
+  assertions: {
+    uniqueKey: ["labeler_code"],
+    nonNull: ["labeler_code", "firm_id", "n_firms"]
+  }
+}
+
+WITH by_firm AS (
+  SELECT LPAD(id_value, 5, '0') AS labeler_code, firm_id, SUM(n_records) AS n_products
+  FROM ${ref("stg_firm_mentions")}
+  WHERE source = 'ndc_labeler' AND id_type = 'labeler_code'
+  GROUP BY 1, 2
+)
+SELECT
+  labeler_code,
+  ARRAY_AGG(firm_id ORDER BY n_products DESC, firm_id LIMIT 1)[OFFSET(0)] AS firm_id,
+  COUNT(*) AS n_firms
+FROM by_firm
+GROUP BY labeler_code

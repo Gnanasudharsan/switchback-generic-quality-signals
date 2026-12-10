@@ -1,0 +1,107 @@
+config {
+  type: "table",
+  schema: "sb_marts",
+  tags: ["models"],
+  description: "One row per NDC directory product NDC (primary listing): labeler -> firm -> ingredient (RxCUI) -> dosage form and family -> strength -> Orange Book TE code, plus the labeler's role. ingredient_rxcui is resolved for single-ingredient products of the study-scope ingredients and for NDCs cited by recalls; te_code is set only when every Orange Book product of the application has the same TE code. See docs/data-catalog.md (Phase 3 models) for what cannot be resolved.",
+  columns: {
+    labeler_role: "repackager_relabeler (openFDA harmonized the product but does not mark it original packager: openFDA sets is_original_packager only when TRUE), manufacturer (an SPL establishment with a MANUFACTURE operation resolves to the labeler's firm), labeler_not_manufacturer (SPL lists manufacturing establishments, none of them the labeler's firm: distributor or contract-made), original_labeler_unverified (original packager, no SPL manufacturing establishment), unknown (openFDA did not harmonize the product)",
+    is_application_holder: "The labeler's firm is the Orange Book applicant firm for the product's application (NULL when the application is not in the Orange Book)"
+  },
+  assertions: {
+    uniqueKey: ["product_ndc"],
+    nonNull: ["product_ndc", "labeler_code", "labeler_role", "application_type"],
+    rowConditions: [
+      "labeler_role IN ('repackager_relabeler', 'manufacturer', 'labeler_not_manufacturer', 'original_labeler_unverified', 'unknown')",
+      "dose_form_family IS NULL OR dose_form_family IN ('TABLET_IR', 'TABLET_MR', 'CAPSULE_IR', 'CAPSULE_MR')",
+      "te_code IS NULL OR ARRAY_LENGTH(te_codes) = 1",
+      "ingredient_rxcui IS NULL OR n_active_ingredients = 1 OR n_active_ingredients IS NULL"
+    ]
+  }
+}
+
+WITH ingredient AS (
+  SELECT
+    k.product_ndc,
+    LOGICAL_AND(i.is_single_ingredient) AND COUNT(DISTINCT i.ingredient_rxcui) = 1 AS single,
+    MAX(i.ingredient_rxcui) AS ingredient_rxcui
+  FROM ${ref("stg_ndc_packages")} AS k
+  JOIN ${ref("stg_ndc_ingredients")} AS i USING (ndc11)
+  GROUP BY 1
+),
+orange AS (
+  SELECT
+    CONCAT(IF(appl_type = 'A', 'ANDA', 'NDA'), LTRIM(appl_no, '0')) AS app_key,
+    ARRAY_AGG(DISTINCT te_code IGNORE NULLS ORDER BY te_code) AS te_codes,
+    LOGICAL_OR(rld) AS has_rld
+  FROM ${ref("stg_orange_book")}
+  GROUP BY 1
+),
+manufacturing AS (
+  -- Firms of SPL establishments that MANUFACTURE, per SPL set id.
+  SELECT e.set_id, ARRAY_AGG(DISTINCT x.firm_id ORDER BY x.firm_id) AS manufacturer_firm_ids
+  FROM ${ref("stg_spl_establishments")} AS e
+  JOIN ${ref("stg_record_firms")} AS x
+    ON x.source = 'spl' AND x.record_key = e.set_id AND x.raw_name = e.name
+  WHERE e.role = 'establishment' AND 'MANUFACTURE' IN UNNEST(e.operations)
+  GROUP BY 1
+),
+applicant AS (
+  -- Orange Book applicant firm(s) per application.
+  SELECT
+    CONCAT(IF(o.appl_type = 'A', 'ANDA', 'NDA'), LTRIM(o.appl_no, '0')) AS app_key,
+    ARRAY_AGG(DISTINCT x.firm_id ORDER BY x.firm_id) AS applicant_firm_ids
+  FROM ${ref("stg_orange_book")} AS o
+  JOIN ${ref("stg_record_firms")} AS x
+    ON x.source = 'orange_book' AND x.record_key = o.application_number AND x.raw_name = o.applicant_full_name
+  GROUP BY 1
+),
+product_mfg AS (
+  SELECT p.product_ndc, ARRAY_CONCAT_AGG(m.manufacturer_firm_ids) AS manufacturer_firm_ids
+  FROM ${ref("stg_ndc_products")} AS p, UNNEST(p.openfda_spl_set_id) AS sid
+  JOIN manufacturing AS m ON m.set_id = sid
+  WHERE p.is_primary_listing
+  GROUP BY 1
+)
+SELECT
+  p.product_ndc,
+  p.labeler_code,
+  p.labeler_name,
+  lf.firm_id,
+  p.brand_name,
+  p.generic_name,
+  p.active_ingredient_names,
+  p.n_active_ingredients,
+  IF(i.single AND COALESCE(p.n_active_ingredients, 1) = 1, i.ingredient_rxcui, NULL) AS ingredient_rxcui,
+  p.dosage_form,
+  p.dose_form_family,
+  p.is_oral,
+  p.strength,
+  p.marketing_category,
+  p.application_number,
+  p.application_type,
+  o.te_codes,
+  IF(ARRAY_LENGTH(o.te_codes) = 1, o.te_codes[OFFSET(0)], NULL) AS te_code,
+  p.openfda_is_original_packager,
+  ARRAY(SELECT DISTINCT f FROM UNNEST(m.manufacturer_firm_ids) AS f ORDER BY f) AS spl_manufacturer_firm_ids,
+  CASE
+    WHEN ARRAY_LENGTH(p.openfda_manufacturer_name) = 0 THEN 'unknown'
+    WHEN p.openfda_is_original_packager IS NOT TRUE THEN 'repackager_relabeler'
+    WHEN lf.firm_id IS NOT NULL AND lf.firm_id IN UNNEST(IFNULL(m.manufacturer_firm_ids, [])) THEN 'manufacturer'
+    WHEN ARRAY_LENGTH(m.manufacturer_firm_ids) > 0 THEN 'labeler_not_manufacturer'
+    ELSE 'original_labeler_unverified'
+  END AS labeler_role,
+  IF(ob.app_key IS NULL, NULL, lf.firm_id IS NOT NULL AND lf.firm_id IN UNNEST(ob.applicant_firm_ids))
+    AS is_application_holder,
+  p.marketing_start_date,
+  p.marketing_end_date,
+  p.product_type,
+  p.openfda_spl_set_id
+FROM ${ref("stg_ndc_products")} AS p
+LEFT JOIN ${ref("int_labeler_firms")} AS lf ON lf.labeler_code = LPAD(p.labeler_code, 5, '0')
+LEFT JOIN ingredient AS i USING (product_ndc)
+LEFT JOIN orange AS o
+  ON o.app_key = REGEXP_REPLACE(p.application_number, r'^(ANDA|NDA)0*', r'\1')
+LEFT JOIN product_mfg AS m USING (product_ndc)
+LEFT JOIN applicant AS ob
+  ON ob.app_key = REGEXP_REPLACE(p.application_number, r'^(ANDA|NDA)0*', r'\1')
+WHERE p.is_primary_listing

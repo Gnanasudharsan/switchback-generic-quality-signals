@@ -1,0 +1,29 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "FDA inspection classifications, one row per inspection x project area x product type (the source repeats an inspection for each; 190 exact duplicate rows are dropped). The dataset has no classification decision date; inspection_end_date is the only date (D-016).",
+  assertions: {
+    uniqueKey: ["inspection_id", "project_area", "product_type"],
+    nonNull: ["inspection_id", "fei_number", "classification_code", "inspection_end_date"],
+    rowConditions: [
+      "classification_code IN ('NAI', 'VAI', 'OAI')",
+      "inspection_end_date BETWEEN DATE '1990-01-01' AND CURRENT_DATE()"
+    ]
+  }
+}
+
+SELECT DISTINCT
+  inspection_id,
+  fei_number,
+  TRIM(legal_name) AS legal_name,
+  city,
+  state,
+  country,
+  fiscal_year,
+  inspection_end_date,
+  classification,
+  classification_code,
+  project_area,
+  product_type
+FROM ${ref("raw_fda", "inspections")}

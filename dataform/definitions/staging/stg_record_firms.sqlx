@@ -1,0 +1,12 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "Record -> firm crosswalk. Join on (source, record_key, raw_name): one record can name several firms (SPL establishments, firms on one import alert).",
+  assertions: {
+    uniqueKey: ["source", "record_key", "raw_name"],
+    nonNull: ["source", "record_key", "raw_name", "firm_id", "link_rule"]
+  }
+}
+
+SELECT * FROM ${ref("raw_identity", "record_firms")}

@@ -1,0 +1,48 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "openFDA drug enforcement records (one row per recall_number), with protocol step 1 flag.",
+  columns: {
+    in_index_period: "Protocol step 1: product_type Drugs, Class I or II, initiated 2014-01-01..2024-12-31",
+    quality_reason: "Protocol step 5: not labeling/packaging text only (Appendix A, computed in Phase 2)"
+  },
+  assertions: {
+    uniqueKey: ["recall_number"],
+    nonNull: ["recall_number", "event_id", "recalling_firm", "source_url"],
+    rowConditions: [
+      "classification IN ('Class I', 'Class II', 'Class III', 'Not Yet Classified')",
+      "recall_initiation_date IS NULL OR recall_initiation_date BETWEEN DATE '1990-01-01' AND CURRENT_DATE()",
+      "report_date IS NULL OR recall_initiation_date IS NULL OR report_date >= DATE_SUB(recall_initiation_date, INTERVAL 30 DAY)"
+    ]
+  }
+}
+
+SELECT
+  recall_number,
+  event_id,
+  status,
+  classification,
+  product_type,
+  TRIM(recalling_firm) AS recalling_firm,
+  country,
+  product_description,
+  reason_for_recall,
+  reason_categories,
+  reason_primary_category,
+  reason_labeling_only,
+  recall_initiation_date,
+  center_classification_date,
+  report_date,
+  termination_date,
+  ndcs_in_text,
+  openfda_application_number,
+  openfda_package_ndc,
+  openfda_product_ndc,
+  openfda_rxcui,
+  source_url,
+  product_type = 'Drugs'
+    AND classification IN ('Class I', 'Class II')
+    AND recall_initiation_date BETWEEN DATE '2014-01-01' AND DATE '2024-12-31' AS in_index_period,
+  NOT COALESCE(reason_labeling_only, FALSE) AS quality_reason
+FROM ${ref("raw_openfda", "enforcement")}

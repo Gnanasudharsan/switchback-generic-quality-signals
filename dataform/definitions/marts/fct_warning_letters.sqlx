@@ -1,0 +1,28 @@
+config {
+  type: "table",
+  schema: "sb_marts",
+  tags: ["models"],
+  description: "FDA warning letters with resolved firm. Action date = letter issue date; available date = posting date (D-014). Public factual records; each row links to its FDA source.",
+  assertions: {
+    uniqueKey: ["letter_url"],
+    nonNull: ["letter_url", "firm_id", "company_name", "letter_issue_date"],
+    rowConditions: ["STARTS_WITH(letter_url, 'https://www.fda.gov/')"]
+  }
+}
+
+SELECT
+  w.letter_url,
+  x.firm_id,
+  x.link_rule AS firm_link_rule,
+  w.company_name,
+  w.letter_issue_date,
+  w.posted_date,
+  w.issuing_office,
+  w.subject,
+  w.drug_quality,
+  w.has_text,
+  w.cfr_sections,
+  w.marcs_cms_number
+FROM ${ref("stg_warning_letters")} AS w
+JOIN ${ref("stg_record_firms")} AS x
+  ON x.source = 'warning_letter' AND x.record_key = w.letter_url AND x.raw_name = w.company_name

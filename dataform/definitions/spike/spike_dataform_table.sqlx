@@ -1,5 +1,7 @@
 config {
   type: "table",
+  schema: "sb_spike",
+  tags: ["spike"],
   description: "Phase 0 spike: proves Dataform core can build a table in the BigQuery sandbox.",
   assertions: {
     nonNull: ["week"],

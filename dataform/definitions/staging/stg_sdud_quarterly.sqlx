@@ -1,0 +1,31 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "Medicaid SDUD per 11-digit NDC and quarter, summed over states and utilization types. National 'XX' rows are excluded (they duplicate the state rows). labeler_code is the NDC's first five digits (a few source rows carry a different labeler code; they are kept in source_labeler_codes). Suppressed rows (1-10 prescriptions) carry no counts; they are counted in n_suppressed_rows and still show that the NDC was used.",
+  bigquery: { partitionBy: "RANGE_BUCKET(year, GENERATE_ARRAY(2010, 2027, 1))" },
+  assertions: {
+    uniqueKey: ["ndc11", "ingredient_rxcui", "year", "quarter"],
+    nonNull: ["ndc11", "labeler_code", "ingredient_rxcui", "year", "quarter"],
+    rowConditions: [
+      "quarter BETWEEN 1 AND 4",
+      "units_reimbursed >= 0",
+      "n_suppressed_rows <= n_rows"
+    ]
+  }
+}
+
+SELECT
+  ndc11,
+  SUBSTR(ndc11, 1, 5) AS labeler_code,
+  ARRAY_AGG(DISTINCT labeler_code ORDER BY labeler_code) AS source_labeler_codes,
+  ingredient_rxcui,
+  year,
+  quarter,
+  COUNT(*) AS n_rows,
+  COUNTIF(suppression_used) AS n_suppressed_rows,
+  SUM(IF(suppression_used, 0, IFNULL(units_reimbursed, 0))) AS units_reimbursed,
+  SUM(IF(suppression_used, 0, IFNULL(number_of_prescriptions, 0))) AS number_of_prescriptions
+FROM ${ref("raw_medicaid", "utilization")}
+WHERE state != 'XX'
+GROUP BY ndc11, ingredient_rxcui, year, quarter

@@ -1,0 +1,45 @@
+config {
+  type: "table",
+  schema: "sb_marts",
+  tags: ["models"],
+  description: "One row per public regulatory action against a resolved firm: drug recall records (any class, any product), warning letters, import-alert listings and inspections (classification). action_date is when the action happened; available_date is when it became public where known (recall report date, letter posting date; import alerts and inspections: action date, D-014/D-016). Factual records with FDA source links; no scores.",
+  assertions: {
+    uniqueKey: ["action_type", "action_id"],
+    nonNull: ["firm_id", "action_type", "action_id", "action_date", "source_url"],
+    rowConditions: [
+      "action_type IN ('recall', 'warning_letter', 'import_alert', 'inspection')",
+      "action_date BETWEEN DATE '1990-01-01' AND CURRENT_DATE()",
+      "available_date IS NULL OR available_date >= DATE_SUB(action_date, INTERVAL 30 DAY)"
+    ]
+  }
+}
+
+SELECT
+  x.firm_id,
+  'recall' AS action_type,
+  r.recall_number AS action_id,
+  r.recall_initiation_date AS action_date,
+  r.report_date AS available_date,
+  r.classification AS detail,
+  r.reason_primary_category AS category,
+  r.source_url
+FROM ${ref("stg_enforcement")} AS r
+JOIN ${ref("stg_record_firms")} AS x
+  ON x.source = 'recall' AND x.record_key = r.recall_number AND x.raw_name = r.recalling_firm
+WHERE r.product_type = 'Drugs' AND r.recall_initiation_date IS NOT NULL
+
+UNION ALL
+SELECT firm_id, 'warning_letter', letter_url, letter_issue_date, posted_date, subject,
+       IF(drug_quality, 'drug quality', NULL), letter_url
+FROM ${ref("fct_warning_letters")}
+
+UNION ALL
+SELECT firm_id, 'import_alert', entry_key, date_published, date_published,
+       CONCAT(import_alert, ' ', IFNULL(alert_title, '')), NULL, alert_list_url
+FROM ${ref("fct_import_alerts")}
+
+UNION ALL
+SELECT firm_id, 'inspection', inspection_id, action_date, action_date, classification_code,
+       ARRAY_TO_STRING(product_types, ', '),
+       'https://datadashboard.fda.gov/ora/cd/inspections.htm'
+FROM ${ref("fct_inspections")}

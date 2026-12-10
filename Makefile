@@ -28,8 +28,8 @@ ingest-status:  ## Progress of long ingest runs, measured from files on disk
 test-integration:  ## Load a fixture into a scratch BigQuery dataset, then drop it
 	uv run pytest -m integration
 
-models:  ## Phase 3: build all Dataform tables from scratch
-	@echo "models: implemented in Phase 3"; exit 1
+models:  ## Phase 3: build all Dataform tables and assertions from scratch (needs resolve-firms)
+	uv run switchback build-models
 
 backtest:  ## Phase 5
 	@echo "backtest: implemented in Phase 5"; exit 1

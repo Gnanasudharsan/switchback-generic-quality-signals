@@ -1,0 +1,13 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "Resolved firms from `switchback resolve-firms` (ADR 0004).",
+  assertions: {
+    uniqueKey: ["firm_id"],
+    nonNull: ["firm_id", "firm_name", "n_mentions"],
+    rowConditions: ["n_mentions >= 1", "REGEXP_CONTAINS(firm_id, r'^F[0-9a-f]{10}$')"]
+  }
+}
+
+SELECT * FROM ${ref("raw_identity", "firms")}

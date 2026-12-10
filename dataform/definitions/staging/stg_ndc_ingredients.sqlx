@@ -1,0 +1,60 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "11-digit NDC -> RxNorm ingredient and dose-form family. Sources: RxNav ndcstatus for NDCs cited by recalls (current and historical RxCUIs, obsolete concepts followed to their remap target), and RxNorm NDC lists of the scope ingredients. is_single_ingredient is FALSE when any concept of the NDC has more than one ingredient or the concepts disagree.",
+  assertions: {
+    uniqueKey: ["ndc11"],
+    nonNull: ["ndc11", "is_single_ingredient"],
+    rowConditions: [
+      "NOT is_single_ingredient OR ingredient_rxcui IS NOT NULL",
+      "family_rxnorm IS NULL OR family_rxnorm IN ('TABLET_IR', 'TABLET_MR', 'CAPSULE_IR', 'CAPSULE_MR')"
+    ]
+  }
+}
+
+WITH concept AS (
+  -- An obsolete concept with no ingredients inherits the details of its remap target.
+  SELECT
+    c.rxcui,
+    IF(ARRAY_LENGTH(c.ingredient_rxcuis) > 0, c.ingredient_rxcuis, t.ingredient_rxcuis) AS ingredient_rxcuis,
+    IF(ARRAY_LENGTH(c.ingredient_rxcuis) > 0, c.is_multiple_ingredient, t.is_multiple_ingredient) AS is_multiple_ingredient,
+    IF(ARRAY_LENGTH(c.ingredient_rxcuis) > 0, c.dose_form_names, t.dose_form_names) AS dose_form_names,
+    IF(ARRAY_LENGTH(c.ingredient_rxcuis) > 0, c.name, t.name) AS name
+  FROM ${ref("raw_nlm", "concepts")} AS c
+  LEFT JOIN ${ref("raw_nlm", "concepts")} AS t
+    ON t.rxcui = c.remapped_to_rxcuis[SAFE_OFFSET(0)]
+),
+status_rxcuis AS (
+  SELECT ndc11, rxcui
+  FROM ${ref("raw_nlm", "ndc_status")},
+    UNNEST(ARRAY_CONCAT([rxcui], IFNULL(history_active_rxcuis, []), IFNULL(history_original_rxcuis, []))) AS rxcui
+  WHERE rxcui IS NOT NULL AND rxcui != ''
+),
+from_status AS (
+  SELECT
+    s.ndc11,
+    ing AS ingredient_rxcui,
+    COALESCE(c.is_multiple_ingredient, FALSE) OR ARRAY_LENGTH(c.ingredient_rxcuis) > 1 AS multi,
+    ${rules.rxnormFamily("COALESCE(ARRAY_TO_STRING(c.dose_form_names, ' '), c.name)")} AS family_rxnorm
+  FROM status_rxcuis AS s
+  JOIN concept AS c USING (rxcui)
+  LEFT JOIN UNNEST(c.ingredient_rxcuis) AS ing
+),
+from_lists AS (
+  SELECT ndc11, ingredient_rxcui, FALSE AS multi, ${rules.rxnormFamily("product_name")} AS family_rxnorm
+  FROM ${ref("raw_nlm", "ingredient_ndcs")}
+),
+all_rows AS (
+  SELECT * FROM from_status
+  UNION ALL
+  SELECT * FROM from_lists
+)
+SELECT
+  ndc11,
+  NOT LOGICAL_OR(multi) AND COUNT(DISTINCT ingredient_rxcui) = 1 AS is_single_ingredient,
+  IF(NOT LOGICAL_OR(multi) AND COUNT(DISTINCT ingredient_rxcui) = 1, MAX(ingredient_rxcui), NULL) AS ingredient_rxcui,
+  ARRAY_AGG(DISTINCT ingredient_rxcui IGNORE NULLS ORDER BY ingredient_rxcui) AS ingredient_rxcuis,
+  IF(COUNT(DISTINCT family_rxnorm) = 1, MAX(family_rxnorm), NULL) AS family_rxnorm
+FROM all_rows
+GROUP BY ndc11

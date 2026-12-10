@@ -1,0 +1,39 @@
+config {
+  type: "table",
+  schema: "sb_intermediate",
+  tags: ["models"],
+  description: "SDUD per firm, ingredient, dosage-form family and quarter (single-ingredient oral tablets and capsules). firm_key is the resolved firm id, or 'L' + labeler code when the labeler code is not in the NDC directory. used = any utilization, including suppressed rows (1-10 prescriptions).",
+  assertions: {
+    uniqueKey: ["firm_key", "ingredient_rxcui", "family", "year", "quarter"],
+    nonNull: ["firm_key", "ingredient_rxcui", "family", "year", "quarter", "quarter_index", "used"],
+    rowConditions: [
+      "family IN ('TABLET_IR', 'TABLET_MR', 'CAPSULE_IR', 'CAPSULE_MR')",
+      "units_reimbursed >= 0",
+      "(firm_id IS NULL) = STARTS_WITH(firm_key, 'L')"
+    ]
+  }
+}
+
+SELECT
+  COALESCE(f.firm_id, CONCAT('L', s.labeler_code)) AS firm_key,
+  ANY_VALUE(f.firm_id) AS firm_id,
+  s.ingredient_rxcui,
+  n.family,
+  s.year,
+  s.quarter,
+  ${rules.quarterIndex("s.year", "s.quarter")} AS quarter_index,
+  ARRAY_AGG(DISTINCT s.labeler_code ORDER BY s.labeler_code) AS labeler_codes,
+  COUNT(DISTINCT s.ndc11) AS n_ndcs,
+  SUM(s.n_rows) AS n_rows,
+  SUM(s.n_suppressed_rows) AS n_suppressed_rows,
+  SUM(s.units_reimbursed) AS units_reimbursed,
+  SUM(s.number_of_prescriptions) AS number_of_prescriptions,
+  LOGICAL_OR(s.units_reimbursed > 0 OR s.n_suppressed_rows > 0) AS used,
+  LOGICAL_OR(n.family_source = 'rxnorm') AS any_family_from_rxnorm
+FROM ${ref("stg_sdud_quarterly")} AS s
+JOIN ${ref("int_ndc11_products")} AS n USING (ndc11)
+LEFT JOIN ${ref("int_labeler_firms")} AS f ON f.labeler_code = s.labeler_code
+WHERE n.family IS NOT NULL
+  AND n.is_single_ingredient
+  AND n.ingredient_rxcui = s.ingredient_rxcui
+GROUP BY firm_key, s.ingredient_rxcui, n.family, s.year, s.quarter

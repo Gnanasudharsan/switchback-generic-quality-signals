@@ -1,0 +1,136 @@
+{
+  "provenance": {
+    "git_commit": "e5c020b6c67f8b3eea3e8c43978c08a05d87223c",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-10T20:46:50+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "method": "Phase 3 Dataform models (dataform/, switchback/models.py)",
+  "dataform_cli": "@dataform/cli@3.1.5",
+  "actions": {
+    "tables_created": 31,
+    "tables_failed": 0,
+    "assertions_passed": 73,
+    "assertions_failed": 0
+  },
+  "table_rows": {
+    "sb_intermediate.int_faers_daily_by_firm": 3959241,
+    "sb_intermediate.int_labeler_firms": 6896,
+    "sb_intermediate.int_ndc11_products": 471268,
+    "sb_intermediate.int_recall_units": 12655,
+    "sb_intermediate.int_sdud_product_quarters": 193002,
+    "sb_marts.dim_firm": 25806,
+    "sb_marts.dim_product": 136476,
+    "sb_marts.fct_faers_weekly_by_firm_product": 1300516,
+    "sb_marts.fct_import_alerts": 571,
+    "sb_marts.fct_inspections": 45319,
+    "sb_marts.fct_recall_events": 377,
+    "sb_marts.fct_sdud_quarterly_share": 193002,
+    "sb_marts.fct_warning_letters": 3874,
+    "sb_marts.mart_regulatory_timeline": 67968,
+    "sb_staging.stg_enforcement": 18204,
+    "sb_staging.stg_faers_daily": 3961085,
+    "sb_staging.stg_faers_series": 52166,
+    "sb_staging.stg_firm_mentions": 43437,
+    "sb_staging.stg_firms": 25806,
+    "sb_staging.stg_import_alerts": 576,
+    "sb_staging.stg_inspections": 347011,
+    "sb_staging.stg_ndc_ingredients": 292102,
+    "sb_staging.stg_ndc_packages": 255992,
+    "sb_staging.stg_ndc_products": 138906,
+    "sb_staging.stg_orange_book": 48990,
+    "sb_staging.stg_recall_ndcs": 43802,
+    "sb_staging.stg_record_firms": 260639,
+    "sb_staging.stg_scope_ingredients": 308,
+    "sb_staging.stg_sdud_quarterly": 863494,
+    "sb_staging.stg_spl_establishments": 59155,
+    "sb_staging.stg_warning_letters": 3874
+  },
+  "recall_flowchart": {
+    "step1_records_in_index_period": 12649,
+    "step2_generic": 1110,
+    "step3_oral_solid": 711,
+    "step4_single_ingredient": 610,
+    "step5_quality_reason": 594,
+    "step6_multisource": 582,
+    "records_citing_no_ndc": 5930,
+    "records_with_rxnorm_only_family": 829
+  },
+  "recall_events": {
+    "events": 377,
+    "s5_assessable": 316,
+    "firm_unlinked": 61,
+    "firm_ambiguous": 0,
+    "events_with_several_records": 101,
+    "tablet_ir": 240,
+    "tablet_mr": 57,
+    "capsule_ir": 64,
+    "capsule_mr": 16
+  },
+  "product_roles": [
+    {
+      "labeler_role": "labeler_not_manufacturer",
+      "products": 7172,
+      "scope_anda_oral_solid_products": 5410
+    },
+    {
+      "labeler_role": "manufacturer",
+      "products": 3738,
+      "scope_anda_oral_solid_products": 3298
+    },
+    {
+      "labeler_role": "original_labeler_unverified",
+      "products": 75785,
+      "scope_anda_oral_solid_products": 3233
+    },
+    {
+      "labeler_role": "repackager_relabeler",
+      "products": 24254,
+      "scope_anda_oral_solid_products": 13581
+    },
+    {
+      "labeler_role": "unknown",
+      "products": 25527,
+      "scope_anda_oral_solid_products": 264
+    }
+  ],
+  "product_resolution": {
+    "products": 136476,
+    "with_firm": 136476,
+    "with_scope_ingredient": 31055,
+    "anda": 50828,
+    "anda_with_te_code": 43364,
+    "several_te_codes": 385,
+    "application_not_in_orange_book": 78088
+  },
+  "sdud_coverage": {
+    "firm_quarter_rows": 193002,
+    "rows_labeler_not_in_ndc_directory": 8367,
+    "rows_with_family_from_rxnorm": 120465
+  },
+  "regulatory_actions": [
+    {
+      "action_type": "import_alert",
+      "actions": 571,
+      "firms": 547
+    },
+    {
+      "action_type": "inspection",
+      "actions": 45319,
+      "firms": 16698
+    },
+    {
+      "action_type": "recall",
+      "actions": 18204,
+      "firms": 1464
+    },
+    {
+      "action_type": "warning_letter",
+      "actions": 3874,
+      "firms": 3681
+    }
+  ]
+}

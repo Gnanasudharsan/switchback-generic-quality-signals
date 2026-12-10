@@ -1,0 +1,51 @@
+config {
+  type: "table",
+  schema: "sb_marts",
+  tags: ["models"],
+  description: "One row per inspection of an FEI with at least one Drugs inspection, with resolved firm. The source repeats an inspection per product type and project area; classification_code here is the most severe (OAI > VAI > NAI) and is_drug_oai is TRUE when a Drugs row is OAI. action_date = inspection_end_date: the dataset has no classification decision date, so actions are dated before FDA's decision (D-016).",
+  assertions: {
+    uniqueKey: ["inspection_id"],
+    nonNull: ["inspection_id", "firm_id", "fei_number", "classification_code", "action_date", "is_drug_oai"],
+    rowConditions: ["classification_code IN ('NAI', 'VAI', 'OAI')", "NOT is_drug_oai OR classification_code = 'OAI'"]
+  }
+}
+
+WITH inspections AS (
+  SELECT
+    inspection_id,
+    ANY_VALUE(fei_number) AS fei_number,
+    ANY_VALUE(legal_name) AS legal_name,
+    ANY_VALUE(city) AS city,
+    ANY_VALUE(state) AS state,
+    ANY_VALUE(country) AS country,
+    ANY_VALUE(fiscal_year) AS fiscal_year,
+    MAX(inspection_end_date) AS inspection_end_date,
+    CASE MAX(CASE classification_code WHEN 'OAI' THEN 3 WHEN 'VAI' THEN 2 ELSE 1 END)
+      WHEN 3 THEN 'OAI' WHEN 2 THEN 'VAI' ELSE 'NAI' END AS classification_code,
+    ARRAY_AGG(DISTINCT product_type IGNORE NULLS ORDER BY product_type) AS product_types,
+    ARRAY_AGG(DISTINCT project_area IGNORE NULLS ORDER BY project_area) AS project_areas,
+    LOGICAL_OR(product_type = 'Drugs') AS has_drugs_row,
+    LOGICAL_OR(product_type = 'Drugs' AND classification_code = 'OAI') AS is_drug_oai
+  FROM ${ref("stg_inspections")}
+  GROUP BY inspection_id
+)
+SELECT
+  i.inspection_id,
+  x.firm_id,
+  x.link_rule AS firm_link_rule,
+  i.fei_number,
+  i.legal_name,
+  i.city,
+  i.state,
+  i.country,
+  i.fiscal_year,
+  i.inspection_end_date,
+  i.inspection_end_date AS action_date,
+  i.classification_code,
+  i.product_types,
+  i.project_areas,
+  i.has_drugs_row,
+  i.is_drug_oai
+FROM inspections AS i
+JOIN ${ref("stg_record_firms")} AS x
+  ON x.source = 'inspection' AND x.record_key = i.inspection_id AND x.raw_name = i.legal_name
