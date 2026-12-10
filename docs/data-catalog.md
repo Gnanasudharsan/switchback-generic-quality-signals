@@ -190,6 +190,64 @@ does not imitate browsers or work around bot detection, so the pages are saved b
 | Known issues | The current page lists firms **currently** on the Red List; firms already removed do not appear, so older additions are under-counted (reported in Phase 5) |
 | Used for | Signal S5 and control exclusion |
 
+## Phase 3 models (identity and marts)
+
+Built by `make models` (Dataform, ADR 0005) from the raw tables and the firm resolution of
+`switchback resolve-firms` (ADR 0004). Counts are from `results/models_build.json` and
+`results/entity_resolution.json`.
+
+| Mart | Grain | Notes |
+|---|---|---|
+| `dim_firm` | resolved firm | Identifiers (labeler codes, FEIs, DUNS) and record counts per source |
+| `dim_product` | product NDC (primary listing) | Labeler → firm → ingredient → form and family → strength → TE code; labeler role |
+| `fct_recall_events` | protocol event | Steps 1–6 applied; 180-day chaining; `s5_assessable` (step 8) |
+| `fct_warning_letters` | letter | Firm, issue date, posting date |
+| `fct_import_alerts` | firm on an alert | Firm, publish date |
+| `fct_inspections` | inspection | Firm, end date, most severe classification, `is_drug_oai` |
+| `fct_faers_weekly_by_firm_product` | firm × ingredient × attribution × variant × week | `firm_key = 'ALL'` is the ingredient total |
+| `fct_sdud_quarterly_share` | firm × ingredient × family × quarter | Units, prescriptions, share, suppressed rows |
+| `mart_regulatory_timeline` | public action | Recalls, letters, import alerts, inspections per firm |
+
+### What the models resolve and what they cannot
+
+- **Recall records → products.**
+  - 12,649 records are in the index period (step 1).
+  - 5,930 of them cite no NDC at all. Their product text is not parsed, so they cannot reach the
+    generic check (step 2).
+  - Another 4,889 cite only NDCs that the current NDC directory no longer lists, and carry no
+    openFDA application number, so their ANDA status cannot be established.
+  - 1,110 records resolve as generic (ANDA), 582 pass steps 1–6, and they form 377 events.
+- **Dosage-form family.**
+  - Recalls use the NDC directory only, as the protocol says.
+  - SDUD falls back to RxNorm forms for NDCs the directory no longer lists. That covers 120,465 of
+    193,002 firm-quarter rows; without it, SDUD history would be cut to current products.
+- **Single ingredient.** RxNorm's ingredient is accepted only when the NDC directory (where it lists
+  the product) also lists one active ingredient. RxNorm NDC lists map 94 levothyroxine +
+  liothyronine products to levothyroxine alone.
+- **Labeler role.** openFDA sets `is_original_packager` only when true. A product that openFDA
+  harmonized but did not mark is treated as a repackager or relabeler; 75% of them carry known
+  repackager names. SPL establishment operations separate manufacturers from labelers that do not
+  manufacture (distributors or contract-made products). They cover only products with a fetched
+  label. Distributors cannot be told apart from contract-manufactured own brands.
+- **TE codes.** These are set per application, and only when all of the application's Orange Book
+  products share one code (385 products have several). Strength-level matching across sources is
+  not attempted.
+- **Firms.**
+  - Companies are linked through identifiers and names (ADR 0004).
+  - Acquisitions and differently named subsidiaries are not merged.
+  - 171 labeler codes have labeler names that resolve to more than one firm; the firm with the
+    most products is used (`int_labeler_firms.n_firms`).
+  - SDUD labeler codes not in the current NDC directory are kept as their own entity
+    (`firm_key = 'L' + code`).
+- **Data facts found by assertions:**
+  - The inspection file repeats an inspection per product type and project area, and has 190
+    exact duplicate rows.
+  - A product NDC can be listed twice (finished drug and drug for further processing).
+  - 49 SDUD rows carry a labeler code that differs from the NDC's own.
+  - 11,563 SPL entries have no name.
+  - One warning letter's posting date is 24 days before its issue date.
+- **Inspections** have no classification decision date; `inspection_end_date` is used (D-016).
+
 ## Publication lags
 
 Protocol-v1 assumed FAERS is available 13 weeks after receipt, SDUD 26 weeks after quarter end,
