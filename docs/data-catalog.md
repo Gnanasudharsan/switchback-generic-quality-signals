@@ -123,7 +123,7 @@ were not recorded). The result is in the manifest note for `openfda_faers`.
 | Terms | openFDA terms; DailyMed content is public NLM/FDA data |
 | Coverage | Current label versions only |
 | Tables | `raw_labels.openfda_labels` (with "Manufactured by / Distributed by" lines), `raw_labels.spl_establishments` (labeler, registrant and establishments with DUNS and operations such as MANUFACTURE or PACK) |
-| Known issues | Establishment sections are optional and current only, so they cannot show which site made a lot that was recalled years ago |
+| Known issues | Establishment sections are optional and current only, so they cannot show which site made a lot that was recalled years ago. In the 2026-12-10 run, 13 of 22,233 set IDs (0.06%) have no establishment rows: 12 are in the openFDA label index but return HTTP 404 from DailyMed, and 1 (`61c3866e-401d-48b3-a0d2-1e24a33ab512`) returns a 4-byte body. Re-checked on 2026-12-10; these are gaps in the source, not network errors. The count is in the manifest notes |
 | Used for | Phase 3: telling manufacturers from repackagers, relabelers and distributors |
 
 ### FDA Orange Book
