@@ -203,7 +203,9 @@ and regulatory actions at 0 weeks. The measured lags are in `results/ingest_summ
   `openfda.manufacturer_name` exactly and case-sensitively, with no trimming of spaces and no
   handling of punctuation (probed on 2026-12-10, `results/faers_match_audit.json`). A report whose
   substance or manufacturer is spelled differently from the target list is missed by the API
-  series and by the local bulk method alike (D-013 keeps the two identical). So firm-attributed
-  and ingredient FAERS counts can undercount, and never overcount, the reports that truly
-  concern a firm or ingredient. Reaction terms are the exception: openFDA ignores their case,
-  and so does the local method (D-013).
+  series and by the local bulk method alike (D-013 keeps the two identical). So attribution
+  coverage is a lower bound: ingredient counts and the reports credited to firm *F* miss any
+  report naming them under a variant spelling. One exception runs the other way: unique
+  attribution excludes other manufacturers by exact name, so a report naming another firm
+  under a variant spelling is not excluded and can be credited to *F* alone. Reaction terms
+  differ: openFDA ignores their case, and so does the local method (D-013).
