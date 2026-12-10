@@ -1,8 +1,8 @@
 {
   "provenance": {
-    "git_commit": "e5c020b6c67f8b3eea3e8c43978c08a05d87223c",
+    "git_commit": "36047c9bcf2916c5f14ea1c3b1f102240f1ba947",
     "git_tree_clean": false,
-    "generated_at_utc": "2026-12-10T20:46:50+00:00",
+    "generated_at_utc": "2026-12-10T21:25:53+00:00",
     "python_version": "3.12.16",
     "data_snapshot_date": null,
     "source_versions": {},
@@ -11,24 +11,226 @@
   "method": "Phase 3 Dataform models (dataform/, switchback/models.py)",
   "dataform_cli": "@dataform/cli@3.1.5",
   "actions": {
-    "tables_created": 31,
+    "tables_created": 33,
     "tables_failed": 0,
-    "assertions_passed": 73,
+    "assertions_passed": 80,
     "assertions_failed": 0
+  },
+  "recall_set_decision": {
+    "rule": "recovered is primary only if both agreements are >= 0.98 (R-017.1)",
+    "anda_agreement": 0.9828883038736367,
+    "anda_ndcs_compared": 5318,
+    "anda_passes": true,
+    "family_agreement": 0.9894576932647101,
+    "family_ndcs_compared": 76359,
+    "family_passes": true,
+    "primary_recall_set": "recovered"
+  },
+  "family_check": {
+    "ndcs_in_both": 76359,
+    "agreeing": 75554,
+    "both_oral_solid_different_family": 644,
+    "rxnorm_only_oral_solid": 126,
+    "directory_only_oral_solid": 35,
+    "agreement": 0.9894576932647101,
+    "agreement_ci95_wilson": [
+      0.9887082608414473,
+      0.9901578810143361
+    ],
+    "threshold": 0.98,
+    "passes": true,
+    "largest_disagreements": [
+      {
+        "directory_dosage_form": "TABLET, COATED",
+        "rxnorm_dose_form": "Delayed Release Oral Tablet",
+        "family_ndc": "TABLET_IR",
+        "family_rxnorm": "TABLET_MR",
+        "ndcs": 159
+      },
+      {
+        "directory_dosage_form": "TABLET",
+        "rxnorm_dose_form": "Extended Release Oral Tablet",
+        "family_ndc": "TABLET_IR",
+        "family_rxnorm": "TABLET_MR",
+        "ndcs": 156
+      },
+      {
+        "directory_dosage_form": "TABLET",
+        "rxnorm_dose_form": "Delayed Release Oral Tablet",
+        "family_ndc": "TABLET_IR",
+        "family_rxnorm": "TABLET_MR",
+        "ndcs": 80
+      },
+      {
+        "directory_dosage_form": "CAPSULE, COATED PELLETS",
+        "rxnorm_dose_form": "Delayed Release Oral Capsule",
+        "family_ndc": "CAPSULE_IR",
+        "family_rxnorm": "CAPSULE_MR",
+        "ndcs": 65
+      },
+      {
+        "directory_dosage_form": "CAPSULE",
+        "rxnorm_dose_form": "Extended Release Oral Capsule",
+        "family_ndc": "CAPSULE_IR",
+        "family_rxnorm": "CAPSULE_MR",
+        "ndcs": 52
+      },
+      {
+        "directory_dosage_form": "TABLET, ORALLY DISINTEGRATING, DELAYED RELEASE",
+        "rxnorm_dose_form": "Disintegrating Oral Tablet",
+        "family_ndc": "TABLET_MR",
+        "family_rxnorm": "TABLET_IR",
+        "ndcs": 45
+      },
+      {
+        "directory_dosage_form": "CAPSULE",
+        "rxnorm_dose_form": "Delayed Release Oral Capsule",
+        "family_ndc": "CAPSULE_IR",
+        "family_rxnorm": "CAPSULE_MR",
+        "ndcs": 32
+      },
+      {
+        "directory_dosage_form": "TABLET, FILM COATED",
+        "rxnorm_dose_form": "Oral Tablet",
+        "family_ndc": null,
+        "family_rxnorm": "TABLET_IR",
+        "ndcs": 27
+      },
+      {
+        "directory_dosage_form": "TABLET, COATED",
+        "rxnorm_dose_form": "Extended Release Oral Tablet",
+        "family_ndc": "TABLET_IR",
+        "family_rxnorm": "TABLET_MR",
+        "ndcs": 22
+      },
+      {
+        "directory_dosage_form": "TABLET",
+        "rxnorm_dose_form": "Oral Tablet",
+        "family_ndc": null,
+        "family_rxnorm": "TABLET_IR",
+        "ndcs": 20
+      },
+      {
+        "directory_dosage_form": "CHEWABLE GEL",
+        "rxnorm_dose_form": "Chewable Tablet",
+        "family_ndc": null,
+        "family_rxnorm": "TABLET_IR",
+        "ndcs": 15
+      },
+      {
+        "directory_dosage_form": "TABLET",
+        "rxnorm_dose_form": "Sublingual Tablet",
+        "family_ndc": "TABLET_IR",
+        "family_rxnorm": null,
+        "ndcs": 15
+      },
+      {
+        "directory_dosage_form": "BAR, CHEWABLE",
+        "rxnorm_dose_form": "Chewable Tablet",
+        "family_ndc": null,
+        "family_rxnorm": "TABLET_IR",
+        "ndcs": 11
+      },
+      {
+        "directory_dosage_form": "CAPSULE, COATED PELLETS",
+        "rxnorm_dose_form": "Extended Release Oral Capsule",
+        "family_ndc": "CAPSULE_IR",
+        "family_rxnorm": "CAPSULE_MR",
+        "ndcs": 10
+      },
+      {
+        "directory_dosage_form": "TABLET, FILM COATED",
+        "rxnorm_dose_form": "Extended Release Oral Tablet",
+        "family_ndc": "TABLET_IR",
+        "family_rxnorm": "TABLET_MR",
+        "ndcs": 9
+      },
+      {
+        "directory_dosage_form": "TABLET, FILM COATED",
+        "rxnorm_dose_form": "Delayed Release Oral Tablet",
+        "family_ndc": "TABLET_IR",
+        "family_rxnorm": "TABLET_MR",
+        "ndcs": 8
+      },
+      {
+        "directory_dosage_form": "CAPSULE, LIQUID FILLED",
+        "rxnorm_dose_form": "Oral Capsule",
+        "family_ndc": null,
+        "family_rxnorm": "CAPSULE_IR",
+        "ndcs": 7
+      },
+      {
+        "directory_dosage_form": "TABLET, DELAYED RELEASE",
+        "rxnorm_dose_form": "Delayed Release Oral Tablet",
+        "family_ndc": "TABLET_MR",
+        "family_rxnorm": null,
+        "ndcs": 6
+      },
+      {
+        "directory_dosage_form": "FILM",
+        "rxnorm_dose_form": "Oral Tablet",
+        "family_ndc": null,
+        "family_rxnorm": "TABLET_IR",
+        "ndcs": 6
+      },
+      {
+        "directory_dosage_form": "CAPSULE",
+        "rxnorm_dose_form": "Oral Capsule",
+        "family_ndc": null,
+        "family_rxnorm": "CAPSULE_IR",
+        "ndcs": 5
+      },
+      {
+        "directory_dosage_form": "TABLET, EXTENDED RELEASE",
+        "rxnorm_dose_form": "Extended Release Oral Tablet",
+        "family_ndc": null,
+        "family_rxnorm": "TABLET_MR",
+        "ndcs": 5
+      },
+      {
+        "directory_dosage_form": "CAPSULE, EXTENDED RELEASE",
+        "rxnorm_dose_form": "Extended Release Oral Capsule",
+        "family_ndc": null,
+        "family_rxnorm": "CAPSULE_MR",
+        "ndcs": 4
+      },
+      {
+        "directory_dosage_form": "CAPSULE",
+        "rxnorm_dose_form": "Extended Release Oral Capsule",
+        "family_ndc": null,
+        "family_rxnorm": "CAPSULE_MR",
+        "ndcs": 4
+      },
+      {
+        "directory_dosage_form": "POWDER",
+        "rxnorm_dose_form": "Oral Tablet",
+        "family_ndc": null,
+        "family_rxnorm": "TABLET_IR",
+        "ndcs": 3
+      },
+      {
+        "directory_dosage_form": "CAPSULE",
+        "rxnorm_dose_form": "Inhalation Powder",
+        "family_ndc": "CAPSULE_IR",
+        "family_rxnorm": null,
+        "ndcs": 3
+      }
+    ]
   },
   "table_rows": {
     "sb_intermediate.int_faers_daily_by_firm": 3959241,
     "sb_intermediate.int_labeler_firms": 6896,
     "sb_intermediate.int_ndc11_products": 471268,
-    "sb_intermediate.int_recall_units": 12655,
-    "sb_intermediate.int_sdud_product_quarters": 193002,
+    "sb_intermediate.int_recall_units": 12658,
+    "sb_intermediate.int_sdud_product_quarters": 192987,
     "sb_marts.dim_firm": 25806,
     "sb_marts.dim_product": 136476,
     "sb_marts.fct_faers_weekly_by_firm_product": 1300516,
     "sb_marts.fct_import_alerts": 571,
     "sb_marts.fct_inspections": 45319,
-    "sb_marts.fct_recall_events": 377,
-    "sb_marts.fct_sdud_quarterly_share": 193002,
+    "sb_marts.fct_recall_events": 684,
+    "sb_marts.fct_recall_events_sensitivity": 377,
+    "sb_marts.fct_sdud_quarterly_share": 192987,
     "sb_marts.fct_warning_letters": 3874,
     "sb_marts.mart_regulatory_timeline": 67968,
     "sb_staging.stg_enforcement": 18204,
@@ -38,6 +240,7 @@
     "sb_staging.stg_firms": 25806,
     "sb_staging.stg_import_alerts": 576,
     "sb_staging.stg_inspections": 347011,
+    "sb_staging.stg_ndc_history": 11661,
     "sb_staging.stg_ndc_ingredients": 292102,
     "sb_staging.stg_ndc_packages": 255992,
     "sb_staging.stg_ndc_products": 138906,
@@ -49,7 +252,7 @@
     "sb_staging.stg_spl_establishments": 59155,
     "sb_staging.stg_warning_letters": 3874
   },
-  "recall_flowchart": {
+  "recall_flowchart_current": {
     "step1_records_in_index_period": 12649,
     "step2_generic": 1110,
     "step3_oral_solid": 711,
@@ -57,18 +260,85 @@
     "step5_quality_reason": 594,
     "step6_multisource": 582,
     "records_citing_no_ndc": 5930,
-    "records_with_rxnorm_only_family": 829
+    "records_with_rxnorm_only_family": 4
   },
-  "recall_events": {
-    "events": 377,
-    "s5_assessable": 316,
-    "firm_unlinked": 61,
+  "recall_flowchart_recovered": {
+    "step1_records_in_index_period": 12649,
+    "step2_generic": 2348,
+    "step3_oral_solid": 1464,
+    "step4_single_ingredient": 1278,
+    "step5_quality_reason": 1251,
+    "step6_multisource": 1235,
+    "records_added_by_recovery": 654,
+    "records_generic_only_via_history": 1238
+  },
+  "events_by_year": [
+    {
+      "index_year": 2014,
+      "events_current": 18,
+      "events_recovered": 42
+    },
+    {
+      "index_year": 2015,
+      "events_current": 9,
+      "events_recovered": 44
+    },
+    {
+      "index_year": 2016,
+      "events_current": 10,
+      "events_recovered": 25
+    },
+    {
+      "index_year": 2017,
+      "events_current": 21,
+      "events_recovered": 38
+    },
+    {
+      "index_year": 2018,
+      "events_current": 35,
+      "events_recovered": 66
+    },
+    {
+      "index_year": 2019,
+      "events_current": 28,
+      "events_recovered": 65
+    },
+    {
+      "index_year": 2020,
+      "events_current": 30,
+      "events_recovered": 69
+    },
+    {
+      "index_year": 2021,
+      "events_current": 49,
+      "events_recovered": 72
+    },
+    {
+      "index_year": 2022,
+      "events_current": 66,
+      "events_recovered": 94
+    },
+    {
+      "index_year": 2023,
+      "events_current": 57,
+      "events_recovered": 92
+    },
+    {
+      "index_year": 2024,
+      "events_current": 54,
+      "events_recovered": 77
+    }
+  ],
+  "recall_events_primary": {
+    "events": 684,
+    "s5_assessable": 588,
+    "firm_unlinked": 96,
     "firm_ambiguous": 0,
-    "events_with_several_records": 101,
-    "tablet_ir": 240,
-    "tablet_mr": 57,
-    "capsule_ir": 64,
-    "capsule_mr": 16
+    "events_with_several_records": 228,
+    "tablet_ir": 444,
+    "tablet_mr": 103,
+    "capsule_ir": 102,
+    "capsule_mr": 35
   },
   "product_roles": [
     {
@@ -107,9 +377,9 @@
     "application_not_in_orange_book": 78088
   },
   "sdud_coverage": {
-    "firm_quarter_rows": 193002,
-    "rows_labeler_not_in_ndc_directory": 8367,
-    "rows_with_family_from_rxnorm": 120465
+    "firm_quarter_rows": 192987,
+    "rows_labeler_not_in_ndc_directory": 8366,
+    "rows_with_family_from_rxnorm": 120431
   },
   "regulatory_actions": [
     {
@@ -132,5 +402,33 @@
       "actions": 3874,
       "firms": 3681
     }
-  ]
+  ],
+  "repackager_rule_check": {
+    "counts": [
+      {
+        "rule_says": "flagged_original",
+        "known_answer": "original",
+        "products": 14401
+      },
+      {
+        "rule_says": "inferred_repackager",
+        "known_answer": "original",
+        "products": 20
+      },
+      {
+        "rule_says": "inferred_repackager",
+        "known_answer": "repackager",
+        "products": 12044
+      }
+    ],
+    "inferred_repackagers_with_known_answer": 12064,
+    "inferred_repackagers_wrong": 20,
+    "error_rate": 0.0016578249336870027,
+    "error_rate_ci95_wilson": [
+      0.0010734832820996417,
+      0.002559433095752753
+    ],
+    "threshold": 0.05,
+    "rule_kept": true
+  }
 }

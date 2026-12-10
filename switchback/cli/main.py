@@ -195,7 +195,7 @@ def build_models() -> None:
     actions = summary["actions"]
     typer.echo(
         f"tables {actions['tables_created']}, assertions passed {actions['assertions_passed']}; "
-        f"recall events {summary['recall_events']['events']}"
+        f"recall events {summary['recall_events_primary']['events']}"
     )
 
 

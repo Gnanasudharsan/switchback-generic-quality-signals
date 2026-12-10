@@ -211,16 +211,20 @@ Built by `make models` (Dataform, ADR 0005) from the raw tables and the firm res
 ### What the models resolve and what they cannot
 
 - **Recall records → products.**
-  - 12,649 records are in the index period (step 1).
-  - 5,930 of them cite no NDC at all. Their product text is not parsed, so they cannot reach the
-    generic check (step 2).
-  - Another 4,889 cite only NDCs that the current NDC directory no longer lists, and carry no
-    openFDA application number, so their ANDA status cannot be established.
-  - 1,110 records resolve as generic (ANDA), 582 pass steps 1–6, and they form 377 events.
-- **Dosage-form family.**
-  - Recalls use the NDC directory only, as the protocol says.
-  - SDUD falls back to RxNorm forms for NDCs the directory no longer lists. That covers 120,465 of
-    193,002 firm-quarter rows; without it, SDUD history would be cut to current products.
+  - 12,649 records are in the index period (step 1). 5,930 of them cite no NDC at all and stay
+    excluded: product text is not parsed.
+  - The current NDC directory alone resolves 1,110 records as generic (ANDA). With 582 records
+    passing steps 1–6, it forms 377 events; this is the sensitivity set.
+  - Many recalls cite NDCs that the directory no longer lists. For those NDCs, generic status
+    comes from RxNav's archived SPL marketing category (`switchback ndc-history`), and the
+    dosage-form family comes from RxNorm via the committed mapping
+    [rxnorm-dose-form-families.md](rxnorm-dose-form-families.md).
+  - Both sources were validated against the directory: ANDA status agrees on 98.29% of NDCs and
+    the family on 98.95% (D-017).
+  - The recovered set (primary) has 2,348 generic records, 1,235 eligible records and 684 events.
+- **Dosage-form family.** The directory decides whenever it lists the NDC. RxNorm (through the
+  mapping table) is used only otherwise, for recalls and SDUD history alike. SDUD uses it for
+  120,465 of 193,002 firm-quarter rows.
 - **Single ingredient.** RxNorm's ingredient is accepted only when the NDC directory (where it lists
   the product) also lists one active ingredient. RxNorm NDC lists map 94 levothyroxine +
   liothyronine products to levothyroxine alone.

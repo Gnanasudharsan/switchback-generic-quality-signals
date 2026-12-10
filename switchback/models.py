@@ -33,7 +33,7 @@ ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 # Descriptive counts recorded with every build (case selection and coverage, no outcomes).
 SUMMARY_QUERIES: dict[str, str] = {
-    "recall_flowchart": """
+    "recall_flowchart_current": """
         SELECT
           COUNT(DISTINCT recall_number) AS step1_records_in_index_period,
           COUNT(DISTINCT IF(step2_generic, recall_number, NULL)) AS step2_generic,
@@ -43,7 +43,7 @@ SUMMARY_QUERIES: dict[str, str] = {
                             recall_number, NULL)) AS step4_single_ingredient,
           COUNT(DISTINCT IF(step2_generic AND step3_oral_solid AND step4_single_ingredient
                             AND step5_quality_reason, recall_number, NULL)) AS step5_quality_reason,
-          COUNT(DISTINCT IF(eligible, recall_number, NULL)) AS step6_multisource,
+          COUNT(DISTINCT IF(eligible_current, recall_number, NULL)) AS step6_multisource,
           COUNT(DISTINCT IF(n_cited_ndcs = 0, recall_number, NULL)) AS records_citing_no_ndc,
           COUNT(DISTINCT IF(NOT step4_single_ingredient AND any_rxnorm_only_unit,
                             recall_number, NULL)) AS records_with_rxnorm_only_family
@@ -83,7 +83,7 @@ SUMMARY_QUERIES: dict[str, str] = {
                COUNTIF(recall_set = 'current') AS events_current,
                COUNTIF(recall_set = 'recovered') AS events_recovered
         FROM both_sets GROUP BY 1 ORDER BY 1""",
-    "recall_events": """
+    "recall_events_primary": """
         SELECT
           COUNT(*) AS events,
           COUNTIF(s5_assessable) AS s5_assessable,

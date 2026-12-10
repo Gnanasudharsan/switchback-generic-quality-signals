@@ -198,8 +198,17 @@ appears as complete in `data/MANIFEST.json`.
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-017.1 | For the 4,889 records citing NDCs missing from the current directory, recover generic (ANDA) status from historical NDC data in sources already in the pipeline (RxNav NDC properties/history incl. inactive NDCs; archived SPL marketing category where available). No new source, no free-text parsing. Validate first: agreement on ANDA status on NDCs present in both the current directory and the historical source; use recovered records only if agreement >= 98%. Leave the 5,930 no-NDC records excluded. Report events by recall year before and after recovery. Log D-017 before any Phase 5 analysis, stating which set is primary (recovered, if validation passes) and which is the sensitivity analysis | in progress | |
+| R-017.1 | For the 4,889 records citing NDCs missing from the current directory, recover generic (ANDA) status from historical NDC data in sources already in the pipeline (RxNav NDC properties/history incl. inactive NDCs; archived SPL marketing category where available). No new source, no free-text parsing. Validate first: agreement on ANDA status on NDCs present in both the current directory and the historical source; use recovered records only if agreement >= 98%. Leave the 5,930 no-NDC records excluded. Report events by recall year before and after recovery. Log D-017 before any Phase 5 analysis, stating which set is primary (recovered, if validation passes) and which is the sensitivity analysis | done: ANDA agreement 98.29% (5,318 NDCs); recovered primary (684 events), current sensitivity (377); D-017 | |
 | R-017.2 | Validate "missing is_original_packager means repackager" on products with a known answer (e.g. Orange Book applicant / labeler = application holder); report the error rate; above 5%, flag those products role-unknown | pending | |
 | R-017.3 | Make "S5 without inspections" a required Phase 5 analysis; note in D-016 that the inspection end date biases regulatory signals toward looking earlier | done (D-016 resolution and protocol pointer updated) | |
 | R-017.4 | Push the local Phase 3 commits now (no tag) | done | a874c83 |
 | R-017.5 | Report the FAERS variant numbers when the measurement finishes | pending | |
+
+## R-018 — Recover the dosage form from RxNorm too, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-018.1 | Recover dosage form from RxNorm with a documented RxNorm dose form → protocol family mapping table, committed before the agreement check runs | done | bc2b44a |
+| R-018.2 | Measure family-level agreement on NDCs in both sources; same 98% bar; reported separately from ANDA agreement | done: 98.95% (75,554/76,359) | |
+| R-018.3 | Recovered set primary only if BOTH checks pass; otherwise current primary and recovered the sensitivity analysis | done: both pass, recovered primary (enforced in `make models`) | |
+| R-018.4 | Log the mapping and both agreement rates in D-017 before any Phase 5 analysis | done | |

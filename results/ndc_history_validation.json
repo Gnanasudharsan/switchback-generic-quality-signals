@@ -1,0 +1,57 @@
+{
+  "provenance": {
+    "git_commit": "36047c9bcf2916c5f14ea1c3b1f102240f1ba947",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-10T21:21:56+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "method": "R-017.1: RxNav ndcproperties (ndcstatus=ALL) vs current NDC directory",
+  "queries": 14569,
+  "queries_with_properties": 12730,
+  "property_rows": 23880,
+  "validation": {
+    "ndcs_with_history": 11661,
+    "history_status_counts": {
+      "not_anda": 5108,
+      "anda": 6350,
+      "unknown": 203
+    },
+    "ndcs_in_both": 5318,
+    "ndcs_in_both_with_known_history": 5318,
+    "agreeing": 5227,
+    "agreement": 0.9828883038736367,
+    "threshold": 0.98,
+    "passes": true,
+    "confusion": {
+      "history_anda__directory_anda": 3544,
+      "history_anda__directory_not_anda": 2,
+      "history_not_anda__directory_anda": 89,
+      "history_not_anda__directory_not_anda": 1683
+    },
+    "disagreement_examples": [
+      "00093598599",
+      "00093598699",
+      "00228202700",
+      "00228202777",
+      "00228202900",
+      "00228202977",
+      "00228203100",
+      "00228203177",
+      "00228203900",
+      "00228203977",
+      "00409741803",
+      "00409741903",
+      "00591079400",
+      "00591079500",
+      "00591079577",
+      "43598034999",
+      "43598035069",
+      "45963055500",
+      "45963055577",
+      "45963055600"
+    ]
+  }
+}
