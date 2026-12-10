@@ -8,7 +8,8 @@ Steps (``switchback resolve-firms``):
    chosen on the dev half.
 4. Resolve all mentions with that threshold.
 5. Write ``results/entity_resolution.json`` and load ``raw_identity.firm_mentions``,
-   ``raw_identity.firms`` and ``raw_identity.faers_observed_names``.
+   ``raw_identity.firms``, ``raw_identity.faers_observed_names`` and
+   ``raw_identity.record_firms`` (the record -> firm crosswalk the Dataform models use).
 """
 
 from __future__ import annotations
@@ -77,6 +78,31 @@ def mention_rows(mentions: list[Mention], res: Resolution) -> list[dict[str, Any
         }
         for i, m in enumerate(mentions)
     ]
+
+
+def record_rows(mentions: list[Mention], res: Resolution) -> list[dict[str, Any]]:
+    """Record -> firm crosswalk: one row per distinct (source, record key, raw name).
+
+    Record keys: ndc_labeler product NDC, spl set id, inspection id, warning-letter URL,
+    recall number, import-alert number and Orange Book application number. A record can name
+    several firms (an SPL lists many establishments; an import alert lists many firms), so the
+    models join on (source, record key, raw name).
+    """
+    rows: dict[tuple[str, str, str], dict[str, Any]] = {}
+    for i, m in enumerate(mentions):
+        for key in m.record_keys:
+            rows.setdefault(
+                (m.source, key, m.raw_name),
+                {
+                    "source": m.source,
+                    "record_key": key,
+                    "raw_name": m.raw_name,
+                    "mention_id": f"{m.source}:{i:06d}",
+                    "firm_id": res.firm_of[i],
+                    "link_rule": res.rule_of[i],
+                },
+            )
+    return [rows[k] for k in sorted(rows)]
 
 
 def firm_rows(mentions: list[Mention], res: Resolution) -> list[dict[str, Any]]:
@@ -152,6 +178,7 @@ def run(ctx: IngestContext) -> dict[str, Any]:
         row["raw_name"]: row["firm_id"] for row in m_rows if row["source"] == "faers_manufacturer"
     }
     o_rows = [{**r, "firm_id": firm_of_faers.get(r["manufacturer_name"])} for r in observed]
+    r_rows = record_rows(mentions, res)
     summary = {
         "method": "Phase 3 firm resolution (switchback/identity)",
         "mentions": len(mentions),
@@ -176,11 +203,13 @@ def run(ctx: IngestContext) -> dict[str, Any]:
             ("firm_mentions", m_rows, "Every firm mention with its firm id and link rule"),
             ("firms", f_rows, "Resolved firms with identifiers and sources"),
             ("faers_observed_names", o_rows, "FAERS manufacturer names per ingredient, resolved"),
+            ("record_firms", r_rows, "Source record -> firm crosswalk (record key, raw name)"),
         ):
             loaded = bq.load_parquet(client, _write(table, rows), DATASET, table, description)
             ctx.log(f"  loaded {loaded['table_id']}: {loaded['rows']} rows")
     else:
-        for table, rows in (("firm_mentions", m_rows), ("firms", f_rows),
-                            ("faers_observed_names", o_rows)):  # fmt: skip
+        outputs = {"firm_mentions": m_rows, "firms": f_rows, "faers_observed_names": o_rows,
+                   "record_firms": r_rows}  # fmt: skip
+        for table, rows in outputs.items():
             _write(table, rows)
     return summary

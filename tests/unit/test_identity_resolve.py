@@ -90,3 +90,20 @@ def test_numbers_must_agree() -> None:
 def test_letter_fei_parsing() -> None:
     text = "Identify your response with FEI 1027735 and ATTN ... FEI Number: 3004567890."
     assert letter_feis(text) == {"1027735", "3004567890"}
+
+
+def test_record_crosswalk_keeps_every_record_key() -> None:
+    from switchback.identity.mentions import _collect
+    from switchback.identity.pipeline import record_rows
+
+    rows = [{"n": " Acme Inc ", "k": "R1"}, {"n": "Acme Inc", "k": "R2"}, {"n": "Beta", "k": "R2"}]
+    mentions = _collect("recall", rows, lambda r: r["n"], lambda r: (None, None),
+                        lambda r: r["k"])  # fmt: skip
+    res = resolve(mentions)
+    crosswalk = record_rows(mentions, res)
+    assert [(r["record_key"], r["raw_name"]) for r in crosswalk] == [
+        ("R1", "Acme Inc"),
+        ("R2", "Acme Inc"),
+        ("R2", "Beta"),
+    ]
+    assert crosswalk[0]["firm_id"] == crosswalk[1]["firm_id"] != crosswalk[2]["firm_id"]

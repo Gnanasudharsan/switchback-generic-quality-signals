@@ -48,6 +48,9 @@ class Mention:
     country: str | None = None
     n_records: int = 0
     examples: list[str] = field(default_factory=list)
+    # Every record key (product NDC, inspection id, letter URL, recall number, ...) behind
+    # the mention; used to write the record -> firm crosswalk the Dataform models join on.
+    record_keys: list[str] = field(default_factory=list, repr=False, compare=False)
 
     @property
     def name_key(self) -> str:
@@ -66,7 +69,10 @@ def _collect(
     example: Callable[[dict[str, Any]], str | None],
     country: Callable[[dict[str, Any]], str | None] = lambda row: None,
 ) -> list[Mention]:
-    """Group rows into mentions keyed by (raw name, identifier); keep up to 3 example keys."""
+    """Group rows into mentions keyed by (raw name, identifier); keep up to 3 example keys.
+
+    All record keys are kept in ``record_keys`` (the examples are only for reports).
+    """
     grouped: dict[tuple[str, str | None, str | None], Mention] = {}
     for row in rows:
         raw = (name(row) or "").strip()
@@ -80,6 +86,8 @@ def _collect(
             grouped[key] = mention
         mention.n_records += 1
         ex = example(row)
+        if ex:
+            mention.record_keys.append(ex)
         if ex and len(mention.examples) < 3 and ex not in mention.examples:
             mention.examples.append(ex)
     return sorted(grouped.values(), key=lambda m: (m.raw_name, m.id_value or ""))
