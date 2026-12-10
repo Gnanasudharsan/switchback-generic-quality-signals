@@ -157,8 +157,53 @@ def test_tolerance_is_per_year() -> None:
     api = Counter({"20200101": 300, "20210101": 5})
     assert series_agrees(Counter({"20200101": 303, "20210101": 4}), api)
     assert not series_agrees(Counter({"20200101": 300, "20210101": 8}), api)
-    result = validate({1: api}, {1: api})
+    result = validate({1: api}, {1: api}, {1: "all"})
     assert result["passed"] and result["series_identical_daily"] == 1
+
+
+def test_reaction_terms_match_ignoring_case() -> None:
+    """openFDA's .exact reaction search ignores case (D-013); older bulk records vary it."""
+    raw = {
+        "safetyreportid": "88",
+        "receivedate": "20080101",
+        "patient": {
+            "reaction": [
+                {"reactionmeddrapt": "DRUG INEFFECTIVE"},
+                {"reactionmeddrapt": "drug level increased"},
+                {"reactionmeddrapt": "NAUSEA"},
+                {"reactionmeddrapt": None},
+            ],
+            "drug": [
+                {
+                    "drugcharacterization": "1",
+                    "openfda": {
+                        "substance_name": ["ACETAMINOPHEN"],
+                        "manufacturer_name": ["Firm A"],
+                    },
+                }
+            ],
+        },
+    }
+    report = to_report(compact(raw, SUBS, MAKERS))
+    assert report.reactions == {"Drug ineffective", "Drug level increased"}
+    assert report_matches(report, SUBS, "quality", "Firm A", MAKERS - {"Firm A"})
+
+
+def test_one_failing_variant_fails_validation_despite_high_overall_share() -> None:
+    """D-013: every variant must reach the required share, not only the overall total."""
+    api = Counter({"20200101": 100})
+    ids = range(1, 301)
+    local = {sid: api for sid in ids}
+    variant_of = {sid: "any" for sid in ids}
+    for sid in (299, 300):  # 2 of 300 series miss: 99.3% overall, but 0% of "quality"
+        local[sid] = Counter({"20200101": 50})
+        variant_of[sid] = "quality"
+    result = validate(local, {sid: api for sid in ids}, variant_of)
+    assert result["share_within_tolerance"] > 0.99
+    assert result["by_variant"]["any"]["passed"]
+    assert not result["by_variant"]["quality"]["passed"]
+    assert not result["passed"]
+    assert result["series_outside_tolerance"] == [299, 300]
 
 
 def test_release_check_compares_record_totals(tmp_path) -> None:  # type: ignore[no-untyped-def]

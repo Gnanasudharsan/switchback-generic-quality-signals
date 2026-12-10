@@ -57,6 +57,12 @@ from switchback.provenance import REPO_ROOT
 
 SOURCE = "openfda_faers_bulk"
 QUALITY_SET = frozenset(QUALITY_PTS)
+# openFDA matches ``reactionmeddrapt.exact`` ignoring case ("DRUG INEFFECTIVE" and
+# "Drug ineffective" return the same count; D-013), while older bulk records use mixed spellings.
+# Reaction terms are therefore compared case-folded and stored in their Appendix B spelling.
+QUALITY_BY_FOLD = {term.casefold(): term for term in QUALITY_PTS}
+# Part of every marker fingerprint: extracts written under an older format are redone.
+EXTRACT_FORMAT = "d013-reactions-casefold"
 DOWNLOAD_INDEX = "https://api.fda.gov/download.json"
 # openFDA rejects request URLs longer than this (measured: every logged 414 is above it and
 # every answered query is below it; see D-011).
@@ -117,14 +123,18 @@ def compact(
                 sorted(makers.intersection(openfda.get("manufacturer_name") or [])),
             ]
         )
-    reactions = (r.get("reactionmeddrapt") for r in patient.get("reaction") or [])
+    reactions: set[str] = set()
+    for reaction in patient.get("reaction") or []:
+        term = reaction.get("reactionmeddrapt")
+        if isinstance(term, str) and term.casefold() in QUALITY_BY_FOLD:
+            reactions.add(QUALITY_BY_FOLD[term.casefold()])
     return {
         "id": raw.get("safetyreportid"),
         "v": raw.get("safetyreportversion"),
         "d": raw.get("receivedate"),
         "s": raw.get("serious"),
         "q": (raw.get("primarysource") or {}).get("qualification"),
-        "r": sorted(QUALITY_SET.intersection(reactions)),
+        "r": sorted(reactions),
         "g": drugs,
     }
 
@@ -292,8 +302,12 @@ def _extract_paths(file_url: str) -> tuple[Path, Path, Path]:
 
 
 def targets_fingerprint(substances: list[str], makers: list[str]) -> str:
-    """SHA-256 of the target lists, stored in each marker so stale extracts are never reused."""
-    text = json.dumps([sorted(substances), sorted(makers)])
+    """SHA-256 of the target lists and extract format, stored in each marker.
+
+    A marker whose fingerprint differs (other targets, or an older ``EXTRACT_FORMAT``) is
+    never reused: that partition is downloaded and extracted again.
+    """
+    text = json.dumps([sorted(substances), sorted(makers), EXTRACT_FORMAT])
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
@@ -460,10 +474,29 @@ def series_agrees(local: Counter[str], api: Counter[str]) -> bool:
     return True
 
 
-def validate(local: dict[int, Counter[str]], api: dict[int, Counter[str]]) -> dict[str, Any]:
-    """Agreement between local and API counts for every series both have."""
+def validate(
+    local: dict[int, Counter[str]],
+    api: dict[int, Counter[str]],
+    variant_of: dict[int, str],
+) -> dict[str, Any]:
+    """Agreement between local and API counts for every series both have.
+
+    Passing needs ``REQUIRED_AGREEMENT`` overall AND within every variant (D-013), so a
+    systematic miss in one variant cannot hide inside the overall share.
+    """
     ids = sorted(set(local) & set(api))
     agree = [sid for sid in ids if series_agrees(local[sid], api[sid])]
+    agree_set = set(agree)
+    by_variant: dict[str, dict[str, Any]] = {}
+    for variant in sorted({variant_of[sid] for sid in ids}):
+        members = [sid for sid in ids if variant_of[sid] == variant]
+        within = sum(1 for sid in members if sid in agree_set)
+        by_variant[variant] = {
+            "series_compared": len(members),
+            "series_within_tolerance": within,
+            "share_within_tolerance": within / len(members),
+            "passed": within / len(members) >= REQUIRED_AGREEMENT,
+        }
     exact_days = sum(1 for sid in ids if local[sid] == api[sid])
     total_local = sum(sum(local[sid].values()) for sid in ids)
     total_api = sum(sum(api[sid].values()) for sid in ids)
@@ -477,7 +510,11 @@ def validate(local: dict[int, Counter[str]], api: dict[int, Counter[str]]) -> di
         "series_within_tolerance": len(agree),
         "share_within_tolerance": share,
         "required_share": REQUIRED_AGREEMENT,
-        "passed": bool(ids) and share >= REQUIRED_AGREEMENT,
+        "passed": bool(ids)
+        and share >= REQUIRED_AGREEMENT
+        and all(v["passed"] for v in by_variant.values()),
+        "by_variant": by_variant,
+        "series_outside_tolerance": [sid for sid in ids if sid not in agree_set],
         "series_identical_daily": exact_days,
         "reports_local": total_local,
         "reports_api": total_api,
@@ -602,15 +639,16 @@ def ingest_faers_bulk(ctx: IngestContext) -> SourceRecord:
 
     answered = {sid for sid in local["api_equivalent"] if statuses.get(sid) in ("ok", "no_matches")}
     api_answered = {sid: api_daily.get(sid, Counter()) for sid in answered}
+    variant_of = {j["series_id"]: j["variant"] for j in jobs}
     checks = {
-        name: validate({sid: local[name][sid] for sid in answered}, api_answered)
+        name: validate({sid: local[name][sid] for sid in answered}, api_answered, variant_of)
         for name in counted
     }
     check = checks["api_equivalent"]  # the method check (D-012); dedup is reported beside it
     write_results(
         REPO_ROOT / "results" / "faers_bulk_validation.json",
         {
-            "method": "D-012",
+            "method": "D-012, D-013",
             "bulk_export_date": export_date,
             "release": release,
             "targets": {k: v for k, v in targets.items() if k != "longest_url_bytes"},
