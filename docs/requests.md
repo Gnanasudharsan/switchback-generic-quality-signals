@@ -127,3 +127,11 @@ appears as complete in `data/MANIFEST.json`.
 | Warning-letter text | 358 / 638 | 2 per minute (30 s crawl delay) | about 03:25 |
 | Overnight chain: FAERS re-run from cache, then bulk counts and validation | waits for FAERS+labels and extraction | — | about 05:00–05:30 |
 
+
+## R-012 — Fix the reaction-term case bug and re-run, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-012.1 | Make reaction-term matching case-insensitive (as the API), with a test; log as D-013 before outcome data | done: D-013, protocol pointer, catalog, failed-steps row 14 | (this commit) |
+| R-012.2 | Validation must also pass within every variant (99%), not only overall | done: `validate` reports `by_variant` and `series_outside_tolerance`; gate requires every variant | (this commit) |
+| R-012.3 | Re-extract all partitions and rerun validation and load | in progress | |

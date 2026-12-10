@@ -1,0 +1,165 @@
+{
+  "provenance": {
+    "git_commit": "d244234be44d2c4be08199535766f0b49f78d193",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-10T11:42:02+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {
+      "openfda drug/event bulk export": "2026-12-07"
+    },
+    "seeds": {}
+  },
+  "method": "D-012",
+  "bulk_export_date": "2026-12-07",
+  "release": {
+    "api_last_updated": "2026-10-28",
+    "api_total_records": 21054159,
+    "bulk_total_records": 21054159,
+    "aligned": true
+  },
+  "targets": {
+    "affected": [
+      "161",
+      "5640"
+    ],
+    "validation_extra": [
+      "3498",
+      "1191",
+      "7258"
+    ]
+  },
+  "partitions": 1799,
+  "reports_seen": 21054159,
+  "reports_kept": 1559647,
+  "reports_kept_after_dedup": 1559466,
+  "query_too_long_series": 2181,
+  "validation": {
+    "api_equivalent": {
+      "series_compared": 3931,
+      "series_within_tolerance": 3911,
+      "share_within_tolerance": 0.9949122360722462,
+      "required_share": 0.99,
+      "passed": true,
+      "series_identical_daily": 3871,
+      "reports_local": 2760401,
+      "reports_api": 2782571,
+      "largest_total_differences": [
+        {
+          "series_id": 2594,
+          "local": 26637,
+          "api": 33147
+        },
+        {
+          "series_id": 5610,
+          "local": 55498,
+          "api": 60508
+        },
+        {
+          "series_id": 33202,
+          "local": 43899,
+          "api": 48421
+        },
+        {
+          "series_id": 21266,
+          "local": 30870,
+          "api": 33547
+        },
+        {
+          "series_id": 41930,
+          "local": 23868,
+          "api": 25019
+        },
+        {
+          "series_id": 3154,
+          "local": 1128,
+          "api": 1793
+        },
+        {
+          "series_id": 3158,
+          "local": 1094,
+          "api": 1581
+        },
+        {
+          "series_id": 21862,
+          "local": 890,
+          "api": 1213
+        },
+        {
+          "series_id": 21866,
+          "local": 870,
+          "api": 1111
+        },
+        {
+          "series_id": 21826,
+          "local": 53,
+          "api": 147
+        }
+      ],
+      "tolerance": "every year |local - API| <= max(2, 1% of API)"
+    },
+    "latest_version_dedup": {
+      "series_compared": 3931,
+      "series_within_tolerance": 3911,
+      "share_within_tolerance": 0.9949122360722462,
+      "required_share": 0.99,
+      "passed": true,
+      "series_identical_daily": 3848,
+      "reports_local": 2760111,
+      "reports_api": 2782571,
+      "largest_total_differences": [
+        {
+          "series_id": 2594,
+          "local": 26637,
+          "api": 33147
+        },
+        {
+          "series_id": 5610,
+          "local": 55498,
+          "api": 60508
+        },
+        {
+          "series_id": 33202,
+          "local": 43899,
+          "api": 48421
+        },
+        {
+          "series_id": 21266,
+          "local": 30870,
+          "api": 33547
+        },
+        {
+          "series_id": 41930,
+          "local": 23868,
+          "api": 25019
+        },
+        {
+          "series_id": 3154,
+          "local": 1128,
+          "api": 1793
+        },
+        {
+          "series_id": 3158,
+          "local": 1094,
+          "api": 1581
+        },
+        {
+          "series_id": 21862,
+          "local": 890,
+          "api": 1213
+        },
+        {
+          "series_id": 21866,
+          "local": 870,
+          "api": 1111
+        },
+        {
+          "series_id": 21826,
+          "local": 53,
+          "api": 147
+        }
+      ],
+      "tolerance": "every year |local - API| <= max(2, 1% of API)"
+    }
+  }
+}
