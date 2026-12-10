@@ -68,7 +68,9 @@ DOWNLOAD_INDEX = "https://api.fda.gov/download.json"
 # every answered query is below it; see D-011).
 API_MAX_URL_BYTES = 8192
 DATE_FROM, DATE_TO = "20040101", "20251231"  # same range as the API series
-EXTRACT_WORKERS = 4
+# Parallel partition downloads. Lowered from 4 after download.open.fda.gov answered 429
+# (failed-steps row 15); each worker's client also caps its total retry wait.
+EXTRACT_WORKERS = 2
 # Validation sample, fixed in D-012 before any comparison: the target ingredients' answered
 # series, plus every series of the VALIDATION_EXTRA ingredients that have the longest queries
 # the API still answered (closest to the failing case).

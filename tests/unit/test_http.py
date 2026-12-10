@@ -98,3 +98,28 @@ def test_robots_disallow_and_crawl_delay(tmp_path: Path) -> None:
     client.get("https://site.example.org/public/a", use_cache=False)
     client.get("https://site.example.org/public/b", use_cache=False)
     assert any(s > 29 for s in sleeps)
+
+
+def test_total_retry_time_is_capped(tmp_path: Path) -> None:
+    """A host that keeps answering 429 is left alone once the wait budget is spent."""
+    calls: list[int] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(1)
+        return httpx.Response(429, headers={"Retry-After": "400"})
+
+    client, sleeps = make_client(tmp_path, handler)
+    client.max_retry_time_s = 900.0
+    with pytest.raises(FetchError, match="HTTP 429"):
+        client.get("https://api.example.org/z", use_cache=False)
+    assert len(calls) == 3  # waits 400 + 400; a third wait would pass 900 s
+    assert sum(s for s in sleeps if s == 400.0) == 800.0
+
+
+def test_backoff_is_exponential_with_bounded_jitter(tmp_path: Path) -> None:
+    client, _ = make_client(tmp_path, lambda request: httpx.Response(200))
+    for attempt in range(5):
+        exponential = client.backoff_base_s * 2**attempt
+        delay = client._retry_delay(attempt, None)
+        assert exponential <= delay <= 1.5 * exponential
+    assert client._retry_delay(0, "12") == 12.0

@@ -10,7 +10,9 @@ Rules this module enforces for every source:
   the minimum gap between requests if it is longer than our own.
 * **Rate limits.** A minimum interval between requests to the same host.
 * **Retries.** Timeouts, connection errors, 429 and 5xx are retried with exponential backoff
-  plus jitter; ``Retry-After`` is honored.
+  plus jitter; ``Retry-After`` is honored. Each request has a cap on its total waiting time
+  (``max_retry_time_s``): once the next wait would exceed it, the request fails instead of
+  retrying, so a host that keeps refusing is left alone.
 * **Cache.** Successful responses (and openFDA's "no matches" 404) are cached on disk, keyed by
   URL and parameters with secret parameters removed, so re-runs do not hit the source again.
 * **Secrets.** Secret query parameters (``api_key``) are never part of a cache key, a log line,
@@ -122,6 +124,7 @@ class PoliteClient:
     policies: dict[str, HostPolicy] = field(default_factory=lambda: dict(DEFAULT_POLICIES))
     max_retries: int = 6
     backoff_base_s: float = 2.0
+    max_retry_time_s: float = 900.0  # total backoff per request before giving up
     timeout_s: float = 120.0
     sleep: Any = time.sleep  # injectable for tests
     transport: httpx.BaseTransport | None = None  # injectable for tests
@@ -237,12 +240,30 @@ class PoliteClient:
 
     # ----- requests ---------------------------------------------------------------------
 
-    def _backoff(self, attempt: int, retry_after: str | None) -> None:
+    def _retry_delay(self, attempt: int, retry_after: str | None) -> float:
+        """Seconds to wait before retry ``attempt + 1``.
+
+        ``Retry-After`` (seconds) is honored as given. Otherwise the wait doubles each attempt,
+        with up to 50% random jitter so parallel workers do not retry in lockstep.
+        """
         if retry_after and retry_after.isdigit():
-            delay = float(retry_after)
-        else:
-            delay = self.backoff_base_s * (2**attempt) + random.uniform(0, 1)  # noqa: S311
-        self.sleep(min(delay, 300.0))
+            return float(retry_after)
+        exponential: float = self.backoff_base_s * 2.0**attempt
+        return min(exponential * random.uniform(1.0, 1.5), 300.0)  # noqa: S311
+
+    def _backoff(self, attempt: int, retry_after: str | None, waited: list[float]) -> bool:
+        """Sleep before the next attempt; False (no sleep) if that would pass the time cap.
+
+        ``waited`` holds this request's total backoff so far (a one-item list, updated here).
+        """
+        if attempt >= self.max_retries:
+            return False
+        delay = self._retry_delay(attempt, retry_after)
+        if waited[0] + delay > self.max_retry_time_s:
+            return False
+        waited[0] += delay
+        self.sleep(delay)
+        return True
 
     def get(
         self,
@@ -265,6 +286,7 @@ class PoliteClient:
         self._check_robots(url)
         host = urlsplit(url).netloc
         last_problem = "no attempt made"
+        waited = [0.0]
         for attempt in range(self.max_retries + 1):
             self._wait(host)
             try:
@@ -272,9 +294,9 @@ class PoliteClient:
             except httpx.HTTPError as exc:
                 # The exception text may embed the full URL with the key; never surface it.
                 last_problem = type(exc).__name__
-                if attempt < self.max_retries:
-                    self._backoff(attempt, None)
-                continue
+                if self._backoff(attempt, None, waited):
+                    continue
+                break
             if reply.status_code in ok_statuses:
                 resp = Response(
                     url=shown,
@@ -287,8 +309,9 @@ class PoliteClient:
                     self._write_cache(url, params, resp)
                 return resp
             last_problem = f"HTTP {reply.status_code}"
-            if reply.status_code in RETRY_STATUSES and attempt < self.max_retries:
-                self._backoff(attempt, reply.headers.get("Retry-After"))
+            if reply.status_code in RETRY_STATUSES and self._backoff(
+                attempt, reply.headers.get("Retry-After"), waited
+            ):
                 continue
             break
         raise FetchError(f"GET {shown} failed: {last_problem}")
@@ -304,6 +327,7 @@ class PoliteClient:
         dest.parent.mkdir(parents=True, exist_ok=True)
         partial = dest.with_suffix(dest.suffix + ".part")
         last_problem = "no attempt made"
+        waited = [0.0]
         for attempt in range(self.max_retries + 1):
             self._wait(host)
             digest = hashlib.sha256()
@@ -312,8 +336,9 @@ class PoliteClient:
                 with self._http().stream("GET", url) as reply:
                     if reply.status_code != 200:
                         last_problem = f"HTTP {reply.status_code}"
-                        if reply.status_code in RETRY_STATUSES and attempt < self.max_retries:
-                            self._backoff(attempt, reply.headers.get("Retry-After"))
+                        if reply.status_code in RETRY_STATUSES and self._backoff(
+                            attempt, reply.headers.get("Retry-After"), waited
+                        ):
                             continue
                         break
                     with partial.open("wb") as handle:
@@ -323,9 +348,9 @@ class PoliteClient:
                             size += len(chunk)
             except httpx.HTTPError as exc:
                 last_problem = type(exc).__name__
-                if attempt < self.max_retries:
-                    self._backoff(attempt, None)
-                continue
+                if self._backoff(attempt, None, waited):
+                    continue
+                break
             partial.replace(dest)
             return digest.hexdigest(), size
         partial.unlink(missing_ok=True)
