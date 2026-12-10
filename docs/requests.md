@@ -142,3 +142,14 @@ appears as complete in `data/MANIFEST.json`.
 |---|---|---|---|
 | R-013.1 | Mark the undercounted quality-variant rows stale now so Phase 3 can't read them; confirm replaced or removed after validation passes | done (quarantine): 1,440 series / 27,014 daily rows moved to `*_stale_pre_d013`; live tables hold 741 / 30,727. Confirmation after the rerun: pending | (this commit) |
 | R-013.2 | Audit every string match in the bulk pipeline (case, whitespace, punctuation) against openFDA; test and log any fix under D-013 | in progress: API behavior probed; sample-partition scan waits for the rerun's downloads to finish | |
+
+## R-014 — Download host rate limit (429), 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-014.0 | Stop all download attempts and retries now; no request to the host for 30 minutes | done: stopped 11:30:36 EST | — |
+| R-014.1 | One test request; if 429, wait another 30 minutes, don't escalate | done: 12:00:40, HTTP 200 | — |
+| R-014.2 | Restart from markers with 2 parallel downloads, exponential backoff with jitter on 429/5xx, Retry-After honored, cap on total retry time | done: restarted 12:00; settings in `f642459` (15 min cap per request) | f642459 |
+| R-014.3 | Raw-file scan only after extraction finishes | pending | |
+| R-014.4 | Log the incident in the failed-steps table | done: row 15 | (this commit) |
+| R-014.5 | Revised finish time once downloads resume | done: 29 MB/s measured; 102.5 GB left at 12:06; extraction about 13:05 EST, validation and load about 13:10 | — |
