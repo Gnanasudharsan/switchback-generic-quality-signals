@@ -220,3 +220,21 @@ appears as complete in `data/MANIFEST.json`.
 | R-019.1 | Recovered set primary (pre-committed rule); keep the 377-event current set as the sensitivity analysis; in Phase 5 report whether any conclusion changes between the two sets | done (D-017); Phase 5 requirement recorded | |
 | R-019.2 | Finish the FAERS variant measurement; report the numbers and a recommendation | done: reported; recommendation firm-level attribution (D-015 if approved) | |
 | R-019.3 | Then the full Phase 3 summary, including the phase's failed-steps table, before tagging phase-3 | pending | |
+
+## R-020 — Firm-level FAERS attribution before the tag, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-020.1 | "Yes, before the tag": adopt firm-level FAERS attribution (D-015) before tagging phase-3 | in progress | |
+
+Owner's answer to "Adopt firm-level FAERS attribution (D-015) before tagging phase-3?". The
+handling of the 15 ingredients whose queries are too long was not chosen explicitly; the default
+in D-015 (not assessable for S1–S3 in the primary, per-name counts kept in SA12) applies unless
+the owner extends the D-012 exception before Phase 5.
+
+## R-021 — One-place D-015 summary; run log location, 2026-12-10
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-021.1 | Before the release, summarize in one place: the R-016.2 results (pairs with variants, size of change, most affected ingredients/firms); why D-015 was chosen, who approved it and when, and confirmation it was logged before any firm-level series was fetched; whether D-015 changes the primary or adds a sensitivity analysis, and how Phase 5 reports it | done: `docs/faers-attribution-d015.md` | |
+| R-021.2 | Move the run log from `logs/` to `data/logs/` and gitignore `logs/` before the next commit | done | |

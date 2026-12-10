@@ -18,8 +18,10 @@ during the phase. It was finalized with the Phase 3 release commit (2026-12-10).
 | 10 | `make models` (`switchback build-models`) | Exit 0 but only 2 of 31 tables reported. I first blamed the Node pipe and stdin, which was wrong. The cause was my own reuse of `feasibility.scrub()`, which cuts text to 300 characters, so the log was truncated | None. The tables were built every time; only the summary was wrong, and no results file was committed from it | `models.redact()` (no truncation, tested); the build refuses to continue if fewer than the expected number of tables are reported |
 | 11 | `make models` summary (`results/models_build.json`) | After the primary recall set became a variable, the "current" flowchart's last step read the primary flag, so it showed 1,235 instead of 582 | Fixed before the results file was committed | Query reads `eligible_current`; the flowcharts are named `..._current` and `..._recovered` |
 | 12 | Lint and type checks (several) | Long lines, invalid `# fmt: skip` placements, an untyped `close()` call, a test expecting the wrong sort order | None | Fixed before each commit; `make lint` clean |
+| 13 | Reporting the R-016.2 variant numbers to the owner (chat, 2026-12-10) | My mistake: I computed the change breakdown ad hoc instead of from the results file. I reported "357 of 740 pairs changed by more than 10%" (strict >; the results file uses ≥ 10%: 362) and "515 down, 128 up", which matches no subset of the data (all 795 changed pairs: 601 down, 194 up; the 362: 252 down, 110 up). | None on data or commits; the wrong figures were only in a chat message. | Every breakdown number now comes from `results/faers_name_variants_breakdown.json` (`infra/audit/faers_variant_breakdown.py`); corrected figures given to the owner in the D-015 summary (`docs/faers-attribution-d015.md`). |
 
 Not failures, but recorded here for completeness. These were method choices made during the phase:
 - D-016 (operational clarifications; inspection end date);
 - D-017 (recovered recall eligibility, both agreement checks passed);
-- R-017.2 (repackager rule kept).
+- R-017.2 (repackager rule kept);
+- D-015 (firm-level FAERS attribution primary, per-name SA12).

@@ -50,3 +50,6 @@ site/playwright-report/
 # Ingest run logs and locks
 data/logs/
 data/.manifest.lock
+
+# Stray run logs (run logs belong in data/logs/)
+logs/

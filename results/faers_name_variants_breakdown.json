@@ -1,0 +1,204 @@
+{
+  "provenance": {
+    "git_commit": "e4e9e712b493e25d8f594e3386c0fa89b8bf4931",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-10T22:40:59+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "method": "infra/audit/faers_variant_breakdown.py over R-016.2",
+  "pairs": 7447,
+  "pairs_firm_has_variant_spellings": 3421,
+  "pairs_other_makers_have_variant_spellings": 7422,
+  "pairs_measured": 5946,
+  "pairs_query_too_long": 1501,
+  "pairs_changed": 795,
+  "pairs_changed_down": 601,
+  "pairs_changed_up": 194,
+  "pairs_material": 740,
+  "pairs_material_change_10pct": 362,
+  "pairs_material_change_10pct_down": 252,
+  "pairs_material_change_10pct_up": 110,
+  "pairs_material_from_zero": 33,
+  "pairs_material_to_zero": 19,
+  "reports_per_name": 3371317,
+  "reports_firm_level": 3297014,
+  "reports_variant_only": 36523,
+  "reports_not_excluded": 142243,
+  "top_ingredients_by_abs_change": [
+    {
+      "ingredient": "apixaban",
+      "pairs": 6,
+      "per_name": 156490,
+      "firm_level": 125082,
+      "abs_change": 31408
+    },
+    {
+      "ingredient": "metoprolol",
+      "pairs": 52,
+      "per_name": 4962,
+      "firm_level": 31917,
+      "abs_change": 27171
+    },
+    {
+      "ingredient": "finasteride",
+      "pairs": 29,
+      "per_name": 32955,
+      "firm_level": 6301,
+      "abs_change": 26654
+    },
+    {
+      "ingredient": "emtricitabine",
+      "pairs": 3,
+      "per_name": 29005,
+      "firm_level": 45381,
+      "abs_change": 23294
+    },
+    {
+      "ingredient": "phenylephrine",
+      "pairs": 29,
+      "per_name": 97274,
+      "firm_level": 90447,
+      "abs_change": 7815
+    },
+    {
+      "ingredient": "amlodipine",
+      "pairs": 42,
+      "per_name": 13026,
+      "firm_level": 10988,
+      "abs_change": 6172
+    },
+    {
+      "ingredient": "oxycodone",
+      "pairs": 27,
+      "per_name": 86871,
+      "firm_level": 81821,
+      "abs_change": 5082
+    },
+    {
+      "ingredient": "levothyroxine",
+      "pairs": 25,
+      "per_name": 71918,
+      "firm_level": 68385,
+      "abs_change": 3553
+    },
+    {
+      "ingredient": "caffeine",
+      "pairs": 34,
+      "per_name": 9696,
+      "firm_level": 12796,
+      "abs_change": 3284
+    },
+    {
+      "ingredient": "folic acid",
+      "pairs": 25,
+      "per_name": 4798,
+      "firm_level": 3739,
+      "abs_change": 2845
+    }
+  ],
+  "top_pairs_by_abs_change": [
+    {
+      "ingredient": "apixaban",
+      "firm_id": "F6c9e20761e",
+      "per_name": 156490,
+      "firm_level": 125082,
+      "variant_only": 0,
+      "not_excluded": 31408,
+      "n_exact_names": 1,
+      "n_variant_names": 0
+    },
+    {
+      "ingredient": "finasteride",
+      "firm_id": "F8b71304a3c",
+      "per_name": 26575,
+      "firm_level": 0,
+      "variant_only": 0,
+      "not_excluded": 26575,
+      "n_exact_names": 1,
+      "n_variant_names": 4
+    },
+    {
+      "ingredient": "metoprolol",
+      "firm_id": "F39bc3180b8",
+      "per_name": 0,
+      "firm_level": 22780,
+      "variant_only": 0,
+      "not_excluded": 1133,
+      "n_exact_names": 2,
+      "n_variant_names": 0
+    },
+    {
+      "ingredient": "emtricitabine",
+      "firm_id": "F10d733a4e1",
+      "per_name": 25445,
+      "firm_level": 45280,
+      "variant_only": 19838,
+      "not_excluded": 3,
+      "n_exact_names": 1,
+      "n_variant_names": 1
+    },
+    {
+      "ingredient": "phenylephrine",
+      "firm_id": "F3dfe87a8b9",
+      "per_name": 94277,
+      "firm_level": 87242,
+      "variant_only": 0,
+      "not_excluded": 7035,
+      "n_exact_names": 1,
+      "n_variant_names": 0
+    },
+    {
+      "ingredient": "metoprolol",
+      "firm_id": "F24a95656ef",
+      "per_name": 0,
+      "firm_level": 4283,
+      "variant_only": 0,
+      "not_excluded": 152,
+      "n_exact_names": 2,
+      "n_variant_names": 0
+    },
+    {
+      "ingredient": "emtricitabine",
+      "firm_id": "Fb0ba228cce",
+      "per_name": 3502,
+      "firm_level": 96,
+      "variant_only": 0,
+      "not_excluded": 3406,
+      "n_exact_names": 1,
+      "n_variant_names": 0
+    },
+    {
+      "ingredient": "levothyroxine",
+      "firm_id": "F8aa785b07c",
+      "per_name": 64867,
+      "firm_level": 61599,
+      "variant_only": 0,
+      "not_excluded": 3268,
+      "n_exact_names": 1,
+      "n_variant_names": 0
+    },
+    {
+      "ingredient": "oxycodone",
+      "firm_id": "F223343a0d0",
+      "per_name": 61036,
+      "firm_level": 57898,
+      "variant_only": 0,
+      "not_excluded": 3138,
+      "n_exact_names": 1,
+      "n_variant_names": 0
+    },
+    {
+      "ingredient": "caffeine",
+      "firm_id": "Fd74ded6fcd",
+      "per_name": 9295,
+      "firm_level": 12266,
+      "variant_only": 3057,
+      "not_excluded": 86,
+      "n_exact_names": 1,
+      "n_variant_names": 3
+    }
+  ]
+}
