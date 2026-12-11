@@ -456,3 +456,10 @@ Notes:
 - Measured on qwen3:14b (2 letters): 159 s (two attempts) and 116 s of model time; output 7.8–8.3
   tokens/s; prompt 30–90 tokens/s. A third letter under memory pressure (Docker running, swap)
   fell to about 1 output token/s and was cut off when the server stopped.
+
+## R-030 — Free space: other Ollama models and package caches, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-030.1 | Remove the other projects' Ollama models and the package caches from the R-029 list (items 2–7 and 10) | done: removed Ollama `llama3.1:8b`, `qwen2.5:7b-instruct`, `mistral:7b`, `llama-guard3:1b` (kept `qwen3:14b` and `nomic-embed-text`); `npm cache clean --force`; pip cache removed; `uv cache prune` (10.8 GiB; the project environment still imports). Hugging Face cache (item 8) not touched. Free space 20 GB → 48 GB | (this commit) |
+| R-030.2 | Resume the dev run | running since 12:16 EST, detached, disk guard at 20 GB | |
