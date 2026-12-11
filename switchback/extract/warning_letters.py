@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import unicodedata
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field, ValidationError
@@ -112,9 +113,42 @@ RESPONSE_SCHEMA: dict[str, Any] = {
 }
 
 
+NORMALIZATION_VERSION = 2  # 1: whitespace only (until 2026-12-11); 2: D-021
+_TO_ASCII = str.maketrans(
+    {
+        chr(0x2018): "'",  # left single quotation mark
+        chr(0x2019): "'",  # right single quotation mark
+        chr(0x201A): "'",  # single low-9 quotation mark
+        chr(0x201B): "'",  # single high-reversed-9 quotation mark
+        chr(0x201C): '"',  # left double quotation mark
+        chr(0x201D): '"',  # right double quotation mark
+        chr(0x201E): '"',  # double low-9 quotation mark
+        chr(0x2010): "-",  # hyphen
+        chr(0x2011): "-",  # non-breaking hyphen
+        chr(0x2012): "-",  # figure dash
+        chr(0x2013): "-",  # en dash
+        chr(0x2014): "-",  # em dash
+        chr(0x2212): "-",  # minus sign
+        chr(0x00AD): None,  # soft hyphen (invisible)
+    }
+)
+
+
 def normalize(text: str) -> str:
-    """Collapse every run of whitespace (including non-breaking spaces) to one space."""
-    return re.sub(r"\s+", " ", text).strip()  # \s also matches non-breaking spaces
+    """Canonical form used for BOTH the quote and the letter before exact matching (D-021).
+
+    In order: Unicode NFKC (so "…" becomes "..."); smart quotes and dashes to ASCII and soft
+    hyphens removed; a word broken by a hyphen at a line end is rejoined ("manufac-\\nturing" ->
+    "manufacturing"); every run of whitespace becomes one space; spaces before , . ; : ) ] and
+    between ")" and "-" are removed (FDA's redaction marks leave "(b)(4) ," in the page text).
+    Matching stays exact substring matching after this; nothing is fuzzy.
+    """
+    text = unicodedata.normalize("NFKC", text).translate(_TO_ASCII)
+    text = re.sub(r"(\w)-[ \t]*\r?\n\s*(\w)", r"\1\2", text)
+    text = re.sub(r"\s+", " ", text)  # \s also matches non-breaking spaces
+    text = re.sub(r" ([,.;:)\]])", r"\1", text)
+    text = re.sub(r"\) -", ")-", text)
+    return text.strip()
 
 
 def problems(extraction: Extraction, letter_text: str) -> list[str]:
@@ -156,6 +190,30 @@ def wrap_letter(text: str) -> str:
     )
 
 
+def retry_note(extraction: Extraction | None, issues: list[str], letter_text: str) -> str:
+    """What the retry tells the model (D-021): each failed quote in full, and how to fix it."""
+    letter = normalize(letter_text)
+    failed = [
+        item.quote
+        for item in (extraction.evidence if extraction is not None else [])
+        if normalize(item.quote) not in letter
+    ]
+    other = [issue for issue in issues if "is not verbatim" not in issue]
+    lines = ["Your previous answer was rejected. Answer again with the same JSON format."]
+    if failed:
+        lines.append(
+            "These quotes are not exact copies of the letter text. For each one, either copy the "
+            "passage exactly as the letter has it (same capitalization and punctuation, nothing "
+            "added such as a final period or '...', nothing dropped such as a citation or "
+            "'(b)(4)'), or choose a shorter or different passage:"
+        )
+        lines += [f'- "{quote}"' for quote in failed[:10]]
+    if other:
+        lines.append("Other problems to fix:")
+        lines += [f"- {issue}" for issue in other[:10]]
+    return "\n".join(lines)
+
+
 def extract_letter(llm: StructuredLLM, prompt: str, letter_text: str) -> dict[str, Any]:
     """Extract one letter; retry once on a schema or verbatim failure.
 
@@ -186,9 +244,5 @@ def extract_letter(llm: StructuredLLM, prompt: str, letter_text: str) -> dict[st
         )
         if extraction is not None and not issues:
             return {"status": "ok", "extraction": extraction.model_dump(), "attempts": attempts}
-        content = (
-            wrap_letter(letter_text)
-            + "\n\nYour previous answer was rejected for these reasons; answer again and fix "
-            "them (quotes must be copied exactly from the letter):\n- " + "\n- ".join(issues[:10])
-        )
+        content = wrap_letter(letter_text) + "\n\n" + retry_note(extraction, issues, letter_text)
     return {"status": "rejected", "extraction": None, "attempts": attempts}

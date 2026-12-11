@@ -1,0 +1,136 @@
+{
+  "provenance": {
+    "git_commit": "e484550a213872cbaf10bdfb7d6f66dfbc3a8e94",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-11T21:50:37+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "scope": "dev set only, prompt v1, qwen3:14b@bdbd181c33f2",
+  "letters_done": 9,
+  "letters_rejected": 5,
+  "failed_quotes": 14,
+  "causes": {
+    "space_before_punctuation": 4,
+    "ending_edited": 4,
+    "capitalization": 4,
+    "ellipsis": 1,
+    "omitted_or_changed_words": 1
+  },
+  "failures": [
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "The investigation failed to adequately address how not only sporeforming microbes, but also vegetative microbes with far (b)(4), presumably survived your validated sterilization cycle.",
+      "closest_passage": "The investigation failed to adequately address how not only sporeforming microbes, but also vegetative microbes with far (b)(4) , presumably survived your validated sterilization cycle. Also, you did not ",
+      "cause": "space_before_punctuation"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+      "attempt": 1,
+      "category": "process_validation",
+      "quote": "The investigation of the (b)(4) failure was insufficient. For example, it lacked sufficient evaluation of the ruggedness of these disposable systems...",
+      "closest_passage": "The investigation of the (b)(4) failure was insufficient. For example, it lacked sufficient evaluation of the ruggedness of these disposable systems, which your firm state",
+      "cause": "ellipsis"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+      "attempt": 2,
+      "category": "quality_unit_oversight",
+      "quote": "The investigation failed to adequately address how not only sporeforming microbes, but also vegetative microbes with far (b)(4), presumably survived your validated sterilization cycle.",
+      "closest_passage": "The investigation failed to adequately address how not only sporeforming microbes, but also vegetative microbes with far (b)(4) , presumably survived your validated sterilization cycle. Also, you did not ",
+      "cause": "space_before_punctuation"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 1,
+      "category": "process_validation",
+      "quote": "Your firm failed to establish written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess.",
+      "closest_passage": "Your firm failed to establish written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess (21 CFR 211.100(a)).",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP.",
+      "closest_passage": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet establishe",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 2,
+      "category": "other",
+      "quote": "Your firm\u2019s drug product is an unapproved new drug introduced or delivered for introduction into interstate commerce in violation of section 505(a) of the FD&C Act, 21 U.S.C. 355(a), and is misbranded under section 502(ee) of the FD&C Act, 21 U.S.C. 352(ee).",
+      "closest_passage": "your (b)(4) drug product is an unapproved new drug introduced or delivered for introduction into interstate commerce in violation of section 505(a) of the FD&C Act, 21 U.S.C. 355(a), and is misbranded under section 502(ee) of the FD&C Act, 21 U.S.C. 352(ee). Introduction or del",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/alchymars-icm-sm-private-limited-724429-05212026",
+      "attempt": 1,
+      "category": "equipment_cleaning",
+      "quote": "Your firm failed to adequately maintain the (b)(4) used to manufacture (b)(4) API for the U.S. market. Our investigator documented (b)(4) in the (b)(4) manufacturing workshop in various levels of disrepair, including cracked, taped, and deteriorating (b)(4) gaskets, rust-like residues on product-contact surfaces such as (b)(4), and cracked (b)(4) inside one of the (b)(4).",
+      "closest_passage": "Your firm failed to adequately maintain the (b)(4) used to manufacture (b)(4) API for the U.S. market. Our investigator documented (b)(4) in the (b)(4) manufacturing workshop in various levels of disrepair, including cracked, taped, and deteriorating (b)(4) gaskets, rust-like residues on product-contact surfaces such as (b)(4) , and cracked (b)(4) inside one of the (b)(4) . These findings di",
+      "cause": "space_before_punctuation"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/alchymars-icm-sm-private-limited-724429-05212026",
+      "attempt": 2,
+      "category": "contamination_sterility",
+      "quote": "Water condensation from (b)(4)-216 on the (b)(4) floor was actively falling onto the catwalk and subsequently dripping onto the working space for (b)(4)-207, resulting in standing water around that (b)(4).",
+      "closest_passage": "ater condensation from (b)(4) -216 on the (b)(4) floor was actively falling onto the catwalk and subsequently dripping onto the working space for (b)(4) -207, resulting in standing water around that (b)(4) . Water from the bo",
+      "cause": "space_before_punctuation"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm\u2019s quality control unit did not review and approve those procedures, including any changes (21 CFR 211.100(a)).",
+      "closest_passage": "your firm\u2019s quality control unit did not review and approve those procedures, including any changes (21 CFR 211.100(a)). Your firm failed to",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "attempt": 2,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm\u2019s quality control unit did not review and approve those procedures, including any changes (21 CFR 211.100(a)).",
+      "closest_passage": "your firm\u2019s quality control unit did not review and approve those procedures, including any changes (21 CFR 211.100(a)). Your firm failed to",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "attempt": 2,
+      "category": "equipment_cleaning",
+      "quote": "You lacked appropriate documentation, qualification, maintenance, and monitoring of your purified water system, which is used in the manufacture of your OTC drug products.",
+      "closest_passage": "you lacked appropriate documentation, qualification, maintenance, and monitoring of your purified water system, which is used in the manufacture of your OTC drug products. In your response, y",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "attempt": 2,
+      "category": "equipment_cleaning",
+      "quote": "You lacked appropriate documentation, qualification, maintenance, and monitoring of your purified water system, which is used in the manufacture of your OTC drug products.",
+      "closest_passage": "you lacked appropriate documentation, qualification, maintenance, and monitoring of your purified water system, which is used in the manufacture of your OTC drug products. In your response, y",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aq-usa-inc-dba-ross-healthcare-inc-719517-02122026",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet established specifications for identity, strength, quality, and purity.",
+      "closest_passage": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22) You ",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aq-usa-inc-dba-ross-healthcare-inc-719517-02122026",
+      "attempt": 2,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet established specifications for identity, strength, quality, and purity.",
+      "closest_passage": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet established specifications for identity, strength, quality, and purity (21 CFR 211.22) You ",
+      "cause": "ending_edited"
+    }
+  ]
+}

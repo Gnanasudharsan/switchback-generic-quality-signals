@@ -476,3 +476,15 @@ Notes:
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-032.1 | Re-pull `mistral:7b` and `llama3.1:8b` (removed in R-030; used by Parry's judge panel) and verify against Parry's records | done: **both match**. Recorded digests (12 current `run.json` files each, plus `datasets/judge-labels/leak-panel.json` and `evals/results/phase3-matrix/provenance-reruns.json`, all one value each): `mistral:7b` `6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf`, `llama3.1:8b` `46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e`; re-pulled digests identical. All four removed Parry models are restored. Free disk 40 → 30 GB | (this commit) |
+
+## R-033 — Pause; diagnose rejected quotes; normalization and prompt fixes on dev only, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-033.1 | Confirm qwen2.5:7b-instruct and llama-guard3:1b also match Parry's digests | confirmed (R-031: both identical to the digests in Parry's results) | ec87771 |
+| R-033.2 | Pause the dev run, keep the cache | done 2026-12-11 16:5x EST (9 of 128 dev letters, 5 rejected); cache kept | (this commit) |
+| R-033.2a | Failed quotes next to the closest passage, cause classified | done: 14 failed quotes in 5 letters (the owner saw 3; 2 more were rejected before the pause): space before punctuation 4, capitalization 4, ending edited 4, ellipsis 1, omitted words 1, hallucinated 0 (`results/warning_letter_dev_quote_failures.json`) | (this commit) |
+| R-033.2b | Extended normalization on both sides, exact matching, tests per case | done (normalization v2; tests for whitespace, hyphenated line breaks, smart quotes and dashes, NFKC, soft hyphen, redaction spacing; and tests that edits are still rejected) | (this commit) |
+| R-033.2c | Tighter prompt; retry names the failed quote | done (prompt v2; full failed quotes in the retry note) | (this commit) |
+| R-033.2d | Iterate on the first 15 dev letters until rejections < 5%; then full dev, score, freeze before any test letter | in progress | |
+| R-033.3 | Log as D-020 | logged as **D-021** (D-020 was already used for the R cross-check oracle) | (this commit) |

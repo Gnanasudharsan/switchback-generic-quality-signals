@@ -31,7 +31,12 @@ from switchback.extract.llm import (
     QuotaExhaustedError,
     StructuredLLM,
 )
-from switchback.extract.warning_letters import PROMPTS_DIR, extract_letter, load_prompt
+from switchback.extract.warning_letters import (
+    NORMALIZATION_VERSION,
+    PROMPTS_DIR,
+    extract_letter,
+    load_prompt,
+)
 from switchback.ingest.paths import STAGED_DIR
 from switchback.provenance import REPO_ROOT, current_provenance, write_results
 
@@ -184,6 +189,7 @@ def run_set(
             "prompt_version": version,
             "prompt_sha256": digest,
             "model": llm.model,
+            "normalization_version": NORMALIZATION_VERSION,
             **record,
         }
         with jsonl.open("a") as out:
@@ -195,6 +201,7 @@ def run_set(
         "prompt_version": version,
         "prompt_sha256": digest,
         "model": llm.model,
+        "normalization_version": NORMALIZATION_VERSION,
         "letters_in_set": len(letters),
         "letters_done": len(lines),
         "ok": sum(x["status"] == "ok" for x in lines),

@@ -70,7 +70,8 @@ def test_retry_once_with_reasons_then_accept() -> None:
     llm = FakeLLM([bad, GOOD])
     record = extract_letter(llm, "instructions", LETTER)
     assert record["status"] == "ok" and len(record["attempts"]) == 2
-    assert "rejected for these reasons" in llm.contents[1]
+    assert "Your previous answer was rejected" in llm.contents[1]
+    assert '- "made up text here"' in llm.contents[1]
     assert record["attempts"][0]["quotes_verbatim"] == 0
 
 
@@ -139,3 +140,71 @@ def test_runner_refuses_to_mix_models(tmp_path: Path) -> None:
     check_single_model(jsonl, "model-a")
     with pytest.raises(MixedModelError, match="model-a"):
         check_single_model(jsonl, "model-b")
+
+
+# --- D-021 normalization: applied to quote and letter alike; matching stays exact ------------
+
+LSQ, RSQ, LDQ, RDQ, EN, EM, SHY = (chr(c) for c in (0x2018, 0x2019, 0x201C, 0x201D, 0x2013,
+                                                    0x2014, 0x00AD))  # fmt: skip
+
+
+@pytest.mark.parametrize(
+    ("letter", "quote"),
+    [
+        # whitespace and line breaks
+        ("the  firm\nfailed\tto act", "the firm failed to act"),
+        # hyphenated line break, either side
+        ("failed to manufac-\nture the batch", "failed to manufacture the batch"),
+        ("failed to manufacture the batch", "failed to manufac-\n ture the batch"),
+        # smart quotes and dashes, either side
+        (
+            f"your firm{RSQ}s {LDQ}cleaning{RDQ} program {EN} incomplete",
+            'your firm\'s "cleaning" program - incomplete',
+        ),
+        ("your firm's program - incomplete", f"your firm{RSQ}s program {EM} incomplete"),
+        (f"the {LSQ}A{RSQ} lot", "the 'A' lot"),
+        # NFKC (ellipsis character, full-width forms) and soft hyphens
+        (f"was mixed{chr(0x2026)} then filled", "was mixed... then filled"),
+        (f"lot {chr(0xFF22)}-12", "lot B-12"),
+        (f"steri{SHY}lization cycle", "sterilization cycle"),
+        # spaces left by redaction marks
+        ("with far (b)(4) , presumably survived", "with far (b)(4), presumably survived"),
+        ("from (b)(4) -216 on the floor", "from (b)(4)-216 on the floor"),
+    ],
+)
+def test_formatting_differences_are_not_errors(letter: str, quote: str) -> None:
+    from switchback.extract.warning_letters import normalize
+
+    assert normalize(quote) in normalize(letter)
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "Your firm failed to keep complete laboratory data",  # capitalization changed
+        "your firm failed to keep complete laboratory data.",  # period added
+        "your firm failed to keep... laboratory data",  # ellipsis
+        "your firm failed to keep laboratory data",  # word omitted
+    ],
+)
+def test_edits_are_still_rejected(quote: str) -> None:
+    from switchback.extract.warning_letters import normalize
+
+    letter = "Also, your firm failed to keep complete laboratory data (21 CFR 211.194(a))."
+    assert normalize(quote) not in normalize(letter)
+
+
+def test_retry_note_names_each_failed_quote_in_full() -> None:
+    from switchback.extract.warning_letters import Evidence, retry_note
+
+    long_bad = "Your firm failed to keep complete laboratory data and records of every test"
+    extraction = Extraction(
+        categories=["data_integrity", "quality_unit_oversight"], product_types=[], severity_cues=[],
+        evidence=[Evidence(category="data_integrity", quote=long_bad),
+                  Evidence(category="quality_unit_oversight",
+                           quote="Your firm failed to thoroughly investigate")],
+    )  # fmt: skip
+    note = retry_note(extraction, problems(extraction, LETTER), LETTER)
+    assert f'- "{long_bad}"' in note  # full quote, not cut at 80 characters
+    assert "thoroughly investigate" not in note  # verbatim quotes are not listed
+    assert "nothing added such as a final period" in note
