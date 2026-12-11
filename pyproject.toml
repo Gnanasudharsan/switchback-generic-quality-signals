@@ -11,9 +11,11 @@ dependencies = [
     "google-cloud-bigquery>=3.47.0",
     "httpx>=0.29.0",
     "ijson==3.6.0",
+    "numpy>=2.0",
     "openpyxl>=3.1.5",
     "pyarrow>=26.0.1",
     "pydantic>=2.14.4",
+    "scipy>=1.14",
     "typer>=0.29.3",
 ]
 
@@ -39,6 +41,8 @@ ignore = ["S101"]
 "tests/**" = ["S"]
 # SQL there is built only from validated config identifiers (see _table_id), never user text.
 "switchback/feasibility.py" = ["S608"]
+# Model and table names are checked against a plain-identifier pattern (_checked) first.
+"switchback/signals/arima.py" = ["S608"]
 
 [tool.mypy]
 python_version = "3.12"
@@ -62,3 +66,8 @@ dev = [
     "ruff>=0.17.6",
     "sqlfluff>=4.5.0",
 ]
+
+[[tool.mypy.overrides]]
+# scipy ships no type stubs
+module = ["scipy", "scipy.*"]
+ignore_missing_imports = true
