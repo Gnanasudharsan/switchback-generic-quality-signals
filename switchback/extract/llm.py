@@ -1,4 +1,4 @@
-"""Provider-agnostic structured-output LLM client, with a Gemini implementation.
+"""Provider-agnostic structured-output LLM client: Gemini (exploratory) and local Ollama.
 
 Rules this module enforces (Phase 4, owner R-024):
 
@@ -36,6 +36,15 @@ from switchback.ingest.paths import CACHE_DIR
 
 LLM_CACHE_DIR = CACHE_DIR.parent / "llm"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+OLLAMA_URL = "http://127.0.0.1:11434"
+OLLAMA_USAGE_KEYS = (
+    "prompt_eval_count",
+    "eval_count",
+    "total_duration",
+    "load_duration",
+    "prompt_eval_duration",
+    "eval_duration",
+)
 
 
 class ModelMismatchError(RuntimeError):
@@ -218,4 +227,129 @@ class GeminiClient:
             self.log(f"retry {attempt + 1}/{self.max_retries} after {reason}: waiting {wait:.0f} s "
                      f"{quota_violations(body) or ''}")  # fmt: skip
             time.sleep(wait)
+        raise LLMError("unreachable")
+
+
+class OllamaClient:
+    """A local model served by Ollama, pinned by name and digest (owner decision R-028).
+
+    * The model is ``<name>@<first 12 hex of the digest>``. Before every uncached request the
+      local digest of ``name`` is read from ``/api/tags``; any other digest raises
+      ``ModelMismatchError`` (a re-pulled or replaced model cannot slip in).
+    * Settings: temperature 0, fixed seed, JSON-schema ``format``, thinking off, a fixed context
+      window and output cap. A response cut at the output cap (``done_reason`` not ``stop``), or
+      a prompt that filled the context window (Ollama would have dropped its start), is an
+      error, never a silent truncation.
+    * Same disk cache as the Gemini client, keyed by the full request including the digest.
+    """
+
+    def __init__(
+        self,
+        name: str,
+        digest: str,
+        *,
+        num_ctx: int = 16_384,
+        num_predict: int = 2_048,
+        seed: int = 20261211,
+        base_url: str = OLLAMA_URL,
+        max_retries: int = 2,
+        cache_dir: Path = LLM_CACHE_DIR,
+        log: Callable[[str], None] = print,
+        transport: httpx.BaseTransport | None = None,
+    ) -> None:
+        self.name = name
+        self.digest = digest
+        self.model = f"{name}@{digest[:12]}"
+        self.num_ctx = num_ctx
+        self.num_predict = num_predict
+        self.seed = seed
+        self.base_url = base_url
+        self.max_retries = max_retries
+        self.cache_dir = cache_dir
+        self.log = log
+        self._http = httpx.Client(timeout=1_800, transport=transport)
+
+    def close(self) -> None:
+        self._http.close()
+
+    def local_digest(self) -> str | None:
+        """Digest of ``name`` in the local Ollama store, or None if absent."""
+        reply = self._http.get(f"{self.base_url}/api/tags")
+        reply.raise_for_status()
+        for entry in reply.json().get("models", []):
+            if entry.get("name") == self.name:
+                return str(entry.get("digest"))
+        return None
+
+    def _payload(self, instructions: str, content: str, schema: dict[str, Any]) -> dict[str, Any]:
+        return {
+            "model": self.name,
+            "messages": [
+                {"role": "system", "content": instructions},
+                {"role": "user", "content": content},
+            ],
+            "format": schema,
+            "stream": False,
+            "think": False,
+            "options": {
+                "temperature": 0,
+                "seed": self.seed,
+                "num_ctx": self.num_ctx,
+                "num_predict": self.num_predict,
+            },
+        }
+
+    def generate_json(self, instructions: str, content: str, schema: dict[str, Any]) -> LLMResponse:
+        payload = self._payload(instructions, content, schema)
+        key = request_key({"digest": self.digest, **payload})
+        path = self.cache_dir / key[:2] / f"{key}.json"
+        if path.exists():
+            cached = json.loads(path.read_text())
+            return LLMResponse(cached["data"], cached["model_version"], cached["response_id"],
+                               cached["usage"], True, key)  # fmt: skip
+        found = self.local_digest()
+        if found != self.digest:
+            raise ModelMismatchError(f"pinned {self.name} digest {self.digest[:12]}, "
+                                     f"local store has {str(found)[:12]}")  # fmt: skip
+        body = self._post(payload)
+        if body.get("model") != self.name:
+            raise ModelMismatchError(f"pinned {self.name}, response from {body.get('model')!r}")
+        usage = {key: body.get(key) for key in OLLAMA_USAGE_KEYS}
+        if body.get("done_reason") != "stop":
+            raise LLMError(f"output cut: done_reason {body.get('done_reason')!r}, usage {usage}")
+        if (body.get("prompt_eval_count") or 0) + self.num_predict > self.num_ctx:
+            raise LLMError(f"prompt may not fit the context window: usage {usage}")
+        text = (body.get("message") or {}).get("content") or ""
+        if not text:
+            raise LLMError("empty response")
+        data = json.loads(text)
+        record = {
+            "data": data,
+            "model_version": self.model,
+            "response_id": None,
+            "usage": usage,
+            "finish_reason": body.get("done_reason"),
+            "fetched_at_utc": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(record, ensure_ascii=False))
+        tmp.replace(path)
+        return LLMResponse(data, self.model, None, usage, False, key)
+
+    def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
+        for attempt in range(self.max_retries + 1):
+            try:
+                reply = self._http.post(f"{self.base_url}/api/chat", json=payload)
+            except httpx.TransportError as exc:
+                reason = type(exc).__name__
+            else:
+                if reply.status_code == 200:
+                    body: dict[str, Any] = reply.json()
+                    return body
+                reason = f"HTTP {reply.status_code} {reply.text[:200]}"
+            if attempt == self.max_retries:
+                raise LLMError(f"{reason} after {attempt + 1} attempts")
+            self.log(f"retry {attempt + 1}/{self.max_retries} after {reason}: waiting 10 s")
+            time.sleep(10)
         raise LLMError("unreachable")

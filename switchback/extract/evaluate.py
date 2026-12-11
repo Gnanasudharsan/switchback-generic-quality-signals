@@ -174,14 +174,14 @@ def evaluate(lines: list[dict[str, Any]], texts: dict[str, str]) -> dict[str, An
     }  # fmt: skip
 
 
-def evaluate_set(set_name: str, version: str) -> dict[str, Any]:
-    """Evaluate the stored extractions of one set and prompt version."""
+def evaluate_set(set_name: str, version: str, model: str | None = None) -> dict[str, Any]:
+    """Evaluate the stored extractions of one set and prompt version (default: pinned model)."""
     import pyarrow.parquet as pq
 
-    from switchback.extract.run import output_paths
+    from switchback.extract.run import MODEL, output_paths
     from switchback.ingest.paths import STAGED_DIR
 
-    jsonl, progress_path, marker = output_paths(version, set_name)
+    jsonl, progress_path, marker = output_paths(version, set_name, model or MODEL)
     lines = [json.loads(x) for x in jsonl.read_text().splitlines() if x]
     letters = pq.read_table(
         STAGED_DIR / "fda_warning_letters" / "letter_text.parquet", columns=["letter_url", "text"]

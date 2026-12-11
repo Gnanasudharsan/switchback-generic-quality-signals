@@ -186,13 +186,13 @@ def extract_letters(
     ] = "v1",
     limit: Annotated[int | None, typer.Option(help="At most this many new letters")] = None,
 ) -> None:
-    """Phase 4: extract warning letters with the pinned Gemini model (resumable)."""
+    """Phase 4: extract warning letters with the pinned local model (resumable)."""
     import os
     import subprocess
 
-    from switchback.extract.run import gemini_client, run_set
+    from switchback.extract.run import ollama_client, run_set
 
-    client = gemini_client(typer.echo)
+    client = ollama_client(typer.echo)
     # Keep the Mac from idle-sleeping while this process runs (owner R-024.A4).
     caffeinate = subprocess.Popen(  # noqa: S603 - fixed command, own pid
         ["caffeinate", "-i", "-w", str(os.getpid())]  # noqa: S607
@@ -222,16 +222,23 @@ def freeze_prompt_command(
 def evaluate_letters(
     set_name: Annotated[str, typer.Option("--set", help="dev or test")] = "dev",
     prompt: Annotated[str, typer.Option(help="Prompt version")] = "v1",
+    exploratory_gemini: Annotated[
+        bool, typer.Option(help="Score the 22 Gemini dev letters (exploratory comparison only).")
+    ] = False,
 ) -> None:
     """Phase 4: score extractions against the 21 CFR ground truth; write a results file."""
     from switchback.extract.evaluate import evaluate_set
+    from switchback.extract.run import EXPLORATORY_MODEL, MODEL
 
-    result = evaluate_set(set_name, prompt)
-    name = (
-        "warning_letter_extraction_eval.json"
-        if set_name == "test"
-        else f"warning_letter_dev_eval_{prompt}.json"
-    )
+    model = EXPLORATORY_MODEL if exploratory_gemini else MODEL
+    result = evaluate_set(set_name, prompt, model)
+    if exploratory_gemini:
+        result["label"] = "EXPLORATORY comparison only (R-027.1c); not part of the main evaluation"
+        name = f"warning_letter_exploratory_gemini_{set_name}_{prompt}.json"
+    elif set_name == "test":
+        name = "warning_letter_extraction_eval.json"
+    else:
+        name = f"warning_letter_dev_eval_{prompt}.json"
     write_results(REPO_ROOT / "results" / name, result, current_provenance())
     micro = result["micro"]
     typer.echo(f"{set_name} {prompt}: letters {result['letters_evaluated']}; micro P "

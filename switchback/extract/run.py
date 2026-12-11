@@ -2,8 +2,8 @@
 
 * Letters are processed in URL order within the chosen set (``results/warning_letter_split.json``).
 * One JSON line per finished letter is appended to
-  ``data/staged/extract/<prompt version>/<set>.jsonl``; a rerun skips letters already there,
-  so the command can be repeated until the set is done (answers are also cached).
+  ``data/staged/extract/<model folder>/<prompt version>/<set>.jsonl``; a rerun skips letters
+  already there, so the command can be repeated until the set is done (answers are also cached).
 * ``<set>_progress.json`` next to it holds counts and the reason the last run stopped.
   ``<set>.complete`` is written when every letter of the set has a line.
 * A per-day quota stop (``QuotaExhaustedError``) ends the run cleanly; rerun the same command
@@ -27,6 +27,7 @@ from switchback.extract.llm import (
     GeminiClient,
     LLMError,
     ModelMismatchError,
+    OllamaClient,
     QuotaExhaustedError,
     StructuredLLM,
 )
@@ -34,17 +35,26 @@ from switchback.extract.warning_letters import PROMPTS_DIR, extract_letter, load
 from switchback.ingest.paths import STAGED_DIR
 from switchback.provenance import REPO_ROOT, current_provenance, write_results
 
-# Pinned model (decided unattended 2026-12-11, U-3): served as itself, unlike older names that
-# the API silently redirects; gemini-3.8-flash was answering 503 "high demand" at the time.
-MODEL = "gemini-3.6-flash"
+# Pinned model (owner decision R-028, D-018 second amendment): local qwen3:14b in Ollama,
+# pinned by digest. The 22 dev letters run earlier on gemini-3.6-flash (U-3) are kept in their
+# own folder as an exploratory comparison only.
+OLLAMA_NAME = "qwen3:14b"
+OLLAMA_DIGEST = "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8"
+MODEL = f"{OLLAMA_NAME}@{OLLAMA_DIGEST[:12]}"
+EXPLORATORY_MODEL = "gemini-3.6-flash"
 EXTRACT_DIR = STAGED_DIR / "extract"
 SPLIT_FILE = REPO_ROOT / "results" / "warning_letter_split.json"
 FREEZE_FILE = REPO_ROOT / "results" / "warning_letter_prompt_freeze.json"
 
 
-def output_paths(version: str, set_name: str) -> tuple[Path, Path, Path]:
-    """(jsonl, progress json, completion marker) for a prompt version and set."""
-    folder = EXTRACT_DIR / version
+def model_folder(model: str) -> str:
+    """Folder name for a model id (``qwen3:14b@bdbd181c33f2`` -> ``qwen3-14b-bdbd181c33f2``)."""
+    return model.replace(":", "-").replace("@", "-")
+
+
+def output_paths(version: str, set_name: str, model: str = MODEL) -> tuple[Path, Path, Path]:
+    """(jsonl, progress json, completion marker) for a model, prompt version and set."""
+    folder = EXTRACT_DIR / model_folder(model) / version
     return (
         folder / f"{set_name}.jsonl",
         folder / f"{set_name}_progress.json",
@@ -147,7 +157,7 @@ def run_set(
         check_frozen(version)
     prompt, digest = load_prompt(version)
     letters = letters_in_set(set_name)
-    jsonl, progress_path, marker = output_paths(version, set_name)
+    jsonl, progress_path, marker = output_paths(version, set_name, llm.model)
     jsonl.parent.mkdir(parents=True, exist_ok=True)
     check_single_model(jsonl, llm.model)
     finished = done_urls(jsonl)
@@ -206,4 +216,9 @@ def gemini_client(log: Callable[[str], None]) -> GeminiClient:
     settings = load_settings()
     if settings.gemini_api_key is None:
         raise RuntimeError("GEMINI_API_KEY not set")
-    return GeminiClient(settings.gemini_api_key.get_secret_value(), MODEL, log=log)
+    return GeminiClient(settings.gemini_api_key.get_secret_value(), EXPLORATORY_MODEL, log=log)
+
+
+def ollama_client(log: Callable[[str], None]) -> OllamaClient:
+    """The pinned local model (Ollama must be running: ``ollama serve``)."""
+    return OllamaClient(OLLAMA_NAME, OLLAMA_DIGEST, log=log)

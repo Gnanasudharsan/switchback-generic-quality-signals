@@ -78,3 +78,56 @@ def test_daily_quota_stops(tmp_path: Path) -> None:
     llm, _ = client(tmp_path, [httpx.Response(429, json=quota_body("RequestsPerDay-FreeTier"))])
     with pytest.raises(QuotaExhaustedError):
         llm.generate_json("i", "c", {"type": "OBJECT"})
+
+
+# --- Ollama (local, pinned by digest; R-028) ------------------------------------------------
+
+DIGEST = "ab" * 32
+
+
+def _ollama(tmp_path, chat_body, digest=DIGEST, calls=None):  # type: ignore[no-untyped-def]
+    import httpx
+
+    from switchback.extract.llm import OllamaClient
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if calls is not None:
+            calls.append(request.url.path)
+        if request.url.path == "/api/tags":
+            return httpx.Response(200, json={"models": [{"name": "m:1b", "digest": digest}]})
+        return httpx.Response(200, json=chat_body)
+
+    return OllamaClient("m:1b", DIGEST, cache_dir=tmp_path, num_ctx=4096, num_predict=512,
+                        transport=httpx.MockTransport(handler))  # fmt: skip
+
+
+def _chat(**overrides):  # type: ignore[no-untyped-def]
+    body = {"model": "m:1b", "message": {"content": '{"x": 1}'}, "done_reason": "stop",
+            "prompt_eval_count": 100, "eval_count": 10}  # fmt: skip
+    body.update(overrides)
+    return body
+
+
+def test_ollama_parses_records_digest_and_caches(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    calls: list[str] = []
+    client = _ollama(tmp_path, _chat(), calls=calls)
+    first = client.generate_json("i", "c", {"type": "object"})
+    assert first.data == {"x": 1} and first.model_version == f"m:1b@{DIGEST[:12]}"
+    assert not first.from_cache
+    second = client.generate_json("i", "c", {"type": "object"})
+    assert second.from_cache and calls.count("/api/chat") == 1
+
+
+def test_ollama_refuses_other_digest_and_truncation(tmp_path) -> None:  # type: ignore[no-untyped-def]
+    import pytest
+
+    from switchback.extract.llm import LLMError, ModelMismatchError
+
+    with pytest.raises(ModelMismatchError):
+        _ollama(tmp_path, _chat(), digest="cd" * 32).generate_json("i", "c", {})
+    with pytest.raises(LLMError, match="output cut"):
+        _ollama(tmp_path, _chat(done_reason="length")).generate_json("i", "c2", {})
+    with pytest.raises(LLMError, match="context window"):
+        _ollama(tmp_path, _chat(prompt_eval_count=3900)).generate_json("i", "c3", {})
+    with pytest.raises(ModelMismatchError):
+        _ollama(tmp_path, _chat(model="other")).generate_json("i", "c4", {})
