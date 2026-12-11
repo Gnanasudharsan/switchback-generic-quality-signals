@@ -1,0 +1,169 @@
+{
+  "provenance": {
+    "git_commit": "57bed78457d8a90af572e7d90862f5e1c6b67977",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-11T05:50:26+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "method": "infra/audit/faers_too_long_events.py (D-015, R-022.1)",
+  "primary": {
+    "table": "fct_recall_events",
+    "events": 684,
+    "events_in_too_long_ingredients": 37,
+    "events_too_long_any_variant": 22,
+    "events_without_firm_series": 383,
+    "events_without_name_series": 383,
+    "events_without_firm_series_but_current_product": 16,
+    "by_variant": [
+      {
+        "variant": "all",
+        "events_too_long": 19,
+        "ingredients": [
+          "famotidine",
+          "fexofenadine",
+          "ibuprofen",
+          "lansoprazole",
+          "omeprazole"
+        ]
+      },
+      {
+        "variant": "consumer",
+        "events_too_long": 19,
+        "ingredients": [
+          "famotidine",
+          "fexofenadine",
+          "ibuprofen",
+          "lansoprazole",
+          "omeprazole"
+        ]
+      },
+      {
+        "variant": "quality",
+        "events_too_long": 22,
+        "ingredients": [
+          "bupropion",
+          "famotidine",
+          "fexofenadine",
+          "gabapentin",
+          "ibuprofen",
+          "lansoprazole",
+          "omeprazole"
+        ]
+      },
+      {
+        "variant": "quality_consumer",
+        "events_too_long": 22,
+        "ingredients": [
+          "bupropion",
+          "famotidine",
+          "fexofenadine",
+          "gabapentin",
+          "ibuprofen",
+          "lansoprazole",
+          "omeprazole"
+        ]
+      },
+      {
+        "variant": "quality_serious",
+        "events_too_long": 22,
+        "ingredients": [
+          "bupropion",
+          "famotidine",
+          "fexofenadine",
+          "gabapentin",
+          "ibuprofen",
+          "lansoprazole",
+          "omeprazole"
+        ]
+      },
+      {
+        "variant": "serious",
+        "events_too_long": 19,
+        "ingredients": [
+          "famotidine",
+          "fexofenadine",
+          "ibuprofen",
+          "lansoprazole",
+          "omeprazole"
+        ]
+      }
+    ]
+  },
+  "sensitivity": {
+    "table": "fct_recall_events_sensitivity",
+    "events": 377,
+    "events_in_too_long_ingredients": 18,
+    "events_too_long_any_variant": 12,
+    "events_without_firm_series": 174,
+    "events_without_name_series": 174,
+    "events_without_firm_series_but_current_product": 16,
+    "by_variant": [
+      {
+        "variant": "all",
+        "events_too_long": 11,
+        "ingredients": [
+          "famotidine",
+          "fexofenadine",
+          "ibuprofen",
+          "lansoprazole"
+        ]
+      },
+      {
+        "variant": "consumer",
+        "events_too_long": 11,
+        "ingredients": [
+          "famotidine",
+          "fexofenadine",
+          "ibuprofen",
+          "lansoprazole"
+        ]
+      },
+      {
+        "variant": "quality",
+        "events_too_long": 12,
+        "ingredients": [
+          "famotidine",
+          "fexofenadine",
+          "gabapentin",
+          "ibuprofen",
+          "lansoprazole"
+        ]
+      },
+      {
+        "variant": "quality_consumer",
+        "events_too_long": 12,
+        "ingredients": [
+          "famotidine",
+          "fexofenadine",
+          "gabapentin",
+          "ibuprofen",
+          "lansoprazole"
+        ]
+      },
+      {
+        "variant": "quality_serious",
+        "events_too_long": 12,
+        "ingredients": [
+          "famotidine",
+          "fexofenadine",
+          "gabapentin",
+          "ibuprofen",
+          "lansoprazole"
+        ]
+      },
+      {
+        "variant": "serious",
+        "events_too_long": 11,
+        "ingredients": [
+          "famotidine",
+          "fexofenadine",
+          "ibuprofen",
+          "lansoprazole"
+        ]
+      }
+    ]
+  }
+}

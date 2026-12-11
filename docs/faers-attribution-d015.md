@@ -152,6 +152,9 @@ Ingredient-level series (`attribution = 'ingredient'`) are unchanged.
 - the primary results both with and without the 37 events in the too-long ingredients. The
   limitations state that these ingredients are mostly multi-manufacturer OTC products, so the
   exclusion is not random.
+- the 22 events that actually have a too-long firm-level series: 19 of the 37 for every
+  variant, plus 3 for the quality variants only (1 bupropion, 2 gabapentin). The other 18 of
+  the 37 belong to firms with no FAERS series at all (`results/faers_too_long_events.json`).
 - the D-012 counting rule (`api_equivalent`; SA11 dedup) for per-name bulk series, unchanged.
 
 Firm-level counts inherit firm-resolution error. Test B-cubed precision is 0.984 and recall is

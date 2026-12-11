@@ -225,7 +225,7 @@ appears as complete in `data/MANIFEST.json`.
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-020.1 | "Yes, before the tag": adopt firm-level FAERS attribution (D-015) before tagging phase-3 | in progress | |
+| R-020.1 | "Yes, before the tag": adopt firm-level FAERS attribution (D-015) before tagging phase-3 | done (D-015; models rebuilt) | |
 
 Owner's answer to "Adopt firm-level FAERS attribution (D-015) before tagging phase-3?". The
 handling of the 15 ingredients whose queries are too long was not chosen explicitly; the default
@@ -245,4 +245,4 @@ the owner extends the D-012 exception before Phase 5 (decided in R-022.1: defaul
 |---|---|---|---|
 | R-022.1 | Keep the default for the 15 too-long ingredients: firm-level series not assessable for S1–S3 in the primary (37 of 684 events), per-name counts stay in SA12. Phase 5 reports primary results with and without those 37 events, and notes in limitations that the excluded ingredients are mostly multi-manufacturer OTC products, so the exclusion is not random. Log in D-015 and the ledger | done (D-015) | |
 | R-022.2 | Push 9b2f65d now (no tag) | done | 9b2f65d |
-| R-022.3 | Continue the firm-level run, then rebuild, then the Phase 3 summary before tagging | in progress | |
+| R-022.3 | Continue the firm-level run, then rebuild, then the Phase 3 summary before tagging | done: run finished, models rebuilt (35 tables, 84/84 assertions); summary given; awaiting go-ahead to tag | |

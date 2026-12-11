@@ -204,7 +204,7 @@ Built by `make models` (Dataform, ADR 0005) from the raw tables and the firm res
 | `fct_warning_letters` | letter | Firm, issue date, posting date |
 | `fct_import_alerts` | firm on an alert | Firm, publish date |
 | `fct_inspections` | inspection | Firm, end date, most severe classification, `is_drug_oai` |
-| `fct_faers_weekly_by_firm_product` | firm × ingredient × attribution × variant × week | `firm_key = 'ALL'` is the ingredient total |
+| `fct_faers_weekly_by_firm_product` | firm × ingredient × attribution × variant × week | `firm_unique` (primary, D-015), `name_unique` (SA12), `ingredient` (`firm_key = 'ALL'`) |
 | `fct_sdud_quarterly_share` | firm × ingredient × family × quarter | Units, prescriptions, share, suppressed rows |
 | `mart_regulatory_timeline` | public action | Recalls, letters, import alerts, inspections per firm |
 
@@ -224,7 +224,7 @@ Built by `make models` (Dataform, ADR 0005) from the raw tables and the firm res
   - The recovered set (primary) has 2,348 generic records, 1,235 eligible records and 684 events.
 - **Dosage-form family.** The directory decides whenever it lists the NDC. RxNorm (through the
   mapping table) is used only otherwise, for recalls and SDUD history alike. SDUD uses it for
-  120,465 of 193,002 firm-quarter rows.
+  120,431 of 192,987 firm-quarter rows.
 - **Single ingredient.** RxNorm's ingredient is accepted only when the NDC directory (where it lists
   the product) also lists one active ingredient. RxNorm NDC lists map 94 levothyroxine +
   liothyronine products to levothyroxine alone.
@@ -251,6 +251,22 @@ Built by `make models` (Dataform, ADR 0005) from the raw tables and the firm res
   - 11,563 SPL entries have no name.
   - One warning letter's posting date is 24 days before its issue date.
 - **Inspections** have no classification decision date; `inspection_end_date` is used (D-016).
+- **FAERS attribution (D-015).** The primary series count a report for firm *F* when it names
+  any spelling of *F* (current names plus openFDA-observed spellings that resolution assigns to
+  *F*) and no spelling of another maker firm of the ingredient (`switchback faers-firm-series`,
+  `raw_openfda.faers_firm_series` / `faers_firm_daily`, `results/faers_firm_series.json`).
+  Where that query equals the Phase 2 per-name query, the Phase 2 counts are reused. The Phase 2
+  per-name series stay as sensitivity analysis SA12. Firm-level queries longer than openFDA
+  accepts are not computed (the D-012 bulk extracts kept only current names); those series are
+  listed in `stg_faers_firm_series` with `source = 'none'` and are not assessable for S1–S3 in
+  the primary analysis: 1,501 pairs in 15 ingredients for `all`/`serious`/`consumer`, 1,633
+  pairs (adding bupropion and gabapentin) for the `quality` variants. That affects 19 and 22 of
+  the 684 primary events (`results/faers_too_long_events.json`). Firm-level counts inherit
+  firm-resolution error (ADR 0004).
+- **Events with no FAERS series.** 383 of 684 primary events (174 of 377 in the sensitivity set)
+  have no FAERS firm series under either attribution: openFDA names only labelers with current
+  products, and for all but 16 of these events the firm no longer lists the ingredient. These
+  events are "insufficient data" for S1–S3 (protocol Section 6).
 
 ## Publication lags
 
@@ -275,3 +291,6 @@ and regulatory actions at 0 weeks. The measured lags are in `results/ingest_summ
   manufacturer mentions use 28 variant spellings of target firm names (for example
   `Northstar Rx LLC` and `NORTHSTAR RX LLC` for `NorthStar Rx LLC`); no substance-name variants
   were found.
+  From Phase 3 the primary FAERS series resolve these spellings to firms (D-015), which removes
+  both effects for every spelling openFDA reports for a scope ingredient. Spellings that
+  resolution leaves unlinked are still neither credited nor excluded.

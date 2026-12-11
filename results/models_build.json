@@ -1,8 +1,8 @@
 {
   "provenance": {
-    "git_commit": "36047c9bcf2916c5f14ea1c3b1f102240f1ba947",
+    "git_commit": "57bed78457d8a90af572e7d90862f5e1c6b67977",
     "git_tree_clean": false,
-    "generated_at_utc": "2026-12-10T21:25:53+00:00",
+    "generated_at_utc": "2026-12-11T05:49:21+00:00",
     "python_version": "3.12.16",
     "data_snapshot_date": null,
     "source_versions": {},
@@ -11,9 +11,9 @@
   "method": "Phase 3 Dataform models (dataform/, switchback/models.py)",
   "dataform_cli": "@dataform/cli@3.1.5",
   "actions": {
-    "tables_created": 33,
+    "tables_created": 35,
     "tables_failed": 0,
-    "assertions_passed": 80,
+    "assertions_passed": 84,
     "assertions_failed": 0
   },
   "recall_set_decision": {
@@ -160,13 +160,6 @@
         "ndcs": 7
       },
       {
-        "directory_dosage_form": "TABLET, DELAYED RELEASE",
-        "rxnorm_dose_form": "Delayed Release Oral Tablet",
-        "family_ndc": "TABLET_MR",
-        "family_rxnorm": null,
-        "ndcs": 6
-      },
-      {
         "directory_dosage_form": "FILM",
         "rxnorm_dose_form": "Oral Tablet",
         "family_ndc": null,
@@ -174,17 +167,24 @@
         "ndcs": 6
       },
       {
-        "directory_dosage_form": "CAPSULE",
-        "rxnorm_dose_form": "Oral Capsule",
-        "family_ndc": null,
-        "family_rxnorm": "CAPSULE_IR",
-        "ndcs": 5
+        "directory_dosage_form": "TABLET, DELAYED RELEASE",
+        "rxnorm_dose_form": "Delayed Release Oral Tablet",
+        "family_ndc": "TABLET_MR",
+        "family_rxnorm": null,
+        "ndcs": 6
       },
       {
         "directory_dosage_form": "TABLET, EXTENDED RELEASE",
         "rxnorm_dose_form": "Extended Release Oral Tablet",
         "family_ndc": null,
         "family_rxnorm": "TABLET_MR",
+        "ndcs": 5
+      },
+      {
+        "directory_dosage_form": "CAPSULE",
+        "rxnorm_dose_form": "Oral Capsule",
+        "family_ndc": null,
+        "family_rxnorm": "CAPSULE_IR",
         "ndcs": 5
       },
       {
@@ -202,30 +202,30 @@
         "ndcs": 4
       },
       {
-        "directory_dosage_form": "POWDER",
-        "rxnorm_dose_form": "Oral Tablet",
-        "family_ndc": null,
-        "family_rxnorm": "TABLET_IR",
-        "ndcs": 3
-      },
-      {
         "directory_dosage_form": "CAPSULE",
         "rxnorm_dose_form": "Inhalation Powder",
         "family_ndc": "CAPSULE_IR",
         "family_rxnorm": null,
         "ndcs": 3
+      },
+      {
+        "directory_dosage_form": "POWDER",
+        "rxnorm_dose_form": "Oral Tablet",
+        "family_ndc": null,
+        "family_rxnorm": "TABLET_IR",
+        "ndcs": 3
       }
     ]
   },
   "table_rows": {
-    "sb_intermediate.int_faers_daily_by_firm": 3959241,
+    "sb_intermediate.int_faers_daily_by_firm": 5649851,
     "sb_intermediate.int_labeler_firms": 6896,
     "sb_intermediate.int_ndc11_products": 471268,
     "sb_intermediate.int_recall_units": 12658,
     "sb_intermediate.int_sdud_product_quarters": 192987,
     "sb_marts.dim_firm": 25806,
     "sb_marts.dim_product": 136476,
-    "sb_marts.fct_faers_weekly_by_firm_product": 1300516,
+    "sb_marts.fct_faers_weekly_by_firm_product": 1981296,
     "sb_marts.fct_import_alerts": 571,
     "sb_marts.fct_inspections": 45319,
     "sb_marts.fct_recall_events": 684,
@@ -235,6 +235,8 @@
     "sb_marts.mart_regulatory_timeline": 67968,
     "sb_staging.stg_enforcement": 18204,
     "sb_staging.stg_faers_daily": 3961085,
+    "sb_staging.stg_faers_firm_daily": 1690610,
+    "sb_staging.stg_faers_firm_series": 44682,
     "sb_staging.stg_faers_series": 52166,
     "sb_staging.stg_firm_mentions": 43437,
     "sb_staging.stg_firms": 25806,
@@ -403,6 +405,189 @@
       "firms": 3681
     }
   ],
+  "faers_firm_series_coverage": [
+    {
+      "variant": "all",
+      "source": "api",
+      "series": 5933
+    },
+    {
+      "variant": "all",
+      "source": "name_series_api",
+      "series": 10
+    },
+    {
+      "variant": "all",
+      "source": "none",
+      "series": 1504
+    },
+    {
+      "variant": "consumer",
+      "source": "api",
+      "series": 5933
+    },
+    {
+      "variant": "consumer",
+      "source": "name_series_api",
+      "series": 10
+    },
+    {
+      "variant": "consumer",
+      "source": "none",
+      "series": 1504
+    },
+    {
+      "variant": "quality",
+      "source": "api",
+      "series": 5801
+    },
+    {
+      "variant": "quality",
+      "source": "name_series_api",
+      "series": 10
+    },
+    {
+      "variant": "quality",
+      "source": "none",
+      "series": 1636
+    },
+    {
+      "variant": "quality_consumer",
+      "source": "api",
+      "series": 5801
+    },
+    {
+      "variant": "quality_consumer",
+      "source": "name_series_api",
+      "series": 10
+    },
+    {
+      "variant": "quality_consumer",
+      "source": "none",
+      "series": 1636
+    },
+    {
+      "variant": "quality_serious",
+      "source": "api",
+      "series": 5801
+    },
+    {
+      "variant": "quality_serious",
+      "source": "name_series_api",
+      "series": 10
+    },
+    {
+      "variant": "quality_serious",
+      "source": "none",
+      "series": 1636
+    },
+    {
+      "variant": "serious",
+      "source": "api",
+      "series": 5933
+    },
+    {
+      "variant": "serious",
+      "source": "name_series_api",
+      "series": 10
+    },
+    {
+      "variant": "serious",
+      "source": "none",
+      "series": 1504
+    }
+  ],
+  "faers_reports_by_attribution": [
+    {
+      "attribution": "firm_unique",
+      "variant": "all",
+      "reports": 3297014,
+      "firm_ingredient_pairs": 984
+    },
+    {
+      "attribution": "firm_unique",
+      "variant": "consumer",
+      "reports": 1613101,
+      "firm_ingredient_pairs": 846
+    },
+    {
+      "attribution": "firm_unique",
+      "variant": "quality",
+      "reports": 212456,
+      "firm_ingredient_pairs": 603
+    },
+    {
+      "attribution": "firm_unique",
+      "variant": "quality_consumer",
+      "reports": 132626,
+      "firm_ingredient_pairs": 531
+    },
+    {
+      "attribution": "firm_unique",
+      "variant": "quality_serious",
+      "reports": 73223,
+      "firm_ingredient_pairs": 492
+    },
+    {
+      "attribution": "firm_unique",
+      "variant": "serious",
+      "reports": 1845053,
+      "firm_ingredient_pairs": 886
+    },
+    {
+      "attribution": "ingredient",
+      "variant": "all",
+      "reports": 22527547,
+      "firm_ingredient_pairs": 303
+    },
+    {
+      "attribution": "ingredient",
+      "variant": "quality",
+      "reports": 1797448,
+      "firm_ingredient_pairs": 303
+    },
+    {
+      "attribution": "name_unique",
+      "variant": "all",
+      "reports": 3705510,
+      "firm_ingredient_pairs": 1254
+    },
+    {
+      "attribution": "name_unique",
+      "variant": "consumer",
+      "reports": 1854832,
+      "firm_ingredient_pairs": 1102
+    },
+    {
+      "attribution": "name_unique",
+      "variant": "quality",
+      "reports": 264209,
+      "firm_ingredient_pairs": 779
+    },
+    {
+      "attribution": "name_unique",
+      "variant": "quality_consumer",
+      "reports": 173959,
+      "firm_ingredient_pairs": 685
+    },
+    {
+      "attribution": "name_unique",
+      "variant": "quality_serious",
+      "reports": 85019,
+      "firm_ingredient_pairs": 643
+    },
+    {
+      "attribution": "name_unique",
+      "variant": "serious",
+      "reports": 2065875,
+      "firm_ingredient_pairs": 1141
+    }
+  ],
+  "faers_primary_events_firm_series_too_long": {
+    "primary_events": 684,
+    "events_firm_all_too_long": 19,
+    "events_without_firm_series": 383
+  },
   "repackager_rule_check": {
     "counts": [
       {

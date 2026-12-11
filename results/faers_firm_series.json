@@ -1,0 +1,85 @@
+{
+  "provenance": {
+    "git_commit": "57bed78457d8a90af572e7d90862f5e1c6b67977",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-11T05:47:14+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "method": "D-015 (switchback/identity/faers_firm_series.py)",
+  "openfda_last_updated": "2026-10-28",
+  "series": 44682,
+  "series_by_variant_and_status": {
+    "all": {
+      "no_matches": 4959,
+      "ok": 974,
+      "query_too_long": 1501,
+      "same_as_name_series": 13
+    },
+    "quality": {
+      "no_matches": 5208,
+      "ok": 593,
+      "query_too_long": 1633,
+      "same_as_name_series": 13
+    },
+    "serious": {
+      "no_matches": 5057,
+      "ok": 876,
+      "query_too_long": 1501,
+      "same_as_name_series": 13
+    },
+    "consumer": {
+      "no_matches": 5097,
+      "ok": 836,
+      "query_too_long": 1501,
+      "same_as_name_series": 13
+    },
+    "quality_serious": {
+      "no_matches": 5319,
+      "ok": 482,
+      "query_too_long": 1633,
+      "same_as_name_series": 13
+    },
+    "quality_consumer": {
+      "no_matches": 5280,
+      "ok": 521,
+      "query_too_long": 1633,
+      "same_as_name_series": 13
+    }
+  },
+  "daily_rows": 1631439,
+  "too_long_pairs_by_variant": {
+    "all": 1501,
+    "consumer": 1501,
+    "quality": 1633,
+    "quality_consumer": 1633,
+    "quality_serious": 1633,
+    "serious": 1501
+  },
+  "too_long_ingredients": [
+    "acetaminophen",
+    "aspirin",
+    "bupropion",
+    "calcium carbonate",
+    "diphenhydramine",
+    "docusate",
+    "esomeprazole",
+    "famotidine",
+    "fexofenadine",
+    "gabapentin",
+    "ibuprofen",
+    "lansoprazole",
+    "loperamide",
+    "meclizine",
+    "naproxen",
+    "omeprazole",
+    "phenazopyridine"
+  ],
+  "agreement_with_r016_measurement": {
+    "compared": 5933,
+    "mismatched": 0,
+    "examples": []
+  }
+}
