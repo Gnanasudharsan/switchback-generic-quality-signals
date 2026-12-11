@@ -9,7 +9,7 @@
 >   - Phase 4: BigQuery loader and Dataform staging model (add547c); not loaded yet.
 >   - Phase 5: signal and metric code, tested only on synthetic fixtures (ec34c14).
 >   - Phase 4 failed-steps table, catalog section, decisions (b1001b5).
-> - **Running:** nothing. The dev run after the 03:00 quota reset finished.
+> - **Running:** nothing. The dev run after the 03:00 reset finished; the daily loop was stopped before its first run (R-026).
 >   - Dev set: 22 of 128 letters done, 22 ok, 0 rejected.
 >   - 23 API attempts (1 retry after a 503). Every response came from `gemini-3.6-flash`.
 >   - 72 of 73 evidence quotes are verbatim on the first attempt.
@@ -32,7 +32,7 @@
 >   - U-8: the false-alarm count.
 >   - A protocol observation: the S2 part of SA1 is stated in MGPS terms.
 > - **Blocked, needs you:**
->   - **B-1:** the daily quota. Resolved by the owner: option (a), 20 a day (R-025).
+>   - **B-1:** the daily quota. Reopened: the owner stopped the daily loop and will decide on the model after reviewing the numbers (R-026).
 >   - **B-2:** the published-oracle tables (Kulldorff & Silva 2017, Norén 2013) could not be fetched. MGPS is not implemented.
 
 
@@ -349,7 +349,7 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
 
 **Blocked - needs the owner:**
 
-- **B-1 Gemini free-tier daily quota (20 requests/day for gemini-3.6-flash).** **Resolved 2026-12-11: owner chose (a), see R-025.** All 638 letters
+- **B-1 Gemini free-tier daily quota (20 requests/day for gemini-3.6-flash).** **Option (a) chosen then paused 2026-12-11 (R-025, R-026); model decision pending.** All 638 letters
   need at least 638 requests (more with retries): about 7 days for the 128-letter dev set and 26
   more for the 510-letter test set, with no room for prompt iteration. Unattended rules forbid
   switching model or provider and adding billing, so the run continues only as far as each day's
@@ -374,7 +374,7 @@ Owner chose B-1 option (a): keep the free tier and run as far as each day's quot
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-025.1 | Run extraction at the free-tier rate (20 requests/day for `gemini-3.6-flash`), no billing, no model switch | in progress: `infra/scripts/extract_daily.sh dev v1` runs once a day after 03:05 EST until `dev.complete`; log `data/logs/extract_daily_dev_v1.log`; 22/128 dev letters done on 2026-12-11 | (this commit) |
+| R-025.1 | Run extraction at the free-tier rate (20 requests/day for `gemini-3.6-flash`), no billing, no model switch | **stopped 2026-12-11 at the owner's request (R-026) before its first daily run; model decision pending.** Was: `infra/scripts/extract_daily.sh dev v1` runs once a day after 03:05 EST until `dev.complete`; log `data/logs/extract_daily_dev_v1.log`; 22/128 dev letters done on 2026-12-11 | (this commit) |
 
 Notes:
 - The loop only finishes the **dev** set. Freezing the prompt and starting the test set stay
@@ -386,3 +386,23 @@ Notes:
   that day's run starts at the next wake.
 - Estimated finish: dev about 2026-12-17 (106 letters left, ~17–20 a day), test set about
   26 more days after the prompt is frozen.
+
+## R-026 — Morning status before any multi-day loop; stop the loop, 2026-12-11
+
+Owner asked for the section D status, the measured quota numbers, every unattended decision and
+blocked item, and the Phase 5 code and CI state, and said not to start the daily loop (stop it if
+running) until the model is decided.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-026.1 | Stop the daily loop | done: stopped before its first daily run; no extraction process running | (this commit) |
+| R-026.2 | Report limits, overnight progress, days needed for dev and test | done (in session; numbers below) | (this commit) |
+
+Measured (from the 429 errors and `data/staged/extract/v1/dev.jsonl`):
+- 20 requests/day/model and 5 requests/min/model (free tier, `gemini-3.6-flash`). No rate-limit
+  headers; no token limit was hit or reported, so none is known.
+- Tokens per request: mean 5,086 total (max 8,920), of which prompt 4,734, output 319, thinking 34;
+  23 requests used 116,988 tokens.
+- Letters done: 22 of 128 dev (5 before the reset, 17 after); 23 requests (1 retry after a 503).
+- At 20 requests/day: dev needs 106 more letters, about 6 days; the test set (510 letters) about
+  26 days after the prompt is frozen.
