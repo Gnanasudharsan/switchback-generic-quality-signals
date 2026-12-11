@@ -11,6 +11,11 @@ Rules fixed before any test-set output exists (``docs/adr/0006-warning-letter-ex
   citation in the letter (then an **ambiguity disagreement**); FN if only in *T*, unless every
   citation supporting *c* is ambiguous (then an ambiguity disagreement). Ambiguity
   disagreements are listed and not counted in precision or recall.
+* **Strict score** (owner addition, R-027.2): the same counts with every ambiguity
+  disagreement counted as an error (an extra alternative as FP, a missed ambiguous-only
+  category as FN). Reported next to the main score.
+* **Limitation:** letters without a charge citation are not evaluated (142 of 638, 22%, over
+  both sets; ``results/warning_letter_split.json``).
 * **Scores:** precision and recall per category with Wilson 95% intervals; micro scores (pooled
   counts, with Wilson intervals) and macro scores (unweighted mean over categories with any
   truth or prediction); F1 from precision and recall.
@@ -38,6 +43,44 @@ def f1(precision: float | None, recall: float | None) -> float | None:
 def rate(successes: int, n: int) -> dict[str, Any]:
     """Proportion with its Wilson 95% interval."""
     return {"value": successes / n if n else None, "n": n, "ci95": wilson(successes, n)}
+
+
+def scores(counts: dict[str, dict[str, int]]) -> dict[str, Any]:
+    """Per-category, micro and macro precision, recall and F1 from TP/FP/FN counts."""
+    per_category: dict[str, Any] = {}
+    macro_p: list[float] = []
+    macro_r: list[float] = []
+    for category, c in counts.items():
+        precision = rate(c["tp"], c["tp"] + c["fp"])
+        recall = rate(c["tp"], c["tp"] + c["fn"])
+        per_category[category] = {
+            **c,
+            "precision": precision,
+            "recall": recall,
+            "f1": f1(precision["value"], recall["value"]),
+        }
+        if precision["value"] is not None:
+            macro_p.append(precision["value"])
+        if recall["value"] is not None:
+            macro_r.append(recall["value"])
+    tp = sum(c["tp"] for c in counts.values())
+    fp = sum(c["fp"] for c in counts.values())
+    fn = sum(c["fn"] for c in counts.values())
+    micro_p, micro_r = rate(tp, tp + fp), rate(tp, tp + fn)
+    mp = sum(macro_p) / len(macro_p) if macro_p else None
+    mr = sum(macro_r) / len(macro_r) if macro_r else None
+    return {
+        "per_category": per_category,
+        "micro": {
+            "precision": micro_p,
+            "recall": micro_r,
+            "f1": f1(micro_p["value"], micro_r["value"]),
+            "tp": tp,
+            "fp": fp,
+            "fn": fn,
+        },
+        "macro": {"precision": mp, "recall": mr, "f1": f1(mp, mr)},
+    }
 
 
 def score_letter(
@@ -106,28 +149,11 @@ def evaluate(lines: list[dict[str, Any]], texts: dict[str, str]) -> dict[str, An
                     "charge_sections": list(truth.charge_sections),
                 }
             )
-    per_category: dict[str, Any] = {}
-    macro_p: list[float] = []
-    macro_r: list[float] = []
-    for category, c in counts.items():
-        precision = rate(c["tp"], c["tp"] + c["fp"])
-        recall = rate(c["tp"], c["tp"] + c["fn"])
-        per_category[category] = {
-            **c,
-            "precision": precision,
-            "recall": recall,
-            "f1": f1(precision["value"], recall["value"]),
-        }
-        if precision["value"] is not None:
-            macro_p.append(precision["value"])
-        if recall["value"] is not None:
-            macro_r.append(recall["value"])
-    tp = sum(c["tp"] for c in counts.values())
-    fp = sum(c["fp"] for c in counts.values())
-    fn = sum(c["fn"] for c in counts.values())
-    micro_p, micro_r = rate(tp, tp + fp), rate(tp, tp + fn)
-    mp = sum(macro_p) / len(macro_p) if macro_p else None
-    mr = sum(macro_r) / len(macro_r) if macro_r else None
+    strict = {c: dict(v) for c, v in counts.items()}
+    for item in disagreements:
+        kind = "fp" if item["kind"] == "extra_alternative" else "fn"
+        strict[item["category"]][kind] += 1
+    main_scores = scores(counts)
     by_kind: dict[str, int] = defaultdict(int)
     for item in disagreements:
         by_kind[f"{item['category']}:{item['kind']}"] += 1
@@ -136,10 +162,8 @@ def evaluate(lines: list[dict[str, Any]], texts: dict[str, str]) -> dict[str, An
         "letters_without_ground_truth": no_truth,
         "letters_evaluated": len(lines) - no_truth,
         "letters_rejected_counted_as_empty": rejected,
-        "per_category": per_category,
-        "micro": {"precision": micro_p, "recall": micro_r,
-                  "f1": f1(micro_p["value"], micro_r["value"]), "tp": tp, "fp": fp, "fn": fn},
-        "macro": {"precision": mp, "recall": mr, "f1": f1(mp, mr)},
+        **main_scores,
+        "strict": scores(strict),
         "evidence_verification": {
             "first_attempt": rate(quotes["first_verbatim"], quotes["first_total"]),
             "all_attempts": rate(quotes["all_verbatim"], quotes["all_total"]),
@@ -173,5 +197,11 @@ def evaluate_set(set_name: str, version: str) -> dict[str, Any]:
         "model_versions": sorted({a["model_version"] for x in lines for a in x["attempts"]}),
         "complete": marker.exists(),
         "letters_in_set": progress["letters_in_set"],
+        "limitations": [
+            "Letters without a 21 CFR charge citation have no ground truth and are not "
+            "evaluated: 142 of 638 in-scope letters (22%) across both sets.",
+            "Ambiguity disagreements are excluded from the main score; the strict score counts "
+            "them as errors.",
+        ],
         **result,
     }

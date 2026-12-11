@@ -34,8 +34,8 @@ ANALYSES: tuple[Analysis, ...] = (
              "assessable, reported as its own category (383 primary events lack any FAERS "
              "series)", "implemented"),
     Analysis("SA1_thresholds", "protocol 9", "Alternative thresholds: S1 0.95/0.999, S3 ARL0 "
-             "52/208, S4 2/4 SD are parameters; the S2 part is stated as MGPS EB05 >= 1.5 and "
-             ">= 3, which needs MGPS (pending, see SA8)", "needs_warehouse_run"),
+             "52/208, S4 2/4 SD are parameters; the S2 part uses MGPS EB05 >= 1.5 and >= 3 "
+             "(signals/mgps.py, R-027.3)", "needs_warehouse_run"),
     Analysis("SA2_windows", "protocol 9", "W = 26 and 104 weeks", "needs_warehouse_run"),
     Analysis("SA3_publicity", "protocol 9", "Exclude publicity/stimulated reporting",
              "needs_warehouse_run"),
@@ -47,7 +47,8 @@ ANALYSES: tuple[Analysis, ...] = (
     Analysis("SA7_serious_consumer", "protocol 9", "Serious-only and consumer-only FAERS",
              "needs_warehouse_run"),
     Analysis("SA8_mgps_prr", "protocol 9; ADR 0002", "MGPS EB05 and PRR instead of the IC; "
-             "PRR implemented, MGPS pending", "needs_warehouse_run"),
+             "both implemented (signals/mgps.py, disproportionality.prr_signal)",
+             "needs_warehouse_run"),
     Analysis("SA9_sham_dates", "protocol 9", "Sham index dates", "needs_warehouse_run"),
     Analysis("SA10_arima_options", "protocol 9", "ARIMA_PLUS without cleaning", "implemented"),
     Analysis("SA11_bulk_dedup", "D-012", "latest_version_dedup vs api_equivalent for bulk "

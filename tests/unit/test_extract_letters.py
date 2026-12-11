@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
+
+import pytest
 
 from switchback.extract.cfr import CATEGORIES
 from switchback.extract.evaluate import evaluate, score_letter
@@ -111,3 +114,28 @@ def test_evaluate_counts_rejected_as_empty_and_skips_no_truth() -> None:
     assert (qu["tp"], qu["fp"], qu["fn"]) == (1, 0, 1)
     assert result["evidence_verification"]["first_attempt"]["value"] == 1 / 3
     assert result["evidence_verification"]["all_attempts"]["value"] == 2 / 4
+
+
+def test_strict_score_counts_ambiguity_disagreements_as_errors() -> None:
+    lines = [
+        {"letter_url": "a", "status": "ok",
+         "extraction": {"categories": ["quality_unit_oversight", "testing_specifications"]},
+         "attempts": []},
+    ]  # fmt: skip
+    result = evaluate(lines, {"a": LETTER})
+    main, strict = result["per_category"], result["strict"]["per_category"]
+    assert (main["data_integrity"]["fn"], strict["data_integrity"]["fn"]) == (0, 1)
+    assert (main["testing_specifications"]["fp"], strict["testing_specifications"]["fp"]) == (0, 1)
+    assert result["micro"]["tp"] == result["strict"]["micro"]["tp"] == 1
+    assert result["strict"]["micro"]["fp"] == result["micro"]["fp"] + 1
+
+
+def test_runner_refuses_to_mix_models(tmp_path: Path) -> None:
+    from switchback.extract.run import MixedModelError, check_single_model
+
+    jsonl = tmp_path / "dev.jsonl"
+    check_single_model(jsonl, "model-b")  # no file yet: fine
+    jsonl.write_text('{"letter_url": "a", "model": "model-a"}\n')
+    check_single_model(jsonl, "model-a")
+    with pytest.raises(MixedModelError, match="model-a"):
+        check_single_model(jsonl, "model-b")

@@ -22,6 +22,7 @@ class SignalResult:
 
     fired: bool | None
     first_date: dt.date | None = None
+    n_alarms: int | None = None  # every alarm in W (D-019 secondary metric); None if not counted
 
 
 @dataclass

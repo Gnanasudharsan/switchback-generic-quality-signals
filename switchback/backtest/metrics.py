@@ -182,6 +182,24 @@ def false_alarms_per_product_year(controls: list[Unit], signal: str) -> float | 
     return float(int(rate["hits"]) / years)
 
 
+def alarms_per_control(controls: list[Unit], signal: str) -> dict[str, Any]:
+    """Secondary false-alarm metric (D-019): every alarm in W, repeats included, per control
+    and per control product-year. Controls without an alarm count are left out and counted."""
+    counted = [r.n_alarms for u in controls
+               if (r := u.results.get(signal)) is not None and r.fired is not None
+               and r.n_alarms is not None]  # fmt: skip
+    missing = sum(
+        1 for u in controls if u.results.get(signal, SignalResult(None)).fired is not None
+    ) - len(counted)
+    if not counted:
+        return {"controls": 0, "alarms": 0, "per_control": None, "per_product_year": None,
+                "assessable_without_count": missing}  # fmt: skip
+    alarms = sum(counted)
+    years = len(counted) * 52 / WEEKS_PER_YEAR
+    return {"controls": len(counted), "alarms": alarms, "per_control": alarms / len(counted),
+            "per_product_year": alarms / years, "assessable_without_count": missing}  # fmt: skip
+
+
 def minimum_detectable_delta(n_events: int, n_controls: int, control_rate: float,
                              alpha: float = 0.05, power: float = 0.80) -> float | None:  # fmt: skip
     """Smallest Delta detectable with the given power (two-proportion normal approximation)."""

@@ -62,6 +62,22 @@ def letters_in_set(set_name: str) -> list[dict[str, Any]]:
     return sorted(chosen, key=lambda x: x["letter_url"])
 
 
+class MixedModelError(RuntimeError):
+    """An output file already holds letters extracted by a different model."""
+
+
+def check_single_model(jsonl: Path, model: str) -> None:
+    """Refuse to append to an output written by another model (R-027.1c: no mixing)."""
+    if not jsonl.exists():
+        return
+    models = {json.loads(line)["model"] for line in jsonl.read_text().splitlines() if line}
+    if models - {model}:
+        raise MixedModelError(
+            f"{jsonl} holds output from {sorted(models)}; use a new prompt version folder or move "
+            f"the file before running {model}"
+        )
+
+
 def done_urls(jsonl: Path) -> set[str]:
     """Letters already finished in a jsonl output."""
     if not jsonl.exists():
@@ -133,6 +149,7 @@ def run_set(
     letters = letters_in_set(set_name)
     jsonl, progress_path, marker = output_paths(version, set_name)
     jsonl.parent.mkdir(parents=True, exist_ok=True)
+    check_single_model(jsonl, llm.model)
     finished = done_urls(jsonl)
     todo = [x for x in letters if x["letter_url"] not in finished]
     if limit is not None:

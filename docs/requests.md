@@ -32,8 +32,9 @@
 >   - U-8: the false-alarm count.
 >   - A protocol observation: the S2 part of SA1 is stated in MGPS terms.
 > - **Blocked, needs you:**
->   - **B-1:** the daily quota. Reopened: the owner stopped the daily loop and will decide on the model after reviewing the numbers (R-026).
->   - **B-2:** the published-oracle tables (Kulldorff & Silva 2017, Norén 2013) could not be fetched. MGPS is not implemented.
+>   - **B-1:** superseded by the switch away from Gemini (R-027); see B-3.
+>   - **B-2:** resolved: MGPS implemented and both methods cross-checked against R (D-020).
+>   - **B-3:** Groq too slow (about 16 days); local Ollama model proposed, needs your choice (R-027).
 
 
 Every instruction from the owner, with status and the commit that satisfies it.
@@ -368,7 +369,7 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
   `qwen3:14b` 9.3 GB, 40K context; `gemma3:12b` 8.2 GB, 128K context. Needs the owner: which
   model, and approval to download it. A one-letter timing trial would then give a measured
   run-time estimate before the dev run.
-- **B-2 Published-oracle tests pending.** The protocol says the MaxSPRT solver is unit-tested
+- **B-2 Published-oracle tests pending.** **Resolved 2026-12-11 by the owner's R cross-check decision (R-027.4, D-020).** The protocol says the MaxSPRT solver is unit-tested
   against Kulldorff & Silva (2017) Table 1, and ADR 0002 says the same for the IC limits against
   Norén et al. (2013). Neither paper's full text could be fetched (PubMed cookie gate; REVSTAT
   maintenance page), and numbers are not typed from memory. Current checks: exact calculation
@@ -425,9 +426,9 @@ Measured (from the 429 errors and `data/staged/extract/v1/dev.jsonl`):
 | R-027.1b | If token limits make that more than about 2 days, stop and propose a local Ollama model; no unattended switch | **triggered: stopped before any Groq extraction; Ollama proposal waiting for the owner (B-3)** | (this commit) |
 | R-027.1c | Re-run the whole dev set on gpt-oss-120b; keep the 22 Gemini results only as a labeled exploratory comparison | blocked by R-027.1b (B-3); Gemini results kept untouched | |
 | R-027.1d | Same rules: dev-only development, frozen prompt (hash) before any test letter, temperature 0, cache, verbatim evidence, model version recorded | pending | |
-| R-027.2 | Approve U-1, U-2, U-4 to U-8; U-1 limitation note (142 letters, 22%); U-2 strict score; U-6 as D-019 before Phase 5; U-8 alarms per control as a secondary metric | approved; D-018 amended, D-019 logged; code for the strict score and the secondary metric pending | (this commit) |
-| R-027.3 | Implement MGPS so SA1 runs exactly as pre-registered (no deviation) | pending | |
-| R-027.4 | Validate MGPS against R openEBGM and MaxSPRT critical values against R Sequential, in Docker, versions recorded, shared synthetic inputs | pending | |
+| R-027.2 | Approve U-1, U-2, U-4 to U-8; U-1 limitation note (142 letters, 22%); U-2 strict score; U-6 as D-019 before Phase 5; U-8 alarms per control as a secondary metric | done: D-018 amended, D-019 logged; strict score in `extract/evaluate.py`; limitation stated in every evaluation file; `metrics.alarms_per_control`; runner refuses to mix models in one output file (keeps the 22 Gemini letters apart) | (this commit) |
+| R-027.3 | Implement MGPS so SA1 runs exactly as pre-registered (no deviation) | done: `signals/mgps.py` (two-gamma prior, ML fit, Qn, EBGM, EB05; SA8 EB05 ≥ 2, SA1 ≥ 1.5 and ≥ 3, N ≥ 3 in both, as in S2 and SA8); synthetic tests | (this commit) |
+| R-027.4 | Validate MGPS against R openEBGM and MaxSPRT critical values against R Sequential, in Docker, versions recorded, shared synthetic inputs | done: agreement to ≤ 1.5e-7 on every fixed-parameter value (D-020, `results/r_crosscheck.json`); R 4.4.2, openEBGM 0.9.1, Sequential 4.3.4, image pinned by digest | (this commit) |
 | R-027.5 | Run Phase 4 to completion; bring the Phase 4 summary before tagging | blocked on the model choice (B-3) | |
 
 U-3 (pinned Gemini model) is superseded by R-027.1. The deviation number for the model switch

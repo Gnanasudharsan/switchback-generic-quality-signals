@@ -196,3 +196,14 @@ def test_every_required_analysis_is_registered() -> None:
     assert sa6.status == "not_computable"
     assert {a.status for a in plan.ANALYSES} <= {"implemented", "needs_warehouse_run",
                                                   "not_computable"}  # fmt: skip
+
+
+def test_alarms_per_control_secondary_metric() -> None:
+    _, ctrls = metrics.split_roles(_units(2, True, False, n_controls=2))  # 4 controls
+    counts = [0, 3, 1, None]
+    for unit, count in zip(ctrls, counts, strict=True):
+        unit.results["S"] = SignalResult(bool(count), D2 if count else None, n_alarms=count)
+    result = metrics.alarms_per_control(ctrls, "S")
+    assert (result["controls"], result["alarms"], result["assessable_without_count"]) == (3, 4, 1)
+    assert result["per_control"] == pytest.approx(4 / 3)
+    assert result["per_product_year"] == pytest.approx(4 / (3 * 52 / metrics.WEEKS_PER_YEAR))
