@@ -178,6 +178,67 @@ def faers_firm_series(
     typer.echo(f"done: {[(t.name, t.rows_valid) for t in record.tables]}")
 
 
+@app.command("extract-letters")
+def extract_letters(
+    set_name: Annotated[str, typer.Option("--set", help="dev or test")] = "dev",
+    prompt: Annotated[
+        str, typer.Option(help="Prompt version (prompts/warning_letter_<v>.md)")
+    ] = "v1",
+    limit: Annotated[int | None, typer.Option(help="At most this many new letters")] = None,
+) -> None:
+    """Phase 4: extract warning letters with the pinned Gemini model (resumable)."""
+    import os
+    import subprocess
+
+    from switchback.extract.run import gemini_client, run_set
+
+    client = gemini_client(typer.echo)
+    # Keep the Mac from idle-sleeping while this process runs (owner R-024.A4).
+    caffeinate = subprocess.Popen(  # noqa: S603 - fixed command, own pid
+        ["caffeinate", "-i", "-w", str(os.getpid())]  # noqa: S607
+    )
+    try:
+        progress = run_set(client, set_name, prompt, limit, typer.echo)
+    finally:
+        client.close()
+        caffeinate.terminate()
+    typer.echo(f"{progress['letters_done']}/{progress['letters_in_set']} done "
+               f"(ok {progress['ok']}, rejected {progress['rejected']}); "
+               f"stop: {progress['last_stop_reason']}")  # fmt: skip
+
+
+@app.command("freeze-prompt")
+def freeze_prompt_command(
+    prompt: Annotated[str, typer.Option(help="Prompt version to freeze")],
+) -> None:
+    """Phase 4: record the prompt hash; commit before any test-set letter is run."""
+    from switchback.extract.run import freeze_prompt
+
+    record = freeze_prompt(prompt)
+    typer.echo(f"frozen {record['prompt_file']} sha256 {record['prompt_sha256']}")
+
+
+@app.command("evaluate-letters")
+def evaluate_letters(
+    set_name: Annotated[str, typer.Option("--set", help="dev or test")] = "dev",
+    prompt: Annotated[str, typer.Option(help="Prompt version")] = "v1",
+) -> None:
+    """Phase 4: score extractions against the 21 CFR ground truth; write a results file."""
+    from switchback.extract.evaluate import evaluate_set
+
+    result = evaluate_set(set_name, prompt)
+    name = (
+        "warning_letter_extraction_eval.json"
+        if set_name == "test"
+        else f"warning_letter_dev_eval_{prompt}.json"
+    )
+    write_results(REPO_ROOT / "results" / name, result, current_provenance())
+    micro = result["micro"]
+    typer.echo(f"{set_name} {prompt}: letters {result['letters_evaluated']}; micro P "
+               f"{micro['precision']['value']}, R {micro['recall']['value']}; ambiguity "
+               f"{result['ambiguity_disagreements']['count']}")  # fmt: skip
+
+
 @app.command("ndc-history")
 def ndc_history(
     load: Annotated[bool, typer.Option(help="Batch-load raw_nlm.ndc_properties.")] = True,

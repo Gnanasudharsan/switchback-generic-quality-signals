@@ -280,3 +280,12 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
   Ambiguity rule: a missed category supported only by ambiguous citations, or an extra
   category that is the alternative of an ambiguous citation in the letter, is reported as an
   ambiguity disagreement and not counted as an error.
+- **U-3 Model `gemini-3.6-flash`, pinned and verified per response.** The API silently served
+  `gemini-3.7-flash` with 3.8 and `gemini-3.5-flash` with 3.6; `gemini-2.5-flash` is closed to new
+  users; `gemini-3.8-flash` answered 503 "high demand". 3.6 answers as itself. Not switched
+  during the run.
+- **U-4 Evaluation details** (ADR 0006, D-018): quotes verbatim after whitespace normalization;
+  one retry with reasons; rejected letters count as empty predictions; thinking level `low`.
+- **Quota (measured 2026-12-11):** the key is on the Gemini **free tier** (429 quota id
+  `GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, 5 requests/min for gemini-3.6-flash).
+  No rate-limit headers; the daily limit is not exposed and is learned when reached.
