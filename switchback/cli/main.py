@@ -160,6 +160,24 @@ def measure_name_variants(
     )
 
 
+@app.command("faers-firm-series")
+def faers_firm_series(
+    load: Annotated[bool, typer.Option(help="Batch-load raw_openfda.faers_firm_*.")] = True,
+) -> None:
+    """D-015: firm-level unique-attribution FAERS daily series (run after resolve-firms)."""
+    from switchback.identity.faers_firm_series import run
+    from switchback.ingest.common import IngestContext
+    from switchback.ingest.http import PoliteClient
+
+    client = PoliteClient()
+    ctx = IngestContext(settings=load_settings(), http=client, load=load, log=typer.echo)
+    try:
+        record = run(ctx)
+    finally:
+        client.close()
+    typer.echo(f"done: {[(t.name, t.rows_valid) for t in record.tables]}")
+
+
 @app.command("ndc-history")
 def ndc_history(
     load: Annotated[bool, typer.Option(help="Batch-load raw_nlm.ndc_properties.")] = True,
