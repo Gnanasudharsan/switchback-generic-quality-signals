@@ -239,6 +239,24 @@ def evaluate_letters(
                f"{result['ambiguity_disagreements']['count']}")  # fmt: skip
 
 
+@app.command("load-extractions")
+def load_extractions(
+    load: Annotated[bool, typer.Option(help="Batch-load raw_fda.letter_* tables.")] = True,
+) -> None:
+    """Phase 4: load frozen-prompt extractions and CFR ground truth to BigQuery."""
+    from switchback.extract.load import load as load_tables
+    from switchback.ingest.common import IngestContext
+    from switchback.ingest.http import PoliteClient
+
+    client = PoliteClient()
+    ctx = IngestContext(settings=load_settings(), http=client, load=load, log=typer.echo)
+    try:
+        loaded = load_tables(ctx)
+    finally:
+        client.close()
+    typer.echo(f"rows: {loaded}")
+
+
 @app.command("ndc-history")
 def ndc_history(
     load: Annotated[bool, typer.Option(help="Batch-load raw_nlm.ndc_properties.")] = True,

@@ -263,8 +263,8 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
 |---|---|---|---|
 | R-024.B1 | CFR ground truth (regex, tested), documented category mapping with ambiguity flags, docs/code parity test; commit and push before any LLM output is compared | done | (this commit) |
 | R-024.B2 | Seeded 20/80 dev/test split stratified by year; commit before any LLM run | done: 128 dev / 510 test letters (96 / 400 with ground truth), `results/warning_letter_split.json` | (this commit) |
-| R-024.B3–B6 | Gemini extractor, quota check, dev-only prompt iteration, frozen prompt, test-set evaluation | pending | |
-| R-024.B7–B9 | BigQuery load, Dataform staging model and assertions, docs, Phase 4 summary (no tag) | pending | |
+| R-024.B3–B6 | Gemini extractor, quota check, dev-only prompt iteration, frozen prompt, test-set evaluation | extractor built and tested (d5e64fb); **blocked on the free-tier daily quota (20 requests/day/model)**: dev set in progress, prompt not frozen, no test-set letter run | d5e64fb |
+| R-024.B7–B9 | BigQuery load, Dataform staging model and assertions, docs, Phase 4 summary (no tag) | loader, `stg_letter_extractions` (tag `extract`) and assertions written and compiled; not loaded (only the frozen prompt's output is loaded); ADR 0006, D-018 written | (this commit) |
 | R-024.C | Phase 5 analysis code tested only on synthetic fixtures | pending | |
 
 **Decided unattended - pending owner review:**
@@ -288,4 +288,19 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
   one retry with reasons; rejected letters count as empty predictions; thinking level `low`.
 - **Quota (measured 2026-12-11):** the key is on the Gemini **free tier** (429 quota id
   `GenerateRequestsPerMinutePerProjectPerModel-FreeTier`, 5 requests/min for gemini-3.6-flash).
-  No rate-limit headers; the daily limit is not exposed and is learned when reached.
+  No rate-limit headers. **Daily limit reached at 02:3x EST: 429 quota id
+  `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, value 20** (about 15 of today's 20 went
+  to model and quota probes). Resets at midnight Pacific (03:00 EST).
+
+**Blocked - needs the owner:**
+
+- **B-1 Gemini free-tier daily quota (20 requests/day for gemini-3.6-flash).** All 638 letters
+  need at least 638 requests (more with retries): about 7 days for the 128-letter dev set and 26
+  more for the 510-letter test set, with no room for prompt iteration. Unattended rules forbid
+  switching model or provider and adding billing, so the run continues only as far as each day's
+  quota allows (dev first; `uv run switchback extract-letters --set dev --prompt v1` resumes).
+  Options for the owner: (a) accept a multi-week run; (b) enable billing on the Gemini project
+  (cost estimate needed first; violates $0 unless approved); (c) evaluate on a smaller random
+  test subsample fixed now (would need a decision and a D-entry before any test result);
+  (d) a second free model with its own per-model quota (each model has separate limits), which
+  is a model switch the owner must approve, and would need re-running the dev set.

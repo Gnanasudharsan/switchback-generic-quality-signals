@@ -1,0 +1,40 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["extract"],
+  description: "Phase 4 warning-letter extractions (frozen prompt, ADR 0006) joined to their 21 CFR ground truth. categories etc. come from the LLM; truth_categories from the letter's charge citations (no model). Signals for review only; an extraction is not a finding about any firm beyond what FDA's letter states.",
+  assertions: {
+    uniqueKey: ["letter_url"],
+    nonNull: ["letter_url", "split_set", "prompt_version", "prompt_sha256", "model", "model_version", "status"],
+    rowConditions: [
+      "split_set IN ('dev', 'test')",
+      "status IN ('ok', 'rejected')",
+      "model_version = model",
+      "(status = 'ok') OR ARRAY_LENGTH(categories) = 0",
+      "NOT EXISTS (SELECT 1 FROM UNNEST(categories) AS c WHERE c NOT IN ('data_integrity', 'contamination_sterility', 'testing_specifications', 'equipment_cleaning', 'process_validation', 'quality_unit_oversight', 'other'))",
+      "NOT EXISTS (SELECT 1 FROM UNNEST(evidence) AS e WHERE e.category NOT IN UNNEST(categories))",
+      "letter_issue_date BETWEEN DATE '2015-01-01' AND CURRENT_DATE()"
+    ]
+  }
+}
+
+SELECT
+  e.letter_url,
+  SAFE.PARSE_DATE('%Y-%m-%d', e.letter_issue_date) AS letter_issue_date,
+  e.split_set,
+  e.prompt_version,
+  e.prompt_sha256,
+  e.model,
+  e.model_version,
+  e.response_id,
+  e.n_attempts,
+  e.status,
+  e.categories,
+  e.product_types,
+  e.severity_cues,
+  e.evidence,
+  t.charge_sections,
+  t.categories AS truth_categories,
+  t.has_ground_truth
+FROM ${ref("raw_fda", "letter_extractions")} AS e
+LEFT JOIN ${ref("raw_fda", "letter_cfr_truth")} AS t USING (letter_url)

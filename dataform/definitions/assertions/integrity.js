@@ -70,3 +70,15 @@ assert("sdud_shares_sum_to_one", {
   WHERE market_units > 0
   GROUP BY 1, 2, 3, 4
   HAVING ABS(total - 1) > 1e-6`);
+
+// Phase 4: every extracted letter is a known warning letter with fetched text.
+assert("letter_extractions_known_letters", {
+  schema: "sb_assertions",
+  tags: ["extract"],
+  description: "Every extraction's letter_url is in stg_warning_letters with text",
+}).query((ctx) => `
+  SELECT e.letter_url
+  FROM ${ctx.ref("stg_letter_extractions")} AS e
+  LEFT JOIN ${ctx.ref("stg_warning_letters")} AS w USING (letter_url)
+  WHERE w.letter_url IS NULL OR NOT w.has_text
+`);
