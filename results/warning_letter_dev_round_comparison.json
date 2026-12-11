@@ -1,0 +1,74 @@
+{
+  "provenance": {
+    "git_commit": "8feae2341ad5acf1ecce667ddd9d292d8b2490a8",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-11T22:55:51+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "scope": "dev set only, first 15 letters, qwen3:14b@bdbd181c33f2",
+  "rounds": {
+    "round 1": {
+      "prompt_version": "v2",
+      "prompt_sha256": "57cc5677f4f86bb8e719666352d1deb822597d96dbb670ca728715bdd750afa1",
+      "letters": 15,
+      "as_run_rejected_after_retry": 5,
+      "as_run_matching_version": [
+        2
+      ],
+      "first_attempt_rejected": {
+        "matching_v2": {
+          "all_letters": 6,
+          "without_excluded_letter": 5
+        },
+        "matching_v3": {
+          "all_letters": 4,
+          "without_excluded_letter": 3
+        }
+      },
+      "letters_without_excluded": 14
+    },
+    "round 2": {
+      "prompt_version": "v3",
+      "prompt_sha256": "ac3ca9330d1151ab1dab888d0a206c113d5d4c5d6b28fc68bbf181ac7fe828c0",
+      "letters": 15,
+      "as_run_rejected_after_retry": 8,
+      "as_run_matching_version": [
+        2
+      ],
+      "first_attempt_rejected": {
+        "matching_v2": {
+          "all_letters": 8,
+          "without_excluded_letter": 8
+        },
+        "matching_v3": {
+          "all_letters": 7,
+          "without_excluded_letter": 7
+        }
+      },
+      "letters_without_excluded": 14
+    },
+    "round 3": {
+      "prompt_version": "v4",
+      "prompt_sha256": "032f01cb6e6af82683918f29c9f52b30aeff73bb6252682496d62b7d03d26a61",
+      "letters": 15,
+      "as_run_rejected_after_retry": 2,
+      "as_run_matching_version": [
+        3
+      ],
+      "first_attempt_rejected": {
+        "matching_v2": {
+          "all_letters": 2,
+          "without_excluded_letter": 2
+        },
+        "matching_v3": {
+          "all_letters": 2,
+          "without_excluded_letter": 2
+        }
+      },
+      "letters_without_excluded": 14
+    }
+  }
+}

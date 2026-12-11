@@ -1,0 +1,68 @@
+{
+  "provenance": {
+    "git_commit": "8feae2341ad5acf1ecce667ddd9d292d8b2490a8",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-11T22:55:32+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "scope": "dev set only, prompt v4, qwen3:14b@bdbd181c33f2",
+  "letters_done": 15,
+  "letters_rejected": 2,
+  "failed_quotes": 6,
+  "causes": {
+    "omitted_or_changed_words": 6
+  },
+  "failures": [
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+      "attempt": 1,
+      "category": "contamination_sterility",
+      "quote": "observed a very high number (b)(4) of contaminated units. Ten different microbes were identified",
+      "closest_passage": "erved a very high number ( (b)(4)) of contaminated units. Ten different microbes were identified from samples of con",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+      "attempt": 1,
+      "category": "process_validation",
+      "quote": "investigation lacked sufficient evaluation of the ruggedness of these disposable systems",
+      "closest_passage": "r example, it lacked sufficient evaluation of the ruggedness of these disposable systems, which your firm st",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+      "attempt": 2,
+      "category": "contamination_sterility",
+      "quote": "observed a very high number (b)(4) of contaminated units. Ten different microbes were identified",
+      "closest_passage": "erved a very high number ( (b)(4)) of contaminated units. Ten different microbes were identified from samples of con",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+      "attempt": 2,
+      "category": "quality_unit_oversight",
+      "quote": "investigation lacked sufficient evaluation of the ruggedness of these disposable systems",
+      "closest_passage": "r example, it lacked sufficient evaluation of the ruggedness of these disposable systems, which your firm st",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 1,
+      "category": "testing_specifications",
+      "quote": "you failed to perform growth promotion testing on the media used for finished product",
+      "closest_passage": "you failed to perform growth promotion testing on the media used for (b)(4) water (e.g. (b)(4)) and you f",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 2,
+      "category": "testing_specifications",
+      "quote": "you failed to perform growth promotion testing on the media used for finished product",
+      "closest_passage": "you failed to perform growth promotion testing on the media used for (b)(4) water (e.g. (b)(4)) and you f",
+      "cause": "omitted_or_changed_words"
+    }
+  ]
+}
