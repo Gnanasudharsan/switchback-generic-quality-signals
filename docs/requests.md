@@ -252,3 +252,31 @@ the owner extends the D-012 exception before Phase 5 (decided in R-022.1: defaul
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-023.1 | "Yes, tag phase-3": release commit, tag phase-3, push | done | (release commit) |
+
+## R-024 — Unattended run: Phase 4 extraction, then Phase 5 code on synthetic fixtures, 2026-12-11
+
+Owner asleep (~5–6 h). Rules: reversible choices are taken and marked **decided unattended -
+pending owner review**; irreversible or protocol-changing steps stop and are listed as
+**blocked**. No phase-4 tag; no Phase 5 analysis on real data.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-024.B1 | CFR ground truth (regex, tested), documented category mapping with ambiguity flags, docs/code parity test; commit and push before any LLM output is compared | done | (this commit) |
+| R-024.B2 | Seeded 20/80 dev/test split stratified by year; commit before any LLM run | pending | |
+| R-024.B3–B6 | Gemini extractor, quota check, dev-only prompt iteration, frozen prompt, test-set evaluation | pending | |
+| R-024.B7–B9 | BigQuery load, Dataform staging model and assertions, docs, Phase 4 summary (no tag) | pending | |
+| R-024.C | Phase 5 analysis code tested only on synthetic fixtures | pending | |
+
+**Decided unattended - pending owner review:**
+
+- **U-1 Ground truth = charge citations.** Only `21 CFR` references directly after `(`, `[`,
+  `(see` or `(see also` (and the rest of their list) count. Boilerplate (`21 CFR 211.34`
+  consultant advice in 395 letters, `parts 210 and 211`, footnote "See also 21 CFR" in API
+  letters) does not. 142 of 638 letters have no charge citation and are left out of the
+  evaluation (counted). Rule and tests: `switchback/extract/cfr.py`,
+  `tests/unit/test_extract_cfr.py`.
+- **U-2 Category mapping.** 60 keys for Part 211 (20 marked ambiguous with an alternative);
+  every other section maps to `other`. Table: `docs/warning-letter-cfr-categories.md`.
+  Ambiguity rule: a missed category supported only by ambiguous citations, or an extra
+  category that is the alternative of an ambiguous citation in the letter, is reported as an
+  ambiguity disagreement and not counted as an error.
