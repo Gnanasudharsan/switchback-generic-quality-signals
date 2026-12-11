@@ -470,3 +470,9 @@ Notes:
 |---|---|---|---|
 | R-031.1 | Re-pull `qwen2.5:7b-instruct` and `llama-guard3:1b`; compare digests with Parry's results; continue if they match, else stop, log a deviation and plan Phase 3 re-runs | done: **both match**. Recorded in Parry's `evals/results/**/run.json` (`ollama.models`, 15 current runs each, one digest each): `qwen2.5:7b-instruct` `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`, `llama-guard3:1b` `494147e06bf99e10dbe67b63a07ac81c162f18ef3341aa3390007ac828571b3b`; re-pulled digests identical. No deviation needed. 37 current Parry runs record no digests (cannot be checked this way). `mistral:7b` and `llama3.1:8b`, also removed in R-030, are used by Parry's judge panel and were not re-pulled (not asked) | (this commit) |
 | R-031.2 | Continue | Switchback dev run restarted (the previous detached run had died after letter 3 when the app closed) | |
+
+## R-032 — Re-pull Parry's judge-panel models, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-032.1 | Re-pull `mistral:7b` and `llama3.1:8b` (removed in R-030; used by Parry's judge panel) and verify against Parry's records | done: **both match**. Recorded digests (12 current `run.json` files each, plus `datasets/judge-labels/leak-panel.json` and `evals/results/phase3-matrix/provenance-reruns.json`, all one value each): `mistral:7b` `6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf`, `llama3.1:8b` `46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e`; re-pulled digests identical. All four removed Parry models are restored. Free disk 40 → 30 GB | (this commit) |
