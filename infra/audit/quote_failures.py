@@ -35,6 +35,7 @@ from switchback.extract.warning_letters import (
     Extraction,
     load_prompt,
     normalize,
+    quote_in_letter,
     retry_note,
     wrap_letter,
 )
@@ -111,7 +112,7 @@ def main(version: str = "v1") -> None:
             data = json.loads((LLM_CACHE_DIR / key[:2] / f"{key}.json").read_text())["data"]
             for item in data.get("evidence", []):
                 quote = item.get("quote", "")
-                if normalize(quote) in normalize(raw):
+                if quote_in_letter(quote, normalize(raw)):
                     continue
                 t, q = normalize(raw), normalize(quote)
                 sm = difflib.SequenceMatcher(None, t, q, autojunk=False)

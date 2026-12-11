@@ -183,20 +183,48 @@ def test_formatting_differences_are_not_errors(letter: str, quote: str) -> None:
     assert normalize(quote) in normalize(letter)
 
 
+BOUNDARY_LETTER = "Also, your firm failed to keep complete laboratory data (21 CFR 211.194(a))."
+
+
 @pytest.mark.parametrize(
     "quote",
     [
-        "Your firm failed to keep complete laboratory data",  # capitalization changed
-        "your firm failed to keep complete laboratory data.",  # period added
-        "your firm failed to keep... laboratory data",  # ellipsis
+        "your firm failed to keep complete laboratory data",  # exact
+        "Your firm failed to keep complete laboratory data",  # first character's case
+        "your firm failed to keep complete laboratory data.",  # trailing period
+        "Your firm failed to keep complete laboratory data,",  # both, trailing comma
+        "your firm failed to keep complete laboratory data;",  # trailing semicolon
+        "your firm failed to keep complete laboratory data:",  # trailing colon
+        "Also, your firm failed",  # letter's own capital kept
+        "also, your firm failed",  # and its case flipped
+        "laboratory data (21 CFR 211.194(a)).",  # the letter's own final period
+    ],
+)
+def test_boundary_allowances_accept(quote: str) -> None:
+    from switchback.extract.warning_letters import normalize, quote_in_letter
+
+    assert quote_in_letter(quote, normalize(BOUNDARY_LETTER))
+
+
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "your Firm failed to keep complete laboratory data",  # case changed inside the quote
+        "YOur firm failed to keep complete laboratory data",  # beyond the first character
+        "your firm failed to keep... laboratory data",  # ellipsis inside
+        "your firm failed to keep complete laboratory data...",  # ellipsis at the end
+        "your firm failed to keep complete laboratory data..",  # two trailing periods
         "your firm failed to keep laboratory data",  # word omitted
+        "your firm failed to retain complete laboratory data",  # word changed
+        "your firm failed to keep complete laboratory data!",  # other trailing punctuation
+        "your firm failed to keep complete laboratory data (21 CFR 211.194)",  # citation edited
+        " ",  # empty after normalization
     ],
 )
 def test_edits_are_still_rejected(quote: str) -> None:
-    from switchback.extract.warning_letters import normalize
+    from switchback.extract.warning_letters import normalize, quote_in_letter
 
-    letter = "Also, your firm failed to keep complete laboratory data (21 CFR 211.194(a))."
-    assert normalize(quote) not in normalize(letter)
+    assert not quote_in_letter(quote, normalize(BOUNDARY_LETTER))
 
 
 def test_retry_note_names_each_failed_quote_in_full() -> None:

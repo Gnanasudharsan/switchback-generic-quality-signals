@@ -500,6 +500,13 @@ Notes:
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-035.1 | If round 2 (v3) rejections are mainly sentence-boundary edits, round 3 tests a matching change instead of (or alongside) v4: ignore the case of the quote's first character only and trailing . , ; : at the quote's end, identically for quote and letter; everything else exact (no fuzzy; mid-quote changes, omitted words, ellipses still fail); tests for accepted and still-rejected cases; logged in D-021 before the round runs | pending round 2 result | |
+| R-035.1 | If round 2 (v3) rejections are mainly sentence-boundary edits, round 3 tests a matching change instead of (or alongside) v4: ignore the case of the quote's first character only and trailing . , ; : at the quote's end, identically for quote and letter; everything else exact (no fuzzy; mid-quote changes, omitted words, ellipses still fail); tests for accepted and still-rejected cases; logged in D-021 before the round runs | superseded by R-036 (owner chose to combine it with v4) | |
 | R-035.2 | The v3 worked example comes from a dev letter: exclude that letter from dev scoring (D-021); test set untouched | done: `DEV_SCORING_EXCLUSIONS` in `switchback/extract/evaluate.py`, listed in the results file. Found while doing it: the sentence is FDA's standard 21 CFR 211.100(a) charge wording and appears verbatim in 3 other dev letters and 31 of 510 test letters; raised with the owner | (this commit) |
 | R-035.3 | Any worked example in the frozen prompt must be an invented sentence, checked to appear in none of the 638 letters (dev or test) | accepted; applies to every prompt version from v4 on (v3 is not eligible for freezing) | (this commit) |
+
+## R-036 — Round 3 = prompt v4 plus the boundary matching change, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-036.1 | Round 3: v4 = v2's wording without v3's boundary rules, plus the matching change (first-character case, trailing . , ; :), with an invented example (or none) verified absent from all 638 letters; logged in D-021 with tests before round 3 runs | done: v4 has one invented example (0 hits in 638 letters), `quote_in_letter` with 19 accept/reject tests, D-021 updated | (this commit) |
+| R-036.2 | After round 3, run the full dev set with the best version, report the rejection rate with a Wilson interval, and freeze the prompt hash before any test letter | pending round 2 and round 3 | |

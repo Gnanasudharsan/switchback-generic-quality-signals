@@ -113,7 +113,9 @@ RESPONSE_SCHEMA: dict[str, Any] = {
 }
 
 
-NORMALIZATION_VERSION = 2  # 1: whitespace only (until 2026-12-11); 2: D-021
+# 1: whitespace only (until 2026-12-11); 2: D-021 normalization; 3: plus the quote-boundary
+# rule of quote_in_letter (D-021 round 3, owner R-036)
+NORMALIZATION_VERSION = 3
 _TO_ASCII = str.maketrans(
     {
         chr(0x2018): "'",  # left single quotation mark
@@ -151,12 +153,36 @@ def normalize(text: str) -> str:
     return text.strip()
 
 
+TRAILING_PUNCTUATION = ".,;:"
+
+
+def quote_in_letter(quote: str, normalized_letter: str) -> bool:
+    """Whether a quote is in the letter: exact match after normalization, two boundary allowances.
+
+    ``normalized_letter`` must already be ``normalize(letter_text)``. The only differences
+    tolerated beyond ``normalize`` (owner R-036, D-021 round 3) are at the quote's two ends:
+
+    * the case of the quote's first character ("You failed" matches "...you failed");
+    * one trailing . , ; or : at the quote's end ("possess." matches "possess (21 CFR ...").
+      A quote ending in ".." or "..." keeps it, so ellipses still fail.
+
+    Both allowances are symmetric: the letter's own first-character case and the punctuation
+    after the matched run play no part. Everything inside the quote must match exactly.
+    """
+    q = normalize(quote)
+    if len(q) >= 2 and q[-1] in TRAILING_PUNCTUATION and q[-2] != ".":
+        q = q[:-1].rstrip()
+    if not q:
+        return False
+    return q in normalized_letter or q[0].swapcase() + q[1:] in normalized_letter
+
+
 def problems(extraction: Extraction, letter_text: str) -> list[str]:
     """Why an extraction must be rejected (empty list = accepted)."""
     found: list[str] = []
     letter = normalize(letter_text)
     for item in extraction.evidence:
-        if normalize(item.quote) not in letter:
+        if not quote_in_letter(item.quote, letter):
             found.append(f"quote for {item.category} is not verbatim: {item.quote[:80]!r}")
     supported = {item.category for item in extraction.evidence}
     for category in extraction.categories:
@@ -173,7 +199,7 @@ def quote_counts(data: Any, letter_text: str) -> tuple[int, int]:
     letter = normalize(letter_text)
     items = data.get("evidence") if isinstance(data, dict) else None
     quotes = [str(i.get("quote", "")) for i in items or [] if isinstance(i, dict)]
-    return len(quotes), sum(1 for q in quotes if q.strip() and normalize(q) in letter)
+    return len(quotes), sum(1 for q in quotes if q.strip() and quote_in_letter(q, letter))
 
 
 def load_prompt(version: str) -> tuple[str, str]:
@@ -196,7 +222,7 @@ def retry_note(extraction: Extraction | None, issues: list[str], letter_text: st
     failed = [
         item.quote
         for item in (extraction.evidence if extraction is not None else [])
-        if normalize(item.quote) not in letter
+        if not quote_in_letter(item.quote, letter)
     ]
     other = [issue for issue in issues if "is not verbatim" not in issue]
     lines = ["Your previous answer was rejected. Answer again with the same JSON format."]

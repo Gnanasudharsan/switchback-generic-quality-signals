@@ -1,0 +1,46 @@
+{
+  "provenance": {
+    "git_commit": "8266f287b91ba9d778d0ce9c4fd2992ffd90aee5",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-11T22:23:47+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "prompt_version": "v4",
+  "prompt_sha256": "032f01cb6e6af82683918f29c9f52b30aeff73bb6252682496d62b7d03d26a61",
+  "letters_checked": 638,
+  "letters_checked_by_set": {
+    "dev": 128,
+    "test": 510
+  },
+  "probes": [
+    {
+      "probe": "Your firm did not verify that the (b)(4) mixing tank in Building 7 was cleaned between batches of different lotions (21 CFR 211.67(a)).",
+      "hits": 0,
+      "letters": []
+    },
+    {
+      "probe": "did not verify that the (b)(4) mixing tank in Building 7 was cleaned",
+      "hits": 0,
+      "letters": []
+    },
+    {
+      "probe": "did not verify that the mixing tank was cleaned",
+      "hits": 0,
+      "letters": []
+    },
+    {
+      "probe": "mixing tank in Building 7",
+      "hits": 0,
+      "letters": []
+    },
+    {
+      "probe": "between batches of different lotions",
+      "hits": 0,
+      "letters": []
+    }
+  ],
+  "example_absent_from_all_letters": true
+}
