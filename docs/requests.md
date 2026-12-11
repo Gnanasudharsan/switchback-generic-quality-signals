@@ -1,5 +1,41 @@
 # Requests ledger
 
+> **Wake-up status (unattended run R-024, written 2026-12-11 ~03:10 EST)**
+>
+> - **Done (all pushed, CI green):**
+>   - Phase 4: CFR ground truth and category mapping, committed before any LLM output (bed7d0c).
+>   - Phase 4: seeded dev/test split, 128 / 510 letters (3e4be2f).
+>   - Phase 4: Gemini extractor (d5e64fb).
+>   - Phase 4: BigQuery loader and Dataform staging model (add547c); not loaded yet.
+>   - Phase 5: signal and metric code, tested only on synthetic fixtures (ec34c14).
+>   - Phase 4 failed-steps table, catalog section, decisions (b1001b5).
+> - **Running:** nothing. The dev run after the 03:00 quota reset finished.
+>   - Dev set: 22 of 128 letters done, 22 ok, 0 rejected.
+>   - 23 API attempts (1 retry after a 503). Every response came from `gemini-3.6-flash`.
+>   - 72 of 73 evidence quotes are verbatim on the first attempt.
+>   - Source: `data/staged/extract/v1/dev_progress.json`.
+> - **Not done:**
+>   - The prompt is not frozen, and no test-set letter has run.
+>   - No evaluation file and no BigQuery load.
+>   - No phase-4 tag, and no Phase 5 run on real data.
+> - **Quota:** Gemini free tier is 5 requests/min and 20/day for `gemini-3.6-flash`; it resets at 03:00 EST.
+>   - Resume: `uv run switchback extract-letters --set dev --prompt v1`.
+>   - About 6 more days for the dev set, then about 26 for the test set.
+> - **Decided unattended, pending your review:** U-1 to U-8 in R-024.
+>   - U-1: charge citations are the ground truth.
+>   - U-2: category mapping, with ambiguity rules.
+>   - U-3: model pinned to gemini-3.6-flash.
+>   - U-4: evaluation details.
+>   - U-5: scipy and numpy dependencies.
+>   - U-6: how S4 reads "falls by".
+>   - U-7: bootstrap and permutation details.
+>   - U-8: the false-alarm count.
+>   - A protocol observation: the S2 part of SA1 is stated in MGPS terms.
+> - **Blocked, needs you:**
+>   - **B-1:** the daily quota. Options (a) to (d) are in R-024.
+>   - **B-2:** the published-oracle tables (Kulldorff & Silva 2017, Norén 2013) could not be fetched. MGPS is not implemented.
+
+
 Every instruction from the owner, with status and the commit that satisfies it.
 Status: `done` · `in progress` · `pending` · `blocked (reason)`.
 
