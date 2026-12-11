@@ -440,3 +440,19 @@ is an amendment to the existing D-018 row (D-018 already held the Phase 4 method
 |---|---|---|---|
 | R-028.1 | Run Phase 4 extraction on `qwen3:14b` via Ollama (owner's choice from B-3); download approved with the choice | in progress: D-018 second amendment logged before any run | (this commit) |
 | R-028.2 | Then (from R-027): whole dev set, dev-only prompt work, frozen prompt before any test letter, test set, evaluation, BigQuery load, Phase 4 summary before tagging | pending | |
+
+## R-029 — Disk and memory report; D-018 confirmation; estimates, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-029.1 | List the 15 largest safe-to-free space users with sizes and purpose; delete nothing; pause any step writing > 2 GB until free space > 20 GB | done (list in session; nothing deleted). **Dev run paused by the disk guard** (`infra/scripts/extract_guarded.sh`): loading the model pushed free space from 22 GB to 18 GB at 12:10 EST | (this commit) |
+| R-029.2 | Report memory users; stop nothing of other projects without asking; no other heavy jobs during extraction | done: no Docker containers running (Docker Desktop is stopped); Chrome about 5.2 GB, Claude about 2.0 GB, other about 3.2 GB; about 6 GB free or reclaimable of 16 GB, against about 12 GB needed by qwen3:14b with a 16K context | (this commit) |
+| R-029.3 | Confirm in D-018: model name and digest, temperature 0 and fixed seed, owner approval with ledger ID, no test-set letter run; updated estimates from measured timing | done: D-018 second amendment made explicit (full digest, seed 20261211, R-028, no test letter) | (this commit) |
+
+Notes:
+- The background dev run and the Ollama server were stopped when the previous app session
+  ended (2 of 128 dev letters done). The run is now started detached from the session by
+  `infra/scripts/extract_guarded.sh dev v1`, which also stops it if free disk falls below 20 GB.
+- Measured on qwen3:14b (2 letters): 159 s (two attempts) and 116 s of model time; output 7.8–8.3
+  tokens/s; prompt 30–90 tokens/s. A third letter under memory pressure (Docker running, swap)
+  fell to about 1 output token/s and was cut off when the server stopped.

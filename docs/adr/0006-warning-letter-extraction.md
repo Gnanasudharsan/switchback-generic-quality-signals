@@ -1,6 +1,6 @@
 # ADR 0006: Warning-letter extraction with an LLM, evaluated against cited 21 CFR sections
 
-- Status: proposed (decided unattended 2026-12-11, pending owner review; R-024)
+- Status: accepted by the owner 2026-12-11 (R-027), with the model changed (R-028; see Amendment)
 - Date: 2026-12-11
 - Evidence: `docs/warning-letter-cfr-categories.md`, `results/warning_letter_split.json`,
   `results/warning_letter_prompt_freeze.json`, `results/warning_letter_extraction_eval.json`
@@ -62,3 +62,26 @@ free tier), letters are untrusted text, results must be reproducible.
   effect visible instead of hiding it in the error rate.
 - The free-tier daily limit may stretch the test set over several days; the run is resumable
   and every answer is cached.
+
+## Amendment (2026-12-11, owner R-027 and R-028; D-018 amendments)
+
+- **Model:** local `qwen3:14b` served by Ollama (Q4_K_M, 9.3 GB), pinned by digest
+  `bdbd181c33f2…`; model id recorded per response as `qwen3:14b@bdbd181c33f2`. The client
+  (`OllamaClient`) checks the local digest before every uncached request and refuses any other.
+  Temperature 0, seed 20261211, thinking off, context window 16,384 tokens, output cap 2,048; a
+  cut output or a prompt that fills the window is an error, never a silent truncation.
+- **Why it changed:** the Gemini free tier allows 20 requests/day (about 32 days for 638
+  letters); Groq's free tier for `openai/gpt-oss-120b` allows 8,000 tokens/minute and 200K
+  tokens/day (about 16 days; `results/groq_capacity.json`). The owner chose a local model.
+- **Stack note:** CLAUDE.md lists Gemini behind a provider-agnostic wrapper; the wrapper stays and
+  the Gemini client is kept for the exploratory comparison only.
+- **Exploratory comparison:** the 22 dev letters run on `gemini-3.6-flash` live in their own
+  output folder and are scored separately, labeled exploratory
+  (`results/warning_letter_exploratory_gemini_dev_v1.json`); they are not in the main evaluation.
+- **Scores:** a strict score (ambiguity disagreements counted as errors) is reported next to the
+  main score; letters without a charge citation (142 of 638, 22%) are a stated limitation.
+- **Schema:** the Gemini-style response schema is converted to standard JSON Schema for Ollama
+  (`to_json_schema`; lower-case types, `additionalProperties: false`).
+- **Run time (measured on one dev letter):** about 160 s with one retry on an Apple M4 with 16 GB
+  memory, about 90 prompt tokens/s and 8 output tokens/s.
+
