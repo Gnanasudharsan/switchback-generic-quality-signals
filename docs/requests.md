@@ -406,3 +406,20 @@ Measured (from the 429 errors and `data/staged/extract/v1/dev.jsonl`):
 - Letters done: 22 of 128 dev (5 before the reset, 17 after); 23 requests (1 retry after a 503).
 - At 20 requests/day: dev needs 106 more letters, about 6 days; the test set (510 letters) about
   26 days after the prompt is frozen.
+
+## R-027 — Switch to Groq gpt-oss-120b; approvals; MGPS; R cross-checks; finish Phase 4, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-027.1 | Switch extraction to Groq `openai/gpt-oss-120b` (key `GROQ_API_KEY`, never printed); log as D-018 before any new run | logged (D-018 amendment) | (this commit) |
+| R-027.1a | One minimal request; report requests/day, tokens/minute, tokens/day from headers; estimate time for 128 dev + 510 test letters | pending | |
+| R-027.1b | If token limits make that more than about 2 days, stop and propose a local Ollama model; no unattended switch | pending | |
+| R-027.1c | Re-run the whole dev set on gpt-oss-120b; keep the 22 Gemini results only as a labeled exploratory comparison | pending | |
+| R-027.1d | Same rules: dev-only development, frozen prompt (hash) before any test letter, temperature 0, cache, verbatim evidence, model version recorded | pending | |
+| R-027.2 | Approve U-1, U-2, U-4 to U-8; U-1 limitation note (142 letters, 22%); U-2 strict score; U-6 as D-019 before Phase 5; U-8 alarms per control as a secondary metric | approved; D-018 amended, D-019 logged; code for the strict score and the secondary metric pending | (this commit) |
+| R-027.3 | Implement MGPS so SA1 runs exactly as pre-registered (no deviation) | pending | |
+| R-027.4 | Validate MGPS against R openEBGM and MaxSPRT critical values against R Sequential, in Docker, versions recorded, shared synthetic inputs | pending | |
+| R-027.5 | Run Phase 4 to completion; bring the Phase 4 summary before tagging | pending | |
+
+U-3 (pinned Gemini model) is superseded by R-027.1. The deviation number for the model switch
+is an amendment to the existing D-018 row (D-018 already held the Phase 4 method choices).
