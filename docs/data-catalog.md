@@ -268,6 +268,24 @@ Built by `make models` (Dataform, ADR 0005) from the raw tables and the firm res
   products, and for all but 16 of these events the firm no longer lists the ingredient. These
   events are "insufficient data" for S1–S3 (protocol Section 6).
 
+## Phase 4 extraction tables (warning letters)
+
+Written by `switchback load-extractions` (batch load, `CREATE OR REPLACE`) for the **frozen**
+prompt version only; built by `dataform run --tags=extract` (not part of `make models`). Design:
+ADR 0006 and D-018. Not loaded yet: the prompt is not frozen (blocked on the Gemini free-tier
+daily quota, B-1 in `docs/requests.md`).
+
+| Table | Grain | Notes |
+|---|---|---|
+| `raw_fda.letter_extractions` | letter (dev and test sets) | LLM output: categories, product types, severity cues, verbatim evidence quotes; prompt version and SHA-256, requested model and served `modelVersion`, attempts, status (`ok`/`rejected`) |
+| `raw_fda.letter_cfr_truth` | in-scope letter | Charge citations of 21 CFR parsed by regex (no model) and their mapped categories; `has_ground_truth` |
+| `sb_staging.stg_letter_extractions` | letter | The two joined; assertions on unique letter, allowed categories, evidence category within the letter's categories, served model equal to the pinned model |
+
+- **Split:** 638 in-scope letters; 128 dev / 510 test, seed 20261211, stratified by year
+  (`results/warning_letter_split.json`). 496 letters have ground truth (96 dev / 400 test).
+- **Caveat:** an extraction restates what FDA's letter says; it is a signal for review, not
+  evidence of a quality defect, and says nothing about a firm beyond the letter.
+
 ## Publication lags
 
 Protocol-v1 assumed FAERS is available 13 weeks after receipt, SDUD 26 weeks after quarter end,

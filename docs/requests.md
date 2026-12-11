@@ -265,7 +265,7 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
 | R-024.B2 | Seeded 20/80 dev/test split stratified by year; commit before any LLM run | done: 128 dev / 510 test letters (96 / 400 with ground truth), `results/warning_letter_split.json` | (this commit) |
 | R-024.B3–B6 | Gemini extractor, quota check, dev-only prompt iteration, frozen prompt, test-set evaluation | extractor built and tested (d5e64fb); **blocked on the free-tier daily quota (20 requests/day/model)**: dev set in progress, prompt not frozen, no test-set letter run | d5e64fb |
 | R-024.B7–B9 | BigQuery load, Dataform staging model and assertions, docs, Phase 4 summary (no tag) | loader, `stg_letter_extractions` (tag `extract`) and assertions written and compiled; not loaded (only the frozen prompt's output is loaded); ADR 0006, D-018 written | (this commit) |
-| R-024.C | Phase 5 analysis code tested only on synthetic fixtures | pending | |
+| R-024.C | Phase 5 analysis code tested only on synthetic fixtures | done: S1–S5, S3b, composite, controls, metrics, inference and a registry of every required analysis (`switchback/backtest/plan.py`); 35 synthetic-fixture tests; no real event or outcome table opened. Not run on real data | ec34c14 |
 
 **Decided unattended - pending owner review:**
 
@@ -292,6 +292,25 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
   `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, value 20** (about 15 of today's 20 went
   to model and quota probes). Resets at midnight Pacific (03:00 EST).
 
+- **U-5 New dependencies `scipy>=1.14` and `numpy>=2.0`** (Gamma quantile for IC025, root
+  finding for MaxSPRT and the minimum detectable Δ, seeded resampling). Both free, already
+  transitive dependencies; now declared directly.
+- **U-6 S4 "falls by" = change from the previous quarter.** A quarter q in −4..−1 fires when
+  share(q) − share(q−1) < −3 SD of the three baseline changes (quarters −8..−5, ddof 1) and is
+  ≤ −2 percentage points. A quarter with any missing share makes S4 not assessable.
+  Alternative reading not implemented: fall relative to the baseline mean.
+- **U-7 Inference details not spelled out in the protocol.** Bootstrap clusters are the
+  *events'* firms, and each resampled cluster brings its events with their matched controls.
+  The permutation test reassigns the event label among the assessable members of each matched set
+  (sets without an assessable event and at least one assessable control are left out);
+  two-sided, (1 + count)/(1 + n). Lead-time CI resamples firms of hitting events.
+- **U-8 False alarms per product-year** counts controls with at least one alarm in W, divided
+  by control product-years (52 weeks each). The protocol says "alarms in W", which could also
+  mean every alarm (CUSUM restarts after an alarm). To be confirmed before Phase 5 runs.
+- **Protocol observation (not changed):** SA1 sets S2 thresholds as "EB05 ≥ 1.5 and ≥ 3",
+  which are MGPS (SA8) values, while primary S2 is the shrinkage IC. The registry marks the S2
+  part of SA1 as needing MGPS. Any reinterpretation needs a deviation entry first.
+
 **Blocked - needs the owner:**
 
 - **B-1 Gemini free-tier daily quota (20 requests/day for gemini-3.6-flash).** All 638 letters
@@ -304,3 +323,11 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
   test subsample fixed now (would need a decision and a D-entry before any test result);
   (d) a second free model with its own per-model quota (each model has separate limits), which
   is a model switch the owner must approve, and would need re-running the dev set.
+- **B-2 Published-oracle tests pending.** The protocol says the MaxSPRT solver is unit-tested
+  against Kulldorff & Silva (2017) Table 1, and ADR 0002 says the same for the IC limits against
+  Norén et al. (2013). Neither paper's full text could be fetched (PubMed cookie gate; REVSTAT
+  maintenance page), and numbers are not typed from memory. Current checks: exact calculation
+  plus Monte Carlo (MaxSPRT type I error 0.05 at T = 2 and 10), and the Gamma limit against
+  sampling and the closed-form approximation. **Needs the owner:** a copy of the two tables, or
+  approval to treat the Monte Carlo checks as the oracle (a deviation entry). MGPS (SA8, and the S2
+  part of SA1) is not implemented yet.

@@ -33,7 +33,9 @@ ANALYSES: tuple[Analysis, ...] = (
     Analysis("insufficient_data_counts", "protocol 6; D-015", "Units where each signal is not "
              "assessable, reported as its own category (383 primary events lack any FAERS "
              "series)", "implemented"),
-    Analysis("SA1_thresholds", "protocol 9", "Alternative thresholds", "implemented"),
+    Analysis("SA1_thresholds", "protocol 9", "Alternative thresholds: S1 0.95/0.999, S3 ARL0 "
+             "52/208, S4 2/4 SD are parameters; the S2 part is stated as MGPS EB05 >= 1.5 and "
+             ">= 3, which needs MGPS (pending, see SA8)", "needs_warehouse_run"),
     Analysis("SA2_windows", "protocol 9", "W = 26 and 104 weeks", "needs_warehouse_run"),
     Analysis("SA3_publicity", "protocol 9", "Exclude publicity/stimulated reporting",
              "needs_warehouse_run"),
