@@ -5,6 +5,28 @@ phases are tagged `phase-N`.
 
 ## [Unreleased]
 
+## phase-3 — 2026-12-11 — Identity resolution and Dataform models
+- Firm entity resolution across eight sources (ADR 0004): identifiers first, then exact,
+  compact and conservative fuzzy name rules; ambiguous matches stay unlinked. Evaluated on
+  held-out exact-identifier truth with B-cubed and pairwise precision and recall
+  (`results/entity_resolution.json`). A record-to-firm crosswalk links every source record.
+- Dataform models (ADR 0005): staging, intermediate and marts (`dim_firm`, `dim_product`,
+  `fct_recall_events` and its sensitivity table, `fct_warning_letters`, `fct_import_alerts`,
+  `fct_inspections`, `fct_faers_weekly_by_firm_product`, `fct_sdud_quarterly_share`,
+  `mart_regulatory_timeline`) with unique, not-null, accepted-value, date and referential
+  assertions. `make models` rebuilds everything from scratch.
+- Product chain NDC → labeler → firm → ingredient → dosage form and family → strength → TE code,
+  with labeler roles; the inferred-repackager rule validated on products with a known answer.
+- Recall eligibility recovered from RxNav NDC history and an RxNorm dose-form mapping table,
+  each validated against the current directory before use; recovered set primary, current set
+  as sensitivity analysis (D-017).
+- FAERS manufacturer-name variants measured (R-016.2); firm-level unique attribution becomes the
+  primary FAERS series and per-name attribution sensitivity analysis SA12 (D-015). Queries too
+  long for the API are not assessable for S1–S3 in the primary analysis.
+- Operational clarifications of the case definition (D-016), including the required Phase 5
+  analysis of S5 without inspections.
+- `docs/phase-3-failed-steps.md`: every failed step this phase, with cause, effect and fix.
+
 ## phase-2 — 2026-12-10 — Ingestion
 - Polite HTTP client: descriptive User-Agent, robots.txt and Crawl-delay, per-host intervals,
   exponential backoff with jitter, `Retry-After` honored, a cap on total retry time per request,

@@ -19,7 +19,7 @@ with acceptance criteria (6), and the start instruction (7). `CLAUDE.md` holds t
 | R-001.0f | Create public GitHub repo with description + topics; commit, tag phase-0, push, CI green | done | phase-0 |
 | R-001.1 | Phase 1 — landscape, literature, pre-registered protocol (tag protocol-v1) | done: landscape 21 sources, literature 45, protocol tagged before outcome data | protocol-v1, phase-1 |
 | R-001.2 | Phase 2 — ingestion | done (R-005 to R-015) | phase-2 |
-| R-001.3 | Phase 3 — identity resolution + Dataform models (full text below) | in progress (R-016) | |
+| R-001.3 | Phase 3 — identity resolution + Dataform models (full text below) | done (tag phase-3) | |
 | R-001.4 | Phase 4 — warning-letter extraction, auto-evaluated | pending | |
 | R-001.5 | Phase 5 — historical backtest | pending | |
 | R-001.6 | Phase 6 — synthetic members + behavioral signals | pending | |
@@ -182,7 +182,7 @@ appears as complete in `data/MANIFEST.json`.
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-016.1 | Continue to Phase 3 | in progress (models built, pushed without tag) | a874c83 |
+| R-016.1 | Continue to Phase 3 | done (tag phase-3) | a874c83 |
 | R-016.2 | Before deciding how FAERS handles manufacturer-name variant spellings, measure per firm how many reports the variants add and how many unique-attribution reports fail to exclude a variant-named firm; owner decides with those numbers, before any outcome data | measured (`results/faers_name_variants.json`); owner decision pending | |
 
 ### Phase 3 plan
@@ -219,7 +219,7 @@ appears as complete in `data/MANIFEST.json`.
 |---|---|---|---|
 | R-019.1 | Recovered set primary (pre-committed rule); keep the 377-event current set as the sensitivity analysis; in Phase 5 report whether any conclusion changes between the two sets | done (D-017); Phase 5 requirement recorded | |
 | R-019.2 | Finish the FAERS variant measurement; report the numbers and a recommendation | done: reported; recommendation firm-level attribution (D-015 if approved) | |
-| R-019.3 | Then the full Phase 3 summary, including the phase's failed-steps table, before tagging phase-3 | pending | |
+| R-019.3 | Then the full Phase 3 summary, including the phase's failed-steps table, before tagging phase-3 | done (summary given 2026-12-11; see R-023) | |
 
 ## R-020 — Firm-level FAERS attribution before the tag, 2026-12-10
 
@@ -245,4 +245,10 @@ the owner extends the D-012 exception before Phase 5 (decided in R-022.1: defaul
 |---|---|---|---|
 | R-022.1 | Keep the default for the 15 too-long ingredients: firm-level series not assessable for S1–S3 in the primary (37 of 684 events), per-name counts stay in SA12. Phase 5 reports primary results with and without those 37 events, and notes in limitations that the excluded ingredients are mostly multi-manufacturer OTC products, so the exclusion is not random. Log in D-015 and the ledger | done (D-015) | |
 | R-022.2 | Push 9b2f65d now (no tag) | done | 9b2f65d |
-| R-022.3 | Continue the firm-level run, then rebuild, then the Phase 3 summary before tagging | done: run finished, models rebuilt (35 tables, 84/84 assertions); summary given; awaiting go-ahead to tag | |
+| R-022.3 | Continue the firm-level run, then rebuild, then the Phase 3 summary before tagging | done: run finished, models rebuilt (35 tables, 84/84 assertions); summary given; done | 7900a1c |
+
+## R-023 — Tag phase-3, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-023.1 | "Yes, tag phase-3": release commit, tag phase-3, push | done | (release commit) |
