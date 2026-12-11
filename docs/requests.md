@@ -32,7 +32,7 @@
 >   - U-8: the false-alarm count.
 >   - A protocol observation: the S2 part of SA1 is stated in MGPS terms.
 > - **Blocked, needs you:**
->   - **B-1:** the daily quota. Options (a) to (d) are in R-024.
+>   - **B-1:** the daily quota. Resolved by the owner: option (a), 20 a day (R-025).
 >   - **B-2:** the published-oracle tables (Kulldorff & Silva 2017, Norén 2013) could not be fetched. MGPS is not implemented.
 
 
@@ -349,7 +349,7 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
 
 **Blocked - needs the owner:**
 
-- **B-1 Gemini free-tier daily quota (20 requests/day for gemini-3.6-flash).** All 638 letters
+- **B-1 Gemini free-tier daily quota (20 requests/day for gemini-3.6-flash).** **Resolved 2026-12-11: owner chose (a), see R-025.** All 638 letters
   need at least 638 requests (more with retries): about 7 days for the 128-letter dev set and 26
   more for the 510-letter test set, with no room for prompt iteration. Unattended rules forbid
   switching model or provider and adding billing, so the run continues only as far as each day's
@@ -367,3 +367,22 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
   sampling and the closed-form approximation. **Needs the owner:** a copy of the two tables, or
   approval to treat the Monte Carlo checks as the oracle (a deviation entry). MGPS (SA8, and the S2
   part of SA1) is not implemented yet.
+
+## R-025 — Gemini quota: run at 20 letters a day, 2026-12-11
+
+Owner chose B-1 option (a): keep the free tier and run as far as each day's quota allows.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-025.1 | Run extraction at the free-tier rate (20 requests/day for `gemini-3.6-flash`), no billing, no model switch | in progress: `infra/scripts/extract_daily.sh dev v1` runs once a day after 03:05 EST until `dev.complete`; log `data/logs/extract_daily_dev_v1.log`; 22/128 dev letters done on 2026-12-11 | (this commit) |
+
+Notes:
+- The loop only finishes the **dev** set. Freezing the prompt and starting the test set stay
+  manual steps (protocol for Phase 4: no test-set letter before the frozen-prompt commit).
+- At 20 a day there is no room for prompt iteration on dev without re-running dev letters, so
+  v1 is likely to be frozen as is after a review of the dev results. That choice is the owner's.
+- The loop runs inside this app session. If the app quits or the Mac restarts, start it again
+  with the same command; state is on disk, so nothing is lost. If the Mac is asleep at 03:05,
+  that day's run starts at the next wake.
+- Estimated finish: dev about 2026-12-17 (106 letters left, ~17–20 a day), test set about
+  26 more days after the prompt is frozen.
