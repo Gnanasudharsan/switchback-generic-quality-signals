@@ -1,0 +1,24 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "FAERS daily counts per firm-level series (D-015): queried API counts, or the Phase 2 per-name counts (API or bulk api_equivalent) where the firm-level query equals the per-name query. Zero days are absent.",
+  bigquery: { partitionBy: "RANGE_BUCKET(receive_year, GENERATE_ARRAY(2004, 2027, 1))" },
+  assertions: {
+    uniqueKey: ["firm_series_id", "receive_date"],
+    nonNull: ["firm_series_id", "receive_date", "reports"],
+    rowConditions: [
+      "reports > 0",
+      "receive_date BETWEEN DATE '2004-01-01' AND DATE '2025-12-31'"
+    ]
+  }
+}
+
+SELECT d.firm_series_id, d.receive_year, d.receive_date, d.reports, s.source
+FROM ${ref("raw_openfda", "faers_firm_daily")} AS d
+JOIN ${ref("stg_faers_firm_series")} AS s ON s.firm_series_id = d.firm_series_id AND s.source = 'api'
+UNION ALL
+SELECT s.firm_series_id, n.receive_year, n.receive_date, n.reports, s.source
+FROM ${ref("stg_faers_firm_series")} AS s
+JOIN ${ref("stg_faers_daily")} AS n ON n.series_id = s.name_series_id
+WHERE s.source IN ('name_series_api', 'name_series_bulk')

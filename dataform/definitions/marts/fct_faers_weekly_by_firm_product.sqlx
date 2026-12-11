@@ -2,13 +2,14 @@ config {
   type: "table",
   schema: "sb_marts",
   tags: ["models"],
-  description: "FAERS report counts per firm x ingredient x attribution x variant x calendar week (Monday start). firm_key 'ALL' holds ingredient-level totals. Counts are reports with the ingredient as a suspect drug, attributed when the report's manufacturer names include exactly one of the ingredient's current manufacturers. Reports do not establish causation. Signal weeks relative to t0 are built from int_faers_daily_by_firm in Phase 5.",
+  description: "FAERS report counts per firm x ingredient x attribution x variant x calendar week (Monday start). Counts are reports with the ingredient as a suspect drug. attribution: firm_unique (primary for S1-S3, D-015) = the report names the firm in any spelling and no other maker firm of the ingredient; name_unique (sensitivity SA12) = Phase 2 per-name unique series summed per firm; ingredient (firm_key ALL) = ingredient totals. Firm-level series too long for the API are absent and listed in stg_faers_firm_series (source none). Reports do not establish causation. Signal weeks relative to t0 are built from int_faers_daily_by_firm in Phase 5.",
   assertions: {
     uniqueKey: ["firm_key", "ingredient_rxcui", "attribution", "variant", "week_start"],
     nonNull: ["firm_key", "ingredient_rxcui", "attribution", "variant", "week_start", "reports"],
     rowConditions: [
       "EXTRACT(DAYOFWEEK FROM week_start) = 2",
       "reports > 0",
+      "attribution IN ('ingredient', 'firm_unique', 'name_unique')",
       "(firm_id IS NULL) = (firm_key = 'ALL')"
     ]
   }

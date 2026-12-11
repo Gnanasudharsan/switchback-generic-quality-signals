@@ -28,7 +28,7 @@ from switchback.provenance import REPO_ROOT, current_provenance, write_results
 
 MODEL_DATASETS = ("sb_staging", "sb_intermediate", "sb_marts")
 LOG_PATH = REPO_ROOT / "data" / "logs" / "models_build.log"
-MIN_TABLES = 33  # staging 18 + intermediate 5 + marts 10: a shorter run is incomplete
+MIN_TABLES = 35  # staging 20 + intermediate 5 + marts 10: a shorter run is incomplete
 ANSI = re.compile(r"\x1b\[[0-9;]*m")
 
 # Descriptive counts recorded with every build (case selection and coverage, no outcomes).
@@ -119,6 +119,22 @@ SUMMARY_QUERIES: dict[str, str] = {
     "regulatory_actions": """
         SELECT action_type, COUNT(*) AS actions, COUNT(DISTINCT firm_id) AS firms
         FROM sb_marts.mart_regulatory_timeline GROUP BY 1 ORDER BY 1""",
+    "faers_firm_series_coverage": """
+        SELECT variant, source, COUNT(*) AS series
+        FROM sb_staging.stg_faers_firm_series GROUP BY 1, 2 ORDER BY 1, 2""",
+    "faers_reports_by_attribution": """
+        SELECT attribution, variant, SUM(reports) AS reports,
+          COUNT(DISTINCT CONCAT(firm_key, '|', ingredient_rxcui)) AS firm_ingredient_pairs
+        FROM sb_intermediate.int_faers_daily_by_firm GROUP BY 1, 2 ORDER BY 1, 2""",
+    "faers_primary_events_firm_series_too_long": """
+        SELECT
+          COUNT(DISTINCT e.event_key) AS primary_events,
+          COUNT(DISTINCT IF(f.source = 'none', e.event_key, NULL)) AS events_firm_all_too_long,
+          COUNT(DISTINCT IF(f.firm_id IS NULL, e.event_key, NULL)) AS events_without_firm_series
+        FROM sb_marts.fct_recall_events AS e
+        LEFT JOIN sb_staging.stg_faers_firm_series AS f
+          ON f.firm_id = e.firm_id AND f.ingredient_rxcui = e.ingredient_rxcui
+          AND f.variant = 'all'""",
 }
 
 
@@ -337,7 +353,13 @@ def build(settings: Settings, log: Callable[[str], None]) -> dict[str, Any]:
         }
         for name, sql in SUMMARY_QUERIES.items():
             result = [dict(row) for row in client.query(sql).result()]
-            many = name in ("product_roles", "events_by_year", "regulatory_actions")
+            many = name in (
+                "product_roles",
+                "events_by_year",
+                "regulatory_actions",
+                "faers_firm_series_coverage",
+                "faers_reports_by_attribution",
+            )
             summary[name] = result if many or len(result) != 1 else result[0]
         summary["repackager_rule_check"] = repackager_check(client)
     finally:

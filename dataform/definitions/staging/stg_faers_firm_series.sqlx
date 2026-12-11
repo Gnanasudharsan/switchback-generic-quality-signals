@@ -1,0 +1,38 @@
+config {
+  type: "table",
+  schema: "sb_staging",
+  tags: ["models"],
+  description: "FAERS firm-level unique-attribution series (D-015, primary for S1-S3): one per ingredient, maker firm and variant. A report counts when it names any spelling of the firm and no spelling of another maker firm of the ingredient. source says where the daily counts come from: api (queried for D-015), name_series_api / name_series_bulk (the firm-level query equals the Phase 2 per-name query, whose counts are reused) or none (query too long for the API: not assessable for S1-S3 in the primary analysis, D-015).",
+  assertions: {
+    uniqueKey: ["firm_series_id"],
+    nonNull: ["firm_series_id", "ingredient_rxcui", "firm_id", "variant", "method", "status", "source"],
+    rowConditions: [
+      "variant IN ('all', 'quality', 'serious', 'consumer', 'quality_serious', 'quality_consumer')",
+      "method IN ('api', 'same_as_name_series')",
+      "status IN ('ok', 'no_matches', 'query_too_long', 'same_as_name_series')",
+      "(method = 'same_as_name_series') = (name_series_id IS NOT NULL)",
+      "source IN ('api', 'name_series_api', 'name_series_bulk', 'none')"
+    ]
+  }
+}
+
+SELECT
+  f.firm_series_id,
+  f.ingredient_rxcui,
+  f.ingredient_name,
+  f.firm_id,
+  f.variant,
+  f.method,
+  f.name_series_id,
+  f.n_firm_names,
+  f.n_variant_names,
+  f.n_other_names_excluded,
+  f.status,
+  CASE
+    WHEN f.method = 'api' AND f.status IN ('ok', 'no_matches') THEN 'api'
+    WHEN f.method = 'same_as_name_series' AND n.source = 'api' THEN 'name_series_api'
+    WHEN f.method = 'same_as_name_series' AND n.source = 'bulk' THEN 'name_series_bulk'
+    ELSE 'none'
+  END AS source
+FROM ${ref("raw_openfda", "faers_firm_series")} AS f
+LEFT JOIN ${ref("stg_faers_series")} AS n ON n.series_id = f.name_series_id
