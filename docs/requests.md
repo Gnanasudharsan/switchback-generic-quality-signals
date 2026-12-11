@@ -34,7 +34,7 @@
 > - **Blocked, needs you:**
 >   - **B-1:** superseded by the switch away from Gemini (R-027); see B-3.
 >   - **B-2:** resolved: MGPS implemented and both methods cross-checked against R (D-020).
->   - **B-3:** Groq too slow (about 16 days); local Ollama model proposed, needs your choice (R-027).
+>   - **B-3:** resolved: owner chose local `qwen3:14b` via Ollama (R-028).
 
 
 Every instruction from the owner, with status and the commit that satisfies it.
@@ -433,3 +433,10 @@ Measured (from the 429 errors and `data/staged/extract/v1/dev.jsonl`):
 
 U-3 (pinned Gemini model) is superseded by R-027.1. The deviation number for the model switch
 is an amendment to the existing D-018 row (D-018 already held the Phase 4 method choices).
+
+## R-028 — Use local qwen3:14b (Ollama) for Phase 4, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-028.1 | Run Phase 4 extraction on `qwen3:14b` via Ollama (owner's choice from B-3); download approved with the choice | in progress: D-018 second amendment logged before any run | (this commit) |
+| R-028.2 | Then (from R-027): whole dev set, dev-only prompt work, frozen prompt before any test letter, test set, evaluation, BigQuery load, Phase 4 summary before tagging | pending | |
