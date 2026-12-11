@@ -463,3 +463,10 @@ Notes:
 |---|---|---|---|
 | R-030.1 | Remove the other projects' Ollama models and the package caches from the R-029 list (items 2–7 and 10) | done: removed Ollama `llama3.1:8b`, `qwen2.5:7b-instruct`, `mistral:7b`, `llama-guard3:1b` (kept `qwen3:14b` and `nomic-embed-text`); `npm cache clean --force`; pip cache removed; `uv cache prune` (10.8 GiB; the project environment still imports). Hugging Face cache (item 8) not touched. Free space 20 GB → 48 GB | (this commit) |
 | R-030.2 | Resume the dev run | running since 12:16 EST, detached, disk guard at 20 GB | |
+
+## R-031 — Parry model check after the R-030 cleanup, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-031.1 | Re-pull `qwen2.5:7b-instruct` and `llama-guard3:1b`; compare digests with Parry's results; continue if they match, else stop, log a deviation and plan Phase 3 re-runs | done: **both match**. Recorded in Parry's `evals/results/**/run.json` (`ollama.models`, 15 current runs each, one digest each): `qwen2.5:7b-instruct` `845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e`, `llama-guard3:1b` `494147e06bf99e10dbe67b63a07ac81c162f18ef3341aa3390007ac828571b3b`; re-pulled digests identical. No deviation needed. 37 current Parry runs record no digests (cannot be checked this way). `mistral:7b` and `llama3.1:8b`, also removed in R-030, are used by Parry's judge panel and were not re-pulled (not asked) | (this commit) |
+| R-031.2 | Continue | Switchback dev run restarted (the previous detached run had died after letter 3 when the app closed) | |
