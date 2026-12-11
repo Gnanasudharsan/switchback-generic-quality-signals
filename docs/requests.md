@@ -262,7 +262,7 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-024.B1 | CFR ground truth (regex, tested), documented category mapping with ambiguity flags, docs/code parity test; commit and push before any LLM output is compared | done | (this commit) |
-| R-024.B2 | Seeded 20/80 dev/test split stratified by year; commit before any LLM run | pending | |
+| R-024.B2 | Seeded 20/80 dev/test split stratified by year; commit before any LLM run | done: 128 dev / 510 test letters (96 / 400 with ground truth), `results/warning_letter_split.json` | (this commit) |
 | R-024.B3–B6 | Gemini extractor, quota check, dev-only prompt iteration, frozen prompt, test-set evaluation | pending | |
 | R-024.B7–B9 | BigQuery load, Dataform staging model and assertions, docs, Phase 4 summary (no tag) | pending | |
 | R-024.C | Phase 5 analysis code tested only on synthetic fixtures | pending | |
