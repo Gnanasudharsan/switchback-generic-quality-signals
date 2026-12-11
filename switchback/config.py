@@ -16,7 +16,7 @@ DEFAULT_KEYS_FILE = Path.home() / ".switchback" / "keys.env"
 
 # Names (never values) of the variables Switchback expects in keys.env.
 REQUIRED_KEY_NAMES: tuple[str, ...] = ("GCP_PROJECT_ID", "OPENFDA_API_KEY", "GEMINI_API_KEY")
-OPTIONAL_KEY_NAMES: tuple[str, ...] = ("BQ_LOCATION", "HF_TOKEN")
+OPTIONAL_KEY_NAMES: tuple[str, ...] = ("BQ_LOCATION", "HF_TOKEN", "GROQ_API_KEY")
 
 
 def keys_file_path() -> Path:
@@ -56,6 +56,7 @@ class Settings(BaseModel):
     bq_location: str = "US"
     openfda_api_key: SecretStr | None = None
     gemini_api_key: SecretStr | None = None
+    groq_api_key: SecretStr | None = None
     hf_token: SecretStr | None = None
 
 
@@ -72,6 +73,7 @@ def load_settings(path: Path | None = None) -> Settings:
         bq_location=values.get("BQ_LOCATION") or "US",
         openfda_api_key=secret("OPENFDA_API_KEY"),
         gemini_api_key=secret("GEMINI_API_KEY"),
+        groq_api_key=secret("GROQ_API_KEY"),
         hf_token=secret("HF_TOKEN"),
     )
 

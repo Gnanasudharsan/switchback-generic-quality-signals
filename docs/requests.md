@@ -359,6 +359,15 @@ pending owner review**; irreversible or protocol-changing steps stop and are lis
   test subsample fixed now (would need a decision and a D-entry before any test result);
   (d) a second free model with its own per-model quota (each model has separate limits), which
   is a model switch the owner must approve, and would need re-running the dev set.
+- **B-3 Groq too slow for Phase 4; local Ollama model proposed (R-027.1b).** Groq free tier for
+  `openai/gpt-oss-120b`: 1,000 requests/day and 8,000 tokens/minute (headers), 200K tokens/day
+  (docs). The 638 letters need about 3.24M tokens, about 16 days, and 30 letters do not fit in
+  one 8,000-token minute. Ollama 0.40.16 is installed (server not running); this Mac has 16 GB RAM
+  and 22 GB free disk. Candidates (sizes from ollama.com, 2026-12-11): `gpt-oss:20b` 14 GB,
+  128K context (same family as the chosen model, but 14 GB on a 16 GB Mac risks swapping);
+  `qwen3:14b` 9.3 GB, 40K context; `gemma3:12b` 8.2 GB, 128K context. Needs the owner: which
+  model, and approval to download it. A one-letter timing trial would then give a measured
+  run-time estimate before the dev run.
 - **B-2 Published-oracle tests pending.** The protocol says the MaxSPRT solver is unit-tested
   against Kulldorff & Silva (2017) Table 1, and ADR 0002 says the same for the IC limits against
   Norén et al. (2013). Neither paper's full text could be fetched (PubMed cookie gate; REVSTAT
@@ -412,14 +421,14 @@ Measured (from the 429 errors and `data/staged/extract/v1/dev.jsonl`):
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-027.1 | Switch extraction to Groq `openai/gpt-oss-120b` (key `GROQ_API_KEY`, never printed); log as D-018 before any new run | logged (D-018 amendment) | (this commit) |
-| R-027.1a | One minimal request; report requests/day, tokens/minute, tokens/day from headers; estimate time for 128 dev + 510 test letters | pending | |
-| R-027.1b | If token limits make that more than about 2 days, stop and propose a local Ollama model; no unattended switch | pending | |
-| R-027.1c | Re-run the whole dev set on gpt-oss-120b; keep the 22 Gemini results only as a labeled exploratory comparison | pending | |
+| R-027.1a | One minimal request; report requests/day, tokens/minute, tokens/day from headers; estimate time for 128 dev + 510 test letters | done: headers 1,000 requests/day and 8,000 tokens/minute; tokens/day not in headers, docs table 200K; about 3.24M tokens for 638 letters, about 16 days; 30 letters exceed 8,000 tokens in one request (`results/groq_capacity.json`) | (this commit) |
+| R-027.1b | If token limits make that more than about 2 days, stop and propose a local Ollama model; no unattended switch | **triggered: stopped before any Groq extraction; Ollama proposal waiting for the owner (B-3)** | (this commit) |
+| R-027.1c | Re-run the whole dev set on gpt-oss-120b; keep the 22 Gemini results only as a labeled exploratory comparison | blocked by R-027.1b (B-3); Gemini results kept untouched | |
 | R-027.1d | Same rules: dev-only development, frozen prompt (hash) before any test letter, temperature 0, cache, verbatim evidence, model version recorded | pending | |
 | R-027.2 | Approve U-1, U-2, U-4 to U-8; U-1 limitation note (142 letters, 22%); U-2 strict score; U-6 as D-019 before Phase 5; U-8 alarms per control as a secondary metric | approved; D-018 amended, D-019 logged; code for the strict score and the secondary metric pending | (this commit) |
 | R-027.3 | Implement MGPS so SA1 runs exactly as pre-registered (no deviation) | pending | |
 | R-027.4 | Validate MGPS against R openEBGM and MaxSPRT critical values against R Sequential, in Docker, versions recorded, shared synthetic inputs | pending | |
-| R-027.5 | Run Phase 4 to completion; bring the Phase 4 summary before tagging | pending | |
+| R-027.5 | Run Phase 4 to completion; bring the Phase 4 summary before tagging | blocked on the model choice (B-3) | |
 
 U-3 (pinned Gemini model) is superseded by R-027.1. The deviation number for the model switch
 is an amendment to the existing D-018 row (D-018 already held the Phase 4 method choices).

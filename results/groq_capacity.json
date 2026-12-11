@@ -1,0 +1,42 @@
+{
+  "provenance": {
+    "git_commit": "3bf47605e61b5a7b42c78a8f0a46c8c45a7e5f50",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-11T16:24:23+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "probe": {
+    "probe_utc": "2026-12-11T16:23:11.674455+00:00",
+    "status": "200",
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-limit-tokens": "8000",
+    "model": "openai/gpt-oss-120b system_fingerprint fp_e5b4e54fbb"
+  },
+  "header_meaning": "x-ratelimit-limit-requests = requests per day; x-ratelimit-limit-tokens = tokens per minute (Groq docs)",
+  "published_tokens_per_day": 200000,
+  "published_note": "Docs table row 'openai/gpt-oss-120b | 30 | 1K | 8K | 200K'; the page does not make clear whether the table is the Free or Developer plan",
+  "chars_per_token_ratio_from_gemini": 4.51,
+  "assumed_output_tokens_per_request": 400,
+  "sets": {
+    "dev": {
+      "letters": 128,
+      "estimated_tokens": 649327,
+      "max_request_tokens": 9160,
+      "requests_over_tokens_per_minute": 5,
+      "days_at_published_tokens_per_day": 3.2
+    },
+    "test": {
+      "letters": 510,
+      "estimated_tokens": 2594754,
+      "max_request_tokens": 11846,
+      "requests_over_tokens_per_minute": 25,
+      "days_at_published_tokens_per_day": 13.0
+    }
+  },
+  "all_letters_estimated_tokens": 3244081,
+  "all_letters_days_at_published_tokens_per_day": 16.2,
+  "decision_rule": "R-027.1b: over about 2 days -> stop and propose a local Ollama model"
+}
