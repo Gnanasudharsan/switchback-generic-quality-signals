@@ -21,6 +21,7 @@ from __future__ import annotations
 import difflib
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -29,7 +30,14 @@ import pyarrow.parquet as pq
 
 from switchback.extract.llm import LLM_CACHE_DIR, request_key
 from switchback.extract.run import MODEL, ollama_client, output_paths
-from switchback.extract.warning_letters import RESPONSE_SCHEMA, load_prompt, normalize, wrap_letter
+from switchback.extract.warning_letters import (
+    RESPONSE_SCHEMA,
+    Extraction,
+    load_prompt,
+    normalize,
+    retry_note,
+    wrap_letter,
+)
 from switchback.provenance import current_provenance, write_results
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -70,10 +78,23 @@ def classify(quote: str, letter: str) -> str:
     return "omitted_or_changed_words"
 
 
-def main() -> None:
+def retry_content(version: str, raw: str, data: dict[str, Any], issues: list[str]) -> str:
+    """The second-attempt user turn exactly as the extractor built it for this prompt version."""
+    if version == "v1":  # v1 ran before D-021 changed the retry note
+        return (wrap_letter(raw) + "\n\nYour previous answer was rejected for these "
+                "reasons; answer again and fix them (quotes must be copied exactly from "
+                "the letter):\n- " + "\n- ".join(issues[:10]))  # fmt: skip
+    try:
+        extraction: Extraction | None = Extraction.model_validate(data)
+    except ValueError:
+        extraction = None
+    return wrap_letter(raw) + "\n\n" + retry_note(extraction, issues, raw)
+
+
+def main(version: str = "v1") -> None:
     client = ollama_client(print)
-    prompt, _ = load_prompt("v1")
-    jsonl, _, _ = output_paths("v1", "dev", MODEL)
+    prompt, _ = load_prompt(version)
+    jsonl, _, _ = output_paths(version, "dev", MODEL)
     rows = [json.loads(x) for x in jsonl.read_text().splitlines() if x]
     texts = {r["letter_url"]: r["text"] for r in pq.read_table(
         ROOT / "data/staged/fda_warning_letters/letter_text.parquet",
@@ -101,24 +122,23 @@ def main() -> None:
                     "category": item.get("category"), "quote": quote,
                     "closest_passage": t[start:start + len(q) + 20], "cause": classify(quote, raw),
                 })  # fmt: skip
-            content = (wrap_letter(raw) + "\n\nYour previous answer was rejected for these "
-                       "reasons; answer again and fix them (quotes must be copied exactly from "
-                       "the letter):\n- " + "\n- ".join(attempt["problems"][:10]))  # fmt: skip
+            content = retry_content(version, raw, data, attempt["problems"])
     causes: dict[str, int] = {}
     for f in failures:
         causes[f["cause"]] = causes.get(f["cause"], 0) + 1
     payload = {
-        "scope": "dev set only, prompt v1, " + MODEL,
+        "scope": f"dev set only, prompt {version}, " + MODEL,
         "letters_done": len(rows),
         "letters_rejected": sum(r["status"] == "rejected" for r in rows),
         "failed_quotes": len(failures),
         "causes": dict(sorted(causes.items(), key=lambda kv: -kv[1])),
         "failures": failures,
     }
-    write_results(ROOT / "results" / "warning_letter_dev_quote_failures.json", payload,
+    suffix = "" if version == "v1" else f"_{version}"
+    write_results(ROOT / "results" / f"warning_letter_dev_quote_failures{suffix}.json", payload,
                   current_provenance())  # fmt: skip
     print(json.dumps({k: v for k, v in payload.items() if k != "failures"}, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "v1")

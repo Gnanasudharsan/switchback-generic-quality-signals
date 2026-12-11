@@ -1,0 +1,279 @@
+{
+  "provenance": {
+    "git_commit": "4d92cf81666ae71267022d6f9ed19f161a3e84a6",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-11T22:14:40+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "scope": "dev set only, prompt v2, qwen3:14b@bdbd181c33f2",
+  "letters_done": 15,
+  "letters_rejected": 5,
+  "failed_quotes": 32,
+  "causes": {
+    "ending_edited": 12,
+    "capitalization": 11,
+    "omitted_or_changed_words": 8,
+    "ellipsis": 1
+  },
+  "failures": [
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 1,
+      "category": "process_validation",
+      "quote": "Your firm failed to establish written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess.",
+      "closest_passage": "Your firm failed to establish written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess (21 CFR 211.100(a)).",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 1,
+      "category": "equipment_cleaning",
+      "quote": "Your firm failed to conduct cleaning validation studies to demonstrate that your cleaning and disinfection practices are adequate to remove contaminants and other residues from your shared drug product manufacturing equipment.",
+      "closest_passage": "ment. You failed to conduct cleaning validation studies to demonstrate that your cleaning and disinfection practices are adequate to remove contaminants and other residues from your shared drug product manufacturing equipment. In your response, y",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP.",
+      "closest_passage": "Your firm's quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet establishe",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 1,
+      "category": "other",
+      "quote": "Your firm\u2019s drug product is an unapproved new drug introduced or delivered for introduction into interstate commerce in violation of section 505(a) of the FD&C Act.",
+      "closest_passage": "your (b)(4) drug product is an unapproved new drug introduced or delivered for introduction into interstate commerce in violation of section 505(a) of the FD&C Act, 21 U.S.C. 355(a), a",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 2,
+      "category": "process_validation",
+      "quote": "Your firm failed to establish written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess.",
+      "closest_passage": "Your firm failed to establish written procedures for production and process control designed to assure that the drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess (21 CFR 211.100(a)).",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 2,
+      "category": "equipment_cleaning",
+      "quote": "Your firm failed to conduct cleaning validation studies to demonstrate that your cleaning and disinfection practices are adequate to remove contaminants and other residues from your shared drug product manufacturing equipment.",
+      "closest_passage": "ment. You failed to conduct cleaning validation studies to demonstrate that your cleaning and disinfection practices are adequate to remove contaminants and other residues from your shared drug product manufacturing equipment. In your response, y",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 2,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP.",
+      "closest_passage": "Your firm's quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet establishe",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "attempt": 2,
+      "category": "other",
+      "quote": "Your firm\u2019s drug product is an unapproved new drug introduced or delivered for introduction into interstate commerce in violation of section 505(a) of the FD&C Act.",
+      "closest_passage": "your (b)(4) drug product is an unapproved new drug introduced or delivered for introduction into interstate commerce in violation of section 505(a) of the FD&C Act, 21 U.S.C. 355(a), a",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "attempt": 1,
+      "category": "testing_specifications",
+      "quote": "Identity testing for glycerin, propylene glycol, and certain other high-risk drug components includes a limit test in the United States Pharmacopeia (USP) to ensure that the component meets the relevant safety limits for levels of DEG or EG.",
+      "closest_passage": "entity testing for glycerin, propylene glycol, and certain other high-risk drug components 1 includes a limit test in the United States Pharmacopeia (USP) to ensure that the component meets the relevant safety limits for levels of DEG or EG. Because you did not",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "attempt": 1,
+      "category": "process_validation",
+      "quote": "You lacked appropriate documentation, qualification, maintenance, and monitoring of your purified water system, which is used in the manufacture of your OTC drug products.",
+      "closest_passage": "you lacked appropriate documentation, qualification, maintenance, and monitoring of your purified water system, which is used in the manufacture of your OTC drug products. In your response, y",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "You relied on your suppliers\u2019 certificates of analysis (COAs) without establishing the reliability of each of your suppliers\u2019 analyses at appropriate intervals.",
+      "closest_passage": "you relied on your suppliers' certificates of analysis (COAs) without establishing the reliability of each of your suppliers' analyses at appropriate intervals. Propylene Glycol Yo",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "attempt": 2,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm failed to validate and establish the reliability of your component supplier\u2019s test analyses at appropriate intervals",
+      "closest_passage": "firm also failed to validate and establish the reliability of your component supplier's test analyses at appropriate intervals (21 CFR 211.84(d)(1",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "attempt": 2,
+      "category": "contamination_sterility",
+      "quote": "You lacked appropriate documentation, qualification, maintenance, and monitoring of your purified water system, which is used in the manufacture of your OTC drug products",
+      "closest_passage": "you lacked appropriate documentation, qualification, maintenance, and monitoring of your purified water system, which is used in the manufacture of your OTC drug products. In your response, ",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 1,
+      "category": "process_validation",
+      "quote": "You failed to provide evidence for the qualification of manufacturing equipment (e.g., tanks,",
+      "closest_passage": "you failed to provide evidence for the qualification of manufacturing equipment (e.g., tanks, (b)(4), etc.). In y",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 1,
+      "category": "equipment_cleaning",
+      "quote": "Your (b)(4) water system has points of stagnant water (e.g., a dead-leg), including one located at a point-of-use in the production area.",
+      "closest_passage": "your (b)(4) water system has points of stagnant water (e.g., a dead-leg), including one located at a point-of-use in the production area. Stagnant water can ",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "Your QU failed to ensure there are adequate controls in place to assure that changes to CGMP records can be made only by authorized personnel",
+      "closest_passage": "your QU failed to ensure there are adequate controls in place to assure that changes to CGMP records can be made only by authorized personnel, as employees were ",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 1,
+      "category": "testing_specifications",
+      "quote": "You failed to perform growth promotion testing on the media used for finished product (e.g. (b)(4)) total microbial count testing",
+      "closest_passage": "et without performing growth promotion testing on the media used for finished product (e.g. (b)(4)) total microbial count testing in accordance with ",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 2,
+      "category": "process_validation",
+      "quote": "You failed to provide evidence for the qualification of manufacturing equipment (e.g., tanks,",
+      "closest_passage": "you failed to provide evidence for the qualification of manufacturing equipment (e.g., tanks, (b)(4), etc.). In y",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 2,
+      "category": "equipment_cleaning",
+      "quote": "Your (b)(4) water system has points of stagnant water (e.g., a dead-leg), including one located at a point-of-use in the production area.",
+      "closest_passage": "your (b)(4) water system has points of stagnant water (e.g., a dead-leg), including one located at a point-of-use in the production area. Stagnant water can ",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 2,
+      "category": "quality_unit_oversight",
+      "quote": "Your QU failed to ensure there are adequate controls in place to assure that changes to CGMP records can be made only by authorized personnel",
+      "closest_passage": "your QU failed to ensure there are adequate controls in place to assure that changes to CGMP records can be made only by authorized personnel, as employees were ",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "attempt": 2,
+      "category": "testing_specifications",
+      "quote": "You failed to perform growth promotion testing on the media used for finished product (e.g. (b)(4)) total microbial count testing",
+      "closest_passage": "et without performing growth promotion testing on the media used for finished product (e.g. (b)(4)) total microbial count testing in accordance with ",
+      "cause": "omitted_or_changed_words"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/babikian-healthcare-products-cjsc-730513-09212026",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP.",
+      "closest_passage": "Your firm's quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet establishe",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/babikian-healthcare-products-cjsc-730513-09212026",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "your QU failed to ensure the following: Establishing appropriate written procedures for production and process controls...",
+      "closest_passage": "your QU failed to ensure the following: Establishing appropriate written procedures for production and process controls to qualify process per",
+      "cause": "ellipsis"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/babikian-healthcare-products-cjsc-730513-09212026",
+      "attempt": 2,
+      "category": "quality_unit_oversight",
+      "quote": "Your firm\u2019s quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP.",
+      "closest_passage": "Your firm's quality control unit failed to exercise its responsibility to ensure drug products manufactured are in compliance with CGMP, and meet establishe",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "attempt": 1,
+      "category": "quality_unit_oversight",
+      "quote": "Your quality unit is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities.",
+      "closest_passage": "your quality unit is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities. Executive managemen",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "attempt": 1,
+      "category": "equipment_cleaning",
+      "quote": "Your firm failed to establish and follow adequate written procedures for cleaning and maintenance of equipment.",
+      "closest_passage": "Your firm failed to establish and follow adequate written procedures for cleaning and maintenance of equipment (21 CFR 211.67(b)). ",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "attempt": 1,
+      "category": "testing_specifications",
+      "quote": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications.",
+      "closest_passage": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the ",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "attempt": 1,
+      "category": "process_validation",
+      "quote": "Your firm failed to establish adequate written procedures for production and process control designed to assure that drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess.",
+      "closest_passage": "Your firm failed to establish adequate written procedures for production and process control designed to assure that drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess, and to follow all o",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "attempt": 2,
+      "category": "quality_unit_oversight",
+      "quote": "Your quality unit is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities.",
+      "closest_passage": "your quality unit is not enabled to exercise proper authority and/or has insufficiently implemented its responsibilities. Executive managemen",
+      "cause": "capitalization"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "attempt": 2,
+      "category": "equipment_cleaning",
+      "quote": "Your firm failed to establish and follow adequate written procedures for cleaning and maintenance of equipment.",
+      "closest_passage": "Your firm failed to establish and follow adequate written procedures for cleaning and maintenance of equipment (21 CFR 211.67(b)). ",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "attempt": 2,
+      "category": "testing_specifications",
+      "quote": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications.",
+      "closest_passage": "Your firm failed to thoroughly investigate any unexplained discrepancy or failure of a batch or any of its components to meet any of its specifications, whether or not the ",
+      "cause": "ending_edited"
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "attempt": 2,
+      "category": "process_validation",
+      "quote": "Your firm failed to establish adequate written procedures for production and process control designed to assure that drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess.",
+      "closest_passage": "Your firm failed to establish adequate written procedures for production and process control designed to assure that drug products you manufacture have the identity, strength, quality, and purity they purport or are represented to possess, and to follow all o",
+      "cause": "ending_edited"
+    }
+  ]
+}
