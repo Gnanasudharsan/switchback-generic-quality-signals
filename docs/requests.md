@@ -493,5 +493,12 @@ Notes:
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-034.1 | At most 3 rounds on the 15-letter dev subset; if zero rejections is not reached, run the full dev set with the best version, report the dev rejection rate with a Wilson interval, and freeze the prompt hash before any test letter whatever the rate; each round's prompt version and rejection count in D-021 | in progress: round 1 = prompt v2 | |
+| R-034.1 | At most 3 rounds on the 15-letter dev subset; if zero rejections is not reached, run the full dev set with the best version, report the dev rejection rate with a Wilson interval, and freeze the prompt hash before any test letter whatever the rate; each round's prompt version and rejection count in D-021 | in progress: round 1 = prompt v2, 5/15 rejected; round 2 = prompt v3 running | a081408 |
 | R-034.2 | Confirm `qwen2.5:7b-instruct` and `llama-guard3:1b` match Parry's recorded digests | confirmed (R-031): `845dbda0ea48…697e` and `494147e06bf9…71b3b`, re-pulled digests identical | ec87771 |
+
+## R-035 — Round 3 may test a boundary-tolerant match; exclude the example letter, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-035.1 | If round 2 (v3) rejections are mainly sentence-boundary edits, round 3 tests a matching change instead of (or alongside) v4: ignore the case of the quote's first character only and trailing . , ; : at the quote's end, identically for quote and letter; everything else exact (no fuzzy; mid-quote changes, omitted words, ellipses still fail); tests for accepted and still-rejected cases; logged in D-021 before the round runs | pending round 2 result | |
+| R-035.2 | The v3 worked example comes from a dev letter: exclude that letter from dev scoring (D-021); test set untouched | done: `DEV_SCORING_EXCLUSIONS` in `switchback/extract/evaluate.py`, listed in the results file. Found while doing it: the sentence is FDA's standard 21 CFR 211.100(a) charge wording and appears verbatim in 3 other dev letters and 31 of 510 test letters; raised with the owner | (this commit) |

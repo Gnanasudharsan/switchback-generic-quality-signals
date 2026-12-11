@@ -8,7 +8,12 @@ from typing import Any
 import pytest
 
 from switchback.extract.cfr import CATEGORIES
-from switchback.extract.evaluate import evaluate, score_letter
+from switchback.extract.evaluate import (
+    DEV_SCORING_EXCLUSIONS,
+    apply_exclusions,
+    evaluate,
+    score_letter,
+)
 from switchback.extract.llm import LLMResponse
 from switchback.extract.warning_letters import (
     CATEGORY_VALUES,
@@ -208,3 +213,12 @@ def test_retry_note_names_each_failed_quote_in_full() -> None:
     assert f'- "{long_bad}"' in note  # full quote, not cut at 80 characters
     assert "thoroughly investigate" not in note  # verbatim quotes are not listed
     assert "nothing added such as a final period" in note
+
+
+def test_dev_exclusions_drop_listed_letters_and_never_touch_test() -> None:
+    excluded_url = next(iter(DEV_SCORING_EXCLUSIONS))
+    lines = [{"letter_url": excluded_url}, {"letter_url": "https://example.org/other"}]
+    kept, excluded = apply_exclusions(lines, "dev")
+    assert [x["letter_url"] for x in kept] == ["https://example.org/other"]
+    assert excluded[0]["letter_url"] == excluded_url and excluded[0]["reason"]
+    assert apply_exclusions(lines, "test") == (lines, [])

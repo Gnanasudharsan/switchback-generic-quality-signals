@@ -19,6 +19,8 @@ Rules fixed before any test-set output exists (``docs/adr/0006-warning-letter-ex
 * **Scores:** precision and recall per category with Wilson 95% intervals; micro scores (pooled
   counts, with Wilson intervals) and macro scores (unweighted mean over categories with any
   truth or prediction); F1 from precision and recall.
+* **Dev-scoring exclusions** (owner R-035): a dev letter whose text was used inside a prompt
+  (prompt v3's worked example) is left out of dev scoring and listed. The test set has none.
 * **Evidence verification rate:** quotes found verbatim in the letter (whitespace-normalized)
   over all quotes returned, on first attempts and on all attempts.
 """
@@ -31,6 +33,28 @@ from typing import Any
 
 from switchback.extract.cfr import CATEGORIES, letter_truth
 from switchback.models import wilson
+
+DEV_SCORING_EXCLUSIONS: dict[str, str] = {
+    "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/"
+    "warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024": (
+        "its 21 CFR 211.100(a) charge sentence is the worked example in prompt v3 (D-021, R-035)"
+    ),
+}
+
+
+def apply_exclusions(
+    lines: list[dict[str, Any]], set_name: str
+) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
+    """(lines kept for scoring, excluded letters with reasons); only the dev set has exclusions."""
+    if set_name != "dev":
+        return lines, []
+    kept = [x for x in lines if x["letter_url"] not in DEV_SCORING_EXCLUSIONS]
+    excluded = [
+        {"letter_url": x["letter_url"], "reason": DEV_SCORING_EXCLUSIONS[x["letter_url"]]}
+        for x in lines
+        if x["letter_url"] in DEV_SCORING_EXCLUSIONS
+    ]
+    return kept, excluded
 
 
 def f1(precision: float | None, recall: float | None) -> float | None:
@@ -188,6 +212,7 @@ def evaluate_set(set_name: str, version: str, model: str | None = None) -> dict[
     ).to_pylist()
     texts = {x["letter_url"]: x["text"] for x in letters}
     progress = json.loads(progress_path.read_text())
+    lines, excluded = apply_exclusions(lines, set_name)
     result = evaluate(lines, texts)
     return {
         "set": set_name,
@@ -197,6 +222,7 @@ def evaluate_set(set_name: str, version: str, model: str | None = None) -> dict[
         "model_versions": sorted({a["model_version"] for x in lines for a in x["attempts"]}),
         "complete": marker.exists(),
         "letters_in_set": progress["letters_in_set"],
+        "excluded_from_scoring": excluded,
         "limitations": [
             "Letters without a 21 CFR charge citation have no ground truth and are not "
             "evaluated: 142 of 638 in-scope letters (22%) across both sets.",
