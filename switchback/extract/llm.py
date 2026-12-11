@@ -230,6 +230,32 @@ class GeminiClient:
         raise LLMError("unreachable")
 
 
+def to_json_schema(schema: Any) -> Any:
+    """Gemini's OpenAPI-style schema as standard JSON Schema (for Ollama's ``format``).
+
+    Types are lower-cased (``OBJECT`` -> ``object``), Gemini-only ``propertyOrdering`` is
+    dropped, and objects get ``additionalProperties: false``. Property order is kept by the
+    dict order of ``properties``.
+    """
+    if isinstance(schema, list):
+        return [to_json_schema(item) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    converted: dict[str, Any] = {}
+    for key, value in schema.items():
+        if key == "propertyOrdering":
+            continue
+        if key == "type" and isinstance(value, str):
+            converted[key] = value.lower()
+        elif key in ("properties",):
+            converted[key] = {name: to_json_schema(sub) for name, sub in value.items()}
+        else:
+            converted[key] = to_json_schema(value)
+    if converted.get("type") == "object":
+        converted.setdefault("additionalProperties", False)
+    return converted
+
+
 class OllamaClient:
     """A local model served by Ollama, pinned by name and digest (owner decision R-028).
 
@@ -288,7 +314,7 @@ class OllamaClient:
                 {"role": "system", "content": instructions},
                 {"role": "user", "content": content},
             ],
-            "format": schema,
+            "format": to_json_schema(schema),
             "stream": False,
             "think": False,
             "options": {
@@ -348,6 +374,8 @@ class OllamaClient:
                     body: dict[str, Any] = reply.json()
                     return body
                 reason = f"HTTP {reply.status_code} {reply.text[:200]}"
+                if 400 <= reply.status_code < 500:
+                    raise LLMError(f"{reason} (client error, not retried)")
             if attempt == self.max_retries:
                 raise LLMError(f"{reason} after {attempt + 1} attempts")
             self.log(f"retry {attempt + 1}/{self.max_retries} after {reason}: waiting 10 s")

@@ -131,3 +131,16 @@ def test_ollama_refuses_other_digest_and_truncation(tmp_path) -> None:  # type: 
         _ollama(tmp_path, _chat(prompt_eval_count=3900)).generate_json("i", "c3", {})
     with pytest.raises(ModelMismatchError):
         _ollama(tmp_path, _chat(model="other")).generate_json("i", "c4", {})
+
+
+def test_gemini_schema_converts_to_json_schema() -> None:
+    from switchback.extract.llm import to_json_schema
+    from switchback.extract.warning_letters import RESPONSE_SCHEMA
+
+    converted = to_json_schema(RESPONSE_SCHEMA)
+    assert converted["type"] == "object" and converted["additionalProperties"] is False
+    evidence = converted["properties"]["evidence"]["items"]
+    assert evidence["type"] == "object" and "propertyOrdering" not in evidence
+    assert evidence["properties"]["quote"] == {"type": "string"}
+    assert list(converted["properties"]) == ["categories", "product_types", "severity_cues",
+                                             "evidence"]  # fmt: skip

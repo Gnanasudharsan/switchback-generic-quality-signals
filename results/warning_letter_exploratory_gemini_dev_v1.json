@@ -1,0 +1,688 @@
+{
+  "provenance": {
+    "git_commit": "19e620fd64c1a2df8b48934b0072790ef892da05",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-11T17:00:37+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "set": "dev",
+  "prompt_version": "v1",
+  "prompt_sha256": "1ef9e071baa50757092361b62d76a567c9cdfc440b69cf7b58e653a6cdaed615",
+  "model": "gemini-3.6-flash",
+  "model_versions": [
+    "gemini-3.6-flash"
+  ],
+  "complete": false,
+  "letters_in_set": 128,
+  "limitations": [
+    "Letters without a 21 CFR charge citation have no ground truth and are not evaluated: 142 of 638 in-scope letters (22%) across both sets.",
+    "Ambiguity disagreements are excluded from the main score; the strict score counts them as errors."
+  ],
+  "letters": 22,
+  "letters_without_ground_truth": 9,
+  "letters_evaluated": 13,
+  "letters_rejected_counted_as_empty": 0,
+  "per_category": {
+    "data_integrity": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 2,
+      "precision": {
+        "value": 0.6666666666666666,
+        "n": 3,
+        "ci95": [
+          0.2076595988078242,
+          0.9385080559790691
+        ]
+      },
+      "recall": {
+        "value": 0.5,
+        "n": 4,
+        "ci95": [
+          0.15003898774401986,
+          0.8499610122559802
+        ]
+      },
+      "f1": 0.5714285714285715
+    },
+    "contamination_sterility": {
+      "tp": 0,
+      "fp": 2,
+      "fn": 0,
+      "precision": {
+        "value": 0.0,
+        "n": 2,
+        "ci95": [
+          0.0,
+          0.6576197760453506
+        ]
+      },
+      "recall": {
+        "value": null,
+        "n": 0,
+        "ci95": null
+      },
+      "f1": null
+    },
+    "testing_specifications": {
+      "tp": 10,
+      "fp": 1,
+      "fn": 0,
+      "precision": {
+        "value": 0.9090909090909091,
+        "n": 11,
+        "ci95": [
+          0.6226415608917041,
+          0.9837678272946745
+        ]
+      },
+      "recall": {
+        "value": 1.0,
+        "n": 10,
+        "ci95": [
+          0.7224671969739421,
+          0.9999999999999999
+        ]
+      },
+      "f1": 0.9523809523809523
+    },
+    "equipment_cleaning": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "value": 1.0,
+        "n": 4,
+        "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+        ]
+      },
+      "recall": {
+        "value": 1.0,
+        "n": 4,
+        "ci95": [
+          0.5101091596030786,
+          0.9999999999999999
+        ]
+      },
+      "f1": 1.0
+    },
+    "process_validation": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 1,
+      "precision": {
+        "value": 1.0,
+        "n": 8,
+        "ci95": [
+          0.6755924316585924,
+          1.0
+        ]
+      },
+      "recall": {
+        "value": 0.8888888888888888,
+        "n": 9,
+        "ci95": [
+          0.565000291629209,
+          0.9801091125830901
+        ]
+      },
+      "f1": 0.9411764705882353
+    },
+    "quality_unit_oversight": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "precision": {
+        "value": 1.0,
+        "n": 11,
+        "ci95": [
+          0.7411670300055737,
+          1.0
+        ]
+      },
+      "recall": {
+        "value": 1.0,
+        "n": 11,
+        "ci95": [
+          0.7411670300055737,
+          1.0
+        ]
+      },
+      "f1": 1.0
+    },
+    "other": {
+      "tp": 0,
+      "fp": 5,
+      "fn": 0,
+      "precision": {
+        "value": 0.0,
+        "n": 5,
+        "ci95": [
+          0.0,
+          0.43448246865939283
+        ]
+      },
+      "recall": {
+        "value": null,
+        "n": 0,
+        "ci95": null
+      },
+      "f1": null
+    }
+  },
+  "micro": {
+    "precision": {
+      "value": 0.7954545454545454,
+      "n": 44,
+      "ci95": [
+        0.6549942181629329,
+        0.888467469836822
+      ]
+    },
+    "recall": {
+      "value": 0.9210526315789473,
+      "n": 38,
+      "ci95": [
+        0.7920062841024803,
+        0.9727854047051169
+      ]
+    },
+    "f1": 0.8536585365853658,
+    "tp": 35,
+    "fp": 9,
+    "fn": 3
+  },
+  "macro": {
+    "precision": 0.6536796536796537,
+    "recall": 0.8777777777777779,
+    "f1": 0.7493325795408149
+  },
+  "strict": {
+    "per_category": {
+      "data_integrity": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 5,
+        "precision": {
+          "value": 0.6666666666666666,
+          "n": 3,
+          "ci95": [
+            0.2076595988078242,
+            0.9385080559790691
+          ]
+        },
+        "recall": {
+          "value": 0.2857142857142857,
+          "n": 7,
+          "ci95": [
+            0.08221892324928332,
+            0.6410655504689458
+          ]
+        },
+        "f1": 0.4
+      },
+      "contamination_sterility": {
+        "tp": 0,
+        "fp": 3,
+        "fn": 0,
+        "precision": {
+          "value": 0.0,
+          "n": 3,
+          "ci95": [
+            0.0,
+            0.5614970356393196
+          ]
+        },
+        "recall": {
+          "value": null,
+          "n": 0,
+          "ci95": null
+        },
+        "f1": null
+      },
+      "testing_specifications": {
+        "tp": 10,
+        "fp": 1,
+        "fn": 0,
+        "precision": {
+          "value": 0.9090909090909091,
+          "n": 11,
+          "ci95": [
+            0.6226415608917041,
+            0.9837678272946745
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "n": 10,
+          "ci95": [
+            0.7224671969739421,
+            0.9999999999999999
+          ]
+        },
+        "f1": 0.9523809523809523
+      },
+      "equipment_cleaning": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 1,
+        "precision": {
+          "value": 1.0,
+          "n": 4,
+          "ci95": [
+            0.5101091596030786,
+            0.9999999999999999
+          ]
+        },
+        "recall": {
+          "value": 0.8,
+          "n": 5,
+          "ci95": [
+            0.375534627029995,
+            0.9637758917743693
+          ]
+        },
+        "f1": 0.888888888888889
+      },
+      "process_validation": {
+        "tp": 8,
+        "fp": 0,
+        "fn": 1,
+        "precision": {
+          "value": 1.0,
+          "n": 8,
+          "ci95": [
+            0.6755924316585924,
+            1.0
+          ]
+        },
+        "recall": {
+          "value": 0.8888888888888888,
+          "n": 9,
+          "ci95": [
+            0.565000291629209,
+            0.9801091125830901
+          ]
+        },
+        "f1": 0.9411764705882353
+      },
+      "quality_unit_oversight": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": {
+          "value": 1.0,
+          "n": 11,
+          "ci95": [
+            0.7411670300055737,
+            1.0
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "n": 11,
+          "ci95": [
+            0.7411670300055737,
+            1.0
+          ]
+        },
+        "f1": 1.0
+      },
+      "other": {
+        "tp": 0,
+        "fp": 7,
+        "fn": 0,
+        "precision": {
+          "value": 0.0,
+          "n": 7,
+          "ci95": [
+            0.0,
+            0.35433043867586833
+          ]
+        },
+        "recall": {
+          "value": null,
+          "n": 0,
+          "ci95": null
+        },
+        "f1": null
+      }
+    },
+    "micro": {
+      "precision": {
+        "value": 0.7446808510638298,
+        "n": 47,
+        "ci95": [
+          0.6049182435213335,
+          0.8474684602847101
+        ]
+      },
+      "recall": {
+        "value": 0.8333333333333334,
+        "n": 42,
+        "ci95": [
+          0.6939599712938105,
+          0.9168408339882488
+        ]
+      },
+      "f1": 0.7865168539325842,
+      "tp": 35,
+      "fp": 12,
+      "fn": 7
+    },
+    "macro": {
+      "precision": 0.6536796536796537,
+      "recall": 0.7949206349206349,
+      "f1": 0.7174145268738248
+    }
+  },
+  "evidence_verification": {
+    "first_attempt": {
+      "value": 0.9850746268656716,
+      "n": 67,
+      "ci95": [
+        0.9201813759881207,
+        0.9973604282951011
+      ]
+    },
+    "all_attempts": {
+      "value": 0.9863013698630136,
+      "n": 73,
+      "ci95": [
+        0.9264026265348793,
+        0.997577748560291
+      ]
+    }
+  },
+  "ambiguity_disagreements": {
+    "count": 7,
+    "by_category_and_kind": {
+      "contamination_sterility:extra_alternative": 1,
+      "data_integrity:missed_ambiguous_only": 3,
+      "equipment_cleaning:missed_ambiguous_only": 1,
+      "other:extra_alternative": 2
+    },
+    "items": [
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aq-usa-inc-dba-ross-healthcare-inc-719517-02122026",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.160(b)",
+          "211.165(b)",
+          "211.165(e)",
+          "211.166(a)",
+          "211.188(b)",
+          "211.22",
+          "211.80(a)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aromas-para-el-alma-sa-672728-09102024",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.101",
+          "211.137(a)",
+          "211.165(a)",
+          "211.165(b)",
+          "211.188",
+          "211.22",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aromas-para-el-alma-sa-672728-09102024",
+        "category": "other",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.101",
+          "211.137(a)",
+          "211.165(a)",
+          "211.165(b)",
+          "211.188",
+          "211.22",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/babikian-healthcare-products-cjsc-730513-09212026",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.137(a)",
+          "211.165(a)",
+          "211.165(b)",
+          "211.188",
+          "211.22",
+          "211.22(a)",
+          "211.22(d)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/babikian-healthcare-products-cjsc-730513-09212026",
+        "category": "other",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.100(a)",
+          "211.137(a)",
+          "211.165(a)",
+          "211.165(b)",
+          "211.188",
+          "211.22",
+          "211.22(a)",
+          "211.22(d)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+        "category": "contamination_sterility",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.100(a)",
+          "211.100(b)",
+          "211.192",
+          "211.63",
+          "211.67(b)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/colgin-inc-670332-01252024",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.137(a)",
+          "211.165(b)",
+          "211.180(e)",
+          "211.192",
+          "211.22",
+          "211.25(a)",
+          "211.67(a)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      }
+    ]
+  },
+  "errors": [
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+      "category": "contamination_sterility",
+      "kind": "fp",
+      "charge_sections": [
+        "211.192"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.180(e)",
+        "211.182",
+        "211.188",
+        "211.194(a)",
+        "211.22",
+        "211.67(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "category": "other",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.180(e)",
+        "211.182",
+        "211.188",
+        "211.194(a)",
+        "211.22",
+        "211.67(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "category": "other",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aq-usa-inc-dba-ross-healthcare-inc-719517-02122026",
+      "category": "other",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.165(b)",
+        "211.165(e)",
+        "211.166(a)",
+        "211.188(b)",
+        "211.22",
+        "211.80(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "category": "data_integrity",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.63"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "category": "other",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.63"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/babikian-healthcare-products-cjsc-730513-09212026",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.137(a)",
+        "211.165(a)",
+        "211.165(b)",
+        "211.188",
+        "211.22",
+        "211.22(a)",
+        "211.22(d)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "category": "testing_specifications",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.100(b)",
+        "211.192",
+        "211.63",
+        "211.67(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bbc-group-limited-614659-08042021",
+      "category": "other",
+      "kind": "fp",
+      "charge_sections": [
+        "211.160(b)",
+        "211.67(a)",
+        "211.68(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/beo-pharma-inc-dba-beo-pharmaceuticals-inc-701364-04092025",
+      "category": "contamination_sterility",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.165(a)",
+        "211.22(a)",
+        "211.22(d)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/colgin-inc-670332-01252024",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.137(a)",
+        "211.165(b)",
+        "211.180(e)",
+        "211.192",
+        "211.22",
+        "211.25(a)",
+        "211.67(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    }
+  ],
+  "label": "EXPLORATORY comparison only (R-027.1c); not part of the main evaluation"
+}
