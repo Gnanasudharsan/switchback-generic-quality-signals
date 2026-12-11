@@ -488,3 +488,10 @@ Notes:
 | R-033.2c | Tighter prompt; retry names the failed quote | done (prompt v2; full failed quotes in the retry note) | (this commit) |
 | R-033.2d | Iterate on the first 15 dev letters until rejections < 5%; then full dev, score, freeze before any test letter | in progress | |
 | R-033.3 | Log as D-020 | logged as **D-021** (D-020 was already used for the R cross-check oracle) | (this commit) |
+
+## R-034 — Cap prompt iteration at 3 rounds; Parry digests restated, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-034.1 | At most 3 rounds on the 15-letter dev subset; if zero rejections is not reached, run the full dev set with the best version, report the dev rejection rate with a Wilson interval, and freeze the prompt hash before any test letter whatever the rate; each round's prompt version and rejection count in D-021 | in progress: round 1 = prompt v2 | |
+| R-034.2 | Confirm `qwen2.5:7b-instruct` and `llama-guard3:1b` match Parry's recorded digests | confirmed (R-031): `845dbda0ea48…697e` and `494147e06bf9…71b3b`, re-pulled digests identical | ec87771 |
