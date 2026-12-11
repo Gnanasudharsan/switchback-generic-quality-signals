@@ -12800,6 +12800,35 @@
       ],
       "complete": true
     },
+    "openfda_faers_firm": {
+      "source": "openfda_faers_firm",
+      "retrieved_at_utc": "2026-12-11T05:47:35+00:00",
+      "source_version": "openFDA drug/event, last_updated 2026-10-28 (same as Phase 2)",
+      "access": "automated",
+      "files": [],
+      "tables": [
+        {
+          "name": "faers_firm_series",
+          "rows_valid": 44682,
+          "rows_rejected": 0,
+          "staged_path": "staged/openfda_faers_firm/faers_firm_series.parquet",
+          "bigquery_table": "switchback-sbx-12012012.raw_openfda.faers_firm_series"
+        },
+        {
+          "name": "faers_firm_daily",
+          "rows_valid": 1631439,
+          "rows_rejected": 0,
+          "staged_path": "staged/openfda_faers_firm/faers_firm_daily.parquet",
+          "bigquery_table": "switchback-sbx-12012012.raw_openfda.faers_firm_daily"
+        }
+      ],
+      "notes": [
+        "series by status: {'no_matches': 30920, 'ok': 4282, 'same_as_name_series': 78, 'query_too_long': 9402}",
+        "D-015 firm-level unique attribution; per-name series kept as SA12.",
+        "Counts only; no individual reports were downloaded. Reports do not establish causation."
+      ],
+      "complete": true
+    },
     "openfda_ndc": {
       "source": "openfda_ndc",
       "retrieved_at_utc": "2026-12-09T19:39:25+00:00",
