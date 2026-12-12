@@ -5,7 +5,7 @@ phases are tagged `phase-N`.
 
 ## [Unreleased]
 
-### Phase 4 — Warning-letter extraction (draft; not tagged, pending owner review)
+## phase-4 — 2026-12-12 — Warning-letter extraction
 - Local extraction with `qwen3:14b` on Ollama (pinned digest, temperature 0, fixed seed); each
   evidence quote must appear in the letter after normalization, or the letter gets one retry
   and is then rejected (ADR 0006 and its amendments, D-018, D-021).

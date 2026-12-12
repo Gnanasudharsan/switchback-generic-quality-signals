@@ -1,6 +1,6 @@
 # Requests ledger
 
-> **Status after unattended run R-041 (written 2026-12-12 16:15 EST)**
+> **Status after unattended run R-041 (written 2026-12-12 16:15 EST).** Owner approved Phase 4, including U-9 to U-13, and the phase-4 tag (R-043).
 >
 > - **Done (all pushed; CI green through 3431b5a):**
 >   - Test run on frozen prompt v4 finished 16:04: 510/510, 395 accepted, 115 rejected; completion marker written.
@@ -19,7 +19,7 @@
 >   - U-11: README marks Phase 4 "complete, pending owner review" (no tag).
 >   - U-12: `extract_guarded.sh` now starts `caffeinate -i -w $$` itself (edited after the run ended).
 >   - U-13: "letters rejected after cut answers" counts only letters whose every attempt was cut; a cut followed by altered quotes counts as an altered-quote rejection.
-> - **Blocked, needs you:** nothing blocked. The phase-4 tag waits for your review of the Phase 4 summary.
+> - **Blocked, needs you:** nothing. Phase 4 approved and tagged `phase-4` (R-043). Next: Phase 5, which runs on real outcome data and waits for your go-ahead.
 > - **Not re-run:** R-041.D (MGPS and R cross-checks) was already done in D-020; not repeated.
 
 
@@ -541,3 +541,9 @@ Owner away about 6–8 hours. Rules: never wait; reversible choices are recorded
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-042.1 | Diagnose the apparent slowdown (letters/hour since 09:41, disk and guard pauses, sleep, Ollama activity); free clearly safe space only if the guard is the cause; corrected finish time | checked 16:03: no slowdown. The "217" figure was the 10:12 snapshot; the run was at 509/510 at 16:04. Since the 09:41:52 resume, letters per clock hour (rebuilt from each answer's Ollama `total_duration`, which puts the end at 16:00 vs 16:03 on the clock): 14 (09:41–10:00), 52, 50, 51, 48, 52, 48. Disk guard: three pauses of about 31 s each (10:04, 10:50, 12:36), each from macOS swap growth (15.4–16.7 GB) and each resumed at 31–32 GB free; 21 GB free at 16:03. No sleep since Dec 11 16:26 (`kern.sleeptime`); llama-server at 311% CPU. Guard not the cause, so nothing deleted | (this commit) |
+
+## R-043 — Phase 4 approved; tag phase-4, 2026-12-12
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-043.1 | "Approve and tag": approve the Phase 4 summary and the unattended decisions U-9 to U-13; release commit and tag `phase-4` | done | (this commit), tag `phase-4` |
