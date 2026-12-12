@@ -1,0 +1,198 @@
+{
+  "provenance": {
+    "git_commit": "3810fc773398cfccab3ea140017120465449bb08",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-12T22:34:17+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": "2026-12-12",
+    "source_versions": {
+      "fda_dsc": "live index + Wayback snapshots of FDA per-year DSC pages"
+    },
+    "seeds": {}
+  },
+  "description": "FDA Drug Safety Communications listed on the live DSC index and on the archived per-year DSC pages FDA links to; deduplicated by URL and by (date, title).",
+  "fetched_at_utc": "2026-12-12T22:34:17+00:00",
+  "output_file": "data/raw/fda_dsc/dsc.jsonl",
+  "total_records": 203,
+  "range": [
+    "2012-01-01",
+    "2024-12-31"
+  ],
+  "per_year": {
+    "2012": 26,
+    "2013": 30,
+    "2014": 17,
+    "2015": 30,
+    "2016": 21,
+    "2017": 12,
+    "2018": 14,
+    "2019": 9,
+    "2020": 10,
+    "2021": 8,
+    "2022": 5,
+    "2023": 3,
+    "2024": 4
+  },
+  "before_2012": 0,
+  "after_2024": 14,
+  "records_dated_outside_their_year_page": [
+    {
+      "date": "2014-04-26",
+      "title": "Anti-seizure drug Potiga (ezogabine) linked to retinal abnormalities and blue skin discoloration",
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm349538.htm",
+      "source_page": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2013-drug-safety-communications"
+    }
+  ],
+  "year_pages_expected": [
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "year_pages_missing_from_archive": [],
+  "pages_fetched": [
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications",
+      "kind": "live_index",
+      "fetched_at_utc": "2026-12-12T22:17:33+00:00",
+      "from_cache": true,
+      "wayback_snapshot": null,
+      "n_records": 44
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communications",
+      "kind": "archived_index",
+      "fetched_at_utc": "2026-12-12T22:17:54+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260114214202"
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2012-drug-safety-communications",
+      "kind": "archived_year_2012",
+      "fetched_at_utc": "2026-12-12T22:18:46+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260117001101",
+      "n_records": 26,
+      "year": 2012
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2013-drug-safety-communications",
+      "kind": "archived_year_2013",
+      "fetched_at_utc": "2026-12-12T22:19:07+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260115014303",
+      "n_records": 32,
+      "year": 2013
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2014-drug-safety-communications",
+      "kind": "archived_year_2014",
+      "fetched_at_utc": "2026-12-12T22:19:15+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260101213719",
+      "n_records": 16,
+      "year": 2014
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2015-drug-safety-communications",
+      "kind": "archived_year_2015",
+      "fetched_at_utc": "2026-12-12T22:19:24+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260108175902",
+      "n_records": 30,
+      "year": 2015
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2016-drug-safety-communications",
+      "kind": "archived_year_2016",
+      "fetched_at_utc": "2026-12-12T22:19:34+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20251214114147",
+      "n_records": 21,
+      "year": 2016
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2017-drug-safety-communications",
+      "kind": "archived_year_2017",
+      "fetched_at_utc": "2026-12-12T22:19:46+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260204213056",
+      "n_records": 12,
+      "year": 2017
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2018-drug-safety-communications",
+      "kind": "archived_year_2018",
+      "fetched_at_utc": "2026-12-12T22:19:55+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20251214153217",
+      "n_records": 14,
+      "year": 2018
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2019-drug-safety-communications",
+      "kind": "archived_year_2019",
+      "fetched_at_utc": "2026-12-12T22:20:05+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260114090159",
+      "n_records": 9,
+      "year": 2019
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2020-drug-safety-communications",
+      "kind": "archived_year_2020",
+      "fetched_at_utc": "2026-12-12T22:20:15+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260112201408",
+      "n_records": 10,
+      "year": 2020
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2021-drug-safety-communications",
+      "kind": "archived_year_2021",
+      "fetched_at_utc": "2026-12-12T22:20:25+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260114003834",
+      "n_records": 8,
+      "year": 2021
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2022-drug-safety-communications",
+      "kind": "archived_year_2022",
+      "fetched_at_utc": "2026-12-12T22:20:35+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260115085630",
+      "n_records": 5,
+      "year": 2022
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2023-drug-safety-communications",
+      "kind": "archived_year_2023",
+      "fetched_at_utc": "2026-12-12T22:20:46+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260114071508",
+      "n_records": 3,
+      "year": 2023
+    },
+    {
+      "url": "https://web.archive.org/web/20260114214202/https://www.fda.gov/drugs/drug-safety-and-availability/2024-drug-safety-communications",
+      "kind": "archived_year_2024",
+      "fetched_at_utc": "2026-12-12T22:18:51+00:00",
+      "from_cache": true,
+      "wayback_snapshot": "20260115115323",
+      "n_records": 4,
+      "year": 2024
+    }
+  ],
+  "pages_failed": [],
+  "complete": true
+}

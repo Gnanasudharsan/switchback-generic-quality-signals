@@ -1,0 +1,1829 @@
+{
+  "provenance": {
+    "git_commit": "3810fc773398cfccab3ea140017120465449bb08",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-12T22:34:20+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": "2026-12-12",
+    "source_versions": {
+      "fda_dsc": "live index + Wayback snapshots of FDA per-year DSC pages"
+    },
+    "seeds": {}
+  },
+  "rule": "switchback/backtest/dsc_match.py (docs/dsc-matching-rule.md)",
+  "n_scope_ingredients": 308,
+  "n_dscs_in_range": 189,
+  "n_dscs_with_match": 61,
+  "dscs_with_match_per_year": {
+    "2012": 8,
+    "2013": 11,
+    "2014": 6,
+    "2015": 9,
+    "2016": 11,
+    "2017": 2,
+    "2018": 5,
+    "2019": 3,
+    "2020": 3,
+    "2021": 1,
+    "2022": 1,
+    "2023": 1,
+    "2024": 0
+  },
+  "ingredients_matched": [
+    {
+      "rxcui": "161",
+      "name": "acetaminophen",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "89013",
+      "name": "aripiprazole",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "1191",
+      "name": "aspirin",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "18631",
+      "name": "azithromycin",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "1819",
+      "name": "buprenorphine",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "42347",
+      "name": "bupropion",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "407990",
+      "name": "cinacalcet",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "2556",
+      "name": "citalopram",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "21212",
+      "name": "clarithromycin",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "21241",
+      "name": "clobazam",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "32968",
+      "name": "clopidogrel",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "2626",
+      "name": "clozapine",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "1037042",
+      "name": "dabigatran etexilate",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "1373478",
+      "name": "dimethyl fumarate",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "3498",
+      "name": "diphenhydramine",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "60307",
+      "name": "entacapone",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "461016",
+      "name": "eszopiclone",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "73689",
+      "name": "febuxostat",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "1012892",
+      "name": "fingolimod",
+      "n_dscs": 4
+    },
+    {
+      "rxcui": "4450",
+      "name": "fluconazole",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "25480",
+      "name": "gabapentin",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "28439",
+      "name": "lamotrigine",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "342369",
+      "name": "lenalidomide",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "114477",
+      "name": "levetiracetam",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "6468",
+      "name": "loperamide",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "6809",
+      "name": "metformin",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "6901",
+      "name": "methylphenidate",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "88249",
+      "name": "montelukast",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "61381",
+      "name": "olanzapine",
+      "n_dscs": 3
+    },
+    {
+      "rxcui": "321064",
+      "name": "olmesartan",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "26225",
+      "name": "ondansetron",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "33738",
+      "name": "pioglitazone",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "282446",
+      "name": "posaconazole",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "746741",
+      "name": "pramipexole",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "187832",
+      "name": "pregabalin",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "136411",
+      "name": "sildenafil",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "37418",
+      "name": "sumatriptan",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "1116632",
+      "name": "ticagrelor",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "10689",
+      "name": "tramadol",
+      "n_dscs": 2
+    },
+    {
+      "rxcui": "40254",
+      "name": "valproate",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "591622",
+      "name": "varenicline",
+      "n_dscs": 3
+    },
+    {
+      "rxcui": "11289",
+      "name": "warfarin",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "115698",
+      "name": "ziprasidone",
+      "n_dscs": 1
+    },
+    {
+      "rxcui": "39993",
+      "name": "zolpidem",
+      "n_dscs": 2
+    }
+  ],
+  "dscs": [
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-update-preliminary-findings-ongoing-investigations-cardiogen-82",
+      "date": "2012-01-12",
+      "title": "CardioGen-82 - Update: Preliminary findings from ongoing investigations of CardioGen-82",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-new-boxed-warning-and-contraindication-adcetris-brentuximab-vedotin",
+      "date": "2012-01-13",
+      "title": "Adcetris - New Boxed Warning and Contraindication for Adcetris (brentuximab vedotin)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-new-risk-factor-progressive-multifocal-leukoencephalopathy-pml",
+      "date": "2012-01-20",
+      "title": "Tysabri - New risk factor for Progressive Multifocal Leukoencephalopathy (PML) associated with Tysabri (natalizumab)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-clostridium-difficile-associated-diarrhea-can-be-associated-stomach",
+      "date": "2012-02-08",
+      "title": "Proton Pump Inhibitors - Clostridum difficile -associated diarrhea can be associated with stomach acid drugs known as proton pump inhibitors (PPIs)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-planned-return-cardiogen-82-market-new-boxed-warning",
+      "date": "2012-02-15",
+      "title": "CardioGen-82 - Planned return of CardioGen-82 to market with new Boxed Warning",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-important-safety-label-changes-cholesterol-lowering-statin-drugs",
+      "date": "2012-02-28",
+      "title": "Important safety label changes to cholesterol-lowering statin drugs",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-interactions-between-certain-hiv-or-hepatitis-c-drugs-and-cholesterol",
+      "date": "2012-03-01",
+      "title": "Interactions between certain HIV or hepatitis C drugs and cholesterol-lowering statin drugs can increase the risk of muscle injury",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-revised-recommendations-celexa-citalopram-hydrobromide-related",
+      "date": "2012-03-28",
+      "title": "Revised recommendations for Celexa (citalopram hydrobromide) related to a potential risk of abnormal heart rhythms with high doses",
+      "matched_rxcuis": [
+        "2556"
+      ],
+      "matched_names": [
+        "citalopram"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-updated-information-about-risk-blood-clots-women-taking-birth-control",
+      "date": "2012-04-10",
+      "title": "Updated information about the risk of blood clots in women taking birth control pills containing drospirenone",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-new-warning-and-contraindication-blood-pressure-medicines-containing",
+      "date": "2012-04-20",
+      "title": "New Warning and Contraindication for blood pressure medicines containing aliskiren (Tekturna)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-updated-information-drug-interactions-between-victrelis-boceprevir-and",
+      "date": "2012-04-26",
+      "title": "Updated information on drug interactions between Victrelis (boceprevir) and certain boosted HIV protease inhibitor drugs",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-safety-review-update-cancer-drug-revlimid-lenalidomide-and-risk",
+      "date": "2012-05-07",
+      "title": "Safety review update of cancer drug Revlimid (lenalidomide) and risk of developing new types of malignancies",
+      "matched_rxcuis": [
+        "342369"
+      ],
+      "matched_names": [
+        "lenalidomide"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-revised-recommendations-cardiovascular-monitoring-and-use-multiple",
+      "date": "2012-05-14",
+      "title": "Revised recommendations for cardiovascular monitoring and use of multiple sclerosis drug Gilenya (fingolimod)",
+      "matched_rxcuis": [
+        "1012892"
+      ],
+      "matched_names": [
+        "fingolimod"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-cefepime-and-risk-seizure-patients-not-receiving-dosage-adjustments",
+      "date": "2012-06-26",
+      "title": "Cefepime and risk of seizure in patients not receiving dosage adjustments for kidney impairment",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-new-information-regarding-qt-prolongation-ondansetron-zofran",
+      "date": "2012-06-29",
+      "title": "New information regarding QT prolongation with ondansetron (Zofran)",
+      "matched_rxcuis": [
+        "26225"
+      ],
+      "matched_names": [
+        "ondansetron"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-seizure-risk-multiple-sclerosis-patients-who-take-ampyra-dalfampridine",
+      "date": "2012-07-23",
+      "title": "Seizure risk for multiple sclerosis patients who take Ampyra (dalfampridine)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-recommends-against-use-revatio-sildenafil-children-pulmonary",
+      "date": "2012-08-30",
+      "title": "FDA recommends against use of Revatio in children with pulmonary hypertension",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-ongoing-safety-review-parkinsons-drug-mirapex-pramipexole-and-possible",
+      "date": "2012-09-12",
+      "title": "Ongoing safety review of Parkinson's drug Mirapex (pramipexole) and possible risk of heart failure",
+      "matched_rxcuis": [
+        "746741"
+      ],
+      "matched_names": [
+        "pramipexole"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-rare-cases-serious-burns-use-over-counter-topical-muscle-and-joint",
+      "date": "2012-09-13",
+      "title": "Rare cases of serious burns with the use of over-the-counter topical muscle and joint pain relievers",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-serious-adverse-events-accidental-ingestion-children-over-counter-eye",
+      "date": "2012-10-25",
+      "title": "Serious adverse events from accidental ingestion by children of over-the-counter eye drops and nasal sprays",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-updated-information-32-mg-intravenous-ondansetron-zofran-dose-and-pre",
+      "date": "2012-12-04",
+      "title": "Updated information on 32 mg intravenous ondansetron (Zofran) dose and pre-mixed ondansetron products",
+      "matched_rxcuis": [
+        "26225"
+      ],
+      "matched_names": [
+        "ondansetron"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-important-change-heparin-container-labels-clearly-state-total-drug",
+      "date": "2012-12-06",
+      "title": "Important change to heparin container labels to clearly state the total drug strength",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-safety-review-update-chantix-varenicline-and-risk-cardiovascular",
+      "date": "2012-12-12",
+      "title": "Safety review update of Chantix (varenicline) and risk of cardiovascular adverse events",
+      "matched_rxcuis": [
+        "591622"
+      ],
+      "matched_names": [
+        "varenicline"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-warning-against-use-xyrem-sodium-oxybate-alcohol-or-drugs-causing",
+      "date": "2012-12-17",
+      "title": "Warning against use of Xyrem (sodium oxybate) with alcohol or drugs causing respiratory depression",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-pradaxa-dabigatran-etexilate-mesylate-should-not-be-used-patients",
+      "date": "2012-12-19",
+      "title": "Pradaxa (dabigatran etexilate mesylate) should not be used in patients with mechanical prosthetic heart valves",
+      "matched_rxcuis": [
+        "1037042"
+      ],
+      "matched_names": [
+        "dabigatran etexilate"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-serious-skin-reactions-after-combination-treatment-hepatitis-c-drugs",
+      "date": "2012-12-19",
+      "title": "Serious skin reactions after combination treatment with the Hepatitis C drug Incivek (telaprevir), peginterferon alfa, and ribavirin",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm334033.htm",
+      "date": "2013-01-10",
+      "title": "Risk of next-morning impairment after use of insomnia drugs; FDA requires lower recommended doses for certain drugs containing zolpidem (Ambien, Ambien CR, Edluar, and Zolpimist)",
+      "matched_rxcuis": [
+        "39993"
+      ],
+      "matched_names": [
+        "zolpidem"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm339112.htm",
+      "date": "2013-02-20",
+      "title": "FDA Drug Safety Communication: Safety review update of codeine use in children; new Boxed Warning and Contraindication on use after tonsillectomy and/or adenoidectomy",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-pediatric-clinical-studies-sensipar-cinacalcet-hydrochloride-suspended",
+      "date": "2013-02-26",
+      "title": "FDA Drug Safety Communication: FDA suspends pediatric clinical trials of Sensipar (cinacalcet hydrochloride) after report of death",
+      "matched_rxcuis": [
+        "407990"
+      ],
+      "matched_names": [
+        "cinacalcet"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-azithromycin-zithromax-or-zmax-and-risk-potentially-fatal-heart",
+      "date": "2013-03-12",
+      "title": "FDA Drug Safety Communication: Azithromycin (Zithromax or Zmax) and the risk of potentially fatal heart rhythms",
+      "matched_rxcuis": [
+        "18631"
+      ],
+      "matched_names": [
+        "azithromycin"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-investigating-reports-possible-increased-risk-pancreatitis-and-pre",
+      "date": "2013-03-14",
+      "title": "FDA investigating reports of possible increased risk of pancreatitis and pre-cancerous findings of the pancreas from incretin mimetic drugs for type 2 diabetes",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-limits-duration-and-usage-samsca-tolvaptan-due-possible-liver",
+      "date": "2013-04-30",
+      "title": "FDA limits duration and usage of Samsca (tolvaptan) due to possible liver injury leading to organ transplant or death",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/drug-safety-communication-fda-warns-about-potential-medication-errors-resulting-confusion-regarding",
+      "date": "2013-05-06",
+      "title": "FDA warns about potential medication errors resulting from confusion regarding nonproprietary name for breast cancer drug Kadcyla (ado-trastuzumab emtansine)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-valproate-anti-seizure-products-contraindicated-migraine-prevention",
+      "date": "2013-05-06",
+      "title": "FDA Drug Safety Communication: Valproate Anti-seizure Products Contraindicated for Migraine Prevention in Pregnant Women due to Decreased IQ Scores in Exposed Children",
+      "matched_rxcuis": [
+        "40254"
+      ],
+      "matched_names": [
+        "valproate"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-approves-new-label-changes-and-dosing-zolpidem-products-and",
+      "date": "2013-05-14",
+      "title": "FDA Drug Safety Communication: FDA approves new label changes and dosing for zolpidem products and a recommendation to avoid driving the day after using Ambien CR",
+      "matched_rxcuis": [
+        "39993"
+      ],
+      "matched_names": [
+        "zolpidem"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-recommends-against-prolonged-use-magnesium-sulfate-stop-pre-term",
+      "date": "2013-05-30",
+      "title": "FDA Recommends Against Prolonged Use of Magnesium Sulfate to Stop Pre-term Labor Due to Bone Changes in Exposed Babies",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm356971.htm",
+      "date": "2013-06-18",
+      "title": "FDA is investigating two deaths following injection of long-acting antipsychotic Zyprexa Relprevv (olanzapine pamoate)",
+      "matched_rxcuis": [
+        "61381"
+      ],
+      "matched_names": [
+        "olanzapine"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-approves-label-changes-include-intestinal-problems-sprue",
+      "date": "2013-07-03",
+      "title": "FDA approves label changes to include intestinal problems (sprue-like enteropathy) linked to blood pressure medicine olmesartan medoxomil",
+      "matched_rxcuis": [
+        "321064"
+      ],
+      "matched_names": [
+        "olmesartan"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-limits-usage-nizoral-ketoconazole-oral-tablets-due-potentially",
+      "date": "2013-07-26",
+      "title": "FDA limits usage of Nizoral (ketoconazole) oral tablets due to potentially fatal liver injury and risk of drug interactions and adrenal gland problems",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-approves-label-changes-antimalarial-drug-mefloquine-hydrochloride",
+      "date": "2013-07-29",
+      "title": "FDA approves label changes for antimalarial drug mefloquine hydrochloride due to risk of serious psychiatric and nerve side effects",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-rare-serious-skin-reactions-pain-relieverfever-reducer",
+      "date": "2013-08-01",
+      "title": "FDA warns of rare but serious skin reactions with the pain reliever/fever reducer acetaminophen",
+      "matched_rxcuis": [
+        "161"
+      ],
+      "matched_names": [
+        "acetaminophen"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm365050.htm",
+      "date": "2013-08-15",
+      "title": "FDA requires label changes to warn of risk for possibly permanent nerve damage from antibacterial fluoroquinolone drugs taken by mouth or by injection",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm366529.htm",
+      "date": "2013-08-29",
+      "title": "FDA investigating rare brain infection in patient taking Gilenya (fingolimod)",
+      "matched_rxcuis": [
+        "1012892"
+      ],
+      "matched_names": [
+        "fingolimod"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-requiring-color-changes-duragesic-fentanyl-pain-patches-aid-safety",
+      "date": "2013-09-23",
+      "title": "FDA requiring color changes to Duragesic (fentanyl) pain patches to aid safety-emphasizing that accidental exposure to used patches can cause death",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-boxed-warning-and-new-recommendations-decrease-risk-hepatitis-b",
+      "date": "2013-09-25",
+      "title": "Boxed Warning and new recommendations to decrease risk of hepatitis B reactivation with the immune-suppressing and anti-cancer drugs Arzerra (ofatumumab) and Rituxan (rituximab)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-increased-risk-death-iv-antibacterial-tygacil-tigecycline",
+      "date": "2013-09-27",
+      "title": "FDA warns of increased risk of death with IV antibacterial Tygacil (tigecycline) and approves new Boxed Warning",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm370945.htm",
+      "date": "2013-10-11",
+      "title": "FDA investigating leukemia drug Iclusig (ponatinib) after increased reports of serious blood clots in arteries and veins",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm372774.htm",
+      "date": "2013-10-31",
+      "title": "FDA approves label changes for anti-seizure drug Potiga (ezogabine) describing risk of retinal abnormalities, potential vision loss, and skin discoloration",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm373040.htm",
+      "date": "2013-11-05",
+      "title": "FDA Drug Safety Communication: FDA asks manufacturer of the leukemia drug Iclusig (ponatinib) to suspend marketing and sales",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-updated-recommendations-decrease-risk-spinal-column-bleeding-and",
+      "date": "2013-11-06",
+      "title": "Updated recommendations to decrease risk of spinal column bleeding and paralysis in patients on low molecular weight heparins",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-requests-label-changes-and-single-use-packaging-some-over-counter",
+      "date": "2013-11-13",
+      "title": "FDA requests label changes and single-use packaging for over-the-counter topical antiseptic products to decrease risk of infection",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-rare-serious-risk-heart-attack-and-death-cardiac-nuclear-stress-test-drugs-lexiscan",
+      "date": "2013-11-20",
+      "title": "FDA warns of rare but serious risk of heart attack and death with cardiac nuclear stress test drugs Lexiscan (regadenoson) and Adenoscan (adenosine)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-requires-removal-some-prescribing-and-dispensing-restrictions",
+      "date": "2013-11-25",
+      "title": "FDA requires removal of some prescribing and dispensing restrictions for rosiglitazone-containing diabetes medicines",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-serious-skin-reactions-anti-seizure-drug-onfi-clobazam-and",
+      "date": "2013-12-03",
+      "title": "FDA warns of serious skin reactions with the anti-seizure drug Onfi (clobazam) and has approved label changes",
+      "matched_rxcuis": [
+        "21241"
+      ],
+      "matched_names": [
+        "clobazam"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-rare-risk-long-lasting-erections-males-taking",
+      "date": "2013-12-17",
+      "title": "FDA warns of rare risk of long-lasting erections in males taking methylphenidate ADHD medications and has approved label changes",
+      "matched_rxcuis": [
+        "6901"
+      ],
+      "matched_names": [
+        "methylphenidate"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-requires-multiple-new-safety-measures-leukemia-drug-iclusig",
+      "date": "2013-12-20",
+      "title": "FDA requires multiple new safety measures for leukemia drug Iclusig; company expected to resume marketing",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-possible-harm-exceeding-recommended-dose-over-counter-sodium",
+      "date": "2014-01-08",
+      "title": "FDA warns of possible harm from exceeding recommended dose of over-the-counter sodium phosphate products to treat constipation",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm383904.htm",
+      "date": "2014-01-31",
+      "title": "FDA evaluating risk of stroke, heart attack and death with FDA-approved testosterone products",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm385287.htm",
+      "date": "2014-02-11",
+      "title": "FDA Drug Safety Communication: FDA to review heart failure risk with diabetes drug saxagliptin (marketed as Onglyza and Kombiglyze XR)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-approves-label-changes-antibacterial-doribax-doripenem-describing",
+      "date": "2014-03-06",
+      "title": "FDA approves label changes for antibacterial Doribax (doripenem) describing increased risk of death for ventilator patients with pneumonia",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-clarifies-warning-about-pediatric-use-revatio-sildenafil-pulmonary",
+      "date": "2014-03-31",
+      "title": "FDA clarifies Warning about Pediatric Use of Revatio (sildenafil) for Pulmonary Arterial Hypertension",
+      "matched_rxcuis": [
+        "136411"
+      ],
+      "matched_names": [
+        "sildenafil"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-requires-label-changes-warn-rare-serious-neurologic-problems-after",
+      "date": "2014-04-23",
+      "title": "FDA requires label changes to warn of rare but serious neurologic problems after epidural corticosteroid injections for pain",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm349538.htm",
+      "date": "2014-04-26",
+      "title": "Anti-seizure drug Potiga (ezogabine) linked to retinal abnormalities and blue skin discoloration",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-study-medicare-patients-finds-risks-lower-stroke-and-death-higher",
+      "date": "2014-05-13",
+      "title": "FDA study of Medicare patients finds lower risk of stroke and death with Pradaxa (dabigatran) compared with warfarin",
+      "matched_rxcuis": [
+        "11289"
+      ],
+      "matched_names": [
+        "warfarin"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-next-day-impairment-sleep-aid-lunesta-eszopiclone-and-lowers",
+      "date": "2014-05-15",
+      "title": "FDA warns of next-day impairment with sleep aid Lunesta (eszopiclone) and lowers recommended dose",
+      "matched_rxcuis": [
+        "461016"
+      ],
+      "matched_names": [
+        "eszopiclone"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-cancer-drug-docetaxel-may-cause-symptoms-alcohol",
+      "date": "2014-06-20",
+      "title": "FDA Drug Safety Communication: FDA warns that cancer drug docetaxel may cause symptoms of alcohol intoxication after treatment",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-review-cardiovascular-risks-diabetics-taking-hypertension-drug",
+      "date": "2014-06-24",
+      "title": "FDA Drug Safety Communication: FDA review of cardiovascular risks for diabetics taking hypertension drug olmesartan not conclusive; label updates required",
+      "matched_rxcuis": [
+        "321064"
+      ],
+      "matched_names": [
+        "olmesartan"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-rare-serious-hypersensitivity-reactions-certain-over-counter",
+      "date": "2014-06-25",
+      "title": "FDA Drug Safety Communication: FDA warns of rare but serious hypersensitivity reactions with certain over-the-counter topical acne products",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-recommends-not-using-lidocaine-treat-teething-pain-and-requires",
+      "date": "2014-06-26",
+      "title": "FDA Drug Safety Communication: FDA recommends not using lidocaine to treat teething pain and requires new Boxed Warning",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-approves-label-changes-asthma-drug-xolair-omalizumab-including",
+      "date": "2014-09-26",
+      "title": "FDA Drug Safety Communication: FDA approves label changes for asthma drug Xolair (omalizumab), including describing slightly higher risk of heart and brain adverse events",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-reviews-long-term-antiplatelet-therapy-preliminary-trial-data",
+      "date": "2014-11-16",
+      "title": "FDA Drug Safety Communication: FDA reviews long-term antiplatelet therapy as preliminary trial data shows benefits but a higher risk of non-cardiovascular death",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-case-rare-brain-infection-pml-ms-drug-tecfidera",
+      "date": "2014-11-25",
+      "title": "FDA Drug Safety Communication: FDA warns about case of rare brain infection PML with MS drug Tecfidera (dimethyl fumarate)",
+      "matched_rxcuis": [
+        "1373478"
+      ],
+      "matched_names": [
+        "dimethyl fumarate"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-reporting-mental-health-drug-ziprasidone-geodon-associated-rare",
+      "date": "2014-12-11",
+      "title": "FDA Drug Safety Communication: FDA reporting mental health drug ziprasidone (Geodon) associated with rare but potentially fatal skin reactions",
+      "matched_rxcuis": [
+        "115698"
+      ],
+      "matched_names": [
+        "ziprasidone"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-has-reviewed-possible-risks-pain-medicine-use-during-pregnancy",
+      "date": "2015-01-09",
+      "title": "FDA has reviewed possible risks of pain medicine use during pregnancy",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-requires-label-warnings-prohibit-sharing-multi-dose-diabetes-pen",
+      "date": "2015-02-25",
+      "title": "FDA requires label warnings to prohibit sharing of multi-dose diabetes pen devices among patients",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-cautions-about-using-testosterone-products-low-testosterone-due",
+      "date": "2015-03-03",
+      "title": "FDA cautions about using testosterone products for low testosterone due to aging; requires labeling change to inform of possible increased risk of heart attack and stroke with use",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-updates-label-stop-smoking-drug-chantix-varenicline-include",
+      "date": "2015-03-09",
+      "title": "FDA updates label for stop smoking drug Chantix (varenicline) to include potential alcohol interaction, rare risk of seizures, and studies of side effects on mood, behavior, or thinking",
+      "matched_rxcuis": [
+        "591622"
+      ],
+      "matched_names": [
+        "varenicline"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-review-study-sheds-light-two-deaths-associated-injectable",
+      "date": "2015-03-23",
+      "title": "FDA review of study sheds light on two deaths associated with the injectable schizophrenia drug Zyprexa Relprevv (olanzapine pamoate)",
+      "matched_rxcuis": [
+        "61381"
+      ],
+      "matched_names": [
+        "olanzapine"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-serious-slowing-heart-rate-when-antiarrhythmic-drug",
+      "date": "2015-03-24",
+      "title": "FDA warns of serious slowing of the heart rate when antiarrhythmic drug amiodarone is used with hepatitis C treatments containing sofosbuvir (Harvoni) or Sovaldi in combination with another Direct Acting Antiviral drug",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-strengthens-warnings-and-changes-prescribing-instructions-decrease",
+      "date": "2015-03-30",
+      "title": "FDA strengthens warnings and changes prescribing instructions to decrease the risk of serious allergic reactions with anemia drug Feraheme (ferumoxytol)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/Drugs/DrugSafety/ucm446845.htm",
+      "date": "2015-05-15",
+      "title": "FDA warns that SGLT2 inhibitors for diabetes may result in a serious condition of too much acid in the blood",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-cautions-about-dose-confusion-and-medication-errors-antibacterial",
+      "date": "2015-05-20",
+      "title": "FDA cautions about dose confusion and medication errors for antibacterial drug Zerbaxa (ceftolozane and tazobactam)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-determines-2013-labeling-adequate-manage-risk-retinal",
+      "date": "2015-06-16",
+      "title": "FDA determines 2013 labeling adequate to manage risk of retinal abnormalities, potential vision loss, and skin discoloration with anti-seizure drug Potiga (ezogabine); requires additional study",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-reporting-permanent-skin-color-changes-associated-use-daytrana",
+      "date": "2015-06-24",
+      "title": "FDA reporting permanent skin color changes associated with use of Daytrana patch (methylphenidate transdermal system) for treating ADHD",
+      "matched_rxcuis": [
+        "6901"
+      ],
+      "matched_names": [
+        "methylphenidate"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-evaluating-potential-risks-using-codeine-cough-and-cold-medicines",
+      "date": "2015-07-01",
+      "title": "FDA evaluating the potential risks of using codeine cough-and-cold medicines in children",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-strengthens-warning-non-aspirin-nonsteroidal-anti-inflammatory",
+      "date": "2015-07-09",
+      "title": "FDA strengthens warning that non-aspirin nonsteroidal anti-inflammatory drugs (NSAIDs) can cause heart attacks or strokes",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-serious-lung-condition-infants-and-newborns-treated",
+      "date": "2015-07-16",
+      "title": "FDA warns about a serious lung condition in infants and newborns treated with Proglycem (diazoxide)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-evaluating-risk-brain-deposits-repeated-use-gadolinium-based",
+      "date": "2015-07-27",
+      "title": "FDA evaluating the risk of brain deposits with repeated use of gadolinium-based contrast agents for magnetic resonance imaging (MRI)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-prescribing-and-dispensing-errors-resulting-brand-name",
+      "date": "2015-07-30",
+      "title": "FDA warns about prescribing and dispensing errors resulting from brand name confusion with antidepressant Brintellix (vortioxetine) and antiplatelet Brilinta (ticagrelor)",
+      "matched_rxcuis": [
+        "1116632"
+      ],
+      "matched_names": [
+        "ticagrelor"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-cases-rare-brain-infection-ms-drug-gilenya-fingolimod",
+      "date": "2015-08-04",
+      "title": "FDA warns about cases of rare brain infection with MS drug Gilenya (fingolimod) in two patients with no prior exposure to immunosuppressant drugs",
+      "matched_rxcuis": [
+        "1012892"
+      ],
+      "matched_names": [
+        "fingolimod"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-severe-adverse-events-application-picato-ingenol-mebutate",
+      "date": "2015-08-21",
+      "title": "FDA warns of severe adverse events with application of Picato (ingenol mebutate) gel for skin condition; requires label changes",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-dpp-4-inhibitors-type-2-diabetes-may-cause-severe-joint-pain",
+      "date": "2015-08-28",
+      "title": "FDA warns that DPP-4 inhibitors for type 2 diabetes may cause severe joint pain",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-revises-label-diabetes-drug-canagliflozin-invokana-invokamet",
+      "date": "2015-09-10",
+      "title": "FDA revises label of diabetes drug canagliflozin (Invokana, Invokamet) to include updates on bone fracture risk and new information on decreased bone mineral density",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-modifies-monitoring-neutropenia-associated-schizophrenia-medicine",
+      "date": "2015-09-15",
+      "title": "FDA modifies monitoring for neutropenia associated with schizophrenia drug clozapine; approves new shared REMS program for all clozapine medicines",
+      "matched_rxcuis": [
+        "2626"
+      ],
+      "matched_names": [
+        "clozapine"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-evaluating-risks-using-pain-medicine-tramadol-children-aged-17-and",
+      "date": "2015-09-21",
+      "title": "FDA evaluating the risks of using the pain medicine tramadol in children aged 17 and younger",
+      "matched_rxcuis": [
+        "10689"
+      ],
+      "matched_names": [
+        "tramadol"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-cautions-about-dose-confusion-and-medication-error-antibacterial",
+      "date": "2015-09-22",
+      "title": "FDA cautions about dose confusion and medication error with antibacterial drug Avycaz (ceftazidime and avibactam)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-requires-drug-interaction-studies-potassium-lowering-drug",
+      "date": "2015-10-22",
+      "title": "FDA requires drug interaction studies with potassium-lowering drug Kayexalate (sodium polystyrene sulfonate)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-serious-liver-injury-risk-hepatitis-c-treatments-viekira-pak",
+      "date": "2015-10-22",
+      "title": "FDA warns of serious liver injury risk with hepatitis C treatments Viekira Pak and Technivie",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-review-found-no-increased-cardiovascular-risks-parkinsons-disease",
+      "date": "2015-10-26",
+      "title": "FDA review found no increased cardiovascular risks with Parkinson's disease drug entacapone",
+      "matched_rxcuis": [
+        "60307"
+      ],
+      "matched_names": [
+        "entacapone"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-review-finds-long-term-treatment-blood-thinning-medicine-plavix",
+      "date": "2015-11-06",
+      "title": "FDA review finds long-term treatment with blood-thinning medicine Plavix (clopidogrel) does not change risk of death",
+      "matched_rxcuis": [
+        "32968"
+      ],
+      "matched_names": [
+        "clopidogrel"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-advises-rare-cases-underactive-thyroid-infants-given-iodine",
+      "date": "2015-11-17",
+      "title": "FDA advises of rare cases of underactive thyroid in infants given iodine-containing contrast agents for medical imaging",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-revises-labels-sglt2-inhibitors-diabetes-include-warnings-about",
+      "date": "2015-12-04",
+      "title": "FDA revises labels of SGLT2 inhibitors for diabetes to include warnings about too much acid in the blood and serious urinary tract infections",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-eliminates-risk-evaluation-and-mitigation-strategy-rems",
+      "date": "2015-12-16",
+      "title": "FDA eliminates the Risk Evaluation and Mitigation Strategy (REMS) for rosiglitazone-containing diabetes medicines",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-cautions-about-dosing-errors-when-switching-between-different-oral",
+      "date": "2016-01-04",
+      "title": "FDA cautions about dosing errors when switching between different oral formulations of antifungal Noxafil (posaconazole); label changes approved",
+      "matched_rxcuis": [
+        "282446"
+      ],
+      "matched_names": [
+        "posaconazole"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-several-safety-issues-opioid-pain-medicines-requires",
+      "date": "2016-03-22",
+      "title": "FDA warns about several safety issues with opioid pain medicines; requires label changes",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-adds-warnings-about-heart-failure-risk-labels-type-2-diabetes",
+      "date": "2016-04-05",
+      "title": "FDA adds warnings about heart failure risk to labels of type 2 diabetes medicines containing saxagliptin and alogliptin",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-revises-warnings-regarding-use-diabetes-medicine-metformin-certain",
+      "date": "2016-04-08",
+      "title": "FDA revises warnings regarding use of the diabetes medicine metformin in certain patients with reduced kidney function",
+      "matched_rxcuis": [
+        "6809"
+      ],
+      "matched_names": [
+        "metformin"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-review-study-examining-use-oral-fluconazole-diflucan-pregnancy",
+      "date": "2016-04-26",
+      "title": "FDA to review study examining use of oral fluconazole (Diflucan) in pregnancy",
+      "matched_rxcuis": [
+        "4450"
+      ],
+      "matched_names": [
+        "fluconazole"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-approves-brand-name-change-antidepressant-drug-brintellix",
+      "date": "2016-05-02",
+      "title": "FDA approves brand name change for antidepressant drug Brintellix (vortioxetine) to avoid confusion with antiplatelet drug Brilinta (ticagrelor)",
+      "matched_rxcuis": [
+        "1116632"
+      ],
+      "matched_names": [
+        "ticagrelor"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-new-impulse-control-problems-associated-mental-health",
+      "date": "2016-05-03",
+      "title": "FDA warns about new impulse-control problems associated with mental health drug aripiprazole (Abilify, Abilify Maintena, Aristada)",
+      "matched_rxcuis": [
+        "89013"
+      ],
+      "matched_names": [
+        "aripiprazole"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-rare-serious-skin-reactions-mental-health-drug",
+      "date": "2016-05-10",
+      "title": "FDA warns about rare but serious skin reactions with mental health drug olanzapine (Zyprexa, Zyprexa Zydis, Zyprexa Relprevv, and Symbyax)",
+      "matched_rxcuis": [
+        "61381"
+      ],
+      "matched_names": [
+        "olanzapine"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-advises-restricting-fluoroquinolone-antibiotic-use-certain",
+      "date": "2016-05-12",
+      "title": "FDA advises restricting fluoroquinolone antibiotic use for certain uncomplicated infections; warns about disabling side effects that can occur together",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-interim-clinical-trial-results-find-increased-risk-leg-and-foot",
+      "date": "2016-05-18",
+      "title": "Interim clinical trial results find increased risk of leg and foot amputations, mostly affecting the toes, with the diabetes medicine canagliflozin (Invokana, Invokamet); FDA to investigate",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-prescribing-nizoral-ketoconazole-oral-tablets-unapproved",
+      "date": "2016-05-19",
+      "title": "FDA warns that prescribing of Nizoral (ketoconazole) oral tablets for unapproved uses including skin and nail infections continues; linked to patient death",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-evaluating-risk-burns-and-scars-zecuity-sumatriptan-migraine-patch",
+      "date": "2016-06-02",
+      "title": "FDA evaluating the risk of burns and scars with Zecuity (sumatriptan) migraine patch",
+      "matched_rxcuis": [
+        "37418"
+      ],
+      "matched_names": [
+        "sumatriptan"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-serious-bleeding-risk-over-counter-antacid-products",
+      "date": "2016-06-06",
+      "title": "FDA warns about serious bleeding risk with over-the-counter antacid products containing aspirin",
+      "matched_rxcuis": [
+        "1191"
+      ],
+      "matched_names": [
+        "aspirin"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-serious-heart-problems-high-doses-antidiarrheal",
+      "date": "2016-06-07",
+      "title": "FDA warns about serious heart problems with high doses of the antidiarrheal medicine loperamide (Imodium), including from abuse and misuse",
+      "matched_rxcuis": [
+        "6468"
+      ],
+      "matched_names": [
+        "loperamide"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-strengthens-kidney-warnings-diabetes-medicines-canagliflozin",
+      "date": "2016-06-14",
+      "title": "FDA strengthens kidney warnings for diabetes medicines canagliflozin (Invokana, Invokamet) and dapagliflozin (Farxiga, Xigduo XR)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-updates-warnings-oral-and-injectable-fluoroquinolone-antibiotics",
+      "date": "2016-07-26",
+      "title": "FDA updates warnings for oral and injectable fluoroquinolone antibiotics due to disabling side effects",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-serious-risks-and-death-when-combining-opioid-pain-or",
+      "date": "2016-08-31",
+      "title": "FDA warns about serious risks and death when combining opioid pain or cough medicines with benzodiazepines; requires its strongest warning",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-risk-hepatitis-b-reactivating-some-patients-treated",
+      "date": "2016-10-04",
+      "title": "FDA warns about the risk of hepatitis B reactivating in some patients treated with direct-acting antivirals for hepatitis C",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-updated-fda-review-concludes-use-type-2-diabetes-medicine-pioglitazone",
+      "date": "2016-12-12",
+      "title": "Updated FDA review concludes that use of type 2 diabetes medicine pioglitazone may be linked to an increased risk of bladder cancer",
+      "matched_rxcuis": [
+        "33738"
+      ],
+      "matched_names": [
+        "pioglitazone"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-review-results-new-warnings-about-using-general-anesthetics-and",
+      "date": "2016-12-14",
+      "title": "FDA review results in new warnings about using general anesthetics and sedation drugs in young children and pregnant women",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-revises-description-mental-health-side-effects-stop-smoking",
+      "date": "2016-12-16",
+      "title": "FDA revises description of mental health side effects of the stop-smoking medicines Chantix (varenicline) and Zyban (bupropion) to reflect clinical trial findings",
+      "matched_rxcuis": [
+        "42347",
+        "591622"
+      ],
+      "matched_names": [
+        "bupropion",
+        "varenicline"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-rare-serious-allergic-reactions-skin-antiseptic",
+      "date": "2017-02-02",
+      "title": "FDA Drug Safety Communication: FDA warns about rare but serious allergic reactions with the skin antiseptic chlorhexidine gluconate",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-increased-risk-serious-pancreatitis-irritable-bowel",
+      "date": "2017-03-15",
+      "title": "FDA Drug Safety Communication: FDA warns about increased risk of serious pancreatitis with irritable bowel drug Viberzi (eluxadoline) in patients without a gallbladder",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-restricts-use-prescription-codeine-pain-and-cough-medicines-and",
+      "date": "2017-04-20",
+      "title": "FDA Drug Safety Communication: FDA restricts use of prescription codeine pain and cough medicines and tramadol pain medicines in children; recommends against use in breastfeeding women",
+      "matched_rxcuis": [
+        "10689"
+      ],
+      "matched_names": [
+        "tramadol"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-approves-label-changes-use-general-anesthetic-and-sedation-drugs",
+      "date": "2017-04-27",
+      "title": "FDA Drug Safety Communication: FDA approves label changes for use of general anesthetic and sedation drugs in young children",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-confirms-increased-risk-leg-and-foot-amputations-diabetes-medicine",
+      "date": "2017-05-16",
+      "title": "FDA Drug Safety Communication: FDA confirms increased risk of leg and foot amputations with the diabetes medicine canagliflozin (Invokana, Invokamet, Invokamet XR)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-identifies-no-harmful-effects-date-brain-retention-gadolinium",
+      "date": "2017-05-22",
+      "title": "FDA Drug Safety Communication: FDA identifies no harmful effects to date with brain retention of gadolinium-based contrast agents for MRIs; review to continue",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-recommends-separating-dosing-potassium-lowering-drug-sodium",
+      "date": "2017-09-06",
+      "title": "FDA Drug Safety Communication: FDA recommends separating dosing of potassium-lowering drug sodium polystyrene sulfonate (Kayexalate) from all other oral drugs",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-urges-caution-about-withholding-opioid-addiction-medications",
+      "date": "2017-09-20",
+      "title": "FDA Drug Safety Communication: FDA urges caution about withholding opioid addiction medications from patients taking benzodiazepines or CNS depressants: careful medication management can reduce risks",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-about-serious-liver-injury-ocaliva-obeticholic-acid-rare",
+      "date": "2017-09-21",
+      "title": "FDA Drug Safety Communication: FDA warns about serious liver injury with Ocaliva (obeticholic acid) for rare chronic liver disease",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-evaluate-increased-risk-heart-related-death-and-death-all-causes",
+      "date": "2017-11-15",
+      "title": "FDA Drug Safety Communication: FDA to evaluate increased risk of heart-related death and death from all causes with the gout medicine febuxostat (Uloric)",
+      "matched_rxcuis": [
+        "73689"
+      ],
+      "matched_names": [
+        "febuxostat"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-gadolinium-based-contrast-agents-gbcas-are-retained-body",
+      "date": "2017-12-19",
+      "title": "FDA Drug Safety Communication: FDA warns that gadolinium-based contrast agents (GBCAs) are retained in the body; requires new class warnings",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-review-finds-no-significant-increase-risk-serious-asthma-outcomes",
+      "date": "2017-12-20",
+      "title": "FDA Drug Safety Communication: FDA review finds no significant increase in risk of serious asthma outcomes with long-acting beta agonists (LABAs) used in combination with inhaled corticosteroids (ICS)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-requires-labeling-changes-prescription-opioid-cough-and-cold",
+      "date": "2018-01-11",
+      "title": "FDA Drug Safety Communication: FDA requires labeling changes for prescription opioid cough and cold medicines to limit their use to adults 18 years and older",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-limits-packaging-anti-diarrhea-medicine-loperamide-imodium",
+      "date": "2018-01-30",
+      "title": "FDA Drug Safety Communication: FDA limits packaging for anti-diarrhea medicine Loperamide (Imodium) to encourage safe use",
+      "matched_rxcuis": [
+        "6468"
+      ],
+      "matched_names": [
+        "loperamide"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-adds-boxed-warning-highlight-correct-dosing-ocaliva-obeticholic-acid-patients-rare-chronic-liver",
+      "date": "2018-02-01",
+      "title": "FDA adds Boxed Warning to highlight correct dosing of Ocaliva (obeticholic acid) for patients with a rare chronic liver disease",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-review-finds-additional-data-supports-potential-increased-long",
+      "date": "2018-02-22",
+      "title": "FDA Drug Safety Communication: FDA review finds additional data supports the potential for increased long-term risks with antibiotic clarithromycin (Biaxin) in patients with heart disease",
+      "matched_rxcuis": [
+        "21212"
+      ],
+      "matched_names": [
+        "clarithromycin"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-warns-serious-immune-system-reaction-seizure-and-mental-health",
+      "date": "2018-04-25",
+      "title": "FDA Drug Safety Communication: FDA warns of serious immune system reaction with seizure and mental health medicine lamotrigine (Lamictal)",
+      "matched_rxcuis": [
+        "28439"
+      ],
+      "matched_names": [
+        "lamotrigine"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-drug-safety-communication-fda-evaluate-potential-risk-neural-tube-birth-defects-hiv-medicine",
+      "date": "2018-05-18",
+      "title": "FDA Drug Safety Communication: FDA to evaluate potential risk of neural tube birth defects with HIV medicine dolutegravir (Juluca, Tivicay, Triumeq)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/risk-serious-and-potentially-fatal-blood-disorder-prompts-fda-action-oral-over-counter-benzocaine",
+      "date": "2018-05-23",
+      "title": "FDA Drug Safety Communication: Risk of serious and potentially fatal blood disorder prompts FDA action on oral over-the-counter benzocaine products used for teething and mouth pain and prescription local anesthetics",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-reinforces-safety-information-about-serious-low-blood-sugar-levels-and-mental-health-side",
+      "date": "2018-07-10",
+      "title": "FDA reinforces safety information about serious low blood sugar levels and mental health side effects with fluoroquinolone antibiotics; requires label changes",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-increased-risk-cancer-relapse-long-term-use-azithromycin-zithromax-zmax-antibiotic",
+      "date": "2018-08-02",
+      "title": "FDA warns about increased risk of cancer relapse with long-term use of azithromycin (Zithromax, Zmax) antibiotic after donor stem cell transplant",
+      "matched_rxcuis": [
+        "18631"
+      ],
+      "matched_names": [
+        "azithromycin"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-rare-occurrences-serious-infection-genital-area-sglt2-inhibitors-diabetes",
+      "date": "2018-08-29",
+      "title": "FDA warns about rare occurrences of a serious infection of the genital area with SGLT2 inhibitors for diabetes",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-severe-worsening-multiple-sclerosis-after-stopping-medicine-gilenya-fingolimod",
+      "date": "2018-11-20",
+      "title": "FDA warns about severe worsening of multiple sclerosis after stopping the medicine Gilenya (fingolimod)",
+      "matched_rxcuis": [
+        "1012892"
+      ],
+      "matched_names": [
+        "fingolimod"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-rare-serious-risks-stroke-and-blood-vessel-wall-tears-multiple-sclerosis-drug",
+      "date": "2018-11-29",
+      "title": "FDA warns about rare but serious risks of stroke and blood vessel wall tears with multiple sclerosis drug Lemtrada (alemtuzumab)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-symptoms-serious-condition-affecting-blood-cells-are-not-being-recognized-leukemia",
+      "date": "2018-11-29",
+      "title": "FDA warns that symptoms of a serious condition affecting the blood cells are not being recognized with the leukemia medicine Idhifa (enasidenib)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-increased-risk-ruptures-or-tears-aorta-blood-vessel-fluoroquinolone-antibiotics",
+      "date": "2018-12-20",
+      "title": "FDA warns about increased risk of ruptures or tears in the aorta blood vessel with fluoroquinolone antibiotics in certain patients",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-adds-boxed-warning-increased-risk-death-gout-medicine-uloric-febuxostat",
+      "date": "2019-02-21",
+      "title": "FDA adds Boxed Warning for increased risk of death with gout medicine Uloric (febuxostat)",
+      "matched_rxcuis": [
+        "73689"
+      ],
+      "matched_names": [
+        "febuxostat"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/safety-trial-finds-risk-blood-clots-lungs-and-death-higher-dose-tofacitinib-xeljanz-xeljanz-xr",
+      "date": "2019-02-25",
+      "title": "Safety trial finds risk of blood clots in the lungs and death with higher dose of tofacitinib (Xeljanz, Xeljanz XR) in rheumatoid arthritis patients; FDA to investigate",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-identifies-harm-reported-sudden-discontinuation-opioid-pain-medicines-and-requires-label-changes",
+      "date": "2019-04-09",
+      "title": "FDA identifies harm reported from sudden discontinuation of opioid pain medicines and requires label changes to guide prescribers on gradual, individualized tapering",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-adds-boxed-warning-risk-serious-injuries-caused-sleepwalking-certain-prescription-insomnia",
+      "date": "2019-04-30",
+      "title": "FDA adds Boxed Warning for risk of serious injuries caused by sleepwalking with certain prescription insomnia medicines",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-approves-boxed-warning-about-increased-risk-blood-clots-and-death-higher-dose-arthritis-and",
+      "date": "2019-07-26",
+      "title": "FDA approves Boxed Warning about increased risk of blood clots and death with higher dose of arthritis and ulcerative colitis medicine tofacitinib (Xeljanz, Xeljanz XR)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-review-finds-no-increased-risk-prostate-cancer-parkinsons-disease-medicines-containing",
+      "date": "2019-08-13",
+      "title": "FDA review finds no increased risk of prostate cancer with Parkinson's disease medicines containing entacapone (Comtan, Stalevo)",
+      "matched_rxcuis": [
+        "60307"
+      ],
+      "matched_names": [
+        "entacapone"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-rare-occurrence-serious-liver-injury-use-hepatitis-c-medicines-mavyret-zepatier-and",
+      "date": "2019-08-28",
+      "title": "FDA warns about rare occurrence of serious liver injury with use of hepatitis C medicines Mavyret, Zepatier, and Vosevi in some patients with advanced liver disease",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-rare-severe-lung-inflammation-ibrance-kisqali-and-verzenio-breast-cancer",
+      "date": "2019-09-13",
+      "title": "FDA warns about rare but severe lung inflammation with Ibrance, Kisqali, and Verz2019:enio for breast cancer",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-serious-breathing-problems-seizure-and-nerve-pain-medicines-gabapentin-neurontin",
+      "date": "2019-12-19",
+      "title": "FDA warns about serious breathing problems with seizure and nerve pain medicines gabapentin (Neurontin, Gralise, Horizant) and pregabalin (Lyrica, Lyrica CR)",
+      "matched_rxcuis": [
+        "187832",
+        "25480"
+      ],
+      "matched_names": [
+        "pregabalin",
+        "gabapentin"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/safety-clinical-trial-shows-possible-increased-risk-cancer-weight-loss-medicine-belviq-belviq-xr",
+      "date": "2020-01-14",
+      "title": "Safety clinical trial shows possible increased risk of cancer with weight-loss medicine Belviq, Belviq XR (lorcaserin)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-strengthens-warning-untreated-constipation-caused-schizophrenia-medicine-clozapine-clozaril-can",
+      "date": "2020-01-28",
+      "title": "FDA strengthens warning that untreated constipation caused by schizophrenia medicine clozapine (Clozaril) can lead to serious bowel problems",
+      "matched_rxcuis": [
+        "2626"
+      ],
+      "matched_names": [
+        "clozapine"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requests-withdrawal-weight-loss-drug-belviq-belviq-xr-lorcaserin-market",
+      "date": "2020-02-13",
+      "title": "FDA requests the withdrawal of the weight-loss drug Belviq, Belviq XR (lorcaserin) from the market",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug",
+      "date": "2020-03-04",
+      "title": "FDA requires Boxed Warning about serious mental health side effects for asthma and allergy drug montelukast (Singulair); advises restricting use for allergic rhinitis",
+      "matched_rxcuis": [
+        "88249"
+      ],
+      "matched_names": [
+        "montelukast"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-cautions-against-use-hydroxychloroquine-or-chloroquine-covid-19-outside-hospital-setting-or",
+      "date": "2020-04-24",
+      "title": "FDA cautions against use of hydroxychloroquine or chloroquine for COVID-19 outside of the hospital setting or a clinical trial due to risk of heart rhythm problems",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-recommends-health-care-professionals-discuss-naloxone-all-patients-when-prescribing-opioid-pain",
+      "date": "2020-07-23",
+      "title": "FDA recommends health care professionals discuss naloxone with all patients when prescribing opioid pain relievers or medicines to treat opioid use disorder",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-removes-boxed-warning-about-risk-leg-and-foot-amputations-diabetes-medicine-canagliflozin",
+      "date": "2020-08-26",
+      "title": "FDA removes Boxed Warning about risk of leg and foot amputations for the diabetes medicine canagliflozin (Invokana, Invokamet, Invokamet XR)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class",
+      "date": "2020-09-23",
+      "title": "FDA requiring Boxed Warning updated to improve safe use of benzodiazepine drug class",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-serious-problems-high-doses-allergy-medicine-diphenhydramine-benadryl",
+      "date": "2020-09-24",
+      "title": "FDA warns about serious problems with high doses of the allergy medicine diphenhydramine (Benadryl)",
+      "matched_rxcuis": [
+        "3498"
+      ],
+      "matched_names": [
+        "diphenhydramine"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic",
+      "date": "2020-10-15",
+      "title": "FDA recommends avoiding use of NSAIDs in pregnancy at 20 weeks or later because they can result in low amniotic fluid",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/initial-safety-trial-results-find-increased-risk-serious-heart-related-problems-and-cancer-arthritis",
+      "date": "2021-02-04",
+      "title": "Initial safety trial results find increased risk of serious heart-related problems and cancer with arthritis and ulcerative colitis medicine Xeljanz, Xeljanz XR (tofacitinib)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-abuse-and-misuse-nasal-decongestant-propylhexedrine-causes-serious-harm",
+      "date": "2021-03-25",
+      "title": "FDA warns that abuse and misuse of the nasal decongestant propylhexedrine causes serious harm",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/studies-show-increased-risk-heart-rhythm-problems-seizure-and-mental-health-medicine-lamotrigine",
+      "date": "2021-03-31",
+      "title": "Studies show increased risk of heart rhythm problems with seizure and mental health medicine lamotrigine (Lamictal) in patients with heart disease",
+      "matched_rxcuis": [
+        "28439"
+      ],
+      "matched_names": [
+        "lamotrigine"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/due-risk-serious-liver-injury-fda-restricts-use-ocaliva-obeticholic-acid-primary-biliary-cholangitis",
+      "date": "2021-05-26",
+      "title": "Due to risk of serious liver injury, FDA restricts use of Ocaliva (obeticholic acid) in primary biliary cholangitis (PBC) patients with advanced cirrhosis",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-vapors-alcohol-based-hand-sanitizers-can-have-side-effects",
+      "date": "2021-06-16",
+      "title": "FDA warns that vapors from alcohol-based hand sanitizers can have side effects",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requests-removal-strongest-warning-against-using-cholesterol-lowering-statins-during-pregnancy",
+      "date": "2021-07-20",
+      "title": "FDA requests removal of strongest warning against using cholesterol-lowering statins during pregnancy; still advises most pregnant patients should stop taking statins",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requires-warnings-about-increased-risk-serious-heart-related-events-cancer-blood-clots-and-death",
+      "date": "2021-09-01",
+      "title": "FDA requires warnings about increased risk of serious heart-related events, cancer, blood clots, and death for JAK inhibitors that treat certain chronic inflammatory conditions",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-getting-alcohol-based-hand-sanitizer-eyes-can-cause-serious-injury",
+      "date": "2021-11-02",
+      "title": "FDA warns that getting alcohol-based hand sanitizer in the eyes can cause serious injury",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-dental-problems-buprenorphine-medicines-dissolved-mouth-treat-opioid-use-disorder",
+      "date": "2022-01-12",
+      "title": "FDA warns about dental problems with buprenorphine medicines dissolved in the mouth to treat opioid use disorder and pain",
+      "matched_rxcuis": [
+        "1819"
+      ],
+      "matched_names": [
+        "buprenorphine"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/development-approval-process-drugs/fda-investigating-possible-increased-risk-death-lymphoma-medicine-ukoniq-umbralisib",
+      "date": "2022-02-03",
+      "title": "FDA investigating possible increased risk of death with lymphoma medicine Ukoniq (umbralisib)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-thyroid-monitoring-babies-and-young-children-who-receive-injections-iodine-containing",
+      "date": "2022-03-30",
+      "title": "FDA recommends thyroid monitoring in babies and young children who receive injections of iodine-containing contrast media for medical imaging",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-approval-lymphoma-medicine-ukoniq-umbralisib-withdrawn-due-safety-concerns",
+      "date": "2022-06-01",
+      "title": "FDA approval of lymphoma medicine Ukoniq (umbralisib) is withdrawn due to safety concerns",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-warns-about-possible-increased-risk-death-and-serious-side-effects-cancer-drug-copiktra",
+      "date": "2022-06-30",
+      "title": "FDA warns about possible increased risk of death and serious side effects with cancer drug Copiktra (duvelisib)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-updates-prescribing-information-all-opioid-pain-medicines-provide-additional-guidance-safe-use",
+      "date": "2023-04-13",
+      "title": "FDA updates prescribing information for all opioid pain medicines to provide additional guidance for safe use",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-updating-warnings-improve-safe-use-prescription-stimulants-used-treat-adhd-and-other-conditions",
+      "date": "2023-05-11",
+      "title": "FDA updating warnings to improve safe use of prescription stimulants used to treat ADHD and other conditions",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-warns-rare-serious-drug-reaction-antiseizure-medicines-levetiracetam-keppra-keppra-xr-elepsia-xr",
+      "date": "2023-11-28",
+      "title": "FDA warns of rare but serious drug reaction to the antiseizure medicines levetiracetam (Keppra, Keppra XR, Elepsia XR, Spritam) and clobazam (Onfi, Sympazan)",
+      "matched_rxcuis": [
+        "114477",
+        "21241"
+      ],
+      "matched_names": [
+        "levetiracetam",
+        "clobazam"
+      ]
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/update-fdas-ongoing-evaluation-reports-suicidal-thoughts-or-actions-patients-taking-certain-type",
+      "date": "2024-01-11",
+      "title": "Update on FDA\u2019s ongoing evaluation of reports of suicidal thoughts or actions in patients taking a certain type of medicines approved for type 2 diabetes and obesity",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-adds-boxed-warning-increased-risk-severe-hypocalcemia-patients-advanced-chronic-kidney-disease",
+      "date": "2024-01-19",
+      "title": "FDA adds Boxed Warning for increased risk of severe hypocalcemia in patients with advanced chronic kidney disease taking osteoporosis medicine Prolia (denosumab)",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-adds-warning-about-rare-occurrence-serious-liver-injury-use-veozah-fezolinetant-hot-flashes-due",
+      "date": "2024-09-12",
+      "title": "FDA adds warning about rare occurrence of serious liver injury with use of Veozah (fezolinetant) for hot flashes due to menopause",
+      "matched_rxcuis": [],
+      "matched_names": []
+    },
+    {
+      "url": "https://www.fda.gov/drugs/drug-safety-communications/serious-liver-injury-being-observed-patients-without-cirrhosis-taking-ocaliva-obeticholic-acid-treat",
+      "date": "2024-12-12",
+      "title": "Serious liver injury being observed in patients without cirrhosis taking Ocaliva (obeticholic acid) to treat primary biliary cholangitis",
+      "matched_rxcuis": [],
+      "matched_names": []
+    }
+  ]
+}
