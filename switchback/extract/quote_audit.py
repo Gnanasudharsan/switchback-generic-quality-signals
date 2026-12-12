@@ -119,6 +119,11 @@ def find_failures(
         raw = texts[row["letter_url"]]
         content = wrap_letter(raw)
         for attempt in row["attempts"]:
+            if any(p.startswith("output cut:") for p in attempt["problems"]):
+                # A cut-off answer raises before anything is cached; rebuild the retry
+                # prompt exactly as extract_letter does (ADR 0006 invalid-output rule).
+                content = wrap_letter(raw) + "\n\n" + retry_note(None, attempt["problems"], raw)
+                continue
             key = request_key(
                 {"digest": client.digest, **client._payload(prompt, content, RESPONSE_SCHEMA)}
             )

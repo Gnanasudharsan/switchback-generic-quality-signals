@@ -394,3 +394,40 @@ def test_end_to_end_and_accepted_only_views_on_synthetic_letters() -> None:
     assert both["letters_rejected_counted_as_empty"] == 1
     lo, hi = both["micro"]["recall"]["ci95"]
     assert lo < 0.5 < hi  # Wilson interval around the point estimate
+
+
+def test_audit_skips_cut_off_attempt_and_rebuilds_its_retry_prompt(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A cut-off answer has no cache entry; the audit must rebuild the retry prompt from it."""
+    import json
+
+    from switchback.extract import quote_audit
+    from switchback.extract.llm import request_key
+
+    altered = {
+        **GOOD,
+        "evidence": [{"category": "quality_unit_oversight", "quote": "made up text"}],
+    }
+    llm = CutThenLLM([None, altered])  # type: ignore[list-item]
+    record = extract_letter(llm, "instructions", LETTER)
+    assert record["status"] == "rejected"
+
+    class StubClient:
+        digest = "d"
+
+        def _payload(
+            self, instructions: str, content: str, schema: dict[str, Any]
+        ) -> dict[str, Any]:
+            return {"instructions": instructions, "content": content}
+
+    # Cache only the second answer, under the key of the prompt extract_letter really sent.
+    key = request_key({"digest": "d", "instructions": "instructions", "content": llm.contents[1]})
+    (tmp_path / key[:2]).mkdir()
+    (tmp_path / key[:2] / f"{key}.json").write_text(json.dumps({"data": altered}))
+    monkeypatch.setattr(quote_audit, "LLM_CACHE_DIR", tmp_path)
+    monkeypatch.setattr(quote_audit, "load_prompt", lambda version: ("instructions", "sha"))
+
+    row = {**record, "letter_url": "u", "normalization_version": 3}
+    failures = quote_audit.find_failures([row], "v4", {"u": LETTER}, StubClient())  # type: ignore[arg-type]
+    assert [(f["attempt"], f["quote"]) for f in failures] == [(2, "made up text")]
