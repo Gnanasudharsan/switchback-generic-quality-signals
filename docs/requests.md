@@ -524,3 +524,9 @@ Notes:
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-038.1 | Start the 510-letter test run on frozen prompt v4 | started 2026-12-11 22:41 EST (detached, disk guard with pause/resume); prompt sha256 `032f01cb…6a61`, `qwen3:14b@bdbd181c33f2`, matching v3 recorded on every line | (this commit) |
+
+## R-039 — Keep the frozen prompt and run; evaluation plan in D-021, 2026-12-12
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-039.1 | Do not change the prompt or the run; add the two reporting views and the quote-verification result to the D-021 evaluation plan before any test-set result is examined | already logged in D-021 at 83e1e42, before the freeze (6fac8c3) and the test run (0475611); order and the start-up check disclosed in D-021; prompt and run unchanged | (this commit) |
