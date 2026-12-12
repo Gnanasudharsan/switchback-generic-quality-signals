@@ -59,6 +59,18 @@ class LLMError(RuntimeError):
     """A request failed after all retries."""
 
 
+class OutputCutError(LLMError):
+    """The answer hit the output-token cap (``done_reason`` "length"): invalid, unfinished output.
+
+    The extractor handles it like any invalid output (ADR 0006: one retry, then ``rejected``);
+    every other ``LLMError`` still stops the run.
+    """
+
+    def __init__(self, message: str, usage: dict[str, Any]) -> None:
+        super().__init__(message)
+        self.usage = usage
+
+
 @dataclass(frozen=True)
 class LLMResponse:
     """Parsed JSON output plus what produced it."""
@@ -341,8 +353,10 @@ class OllamaClient:
         if body.get("model") != self.name:
             raise ModelMismatchError(f"pinned {self.name}, response from {body.get('model')!r}")
         usage = {key: body.get(key) for key in OLLAMA_USAGE_KEYS}
+        if body.get("done_reason") == "length":
+            raise OutputCutError(f"output cut at {self.num_predict} tokens, usage {usage}", usage)
         if body.get("done_reason") != "stop":
-            raise LLMError(f"output cut: done_reason {body.get('done_reason')!r}, usage {usage}")
+            raise LLMError(f"unfinished: done_reason {body.get('done_reason')!r}, usage {usage}")
         if (body.get("prompt_eval_count") or 0) + self.num_predict > self.num_ctx:
             raise LLMError(f"prompt may not fit the context window: usage {usage}")
         text = (body.get("message") or {}).get("content") or ""

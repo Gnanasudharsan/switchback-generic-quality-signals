@@ -27,7 +27,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, ValidationError
 
-from switchback.extract.llm import StructuredLLM
+from switchback.extract.llm import OutputCutError, StructuredLLM
 from switchback.provenance import REPO_ROOT
 
 Category = Literal[
@@ -249,7 +249,25 @@ def extract_letter(llm: StructuredLLM, prompt: str, letter_text: str) -> dict[st
     attempts: list[dict[str, Any]] = []
     content = wrap_letter(letter_text)
     for attempt in range(2):
-        response = llm.generate_json(prompt, content, RESPONSE_SCHEMA)
+        try:
+            response = llm.generate_json(prompt, content, RESPONSE_SCHEMA)
+        except OutputCutError as exc:  # invalid output (ADR 0006, D-021 R-040): retry, then reject
+            issue = (f"output cut: your answer reached the output limit before it was complete; "
+                     f"answer again more briefly ({exc})")  # fmt: skip
+            attempts.append(
+                {
+                    "attempt": attempt + 1,
+                    "model_version": llm.model,
+                    "response_id": None,
+                    "from_cache": False,
+                    "usage": exc.usage,
+                    "problems": [issue],
+                    "quotes_total": 0,
+                    "quotes_verbatim": 0,
+                }
+            )
+            content = wrap_letter(letter_text) + "\n\n" + retry_note(None, [issue], letter_text)
+            continue
         quotes = quote_counts(response.data, letter_text)
         try:
             extraction = Extraction.model_validate(response.data)

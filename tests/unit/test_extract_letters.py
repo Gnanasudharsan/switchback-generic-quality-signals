@@ -307,3 +307,45 @@ def test_failure_summary_counts_quotes_and_letters() -> None:
     assert summary["failed_quotes"] == 4
     assert summary["failed_quotes_by_type"] == {"ellipsis": 3, "omitted_or_changed_words": 1}
     assert summary["letters_by_type"] == {"ellipsis": 2, "omitted_or_changed_words": 1}
+
+
+class CutThenLLM(FakeLLM):
+    """Raises OutputCutError for the outputs given as None."""
+
+    def generate_json(self, instructions: str, content: str, schema: dict[str, Any]) -> LLMResponse:
+        from switchback.extract.llm import OutputCutError
+
+        if self.outputs[0] is None:
+            self.contents.append(content)
+            self.outputs.pop(0)
+            raise OutputCutError("output cut at 2048 tokens", {"eval_count": 2048})
+        return super().generate_json(instructions, content, schema)
+
+
+def test_cut_output_is_retried_once_then_accepted() -> None:
+    llm = CutThenLLM([None, GOOD])  # type: ignore[list-item]
+    record = extract_letter(llm, "instructions", LETTER)
+    assert record["status"] == "ok" and len(record["attempts"]) == 2
+    assert record["attempts"][0]["problems"][0].startswith("output cut")
+    assert record["attempts"][0]["usage"] == {"eval_count": 2048}
+    assert "answer again more briefly" in llm.contents[1]
+
+
+def test_cut_output_twice_is_rejected_not_raised() -> None:
+    llm = CutThenLLM([None, None])  # type: ignore[list-item]
+    record = extract_letter(llm, "instructions", LETTER)
+    assert record["status"] == "rejected" and record["extraction"] is None
+    assert [a["quotes_total"] for a in record["attempts"]] == [0, 0]
+
+
+def test_other_llm_errors_still_stop() -> None:
+    from switchback.extract.llm import LLMError
+
+    class Failing(FakeLLM):
+        def generate_json(
+            self, instructions: str, content: str, schema: dict[str, Any]
+        ) -> LLMResponse:
+            raise LLMError("prompt may not fit the context window")
+
+    with pytest.raises(LLMError):
+        extract_letter(Failing([]), "instructions", LETTER)

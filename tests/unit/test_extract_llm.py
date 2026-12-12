@@ -12,6 +12,7 @@ import pytest
 from switchback.extract.llm import (
     GeminiClient,
     ModelMismatchError,
+    OutputCutError,
     QuotaExhaustedError,
     is_daily_quota,
     retry_delay,
@@ -125,7 +126,7 @@ def test_ollama_refuses_other_digest_and_truncation(tmp_path) -> None:  # type: 
 
     with pytest.raises(ModelMismatchError):
         _ollama(tmp_path, _chat(), digest="cd" * 32).generate_json("i", "c", {})
-    with pytest.raises(LLMError, match="output cut"):
+    with pytest.raises(OutputCutError, match="output cut"):
         _ollama(tmp_path, _chat(done_reason="length")).generate_json("i", "c2", {})
     with pytest.raises(LLMError, match="context window"):
         _ollama(tmp_path, _chat(prompt_eval_count=3900)).generate_json("i", "c3", {})

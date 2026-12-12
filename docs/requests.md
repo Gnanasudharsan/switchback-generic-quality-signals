@@ -530,3 +530,9 @@ Notes:
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-039.1 | Do not change the prompt or the run; add the two reporting views and the quote-verification result to the D-021 evaluation plan before any test-set result is examined | already logged in D-021 at 83e1e42, before the freeze (6fac8c3) and the test run (0475611); order and the start-up check disclosed in D-021; prompt and run unchanged | (this commit) |
+
+## R-040 — Cut-off answers handled by the ADR 0006 invalid-output rule, 2026-12-12
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-040.1 | Apply the ADR rule to cut-off model answers (one retry, then rejected as an empty prediction) and resume the test run | done in code with tests; logged in D-021; test run resumes from letter 194 after CI | (this commit) |
