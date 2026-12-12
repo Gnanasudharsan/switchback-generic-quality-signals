@@ -1,8 +1,8 @@
 {
   "provenance": {
-    "git_commit": "57bed78457d8a90af572e7d90862f5e1c6b67977",
-    "git_tree_clean": false,
-    "generated_at_utc": "2026-12-11T05:49:21+00:00",
+    "git_commit": "8628c57298bf00e8c092f958250e6243be711458",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-12T21:10:51+00:00",
     "python_version": "3.12.16",
     "data_snapshot_date": null,
     "source_versions": {},
@@ -111,17 +111,17 @@
         "ndcs": 20
       },
       {
-        "directory_dosage_form": "CHEWABLE GEL",
-        "rxnorm_dose_form": "Chewable Tablet",
-        "family_ndc": null,
-        "family_rxnorm": "TABLET_IR",
-        "ndcs": 15
-      },
-      {
         "directory_dosage_form": "TABLET",
         "rxnorm_dose_form": "Sublingual Tablet",
         "family_ndc": "TABLET_IR",
         "family_rxnorm": null,
+        "ndcs": 15
+      },
+      {
+        "directory_dosage_form": "CHEWABLE GEL",
+        "rxnorm_dose_form": "Chewable Tablet",
+        "family_ndc": null,
+        "family_rxnorm": "TABLET_IR",
         "ndcs": 15
       },
       {
@@ -160,6 +160,13 @@
         "ndcs": 7
       },
       {
+        "directory_dosage_form": "TABLET, DELAYED RELEASE",
+        "rxnorm_dose_form": "Delayed Release Oral Tablet",
+        "family_ndc": "TABLET_MR",
+        "family_rxnorm": null,
+        "ndcs": 6
+      },
+      {
         "directory_dosage_form": "FILM",
         "rxnorm_dose_form": "Oral Tablet",
         "family_ndc": null,
@@ -167,11 +174,11 @@
         "ndcs": 6
       },
       {
-        "directory_dosage_form": "TABLET, DELAYED RELEASE",
-        "rxnorm_dose_form": "Delayed Release Oral Tablet",
-        "family_ndc": "TABLET_MR",
-        "family_rxnorm": null,
-        "ndcs": 6
+        "directory_dosage_form": "CAPSULE",
+        "rxnorm_dose_form": "Oral Capsule",
+        "family_ndc": null,
+        "family_rxnorm": "CAPSULE_IR",
+        "ndcs": 5
       },
       {
         "directory_dosage_form": "TABLET, EXTENDED RELEASE",
@@ -182,10 +189,10 @@
       },
       {
         "directory_dosage_form": "CAPSULE",
-        "rxnorm_dose_form": "Oral Capsule",
+        "rxnorm_dose_form": "Extended Release Oral Capsule",
         "family_ndc": null,
-        "family_rxnorm": "CAPSULE_IR",
-        "ndcs": 5
+        "family_rxnorm": "CAPSULE_MR",
+        "ndcs": 4
       },
       {
         "directory_dosage_form": "CAPSULE, EXTENDED RELEASE",
@@ -195,24 +202,17 @@
         "ndcs": 4
       },
       {
-        "directory_dosage_form": "CAPSULE",
-        "rxnorm_dose_form": "Extended Release Oral Capsule",
+        "directory_dosage_form": "POWDER",
+        "rxnorm_dose_form": "Oral Tablet",
         "family_ndc": null,
-        "family_rxnorm": "CAPSULE_MR",
-        "ndcs": 4
+        "family_rxnorm": "TABLET_IR",
+        "ndcs": 3
       },
       {
         "directory_dosage_form": "CAPSULE",
         "rxnorm_dose_form": "Inhalation Powder",
         "family_ndc": "CAPSULE_IR",
         "family_rxnorm": null,
-        "ndcs": 3
-      },
-      {
-        "directory_dosage_form": "POWDER",
-        "rxnorm_dose_form": "Oral Tablet",
-        "family_ndc": null,
-        "family_rxnorm": "TABLET_IR",
         "ndcs": 3
       }
     ]
