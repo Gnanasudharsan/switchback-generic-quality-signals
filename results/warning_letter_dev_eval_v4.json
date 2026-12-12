@@ -1,8 +1,8 @@
 {
   "provenance": {
-    "git_commit": "83e1e428eacad8b3afad0055a4ac7cb7a4f2da16",
+    "git_commit": "b03039b1ffd4ecd49d19c6fd256db9e90e5df155",
     "git_tree_clean": true,
-    "generated_at_utc": "2026-12-12T01:06:58+00:00",
+    "generated_at_utc": "2026-12-12T21:08:33+00:00",
     "python_version": "3.12.16",
     "data_snapshot_date": null,
     "source_versions": {},
@@ -2712,6 +2712,11 @@
   },
   "quote_verification": {
     "letters": 127,
+    "cut_off_answers": {
+      "attempts": 0,
+      "letters_with_a_cut_answer": 0,
+      "letters_rejected_after_cut_answers": 0
+    },
     "rejected_any_reason": {
       "value": 0.14173228346456693,
       "n": 127,
