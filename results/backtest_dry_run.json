@@ -1,0 +1,85 @@
+{
+  "provenance": {
+    "git_commit": "1d6e7f50bc83b627b115b7e6d2e732e0560f6da0",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-12T22:35:47+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "purpose": "SQL validation before analysis-v1; no outcome data read",
+  "dry_runs": {
+    "events_recovered": {
+      "valid": true,
+      "bytes_processed": 140404
+    },
+    "events_current": {
+      "valid": true,
+      "bytes_processed": 74659
+    },
+    "exclusions": {
+      "valid": true,
+      "bytes_processed": 2837639
+    },
+    "s5_actions": {
+      "valid": true,
+      "bytes_processed": 1881712
+    },
+    "sdud": {
+      "valid": true,
+      "bytes_processed": 14669709
+    },
+    "too_long": {
+      "valid": true,
+      "bytes_processed": 1618316
+    },
+    "bulk_pairs": {
+      "valid": true,
+      "bytes_processed": 4385729
+    },
+    "firm_series_pairs": {
+      "valid": true,
+      "bytes_processed": 878370
+    },
+    "weekly": {
+      "valid": true,
+      "bytes_processed": 425276134
+    },
+    "ingredient_weekly": {
+      "valid": true,
+      "bytes_processed": 367814713
+    },
+    "mgps_cells": {
+      "valid": true,
+      "bytes_processed": 302325611
+    }
+  },
+  "total_bytes_if_run": 1121902996,
+  "s1_synthetic": {
+    "planted_spike_weeks": [
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ],
+    "flagged_weeks": [
+      -10,
+      -9,
+      -8,
+      -7,
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      -1
+    ]
+  }
+}
