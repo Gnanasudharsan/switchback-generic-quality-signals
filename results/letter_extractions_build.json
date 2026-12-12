@@ -1,0 +1,41 @@
+{
+  "provenance": {
+    "git_commit": "364c95d2876bc4e1a9362f0ec0fb880c7ec6abc1",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-12T21:11:30+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "dataform_tag": "extract",
+  "full_refresh": true,
+  "actions": {
+    "tables_created": 1,
+    "tables_failed": 0,
+    "assertions_passed": 3,
+    "assertions_failed": 0
+  },
+  "table": "sb_staging.stg_letter_extractions",
+  "rows_by_set": [
+    {
+      "split_set": "dev",
+      "letters": 128,
+      "accepted": 110,
+      "rejected": 18,
+      "with_ground_truth": 96,
+      "model_versions": 1,
+      "prompt_hashes": 1
+    },
+    {
+      "split_set": "test",
+      "letters": 510,
+      "accepted": 395,
+      "rejected": 115,
+      "with_ground_truth": 400,
+      "model_versions": 1,
+      "prompt_hashes": 1
+    }
+  ],
+  "source": "raw_fda.letter_extractions + raw_fda.letter_cfr_truth (load-extractions, frozen prompt v4)"
+}
