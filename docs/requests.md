@@ -549,3 +549,9 @@ Owner away about 6–8 hours. Rules: never wait; reversible choices are recorded
 | R-041.C | After the run: evaluate per D-021 (test and dev, same format, cut-off count) to `results/warning_letter_extraction_eval.json`; BigQuery load + `make models`, all assertions pass; docs; Phase 4 summary; no tag | pending | |
 | R-041.D | If time remains: MGPS for SA1 and R cross-checks (synthetic only) | already done earlier (D-020, R-027.3/4; `results/r_crosscheck.json`); re-check only if time remains and Docker is allowed (after the run) | |
 | R-041.E | Status at the top of this file and in the final message | pending | |
+
+## R-042 — Throughput check during the test run, 2026-12-12
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-042.1 | Diagnose the apparent slowdown (letters/hour since 09:41, disk and guard pauses, sleep, Ollama activity); free clearly safe space only if the guard is the cause; corrected finish time | checked 16:03: no slowdown. The "217" figure was the 10:12 snapshot; the run was at 509/510 at 16:04. Since the 09:41:52 resume, letters per clock hour (rebuilt from each answer's Ollama `total_duration`, which puts the end at 16:00 vs 16:03 on the clock): 14 (09:41–10:00), 52, 50, 51, 48, 52, 48. Disk guard: three pauses of about 31 s each (10:04, 10:50, 12:36), each from macOS swap growth (15.4–16.7 GB) and each resumed at 31–32 GB free; 21 GB free at 16:03. No sleep since Dec 11 16:26 (`kern.sleeptime`); llama-server at 311% CPU. Guard not the cause, so nothing deleted | (this commit) |
