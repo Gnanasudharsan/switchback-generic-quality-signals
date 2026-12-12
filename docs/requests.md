@@ -518,3 +518,9 @@ Notes:
 | R-037.1 | Dev scoring and test evaluation report (1) end-to-end, rejected letters as empty predictions (primary) and (2) accepted letters only (secondary), each with Wilson intervals | done: top-level scores and `accepted_only` in the evaluation results file | (this commit) |
 | R-037.2 | Report the quote-verification rejection rate as its own result: share of letters with altered evidence quotes, with the audit's failure types | done: `quote_verification` (Wilson 95%; failure types from `switchback/extract/quote_audit.py`, cached responses only) | (this commit) |
 | R-037.3 | Add this to the D-021 evaluation plan before freezing v4's hash | done: D-021 updated in this commit; v4 not yet frozen | (this commit) |
+
+## R-038 — Start the test run on frozen v4, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-038.1 | Start the 510-letter test run on frozen prompt v4 | started 2026-12-11 22:41 EST (detached, disk guard with pause/resume); prompt sha256 `032f01cb…6a61`, `qwen3:14b@bdbd181c33f2`, matching v3 recorded on every line | (this commit) |
