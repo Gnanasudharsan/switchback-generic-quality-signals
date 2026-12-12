@@ -63,30 +63,48 @@ def split_roles(units: list[Unit]) -> tuple[list[Unit], list[Unit]]:
 
 def cluster_bootstrap_delta(units: list[Unit], signal: str, n: int = N_RESAMPLES,
                             seed: int = SEED) -> list[float] | None:  # fmt: skip
-    """Percentile 95% CI of Delta, resampling event firms (clusters) with replacement."""
+    """Percentile 95% CI of Delta, resampling event firms (clusters) with replacement.
+
+    Each resample draws as many clusters as there are, with replacement; a cluster brings all
+    its events and their matched controls. Delta is computed from the assessable units of the
+    resample; resamples without assessable events or controls are skipped.
+    """
     by_cluster: dict[str, list[Unit]] = defaultdict(list)
     for unit in units:
         by_cluster[unit.cluster].append(unit)
     clusters = sorted(by_cluster)
     if not clusters:
         return None
+    # Per-cluster totals: event hits, assessable events, control hits, assessable controls.
+    totals = np.zeros((len(clusters), 4))
+    for index, cluster in enumerate(clusters):
+        for unit in by_cluster[cluster]:
+            fired = _fired(unit, signal)
+            if fired is None:
+                continue
+            column = 0 if unit.role == "event" else 2
+            totals[index, column] += bool(fired)
+            totals[index, column + 1] += 1
     rng = np.random.default_rng(seed)
-    draws: list[float] = []
-    for _ in range(n):
-        picked = rng.integers(0, len(clusters), size=len(clusters))
-        sample = [u for i in picked for u in by_cluster[clusters[i]]]
-        events, controls = split_roles(sample)
-        value = _delta(events, controls, signal)
-        if value is not None:
-            draws.append(value)
-    if not draws:
+    picked = rng.integers(0, len(clusters), size=(n, len(clusters)))
+    counts = np.zeros((n, len(clusters)))
+    np.add.at(counts, (np.arange(n)[:, None], picked), 1)
+    sums = counts @ totals
+    valid = (sums[:, 1] > 0) & (sums[:, 3] > 0)
+    if not valid.any():
         return None
+    draws = sums[valid, 0] / sums[valid, 1] - sums[valid, 2] / sums[valid, 3]
     return [float(np.percentile(draws, 2.5)), float(np.percentile(draws, 97.5))]
 
 
 def permutation_p(units: list[Unit], signal: str, n: int = N_RESAMPLES,
                   seed: int = SEED) -> float | None:  # fmt: skip
-    """Two-sided matched-set permutation p-value for Delta."""
+    """Two-sided matched-set permutation p-value for Delta.
+
+    Within each matched set with one assessable event and at least one assessable control, the
+    event label is reassigned uniformly among the assessable members. Delta = (event hits /
+    sets) - (control hits / controls); p = (1 + #|Delta*| >= |Delta|) / (1 + n).
+    """
     sets: dict[str, list[tuple[bool, bool]]] = defaultdict(list)  # (is_event, fired)
     for unit in units:
         fired = _fired(unit, signal)
@@ -95,26 +113,25 @@ def permutation_p(units: list[Unit], signal: str, n: int = N_RESAMPLES,
     usable = [m for m in sets.values() if sum(e for e, _ in m) == 1 and len(m) >= 2]
     if not usable:
         return None
+    sizes = np.array([len(m) for m in usable])
+    width = int(sizes.max())
+    fired_matrix = np.zeros((len(usable), width))
+    for row, members in enumerate(usable):
+        fired_matrix[row, : len(members)] = [f for _, f in members]
+    set_hits = fired_matrix.sum(axis=1)
+    total_hits = float(set_hits.sum())
+    n_controls = float((sizes - 1).sum())
 
-    def delta_of(event_index: list[int]) -> float:
-        event_hits = control_hits = n_controls = 0
-        for members, chosen in zip(usable, event_index, strict=True):
-            for position, (_, fired) in enumerate(members):
-                if position == chosen:
-                    event_hits += fired
-                else:
-                    control_hits += fired
-                    n_controls += 1
-        return event_hits / len(usable) - control_hits / n_controls
+    def delta(event_hits: np.ndarray) -> np.ndarray:
+        event_total = event_hits.sum(axis=-1)
+        return event_total / len(usable) - (total_hits - event_total) / n_controls
 
-    observed_index = [next(i for i, (e, _) in enumerate(m) if e) for m in usable]
-    observed = delta_of(observed_index)
+    observed_index = np.array([next(i for i, (e, _) in enumerate(m) if e) for m in usable])
+    observed = float(delta(fired_matrix[np.arange(len(usable)), observed_index]))
     rng = np.random.default_rng(seed)
-    extreme = 0
-    for _ in range(n):
-        index = [int(rng.integers(0, len(m))) for m in usable]
-        if abs(delta_of(index)) >= abs(observed) - 1e-12:
-            extreme += 1
+    chosen = rng.integers(0, sizes, size=(n, len(usable)))
+    permuted = delta(fired_matrix[np.arange(len(usable))[None, :], chosen])
+    extreme = int((np.abs(permuted) >= abs(observed) - 1e-12).sum())
     return (1 + extreme) / (1 + n)
 
 
@@ -154,10 +171,15 @@ def available_date(signal_date: dt.date, source: str, posted: dt.date | None = N
 
 
 def lead_time_summary(events: list[Unit], signal: str, n: int = N_RESAMPLES,
-                      seed: int = SEED) -> dict[str, Any]:  # fmt: skip
-    """Median lead time among events that hit, with a cluster bootstrap 95% CI."""
-    hits = [(u.cluster, lead_weeks(u.t0, r.first_date)) for u in events
-            if (r := u.results.get(signal)) is not None and r.fired and r.first_date]  # fmt: skip
+                      seed: int = SEED, use_available: bool = False) -> dict[str, Any]:  # fmt: skip
+    """Median lead time among events that hit, with a cluster bootstrap 95% CI.
+
+    ``use_available`` measures from the date the signal's data were public (availability-
+    adjusted lead time, Section 7.4); it can be negative when the data appeared after t0.
+    """
+    hits = [(u.cluster, lead_weeks(u.t0, date)) for u in events
+            if (r := u.results.get(signal)) is not None and r.fired
+            and (date := (r.available if use_available else r.first_date)) is not None]  # fmt: skip
     if not hits:
         return {"n": 0, "median_weeks": None, "ci95": None}
     by_cluster: dict[str, list[float]] = defaultdict(list)
@@ -173,16 +195,17 @@ def lead_time_summary(events: list[Unit], signal: str, n: int = N_RESAMPLES,
     return {"n": len(hits), "median_weeks": median(w for _, w in hits), "ci95": ci95}
 
 
-def false_alarms_per_product_year(controls: list[Unit], signal: str) -> float | None:
-    """Controls that alarm in W (52 weeks each) per control product-year observed."""
+def false_alarms_per_product_year(controls: list[Unit], signal: str,
+                                  weeks: int = 52) -> float | None:  # fmt: skip
+    """Controls that alarm in W (``weeks`` long) per control product-year observed."""
     rate = hit_rate(controls, signal)
     if not rate["n"]:
         return None
-    years = int(rate["n"]) * 52 / WEEKS_PER_YEAR
+    years = int(rate["n"]) * weeks / WEEKS_PER_YEAR
     return float(int(rate["hits"]) / years)
 
 
-def alarms_per_control(controls: list[Unit], signal: str) -> dict[str, Any]:
+def alarms_per_control(controls: list[Unit], signal: str, weeks: int = 52) -> dict[str, Any]:
     """Secondary false-alarm metric (D-019): every alarm in W, repeats included, per control
     and per control product-year. Controls without an alarm count are left out and counted."""
     counted = [r.n_alarms for u in controls
@@ -195,7 +218,7 @@ def alarms_per_control(controls: list[Unit], signal: str) -> dict[str, Any]:
         return {"controls": 0, "alarms": 0, "per_control": None, "per_product_year": None,
                 "assessable_without_count": missing}  # fmt: skip
     alarms = sum(counted)
-    years = len(counted) * 52 / WEEKS_PER_YEAR
+    years = len(counted) * weeks / WEEKS_PER_YEAR
     return {"controls": len(counted), "alarms": alarms, "per_control": alarms / len(counted),
             "per_product_year": alarms / years, "assessable_without_count": missing}  # fmt: skip
 

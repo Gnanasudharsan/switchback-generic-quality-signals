@@ -31,8 +31,8 @@ test-integration:  ## Load a fixture into a scratch BigQuery dataset, then drop 
 models:  ## Phase 3: build all Dataform tables and assertions from scratch (needs resolve-firms)
 	uv run switchback build-models
 
-backtest:  ## Phase 5
-	@echo "backtest: implemented in Phase 5"; exit 1
+backtest:  ## Phase 5: run analysis-v1 on real data (needs the analysis-v1 tag, clean tree)
+	caffeinate -i uv run switchback backtest
 
 simulate:  ## Phase 6
 	@echo "simulate: implemented in Phase 6"; exit 1

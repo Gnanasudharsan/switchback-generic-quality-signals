@@ -423,3 +423,22 @@ def check_expiry(
 
 if __name__ == "__main__":
     app()
+
+
+@app.command("backtest")
+def backtest(
+    resamples: Annotated[int, typer.Option(help="Bootstrap and permutation resamples")] = 10_000,
+) -> None:
+    """Phase 5: run analysis-v1 once on real data (protocol-v1); writes results/backtest/.
+
+    Refuses to run unless HEAD carries the tag ``analysis-v1`` and the tree is clean, so the
+    analysis code is fixed before any outcome data is computed (R-044.1).
+    """
+    from switchback.backtest.run import git_tags_at_head, run_backtest
+
+    provenance = current_provenance()
+    if "analysis-v1" not in git_tags_at_head() or not provenance.git_tree_clean:
+        typer.echo("refusing: HEAD must be tagged analysis-v1 with a clean tree", err=True)
+        raise typer.Exit(code=1)
+    payload = run_backtest(load_settings(), typer.echo, n_resamples=resamples)
+    typer.echo(f"backtest complete: primary decision {payload['primary'].get('decision')}")

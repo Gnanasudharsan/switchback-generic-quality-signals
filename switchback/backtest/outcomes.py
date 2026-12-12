@@ -23,6 +23,7 @@ class SignalResult:
     fired: bool | None
     first_date: dt.date | None = None
     n_alarms: int | None = None  # every alarm in W (D-019 secondary metric); None if not counted
+    available: dt.date | None = None  # when the first signal's data were public (Section 7.4)
 
 
 @dataclass
@@ -49,8 +50,12 @@ def composite(results: dict[str, SignalResult], components: tuple[str, ...] = CO
     if not parts:
         return SignalResult(None)
     dates = [p.first_date for p in parts if p.fired and p.first_date is not None]
+    available = [p.available for p in parts if p.fired and p.available is not None]
     fired = any(p.fired for p in parts)
-    return SignalResult(fired, min(dates) if dates else None)
+    alarms = [p.n_alarms for p in parts if p.n_alarms is not None]
+    return SignalResult(fired, min(dates) if dates else None,
+                        sum(alarms) if len(alarms) == len(parts) else None,
+                        min(available) if available else None)  # fmt: skip
 
 
 def insufficient_counts(units: list[Unit], signals: tuple[str, ...]) -> dict[str, int]:

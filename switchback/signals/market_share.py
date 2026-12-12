@@ -16,15 +16,21 @@ import statistics
 MIN_FALL = 0.02
 
 
-def fired_quarters(shares: dict[int, float], sd_multiplier: float = 3.0) -> list[int] | None:
-    """Detection quarters (-4..-1) that fire; None when any needed quarter is missing."""
-    needed = range(-8, 0)
+def fired_quarters(shares: dict[int, float], sd_multiplier: float = 3.0,
+                   baseline: tuple[int, int] = (-8, -5), detection: tuple[int, int] = (-4, -1)
+                   ) -> list[int] | None:  # fmt: skip
+    """Detection quarters that fire; None when any needed quarter is missing.
+
+    Baseline changes are taken within the baseline quarters (three changes for four quarters);
+    SA2 passes other quarter ranges (D-023).
+    """
+    needed = range(baseline[0], 0)
     if any(q not in shares for q in needed):
         return None
-    baseline = [shares[q] - shares[q - 1] for q in (-7, -6, -5)]
-    sd = statistics.stdev(baseline)
+    changes = [shares[q] - shares[q - 1] for q in range(baseline[0] + 1, baseline[1] + 1)]
+    sd = statistics.stdev(changes)
     fired = []
-    for q in (-4, -3, -2, -1):
+    for q in range(detection[0], detection[1] + 1):
         change = shares[q] - shares[q - 1]
         if change < -sd_multiplier * sd and change <= -MIN_FALL:
             fired.append(q)

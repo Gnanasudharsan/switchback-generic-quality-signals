@@ -180,10 +180,10 @@ def test_control_selection_is_seeded_and_excludes_event_firm() -> None:
 
 def test_every_required_analysis_is_registered() -> None:
     required = {
-        "primary_composite", "per_signal_S1_S5", "S3b_maxsprt", "lead_time", "false_alarms",
-        "insufficient_data_counts", "S5_without_inspections", "recall_set_current",
-        "SA11_bulk_dedup", "SA12_per_name_attribution", "without_37_too_long_events",
-        *(f"SA{i}_" for i in range(1, 11)),
+        "hit_rate", "false_alarms", "excess_hit_rate", "primary_test", "lead_time",
+        "per_signal", "timelines", "insufficient_data", "s5_without_inspections",
+        "recall_set_current", "too_long_events", "sa11_dedup", "sa12_per_name",
+        *(f"sa{i}_" for i in range(1, 11)),
     }  # fmt: skip
     ids = plan.required_ids()
     for item in required:
@@ -192,10 +192,8 @@ def test_every_required_analysis_is_registered() -> None:
         else:
             assert item in ids, item
     assert len(ids) == len(plan.ANALYSES)
-    sa6 = next(a for a in plan.ANALYSES if a.analysis_id.startswith("SA6_"))
-    assert sa6.status == "not_computable"
-    assert {a.status for a in plan.ANALYSES} <= {"implemented", "needs_warehouse_run",
-                                                  "not_computable"}  # fmt: skip
+    sa6 = next(a for a in plan.ANALYSES if a.analysis_id.startswith("sa6_"))
+    assert sa6.functions == "not computable"
 
 
 def test_alarms_per_control_secondary_metric() -> None:

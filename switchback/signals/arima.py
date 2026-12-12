@@ -21,7 +21,9 @@ def _checked(name: str) -> str:
     return name
 
 
-def model_sql(model: str, training_table: str, sa10: bool = False) -> str:
+def model_sql(
+    model: str, training_table: str, sa10: bool = False, baseline: tuple[int, int] = (-104, -53)
+) -> str:
     """CREATE OR REPLACE MODEL statement, trained on baseline weeks only."""
     clean = "FALSE" if sa10 else "TRUE"
     model, training_table = _checked(model), _checked(training_table)
@@ -38,10 +40,15 @@ OPTIONS (
 ) AS
 SELECT series_key, week_start, reports
 FROM `{training_table}`
-WHERE week BETWEEN -104 AND -53"""
+WHERE week BETWEEN {int(baseline[0])} AND {int(baseline[1])}"""
 
 
-def detect_sql(model: str, detection_table: str, threshold: float = 0.99) -> str:
+def detect_sql(
+    model: str,
+    detection_table: str,
+    threshold: float = 0.99,
+    detection: tuple[int, int] = (-52, -1),
+) -> str:
     """Anomaly detection on W as new data; returns firing weeks per series."""
     model, detection_table = _checked(model), _checked(detection_table)
     threshold = float(threshold)
@@ -50,5 +57,5 @@ FROM ML.DETECT_ANOMALIES(
   MODEL `{model}`,
   STRUCT({threshold} AS anomaly_prob_threshold),
   (SELECT series_key, week_start, reports FROM `{detection_table}`
-   WHERE week BETWEEN -52 AND -1))
+   WHERE week BETWEEN {int(detection[0])} AND {int(detection[1])}))
 WHERE anomaly_probability >= {threshold} AND reports > upper_bound"""
