@@ -536,3 +536,16 @@ Notes:
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-040.1 | Apply the ADR rule to cut-off model answers (one retry, then rejected as an empty prediction) and resume the test run | done in code with tests; logged in D-021; test run resumes from letter 194 after CI | (this commit) |
+
+## R-041 — Unattended run: finish the test run, evaluate, load, docs, Phase 4 summary, 2026-12-12
+
+Owner away about 6–8 hours. Rules: never wait; reversible choices are recorded here as "decided unattended - pending owner review"; STOP on anything irreversible or protocol-changing (cloud deletions, billing, history rewrites, force-push, pre-registered rules, the frozen v4 prompt or model, Phase 5 on real outcome data). Machine kept light while the run goes (no Ollama work beyond the run, no Docker, no heavy CPU). No phase-4 tag.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-041.A | Re-read CLAUDE.md, requests.md, deviations.md; caffeinate tied to the run; disk guard 20 GB; small commits, CI green | done 10:10: run alive at 216/510; caffeinate tied to the extraction process and (added 10:12) to the guard script | |
+| R-041.B1 | Watch the run; only existing logged rules on errors; operational restarts only, logged | in progress | |
+| R-041.B2 | Light work: ADR 0006, data-catalog Phase 4, evaluation-method write-up, evaluation tests on synthetic inputs | pending | |
+| R-041.C | After the run: evaluate per D-021 (test and dev, same format, cut-off count) to `results/warning_letter_extraction_eval.json`; BigQuery load + `make models`, all assertions pass; docs; Phase 4 summary; no tag | pending | |
+| R-041.D | If time remains: MGPS for SA1 and R cross-checks (synthetic only) | already done earlier (D-020, R-027.3/4; `results/r_crosscheck.json`); re-check only if time remains and Docker is allowed (after the run) | |
+| R-041.E | Status at the top of this file and in the final message | pending | |
