@@ -85,3 +85,38 @@ free tier), letters are untrusted text, results must be reproducible.
 - **Run time (measured on one dev letter):** about 160 s with one retry on an Apple M4 with 16 GB
   memory, about 90 prompt tokens/s and 8 output tokens/s.
 
+
+## Amendment 2 (2026-12-11/12, owner R-033 to R-040; D-021)
+
+All changes below were made on the development set, or before the first test-set result was
+examined, and are logged in D-021 with their commits.
+
+- **Quote matching.** Normalization v2 (applied to quote and letter alike): Unicode NFKC, smart
+  quotes and dashes to ASCII, soft hyphens removed, hyphenated line breaks rejoined, whitespace
+  collapsed, no space before `, . ; : ) ]` or between `)` and `-`. Matching v3
+  (`quote_in_letter`): after normalization, only the case of the quote's first character and one
+  trailing `. , ; :` are ignored. Everything inside the quote must match exactly; there is no
+  fuzzy matching (changed or omitted words, edited citations and ellipses fail). The version is
+  recorded on every output line.
+- **Prompt iteration, capped at three rounds on the first 15 dev letters (R-034).** v2 (quote
+  rules) 5/15 rejected; v3 (boundary rules plus a worked example) 8/15; v4 (v2 wording plus one
+  invented example, checked absent from all 638 letters) with matching v3, 2/15. v4 was chosen
+  and frozen before any test letter: sha256 `032f01cb…6a61`
+  (`results/warning_letter_prompt_freeze.json`). A worked example in a frozen prompt must be
+  invented (R-035.3).
+- **Retry note.** The retry lists every failed quote in full with how to fix it. On the dev set
+  it recovered no letter: at temperature 0 the model repeats the same quote.
+- **Dev-scoring exclusion.** The dev letter whose sentence was v3's worked example
+  (`aerosol-and-liquid-packaging-inc-676746-07242024`) is left out of dev scoring and listed.
+- **Evaluation views (R-037).** (1) End-to-end, rejected letters counted as empty predictions
+  (primary); (2) accepted letters only (secondary); both with Wilson 95% intervals, main and
+  strict. (3) A separate quote-verification result: the share of letters rejected because
+  quotes were altered, the share with an altered quote on the first attempt, other rejection
+  reasons, cut-off answers, and failed quotes by type (`switchback/extract/quote_audit.py`, fixed
+  rules, cached responses only). Denominator: all letters of the set after exclusions.
+- **Cut-off answers (R-040).** An answer that reaches the 2,048-token output cap is invalid
+  output under rule 3 above: one retry with a note asking for a briefer answer, then `rejected`.
+  Every other model error stops the run. Model settings unchanged.
+- **Operations.** Runs are detached from the session; a disk guard pauses the run when free
+  space falls below 20 GB (macOS swap grows while the ~11 GB model is loaded), unloads the model,
+  and resumes once 25 GB are free (`infra/scripts/extract_guarded.sh`).

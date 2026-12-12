@@ -545,7 +545,7 @@ Owner away about 6–8 hours. Rules: never wait; reversible choices are recorded
 |---|---|---|---|
 | R-041.A | Re-read CLAUDE.md, requests.md, deviations.md; caffeinate tied to the run; disk guard 20 GB; small commits, CI green | done 10:10: run alive at 216/510; caffeinate tied to the extraction process and (added 10:12) to the guard script | |
 | R-041.B1 | Watch the run; only existing logged rules on errors; operational restarts only, logged | in progress | |
-| R-041.B2 | Light work: ADR 0006, data-catalog Phase 4, evaluation-method write-up, evaluation tests on synthetic inputs | pending | |
+| R-041.B2 | Light work: ADR 0006, data-catalog Phase 4, evaluation-method write-up, evaluation tests on synthetic inputs | done: ADR 0006 Amendment 2; catalog Phase 4 section; `docs/warning-letter-evaluation.md`; cut-off answer counts added to `quote_verification` (requested in R-041.C) with synthetic tests for both views and the counts | (this commit) |
 | R-041.C | After the run: evaluate per D-021 (test and dev, same format, cut-off count) to `results/warning_letter_extraction_eval.json`; BigQuery load + `make models`, all assertions pass; docs; Phase 4 summary; no tag | pending | |
 | R-041.D | If time remains: MGPS for SA1 and R cross-checks (synthetic only) | already done earlier (D-020, R-027.3/4; `results/r_crosscheck.json`); re-check only if time remains and Docker is allowed (after the run) | |
 | R-041.E | Status at the top of this file and in the final message | pending | |

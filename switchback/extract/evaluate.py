@@ -27,7 +27,8 @@ Rules fixed before any test-set output exists (``docs/adr/0006-warning-letter-ex
 * **Quote-verification result** (owner R-037, ``quote_verification``): over all letters of the
   set (after exclusions, with or without ground truth), the share rejected because evidence
   quotes were altered, the share with an altered quote on the first attempt, rejections for
-  other reasons, and the failed quotes by type (``switchback.extract.quote_audit``).
+  other reasons, cut-off answers (R-040), and the failed quotes by type
+  (``switchback.extract.quote_audit``).
 * **Evidence verification rate:** quotes found verbatim in the letter (whitespace-normalized)
   over all quotes returned, on first attempts and on all attempts.
 """
@@ -215,8 +216,20 @@ def quote_verification(lines: list[dict[str, Any]]) -> dict[str, Any]:
     rejected = [x for x in lines if x["status"] != "ok"]
     rejected_altered = [x for x in rejected if altered(x["attempts"][-1])]
     first_altered = [x for x in lines if altered(x["attempts"][0])]
+
+    def cut(attempt: dict[str, Any]) -> bool:
+        return any(p.startswith("output cut") for p in attempt["problems"])
+
+    letters_cut = [x for x in lines if any(cut(a) for a in x["attempts"])]
     return {
         "letters": n,
+        "cut_off_answers": {
+            "attempts": sum(cut(a) for x in lines for a in x["attempts"]),
+            "letters_with_a_cut_answer": len(letters_cut),
+            "letters_rejected_after_cut_answers": len(
+                [x for x in letters_cut if x["status"] != "ok" and cut(x["attempts"][-1])]
+            ),
+        },
         "rejected_any_reason": rate(len(rejected), n),
         "rejected_for_altered_quotes": rate(len(rejected_altered), n),
         "rejected_for_other_reasons_only": len(rejected) - len(rejected_altered),

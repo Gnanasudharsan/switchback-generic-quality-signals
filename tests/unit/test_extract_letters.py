@@ -349,3 +349,48 @@ def test_other_llm_errors_still_stop() -> None:
 
     with pytest.raises(LLMError):
         extract_letter(Failing([]), "instructions", LETTER)
+
+
+def test_quote_verification_counts_cut_off_answers() -> None:
+    cut = ["output cut: your answer reached the output limit before it was complete"]
+    lines = [
+        _record("ok", cut, []),  # cut once, then accepted
+        _record("rejected", cut, cut),  # cut twice: rejected, not for altered quotes
+        _record("ok", []),
+    ]
+    v = quote_verification(lines)
+    assert v["cut_off_answers"] == {
+        "attempts": 3,
+        "letters_with_a_cut_answer": 2,
+        "letters_rejected_after_cut_answers": 1,
+    }
+    assert v["rejected_for_altered_quotes"]["value"] == 0
+    assert v["rejected_for_other_reasons_only"] == 1
+
+
+def _truth_letter(section: str) -> str:
+    return f"Your firm failed to do this ({section}). More text follows here."
+
+
+def test_end_to_end_and_accepted_only_views_on_synthetic_letters() -> None:
+    """A rejected letter lowers end-to-end recall but leaves precision and accepted-only alone."""
+    texts = {
+        "a": _truth_letter("21 CFR 211.192"),
+        "b": _truth_letter("21 CFR 211.192"),
+    }
+    truth = sorted(score_letter(texts["a"], set())[0])
+    assert truth  # the synthetic letter has ground truth
+    clean = {"problems": [], "quotes_total": 1, "quotes_verbatim": 1}
+    failed = {"problems": ["x"], "quotes_total": 1, "quotes_verbatim": 0}
+    ok = {"letter_url": "a", "status": "ok", "extraction": {"categories": truth},
+          "attempts": [clean]}  # fmt: skip
+    rejected = {"letter_url": "b", "status": "rejected", "extraction": None,
+                "attempts": [failed]}  # fmt: skip
+    both = evaluate([ok, rejected], texts)
+    accepted = evaluate([ok], texts)
+    assert both["micro"]["precision"]["value"] == accepted["micro"]["precision"]["value"] == 1.0
+    assert accepted["micro"]["recall"]["value"] == 1.0
+    assert both["micro"]["recall"]["value"] == 0.5
+    assert both["letters_rejected_counted_as_empty"] == 1
+    lo, hi = both["micro"]["recall"]["ci95"]
+    assert lo < 0.5 < hi  # Wilson interval around the point estimate
