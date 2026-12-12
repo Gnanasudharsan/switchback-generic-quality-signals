@@ -547,3 +547,14 @@ Owner away about 6–8 hours. Rules: never wait; reversible choices are recorded
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-043.1 | "Approve and tag": approve the Phase 4 summary and the unattended decisions U-9 to U-13; release commit and tag `phase-4` | done | (this commit), tag `phase-4` |
+
+## R-044 — Phase 5: historical backtest under protocol-v1, 2026-12-12
+
+Owner instruction (summary; full text in the session): before any real outcome data, re-read protocol, deviations and ledger; map every pre-registered metric and sensitivity analysis to the function computing it; run the synthetic suite; tag `analysis-v1` and push it before any real-data run. Required: primary metrics (hit rate, median lead time with bootstrap CI, false alarms on controls with alarms per control secondary, multiplicity as pre-registered); recovered (684) vs current (377) sets; firm-level vs per-name (SA12); API-equivalent vs dedup (SA11); with/without the 37 too-long events and the 22 directly affected; insufficient-data count for the 383 events without FAERS series; S5 with and without inspections; SA1 with MGPS; every other SA; publicity confounder (SA3); for each SA whether any conclusion changes. Run once on real data; bugs found after results get a deviation and both pre- and post-fix results; never change thresholds, windows, metrics or event sets because of results; report nulls plainly. Outputs: `docs/backtest-results.md`, per-event timelines, tables, numbers trace, failed steps, README, CHANGELOG. Stop with the Phase 5 summary; no phase-5 tag until reviewed.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-044.1 | Re-read protocol, D-001–D-022, ledger; map metrics and SAs to code; synthetic suite; tag `analysis-v1` before any real-data run | in progress | |
+| R-044.2 | SA3(b): ingest FDA drug safety communications only (option A); commit the ingredient-matching rule for DSC titles with tests and example matches/non-matches before `analysis-v1`; report DSC coverage by year 2012–2024; limitation: press announcements and general media are not captured, so SA3(b) is a partial publicity control | in progress | |
+| R-044.3 | Run analysis-v1 once on real data; results with commit, tag, snapshot dates, seeds | pending | |
+| R-044.4 | Outputs and Phase 5 summary; no phase-5 tag | pending | |
