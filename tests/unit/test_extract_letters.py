@@ -12,6 +12,7 @@ from switchback.extract.evaluate import (
     DEV_SCORING_EXCLUSIONS,
     apply_exclusions,
     evaluate,
+    quote_verification,
     score_letter,
 )
 from switchback.extract.llm import LLMResponse
@@ -250,3 +251,59 @@ def test_dev_exclusions_drop_listed_letters_and_never_touch_test() -> None:
     assert [x["letter_url"] for x in kept] == ["https://example.org/other"]
     assert excluded[0]["letter_url"] == excluded_url and excluded[0]["reason"]
     assert apply_exclusions(lines, "test") == (lines, [])
+
+
+def _record(status: str, *attempt_problems: list[str]) -> dict[str, Any]:
+    attempts = [{"attempt": i + 1, "problems": p} for i, p in enumerate(attempt_problems)]
+    return {"letter_url": f"u{status}{len(attempt_problems)}", "status": status,
+            "attempts": attempts}  # fmt: skip
+
+
+def test_quote_verification_rates() -> None:
+    bad = ["quote for other is not verbatim: 'x'"]
+    lines = [
+        _record("ok", []),  # clean
+        _record("ok", bad, []),  # altered first, recovered by the retry
+        _record("rejected", bad, bad),  # rejected for altered quotes
+        _record("rejected", ["schema: missing"], ["category other has no evidence"]),
+    ]
+    v = quote_verification(lines)
+    assert v["letters"] == 4
+    assert v["rejected_any_reason"]["value"] == 0.5
+    assert v["rejected_for_altered_quotes"]["value"] == 0.25
+    assert v["rejected_for_altered_quotes"]["ci95"] is not None
+    assert v["rejected_for_other_reasons_only"] == 1
+    assert v["altered_quote_on_first_attempt"]["value"] == 0.5
+    assert v["recovered_by_retry"] == 1
+
+
+@pytest.mark.parametrize(
+    ("quote", "cause"),
+    [
+        ("the cat sat on a very different mat entirely", "hallucinated"),
+        ("your firm failed to keep... laboratory data", "ellipsis"),
+        ("your firm failed to keep laboratory data", "omitted_or_changed_words"),
+        ("Your firm failed to keep complete laboratory data", "capitalization"),
+        ("your firm failed to keep complete laboratory data.", "ending_edited"),
+    ],
+)
+def test_audit_classification(quote: str, cause: str) -> None:
+    from switchback.extract.quote_audit import classify
+
+    letter = "Also, your firm failed to keep complete laboratory data (21 CFR 211.194(a))."
+    assert classify(quote, letter) == cause
+
+
+def test_failure_summary_counts_quotes_and_letters() -> None:
+    from switchback.extract.quote_audit import summarize_failures
+
+    failures = [
+        {"letter_url": "a", "cause": "ellipsis"},
+        {"letter_url": "a", "cause": "ellipsis"},
+        {"letter_url": "b", "cause": "ellipsis"},
+        {"letter_url": "b", "cause": "omitted_or_changed_words"},
+    ]
+    summary = summarize_failures(failures)
+    assert summary["failed_quotes"] == 4
+    assert summary["failed_quotes_by_type"] == {"ellipsis": 3, "omitted_or_changed_words": 1}
+    assert summary["letters_by_type"] == {"ellipsis": 2, "omitted_or_changed_words": 1}

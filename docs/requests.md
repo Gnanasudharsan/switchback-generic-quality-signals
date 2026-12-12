@@ -510,3 +510,11 @@ Notes:
 |---|---|---|---|
 | R-036.1 | Round 3: v4 = v2's wording without v3's boundary rules, plus the matching change (first-character case, trailing . , ; :), with an invented example (or none) verified absent from all 638 letters; logged in D-021 with tests before round 3 runs | done: v4 has one invented example (0 hits in 638 letters), `quote_in_letter` with 19 accept/reject tests, D-021 updated | (this commit) |
 | R-036.2 | After round 3, run the full dev set with the best version, report the rejection rate with a Wilson interval, and freeze the prompt hash before any test letter | in progress: v4 full dev set running | |
+
+## R-037 — Two scoring views and a separate quote-verification result, 2026-12-11
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-037.1 | Dev scoring and test evaluation report (1) end-to-end, rejected letters as empty predictions (primary) and (2) accepted letters only (secondary), each with Wilson intervals | done: top-level scores and `accepted_only` in the evaluation results file | (this commit) |
+| R-037.2 | Report the quote-verification rejection rate as its own result: share of letters with altered evidence quotes, with the audit's failure types | done: `quote_verification` (Wilson 95%; failure types from `switchback/extract/quote_audit.py`, cached responses only) | (this commit) |
+| R-037.3 | Add this to the D-021 evaluation plan before freezing v4's hash | done: D-021 updated in this commit; v4 not yet frozen | (this commit) |

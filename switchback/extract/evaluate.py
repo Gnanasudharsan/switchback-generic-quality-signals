@@ -21,6 +21,13 @@ Rules fixed before any test-set output exists (``docs/adr/0006-warning-letter-ex
   truth or prediction); F1 from precision and recall.
 * **Dev-scoring exclusions** (owner R-035): a dev letter whose text was used inside a prompt
   (prompt v3's worked example) is left out of dev scoring and listed. The test set has none.
+* **Two views** (owner R-037): (1) **end-to-end**, rejected letters counted as empty predictions
+  (primary; the top-level scores), and (2) **accepted letters only** (secondary,
+  ``accepted_only``), each with Wilson 95% intervals, main and strict.
+* **Quote-verification result** (owner R-037, ``quote_verification``): over all letters of the
+  set (after exclusions, with or without ground truth), the share rejected because evidence
+  quotes were altered, the share with an altered quote on the first attempt, rejections for
+  other reasons, and the failed quotes by type (``switchback.extract.quote_audit``).
 * **Evidence verification rate:** quotes found verbatim in the letter (whitespace-normalized)
   over all quotes returned, on first attempts and on all attempts.
 """
@@ -198,8 +205,33 @@ def evaluate(lines: list[dict[str, Any]], texts: dict[str, str]) -> dict[str, An
     }  # fmt: skip
 
 
-def evaluate_set(set_name: str, version: str, model: str | None = None) -> dict[str, Any]:
-    """Evaluate the stored extractions of one set and prompt version (default: pinned model)."""
+def quote_verification(lines: list[dict[str, Any]]) -> dict[str, Any]:
+    """Letter-level quote-verification rates (Wilson 95%) from the extraction records."""
+
+    def altered(attempt: dict[str, Any]) -> bool:
+        return any("is not verbatim" in p for p in attempt["problems"])
+
+    n = len(lines)
+    rejected = [x for x in lines if x["status"] != "ok"]
+    rejected_altered = [x for x in rejected if altered(x["attempts"][-1])]
+    first_altered = [x for x in lines if altered(x["attempts"][0])]
+    return {
+        "letters": n,
+        "rejected_any_reason": rate(len(rejected), n),
+        "rejected_for_altered_quotes": rate(len(rejected_altered), n),
+        "rejected_for_other_reasons_only": len(rejected) - len(rejected_altered),
+        "altered_quote_on_first_attempt": rate(len(first_altered), n),
+        "recovered_by_retry": len([x for x in first_altered if x["status"] == "ok"]),
+    }
+
+
+def evaluate_set(
+    set_name: str, version: str, model: str | None = None, audit: bool = True
+) -> dict[str, Any]:
+    """Evaluate the stored extractions of one set and prompt version (default: pinned model).
+
+    ``audit`` classifies the failed quotes from cached responses (pinned local model only).
+    """
     import pyarrow.parquet as pq
 
     from switchback.extract.run import MODEL, output_paths
@@ -214,6 +246,15 @@ def evaluate_set(set_name: str, version: str, model: str | None = None) -> dict[
     progress = json.loads(progress_path.read_text())
     lines, excluded = apply_exclusions(lines, set_name)
     result = evaluate(lines, texts)
+    accepted = evaluate([x for x in lines if x["status"] == "ok"], texts)
+    verification = quote_verification(lines)
+    if audit:
+        from switchback.extract.quote_audit import find_failures, summarize_failures
+        from switchback.extract.run import ollama_client
+
+        failures = find_failures(lines, version, texts, ollama_client(lambda _: None))
+        verification["failure_types"] = summarize_failures(failures)
+        verification["failures"] = failures
     return {
         "set": set_name,
         "prompt_version": version,
@@ -223,6 +264,10 @@ def evaluate_set(set_name: str, version: str, model: str | None = None) -> dict[
         "complete": marker.exists(),
         "letters_in_set": progress["letters_in_set"],
         "excluded_from_scoring": excluded,
+        "views": {
+            "primary": "end-to-end: rejected letters counted as empty predictions (top level)",
+            "secondary": "accepted letters only (accepted_only)",
+        },
         "limitations": [
             "Letters without a 21 CFR charge citation have no ground truth and are not "
             "evaluated: 142 of 638 in-scope letters (22%) across both sets.",
@@ -230,4 +275,9 @@ def evaluate_set(set_name: str, version: str, model: str | None = None) -> dict[
             "them as errors.",
         ],
         **result,
+        "accepted_only": {
+            key: accepted[key]
+            for key in ("letters", "letters_evaluated", "per_category", "micro", "macro", "strict")
+        },
+        "quote_verification": verification,
     }

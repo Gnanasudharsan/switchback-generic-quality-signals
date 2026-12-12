@@ -231,7 +231,7 @@ def evaluate_letters(
     from switchback.extract.run import EXPLORATORY_MODEL, MODEL
 
     model = EXPLORATORY_MODEL if exploratory_gemini else MODEL
-    result = evaluate_set(set_name, prompt, model)
+    result = evaluate_set(set_name, prompt, model, audit=not exploratory_gemini)
     if exploratory_gemini:
         result["label"] = "EXPLORATORY comparison only (R-027.1c); not part of the main evaluation"
         name = f"warning_letter_exploratory_gemini_{set_name}_{prompt}.json"
@@ -240,9 +240,12 @@ def evaluate_letters(
     else:
         name = f"warning_letter_dev_eval_{prompt}.json"
     write_results(REPO_ROOT / "results" / name, result, current_provenance())
-    micro = result["micro"]
-    typer.echo(f"{set_name} {prompt}: letters {result['letters_evaluated']}; micro P "
-               f"{micro['precision']['value']}, R {micro['recall']['value']}; ambiguity "
+    micro, acc = result["micro"], result["accepted_only"]["micro"]
+    altered = result["quote_verification"]["rejected_for_altered_quotes"]
+    typer.echo(f"{set_name} {prompt}: letters {result['letters_evaluated']}; end-to-end micro P "
+               f"{micro['precision']['value']}, R {micro['recall']['value']}; accepted-only "
+               f"micro P {acc['precision']['value']}, R {acc['recall']['value']}; rejected for "
+               f"altered quotes {altered['value']} (95% CI {altered['ci95']}); ambiguity "
                f"{result['ambiguity_disagreements']['count']}")  # fmt: skip
 
 
