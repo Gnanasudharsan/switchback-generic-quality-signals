@@ -1,40 +1,26 @@
 # Requests ledger
 
-> **Wake-up status (unattended run R-024, written 2026-12-11 ~03:10 EST)**
+> **Status after unattended run R-041 (written 2026-12-12 16:15 EST)**
 >
-> - **Done (all pushed, CI green):**
->   - Phase 4: CFR ground truth and category mapping, committed before any LLM output (bed7d0c).
->   - Phase 4: seeded dev/test split, 128 / 510 letters (3e4be2f).
->   - Phase 4: Gemini extractor (d5e64fb).
->   - Phase 4: BigQuery loader and Dataform staging model (add547c); not loaded yet.
->   - Phase 5: signal and metric code, tested only on synthetic fixtures (ec34c14).
->   - Phase 4 failed-steps table, catalog section, decisions (b1001b5).
-> - **Running:** nothing. The dev run after the 03:00 reset finished; the daily loop was stopped before its first run (R-026).
->   - Dev set: 22 of 128 letters done, 22 ok, 0 rejected.
->   - 23 API attempts (1 retry after a 503). Every response came from `gemini-3.6-flash`.
->   - 72 of 73 evidence quotes are verbatim on the first attempt.
->   - Source: `data/staged/extract/v1/dev_progress.json`.
-> - **Not done:**
->   - The prompt is not frozen, and no test-set letter has run.
->   - No evaluation file and no BigQuery load.
->   - No phase-4 tag, and no Phase 5 run on real data.
-> - **Quota:** Gemini free tier is 5 requests/min and 20/day for `gemini-3.6-flash`; it resets at 03:00 EST.
->   - Resume: `uv run switchback extract-letters --set dev --prompt v1`.
->   - About 6 more days for the dev set, then about 26 for the test set.
-> - **Decided unattended, pending your review:** U-1 to U-8 in R-024.
->   - U-1: charge citations are the ground truth.
->   - U-2: category mapping, with ambiguity rules.
->   - U-3: model pinned to gemini-3.6-flash.
->   - U-4: evaluation details.
->   - U-5: scipy and numpy dependencies.
->   - U-6: how S4 reads "falls by".
->   - U-7: bootstrap and permutation details.
->   - U-8: the false-alarm count.
->   - A protocol observation: the S2 part of SA1 is stated in MGPS terms.
-> - **Blocked, needs you:**
->   - **B-1:** superseded by the switch away from Gemini (R-027); see B-3.
->   - **B-2:** resolved: MGPS implemented and both methods cross-checked against R (D-020).
->   - **B-3:** resolved: owner chose local `qwen3:14b` via Ollama (R-028).
+> - **Done (all pushed; CI green through 3431b5a):**
+>   - Test run on frozen prompt v4 finished 16:04: 510/510, 395 accepted, 115 rejected; completion marker written.
+>   - Evaluation per D-021: `results/warning_letter_extraction_eval.json` (test) and `results/warning_letter_dev_eval_v4.json` (dev, same format), both on clean trees (b03039b, 8628c57).
+>   - BigQuery: extractions batch-loaded (638 rows per raw table); `make models` 35 tables, 84 assertions pass (364c95d); extract tag 1 table, 3 assertions pass (3431b5a).
+>   - Docs: data catalog, ADR 0006 outcome, D-022, failed-steps row 16, evaluation results section, numbers trace, README status, CHANGELOG draft.
+> - **Headline test results** (Wilson 95%; `results/warning_letter_extraction_eval.json`):
+>   - End-to-end (primary): micro precision 80.4% (77.8–82.8), recall 72.2% (69.4–74.8); F1 0.761, macro F1 0.708.
+>   - Accepted only: precision 80.4% (77.8–82.8), recall 88.6% (86.3–90.5); F1 0.843.
+>   - Strict (ambiguous disagreements as errors), end-to-end: precision 77.6% (74.9–80.1), recall 66.7% (63.9–69.4); 120 ambiguous disagreements listed.
+>   - Letters rejected for altered quotes: 22.2% (18.8–26.0) of 510; dev 14.2% (9.2–21.3) of 127. Failed quotes: 273 omitted or changed words, 9 ellipsis, 4 hallucinated. Cut-off answers: 2, neither letter rejected because of the cut.
+> - **Running:** nothing.
+> - **Decided unattended, pending your review:** U-9 to U-13 in R-041.
+>   - U-9: quote-audit fix for cut-off attempts (D-022), made after the run and before any score was reported.
+>   - U-10: ran the Dataform `extract` tag (not part of `make models`) with the same command and credentials; results file added.
+>   - U-11: README marks Phase 4 "complete, pending owner review" (no tag).
+>   - U-12: `extract_guarded.sh` now starts `caffeinate -i -w $$` itself (edited after the run ended).
+>   - U-13: "letters rejected after cut answers" counts only letters whose every attempt was cut; a cut followed by altered quotes counts as an altered-quote rejection.
+> - **Blocked, needs you:** nothing blocked. The phase-4 tag waits for your review of the Phase 4 summary.
+> - **Not re-run:** R-041.D (MGPS and R cross-checks) was already done in D-020; not repeated.
 
 
 Every instruction from the owner, with status and the commit that satisfies it.
@@ -544,11 +530,11 @@ Owner away about 6–8 hours. Rules: never wait; reversible choices are recorded
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-041.A | Re-read CLAUDE.md, requests.md, deviations.md; caffeinate tied to the run; disk guard 20 GB; small commits, CI green | done 10:10: run alive at 216/510; caffeinate tied to the extraction process and (added 10:12) to the guard script | |
-| R-041.B1 | Watch the run; only existing logged rules on errors; operational restarts only, logged | in progress | |
+| R-041.B1 | Watch the run; only existing logged rules on errors; operational restarts only, logged | done: no stop after the 09:41 resume; three disk-guard pauses of ~31 s (swap); finished 16:04, 510/510 | |
 | R-041.B2 | Light work: ADR 0006, data-catalog Phase 4, evaluation-method write-up, evaluation tests on synthetic inputs | done: ADR 0006 Amendment 2; catalog Phase 4 section; `docs/warning-letter-evaluation.md`; cut-off answer counts added to `quote_verification` (requested in R-041.C) with synthetic tests for both views and the counts | (this commit) |
-| R-041.C | After the run: evaluate per D-021 (test and dev, same format, cut-off count) to `results/warning_letter_extraction_eval.json`; BigQuery load + `make models`, all assertions pass; docs; Phase 4 summary; no tag | pending | |
+| R-041.C | After the run: evaluate per D-021 (test and dev, same format, cut-off count) to `results/warning_letter_extraction_eval.json`; BigQuery load + `make models`, all assertions pass; docs; Phase 4 summary; no tag | done: audit fix first (D-022, U-9); evaluations b03039b, 8628c57; load + models 364c95d (84 assertions); extract tag 3431b5a (3 assertions, U-10); docs and summary in this commit; not tagged. Decided unattended, pending owner review: U-9 to U-13 (status at the top) | 02e121a, b03039b, 8628c57, 364c95d, 3431b5a, (this commit) |
 | R-041.D | If time remains: MGPS for SA1 and R cross-checks (synthetic only) | already done earlier (D-020, R-027.3/4; `results/r_crosscheck.json`); re-check only if time remains and Docker is allowed (after the run) | |
-| R-041.E | Status at the top of this file and in the final message | pending | |
+| R-041.E | Status at the top of this file and in the final message | done | (this commit) |
 
 ## R-042 — Throughput check during the test run, 2026-12-12
 

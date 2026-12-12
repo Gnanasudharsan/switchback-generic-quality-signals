@@ -7,6 +7,9 @@
 # It gives up (exit 3, "exit disk-guard") after MAX_PAUSES pauses or if space does not recover.
 # Usage: infra/scripts/extract_guarded.sh dev v1 [limit]
 set -o pipefail
+
+# Keep the Mac awake for as long as this script runs, including disk-guard pauses (R-041.A4).
+caffeinate -i -w $$ &
 SET_NAME="${1:-dev}"; PROMPT="${2:-v1}"; LIMIT="${3:-}"
 MIN_FREE_GB="${MIN_FREE_GB:-20}"; RESUME_MARGIN_GB="${RESUME_MARGIN_GB:-5}"
 WAIT_MIN="${WAIT_MIN:-30}"; MAX_PAUSES="${MAX_PAUSES:-20}"

@@ -5,6 +5,19 @@ phases are tagged `phase-N`.
 
 ## [Unreleased]
 
+### Phase 4 — Warning-letter extraction (draft; not tagged, pending owner review)
+- Local extraction with `qwen3:14b` on Ollama (pinned digest, temperature 0, fixed seed); each
+  evidence quote must appear in the letter after normalization, or the letter gets one retry
+  and is then rejected (ADR 0006 and its amendments, D-018, D-021).
+- Three prompt rounds on the dev set only; prompt v4 frozen by hash before any test letter
+  (`results/warning_letter_prompt_freeze.json`).
+- Evaluated against each letter's own 21 CFR charge citations: end-to-end (primary) and
+  accepted-only views, strict score, per category, quote-verification rates and failure types,
+  all with Wilson 95% intervals (`docs/warning-letter-evaluation.md`).
+- Cut-off answers treated as invalid output (R-040); the quote audit skips them (D-022).
+- Extractions loaded to BigQuery (`raw_fda.letter_*`, `sb_staging.stg_letter_extractions`) with
+  assertions; disk guard for runs on a 16 GB machine.
+
 ## phase-3 — 2026-12-11 — Identity resolution and Dataform models
 - Firm entity resolution across eight sources (ADR 0004): identifiers first, then exact,
   compact and conservative fuzzy name rules; ambiguous matches stay unlinked. Evaluated on

@@ -32,14 +32,14 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 | 1 | Landscape, literature, pre-registered protocol | **done** ([protocol](docs/protocol.md), tag `protocol-v1`) |
 | 2 | Ingestion | **done** ([data catalog](docs/data-catalog.md), [failed steps](docs/phase-2-failed-steps.md)) |
 | 3 | Identity resolution and Dataform models | **done** ([data catalog: Phase 3 models](docs/data-catalog.md#phase-3-models-identity-and-marts), [ADR 0004](docs/adr/0004-firm-entity-resolution.md), [ADR 0005](docs/adr/0005-dataform-model-layers.md), [failed steps](docs/phase-3-failed-steps.md)) |
-| 4 | Warning-letter extraction (auto-evaluated) | not started |
+| 4 | Warning-letter extraction (auto-evaluated) | **complete, pending owner review** (not tagged; [evaluation](docs/warning-letter-evaluation.md#results-frozen-prompt-v4), [ADR 0006](docs/adr/0006-warning-letter-extraction.md), [failed steps](docs/phase-4-failed-steps.md)) |
 | 5 | Historical backtest | not started |
 | 6 | Synthetic members and behavioral signals | not started |
 | 7 | Recall response, FHIR, CDS Hooks, AI drafts | not started |
 | 8 | Website, dashboard, deployment | not started |
 | 9 | Hardening, docs, release | not started |
 
-No results are published yet. Every number that appears here later is generated from a results file
+No results are published yet; Phase 4 scores are in `results/` and await owner review. Every number that appears here later is generated from a results file
 in this repo and traced in [docs/numbers-trace.md](docs/numbers-trace.md).
 
 ## Stack

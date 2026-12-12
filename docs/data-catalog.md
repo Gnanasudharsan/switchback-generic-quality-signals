@@ -291,6 +291,13 @@ completion marker.
   after one retry, invalid or cut-off output) are kept as rows with status `rejected`.
 - **Dev-scoring exclusion:** `aerosol-and-liquid-packaging-inc-676746-07242024` is loaded like
   every letter but left out of dev scoring (its sentence was prompt v3's worked example).
+- **Loaded (2026-12-12):** 638 rows in each raw table; `stg_letter_extractions` has 128 dev
+  letters (110 accepted, 18 rejected) and 510 test letters (395 accepted, 115 rejected), one
+  model version and one prompt hash per set; 3 assertions pass
+  (`results/letter_extractions_build.json`). `make models` (tag `models`) was rebuilt after the
+  load: 35 tables, 84 assertions pass (`results/models_build.json`). Scores:
+  `results/warning_letter_extraction_eval.json` (test) and `results/warning_letter_dev_eval_v4.json`
+  (dev); method in `docs/warning-letter-evaluation.md`.
 - **Caveat:** an extraction restates what FDA's letter says; it is a signal for review, not
   evidence of a quality defect, and says nothing about a firm beyond the letter.
 

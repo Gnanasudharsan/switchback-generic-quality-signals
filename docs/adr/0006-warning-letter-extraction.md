@@ -120,3 +120,8 @@ examined, and are logged in D-021 with their commits.
 - **Operations.** Runs are detached from the session; a disk guard pauses the run when free
   space falls below 20 GB (macOS swap grows while the ~11 GB model is loaded), unloads the model,
   and resumes once 25 GB are free (`infra/scripts/extract_guarded.sh`).
+- **Outcome (2026-12-12).** Test run on frozen v4 finished: 510 letters, 395 accepted, 115
+  rejected (113 for altered quotes, 2 for evidence under an unlisted category); two cut-off
+  answers, neither letter rejected because of the cut. Scores and intervals are in
+  `results/warning_letter_extraction_eval.json`, summarized in `docs/warning-letter-evaluation.md`.
+  The quote audit had to skip cut-off attempts (D-022).
