@@ -493,7 +493,7 @@ Notes:
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-034.1 | At most 3 rounds on the 15-letter dev subset; if zero rejections is not reached, run the full dev set with the best version, report the dev rejection rate with a Wilson interval, and freeze the prompt hash before any test letter whatever the rate; each round's prompt version and rejection count in D-021 | done: round 1 v2 5/15, round 2 v3 8/15, round 3 v4 (+ matching v3) 2/15 rejected; v4 chosen, full dev set running | a081408, 8feae23, (this commit) |
+| R-034.1 | At most 3 rounds on the 15-letter dev subset; if zero rejections is not reached, run the full dev set with the best version, report the dev rejection rate with a Wilson interval, and freeze the prompt hash before any test letter whatever the rate; each round's prompt version and rejection count in D-021 | done: round 1 v2 5/15, round 2 v3 8/15, round 3 v4 (+ matching v3) 2/15 rejected; v4 chosen and frozen | a081408, 8feae23, (this commit) |
 | R-034.2 | Confirm `qwen2.5:7b-instruct` and `llama-guard3:1b` match Parry's recorded digests | confirmed (R-031): `845dbda0ea48…697e` and `494147e06bf9…71b3b`, re-pulled digests identical | ec87771 |
 
 ## R-035 — Round 3 may test a boundary-tolerant match; exclude the example letter, 2026-12-11
@@ -509,7 +509,7 @@ Notes:
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-036.1 | Round 3: v4 = v2's wording without v3's boundary rules, plus the matching change (first-character case, trailing . , ; :), with an invented example (or none) verified absent from all 638 letters; logged in D-021 with tests before round 3 runs | done: v4 has one invented example (0 hits in 638 letters), `quote_in_letter` with 19 accept/reject tests, D-021 updated | (this commit) |
-| R-036.2 | After round 3, run the full dev set with the best version, report the rejection rate with a Wilson interval, and freeze the prompt hash before any test letter | in progress: v4 full dev set running | |
+| R-036.2 | After round 3, run the full dev set with the best version, report the rejection rate with a Wilson interval, and freeze the prompt hash before any test letter | done: dev rejection rate 18/127 = 14.2% (Wilson 95% 9.2–21.3%); v4 frozen, sha256 `032f01cb…6a61`, before any test letter | (this commit) |
 
 ## R-037 — Two scoring views and a separate quote-verification result, 2026-12-11
 

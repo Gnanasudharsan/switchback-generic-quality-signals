@@ -1,0 +1,3185 @@
+{
+  "provenance": {
+    "git_commit": "83e1e428eacad8b3afad0055a4ac7cb7a4f2da16",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-12T01:06:58+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "set": "dev",
+  "prompt_version": "v4",
+  "prompt_sha256": "032f01cb6e6af82683918f29c9f52b30aeff73bb6252682496d62b7d03d26a61",
+  "model": "qwen3:14b@bdbd181c33f2",
+  "model_versions": [
+    "qwen3:14b@bdbd181c33f2"
+  ],
+  "complete": true,
+  "letters_in_set": 128,
+  "excluded_from_scoring": [
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aerosol-and-liquid-packaging-inc-676746-07242024",
+      "reason": "its 21 CFR 211.100(a) charge sentence is the worked example in prompt v3 (D-021, R-035)"
+    }
+  ],
+  "views": {
+    "primary": "end-to-end: rejected letters counted as empty predictions (top level)",
+    "secondary": "accepted letters only (accepted_only)"
+  },
+  "limitations": [
+    "Letters without a 21 CFR charge citation have no ground truth and are not evaluated: 142 of 638 in-scope letters (22%) across both sets.",
+    "Ambiguity disagreements are excluded from the main score; the strict score counts them as errors."
+  ],
+  "letters": 127,
+  "letters_without_ground_truth": 32,
+  "letters_evaluated": 95,
+  "letters_rejected_counted_as_empty": 14,
+  "per_category": {
+    "data_integrity": {
+      "tp": 17,
+      "fp": 1,
+      "fn": 8,
+      "precision": {
+        "value": 0.9444444444444444,
+        "n": 18,
+        "ci95": [
+          0.7424269900391908,
+          0.990124809131223
+        ]
+      },
+      "recall": {
+        "value": 0.68,
+        "n": 25,
+        "ci95": [
+          0.4841026912048403,
+          0.8279480978014191
+        ]
+      },
+      "f1": 0.7906976744186047
+    },
+    "contamination_sterility": {
+      "tp": 13,
+      "fp": 5,
+      "fn": 4,
+      "precision": {
+        "value": 0.7222222222222222,
+        "n": 18,
+        "ci95": [
+          0.4912734325899035,
+          0.8750024669953034
+        ]
+      },
+      "recall": {
+        "value": 0.7647058823529411,
+        "n": 17,
+        "ci95": [
+          0.5273820168822574,
+          0.9044495574456308
+        ]
+      },
+      "f1": 0.7428571428571428
+    },
+    "testing_specifications": {
+      "tp": 61,
+      "fp": 6,
+      "fn": 10,
+      "precision": {
+        "value": 0.9104477611940298,
+        "n": 67,
+        "ci95": [
+          0.8180724770954599,
+          0.9583090496057276
+        ]
+      },
+      "recall": {
+        "value": 0.8591549295774648,
+        "n": 71,
+        "ci95": [
+          0.7597825062522716,
+          0.9216579782376113
+        ]
+      },
+      "f1": 0.8840579710144928
+    },
+    "equipment_cleaning": {
+      "tp": 19,
+      "fp": 4,
+      "fn": 4,
+      "precision": {
+        "value": 0.8260869565217391,
+        "n": 23,
+        "ci95": [
+          0.6286235218500337,
+          0.9302134648553532
+        ]
+      },
+      "recall": {
+        "value": 0.8260869565217391,
+        "n": 23,
+        "ci95": [
+          0.6286235218500337,
+          0.9302134648553532
+        ]
+      },
+      "f1": 0.8260869565217391
+    },
+    "process_validation": {
+      "tp": 25,
+      "fp": 10,
+      "fn": 16,
+      "precision": {
+        "value": 0.7142857142857143,
+        "n": 35,
+        "ci95": [
+          0.5494506500237067,
+          0.8367346383775797
+        ]
+      },
+      "recall": {
+        "value": 0.6097560975609756,
+        "n": 41,
+        "ci95": [
+          0.45726856816920847,
+          0.743438550299545
+        ]
+      },
+      "f1": 0.6578947368421052
+    },
+    "quality_unit_oversight": {
+      "tp": 59,
+      "fp": 9,
+      "fn": 11,
+      "precision": {
+        "value": 0.8676470588235294,
+        "n": 68,
+        "ci95": [
+          0.7671994016109834,
+          0.9287775562430499
+        ]
+      },
+      "recall": {
+        "value": 0.8428571428571429,
+        "n": 70,
+        "ci95": [
+          0.7401175333019485,
+          0.9099237947975207
+        ]
+      },
+      "f1": 0.855072463768116
+    },
+    "other": {
+      "tp": 4,
+      "fp": 4,
+      "fn": 12,
+      "precision": {
+        "value": 0.5,
+        "n": 8,
+        "ci95": [
+          0.21521606069626764,
+          0.7847839393037324
+        ]
+      },
+      "recall": {
+        "value": 0.25,
+        "n": 16,
+        "ci95": [
+          0.10182067420167085,
+          0.4949831672970316
+        ]
+      },
+      "f1": 0.3333333333333333
+    }
+  },
+  "micro": {
+    "precision": {
+      "value": 0.8354430379746836,
+      "n": 237,
+      "ci95": [
+        0.7829607106481619,
+        0.877224627617733
+      ]
+    },
+    "recall": {
+      "value": 0.752851711026616,
+      "n": 263,
+      "ci95": [
+        0.6973284840845249,
+        0.801094813995122
+      ]
+    },
+    "f1": 0.7919999999999999,
+    "tp": 198,
+    "fp": 39,
+    "fn": 65
+  },
+  "macro": {
+    "precision": 0.7835905939273828,
+    "recall": 0.6903658584100377,
+    "f1": 0.7340300890990916
+  },
+  "strict": {
+    "per_category": {
+      "data_integrity": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 19,
+        "precision": {
+          "value": 0.9444444444444444,
+          "n": 18,
+          "ci95": [
+            0.7424269900391908,
+            0.990124809131223
+          ]
+        },
+        "recall": {
+          "value": 0.4722222222222222,
+          "n": 36,
+          "ci95": [
+            0.31986041408461635,
+            0.6299406209136547
+          ]
+        },
+        "f1": 0.6296296296296297
+      },
+      "contamination_sterility": {
+        "tp": 13,
+        "fp": 10,
+        "fn": 6,
+        "precision": {
+          "value": 0.5652173913043478,
+          "n": 23,
+          "ci95": [
+            0.3681137494517215,
+            0.7436536478893558
+          ]
+        },
+        "recall": {
+          "value": 0.6842105263157895,
+          "n": 19,
+          "ci95": [
+            0.46010407504696654,
+            0.8463562100152995
+          ]
+        },
+        "f1": 0.6190476190476191
+      },
+      "testing_specifications": {
+        "tp": 61,
+        "fp": 9,
+        "fn": 10,
+        "precision": {
+          "value": 0.8714285714285714,
+          "n": 70,
+          "ci95": [
+            0.7733524395924436,
+            0.9308589991819813
+          ]
+        },
+        "recall": {
+          "value": 0.8591549295774648,
+          "n": 71,
+          "ci95": [
+            0.7597825062522716,
+            0.9216579782376113
+          ]
+        },
+        "f1": 0.8652482269503546
+      },
+      "equipment_cleaning": {
+        "tp": 19,
+        "fp": 5,
+        "fn": 14,
+        "precision": {
+          "value": 0.7916666666666666,
+          "n": 24,
+          "ci95": [
+            0.5952954657887158,
+            0.9075517470563429
+          ]
+        },
+        "recall": {
+          "value": 0.5757575757575758,
+          "n": 33,
+          "ci95": [
+            0.4080726321297921,
+            0.7276440346859849
+          ]
+        },
+        "f1": 0.6666666666666667
+      },
+      "process_validation": {
+        "tp": 25,
+        "fp": 11,
+        "fn": 18,
+        "precision": {
+          "value": 0.6944444444444444,
+          "n": 36,
+          "ci95": [
+            0.5314372701821003,
+            0.819955484830002
+          ]
+        },
+        "recall": {
+          "value": 0.5813953488372093,
+          "n": 43,
+          "ci95": [
+            0.4332857727465659,
+            0.7161544916512438
+          ]
+        },
+        "f1": 0.6329113924050633
+      },
+      "quality_unit_oversight": {
+        "tp": 59,
+        "fp": 9,
+        "fn": 11,
+        "precision": {
+          "value": 0.8676470588235294,
+          "n": 68,
+          "ci95": [
+            0.7671994016109834,
+            0.9287775562430499
+          ]
+        },
+        "recall": {
+          "value": 0.8428571428571429,
+          "n": 70,
+          "ci95": [
+            0.7401175333019485,
+            0.9099237947975207
+          ]
+        },
+        "f1": 0.855072463768116
+      },
+      "other": {
+        "tp": 4,
+        "fp": 7,
+        "fn": 12,
+        "precision": {
+          "value": 0.36363636363636365,
+          "n": 11,
+          "ci95": [
+            0.15166470989133157,
+            0.6461988273798758
+          ]
+        },
+        "recall": {
+          "value": 0.25,
+          "n": 16,
+          "ci95": [
+            0.10182067420167085,
+            0.4949831672970316
+          ]
+        },
+        "f1": 0.2962962962962963
+      }
+    },
+    "micro": {
+      "precision": {
+        "value": 0.792,
+        "n": 250,
+        "ci95": [
+          0.7374559714962133,
+          0.8377061814611334
+        ]
+      },
+      "recall": {
+        "value": 0.6875,
+        "n": 288,
+        "ci95": [
+          0.6317962442932383,
+          0.7382676952648766
+        ]
+      },
+      "f1": 0.7360594795539033,
+      "tp": 198,
+      "fp": 52,
+      "fn": 90
+    },
+    "macro": {
+      "precision": 0.7283549915354811,
+      "recall": 0.6093711065096292,
+      "f1": 0.6635715454342894
+    }
+  },
+  "evidence_verification": {
+    "first_attempt": {
+      "value": 0.9467312348668281,
+      "n": 413,
+      "ci95": [
+        0.920666554033956,
+        0.9645620913851174
+      ]
+    },
+    "all_attempts": {
+      "value": 0.9016393442622951,
+      "n": 488,
+      "ci95": [
+        0.8719975145316693,
+        0.9250072782151896
+      ]
+    }
+  },
+  "ambiguity_disagreements": {
+    "count": 38,
+    "by_category_and_kind": {
+      "contamination_sterility:extra_alternative": 5,
+      "contamination_sterility:missed_ambiguous_only": 2,
+      "data_integrity:missed_ambiguous_only": 11,
+      "equipment_cleaning:extra_alternative": 1,
+      "equipment_cleaning:missed_ambiguous_only": 10,
+      "other:extra_alternative": 3,
+      "process_validation:extra_alternative": 1,
+      "process_validation:missed_ambiguous_only": 2,
+      "testing_specifications:extra_alternative": 3
+    },
+    "items": [
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aq-usa-inc-dba-ross-healthcare-inc-719517-02122026",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.160(b)",
+          "211.165(b)",
+          "211.165(e)",
+          "211.166(a)",
+          "211.188(b)",
+          "211.22",
+          "211.80(a)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aromas-para-el-alma-sa-672728-09102024",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.101",
+          "211.137(a)",
+          "211.165(a)",
+          "211.165(b)",
+          "211.188",
+          "211.22",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/auriga-research-pvt-ltd-730694-08122026",
+        "category": "testing_specifications",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.194(a)",
+          "211.22(d)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/babikian-healthcare-products-cjsc-730513-09212026",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.137(a)",
+          "211.165(a)",
+          "211.165(b)",
+          "211.188",
+          "211.22",
+          "211.22(a)",
+          "211.22(d)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bbc-group-limited-614659-08042021",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.160(b)",
+          "211.67(a)",
+          "211.68(b)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/colgin-inc-670332-01252024",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.137(a)",
+          "211.165(b)",
+          "211.180(e)",
+          "211.192",
+          "211.22",
+          "211.25(a)",
+          "211.67(a)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cosmetic-science-laboratories-llc-645558-03102023",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.188",
+          "211.22",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ct-dream-co-ltd-678300-04112024",
+        "category": "contamination_sterility",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.100(a)",
+          "211.58",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ct-dream-co-ltd-678300-04112024",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.58",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dabur-india-limited-728828-07242026",
+        "category": "testing_specifications",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.100(a)",
+          "211.194(a)",
+          "211.22(a)",
+          "211.67(b)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dr-brite-llc-684466-11212024",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.137(a)",
+          "211.165(a)",
+          "211.165(b)",
+          "211.188",
+          "211.22",
+          "211.25(a)",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dr-brite-llc-684466-11212024",
+        "category": "other",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.100(a)",
+          "211.137(a)",
+          "211.165(a)",
+          "211.165(b)",
+          "211.188",
+          "211.22",
+          "211.25(a)",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dr-retter-ec-wladyslaw-retter-619881-03142022",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.100(b)",
+          "211.160(b)",
+          "211.188(b)",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/drivergent-inc-647234-05012023",
+        "category": "contamination_sterility",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "207.77(a)",
+          "211.100(a)",
+          "211.165(a)",
+          "211.166(a)",
+          "211.180(e)",
+          "211.182",
+          "211.188",
+          "211.192",
+          "211.198",
+          "211.22(a)",
+          "211.22(d)",
+          "211.58",
+          "211.84(2)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/drivergent-inc-647234-05012023",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "207.77(a)",
+          "211.100(a)",
+          "211.165(a)",
+          "211.166(a)",
+          "211.180(e)",
+          "211.182",
+          "211.188",
+          "211.192",
+          "211.198",
+          "211.22(a)",
+          "211.22(d)",
+          "211.58",
+          "211.84(2)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/exela-pharma-sciences-llc-709859-07022025",
+        "category": "contamination_sterility",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "200.10(b)",
+          "210.1(b)",
+          "211.100(a)",
+          "211.165(d)",
+          "211.166(a)",
+          "211.167(a)",
+          "211.192",
+          "211.194(a)",
+          "211.194(a)(8)",
+          "211.25(a)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-kabi-usa-llc-733107-09222026",
+        "category": "process_validation",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.110(a)",
+          "211.113(b)",
+          "211.192",
+          "211.42(c)(10)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/furley-bioextracts-sdn-bhd-614592-09132021",
+        "category": "other",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.137(a)",
+          "211.165(a)",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/green-wave-analytical-llc-630965-08192022",
+        "category": "contamination_sterility",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.165(e)",
+          "211.194(a)",
+          "211.22(a)",
+          "211.22(d)",
+          "211.42(c)(10)(iv)",
+          "211.68(b)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/healwell-homeo-private-limited-706206-06122025",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.160(b)",
+          "211.188(b)",
+          "211.22",
+          "211.22(d)",
+          "211.67(a)",
+          "211.67(b)",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/healwell-homeo-private-limited-706206-06122025",
+        "category": "contamination_sterility",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.100(a)",
+          "211.160(b)",
+          "211.188(b)",
+          "211.22",
+          "211.22(d)",
+          "211.67(a)",
+          "211.67(b)",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/healwell-homeo-private-limited-706206-06122025",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.160(b)",
+          "211.188(b)",
+          "211.22",
+          "211.22(d)",
+          "211.67(a)",
+          "211.67(b)",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/honest-globe-inc-597177-03152021",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "201.66(b)(2)",
+          "207.77(a)",
+          "211.100(a)",
+          "211.188(b)",
+          "211.22(a)",
+          "211.22(d)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/huons-co-ltd-724650-06152026",
+        "category": "testing_specifications",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.113(b)",
+          "211.192",
+          "211.194(a)",
+          "211.42(c)(10)(vi)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kaylaan-llc-681977-08192024",
+        "category": "contamination_sterility",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.100(a)",
+          "211.165(a)",
+          "211.166(a)",
+          "211.180(e)",
+          "211.188(b)",
+          "211.22(a)",
+          "211.22(d)",
+          "211.25(a)",
+          "211.58",
+          "211.67(b)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kor-chem-inc-661280-09112023",
+        "category": "contamination_sterility",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "207.29",
+          "207.57(b)(ii)",
+          "211.100(a)",
+          "211.160(b)",
+          "211.165(b)",
+          "211.166(a)",
+          "211.22",
+          "211.67(b)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/lcc-ltd-688576-11212024",
+        "category": "process_validation",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.160(b)",
+          "211.166(a)",
+          "211.186(a)",
+          "211.188(b)",
+          "211.194(a)",
+          "211.22",
+          "211.22(a)",
+          "211.22(d)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/maison-terre-llc-610315-04012021",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "201.5",
+          "211.113(a)",
+          "211.130(c)",
+          "211.137(a)",
+          "211.150",
+          "211.165(b)",
+          "211.22",
+          "211.22(a)",
+          "211.42(c)",
+          "211.67(b)",
+          "211.84(d)(6)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/miers-laboratories-ltd-715378-11032025",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.188(b)",
+          "211.22",
+          "211.22(a)",
+          "211.22(d)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/new-england-life-care-inc-dba-advanced-compounding-solutions-659161-05162023",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "200.10(b)",
+          "210.1(b)",
+          "211.113(b)",
+          "211.192",
+          "211.198(a)",
+          "211.42(c)(10)(iii)",
+          "211.42(c)(10)(v)",
+          "211.58"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.160(b)",
+          "211.166(a)",
+          "211.188",
+          "211.194",
+          "211.22(a)",
+          "211.22(d)",
+          "211.58",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.160(b)",
+          "211.166(a)",
+          "211.188",
+          "211.194",
+          "211.22(a)",
+          "211.22(d)",
+          "211.58",
+          "211.84(d)(1)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/s-j-international-enterprises-public-company-limited-668482-01262024",
+        "category": "process_validation",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.188",
+          "211.22"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/somerset-therapeutics-private-limited-711340-09042025",
+        "category": "equipment_cleaning",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.113(b)",
+          "211.192",
+          "211.42(c)(10)(vi)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.192",
+          "211.22(a)",
+          "211.67(a)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/suretec-innovations-llc-730122-08132026",
+        "category": "other",
+        "kind": "extra_alternative",
+        "charge_sections": [
+          "211.100(a)",
+          "211.165(b)",
+          "211.166(a)",
+          "211.192",
+          "211.22",
+          "211.22(d)",
+          "211.25(c)",
+          "211.84(d)(1)",
+          "211.84(d)(2)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tianjin-darentang-jingwanhong-pharmaceutical-co-ltd-683619-10302024",
+        "category": "equipment_cleaning",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.160(a)",
+          "211.166",
+          "211.67(a)"
+        ]
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/woodbine-products-company-inc-729345-07272026",
+        "category": "data_integrity",
+        "kind": "missed_ambiguous_only",
+        "charge_sections": [
+          "211.100(a)",
+          "211.160(b)",
+          "211.165(a)",
+          "211.166(a)",
+          "211.188",
+          "211.22",
+          "211.22(d)",
+          "211.84(d)(1)"
+        ]
+      }
+    ]
+  },
+  "errors": [
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.192"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "category": "contamination_sterility",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/amwiner-raphe-holdings-llc-dba-raphegenerics-corp-698782-01292025",
+      "category": "quality_unit_oversight",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aq-usa-inc-dba-ross-healthcare-inc-719517-02122026",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.165(b)",
+        "211.165(e)",
+        "211.166(a)",
+        "211.188(b)",
+        "211.22",
+        "211.80(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.63"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "category": "equipment_cleaning",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.63"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.63"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.63"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/babikian-healthcare-products-cjsc-730513-09212026",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.137(a)",
+        "211.165(a)",
+        "211.165(b)",
+        "211.188",
+        "211.22",
+        "211.22(a)",
+        "211.22(d)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/baxter-healthcare-corporation-654136-07252023",
+      "category": "testing_specifications",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.100(b)",
+        "211.192",
+        "211.63",
+        "211.67(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bbc-group-limited-614659-08042021",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "211.160(b)",
+        "211.67(a)",
+        "211.68(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bbc-group-limited-614659-08042021",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "211.160(b)",
+        "211.67(a)",
+        "211.68(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/beo-pharma-inc-dba-beo-pharmaceuticals-inc-701364-04092025",
+      "category": "equipment_cleaning",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.165(a)",
+        "211.22(a)",
+        "211.22(d)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/colgin-inc-670332-01252024",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.137(a)",
+        "211.165(b)",
+        "211.180(e)",
+        "211.192",
+        "211.22",
+        "211.25(a)",
+        "211.67(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/colorful-products-corporation-624415-05102022",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(a)",
+        "211.166(a)",
+        "211.180(e)",
+        "211.192",
+        "211.22",
+        "211.67(a)",
+        "211.67(b)",
+        "211.68(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cosmetic-science-laboratories-llc-645558-03102023",
+      "category": "equipment_cleaning",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.188",
+        "211.22",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/cosmetic-science-laboratories-llc-645558-03102023",
+      "category": "other",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.188",
+        "211.22",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/distribuidora-lagunera-del-norte-sa-de-cv-610939-03232021",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "207.77(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dr-brite-llc-684466-11212024",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.137(a)",
+        "211.165(a)",
+        "211.165(b)",
+        "211.188",
+        "211.22",
+        "211.25(a)",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dr-retter-ec-wladyslaw-retter-619881-03142022",
+      "category": "equipment_cleaning",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.100(b)",
+        "211.160(b)",
+        "211.188(b)",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dr-retter-ec-wladyslaw-retter-619881-03142022",
+      "category": "quality_unit_oversight",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.100(b)",
+        "211.160(b)",
+        "211.188(b)",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/drivergent-inc-647234-05012023",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "207.77(a)",
+        "211.100(a)",
+        "211.165(a)",
+        "211.166(a)",
+        "211.180(e)",
+        "211.182",
+        "211.188",
+        "211.192",
+        "211.198",
+        "211.22(a)",
+        "211.22(d)",
+        "211.58",
+        "211.84(2)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/drivergent-inc-647234-05012023",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "207.77(a)",
+        "211.100(a)",
+        "211.165(a)",
+        "211.166(a)",
+        "211.180(e)",
+        "211.182",
+        "211.188",
+        "211.192",
+        "211.198",
+        "211.22(a)",
+        "211.22(d)",
+        "211.58",
+        "211.84(2)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/dyno-manufacturing-inc-700785-04092025",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.137(a)",
+        "211.180(e)",
+        "211.22",
+        "211.22(d)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/elemental-herbs-inc-dba-all-good-654879-10202023",
+      "category": "other",
+      "kind": "fp",
+      "charge_sections": [
+        "211.166(a)",
+        "211.22(a)",
+        "211.22(d)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/eugia-pharma-specialities-limited-730469-08132026",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "211.113(b)",
+        "211.42(c)(10)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/exela-pharma-sciences-llc-709859-07022025",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "200.10(b)",
+        "210.1(b)",
+        "211.100(a)",
+        "211.165(d)",
+        "211.166(a)",
+        "211.167(a)",
+        "211.192",
+        "211.194(a)",
+        "211.194(a)(8)",
+        "211.25(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/exela-pharma-sciences-llc-709859-07022025",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "200.10(b)",
+        "210.1(b)",
+        "211.100(a)",
+        "211.165(d)",
+        "211.166(a)",
+        "211.167(a)",
+        "211.192",
+        "211.194(a)",
+        "211.194(a)(8)",
+        "211.25(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fancystage-unipessoal-lda-678453-06042024",
+      "category": "equipment_cleaning",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.22",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/firstcham-co-ltd-672903-04032024",
+      "category": "contamination_sterility",
+      "kind": "fp",
+      "charge_sections": [
+        "207.77(a)",
+        "211.100(a)",
+        "211.100(b)",
+        "211.194(a)",
+        "211.22",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/firstcham-co-ltd-672903-04032024",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "207.77(a)",
+        "211.100(a)",
+        "211.100(b)",
+        "211.194(a)",
+        "211.22",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/foshan-biours-biosciences-co-ltd-611319-03102021",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.166(a)",
+        "211.67(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-kabi-usa-llc-733107-09222026",
+      "category": "contamination_sterility",
+      "kind": "fn",
+      "charge_sections": [
+        "211.110(a)",
+        "211.113(b)",
+        "211.192",
+        "211.42(c)(10)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-kabi-usa-llc-733107-09222026",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.110(a)",
+        "211.113(b)",
+        "211.192",
+        "211.42(c)(10)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/green-wave-analytical-llc-630965-08192022",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "211.165(e)",
+        "211.194(a)",
+        "211.22(a)",
+        "211.22(d)",
+        "211.42(c)(10)(iv)",
+        "211.68(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/green-wave-analytical-llc-630965-08192022",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "211.165(e)",
+        "211.194(a)",
+        "211.22(a)",
+        "211.22(d)",
+        "211.42(c)(10)(iv)",
+        "211.68(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/green-wave-analytical-llc-630965-08192022",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.165(e)",
+        "211.194(a)",
+        "211.22(a)",
+        "211.22(d)",
+        "211.42(c)(10)(iv)",
+        "211.68(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/grupo-quimico-srl-674010-04302024",
+      "category": "quality_unit_oversight",
+      "kind": "fp",
+      "charge_sections": [
+        "211.160(b)",
+        "211.194(a)",
+        "211.68(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/guangdong-bangze-medicine-co-ltd-734509-10262026",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/gulsah-uretim-kozmetik-sanayi-anonim-sirketi-611591-05132021",
+      "category": "quality_unit_oversight",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.166(a)",
+        "211.84(2)",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/handock-cosmetics-co-ltd-658737-10042023",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "207.29",
+        "207.57(b)(iii)",
+        "211.22",
+        "211.63",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/healwell-homeo-private-limited-706206-06122025",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.188(b)",
+        "211.22",
+        "211.22(d)",
+        "211.67(a)",
+        "211.67(b)",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/higley-industries-inc-669170-02222024",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.166(a)",
+        "211.180(e)",
+        "211.188(b)",
+        "211.22",
+        "211.22(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/honest-globe-inc-597177-03152021",
+      "category": "testing_specifications",
+      "kind": "fp",
+      "charge_sections": [
+        "201.66(b)(2)",
+        "207.77(a)",
+        "211.100(a)",
+        "211.188(b)",
+        "211.22(a)",
+        "211.22(d)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/honest-globe-inc-597177-03152021",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "201.66(b)(2)",
+        "207.77(a)",
+        "211.100(a)",
+        "211.188(b)",
+        "211.22(a)",
+        "211.22(d)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/huangshi-hygienic-material-medicine-co-ltd-700658-03242025",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "211.137(a)",
+        "211.165(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/integrity-partners-group-716953-12152025",
+      "category": "quality_unit_oversight",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(a)",
+        "211.165(b)",
+        "211.67(b)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/international-medication-systems-limited-727560-07022026",
+      "category": "equipment_cleaning",
+      "kind": "fn",
+      "charge_sections": [
+        "211.113(b)",
+        "211.192",
+        "211.42(c)(10)",
+        "211.63"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kath-khemicals-llc-711699-09222025",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "211.165(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kath-khemicals-llc-711699-09222025",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.165(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kaylaan-llc-681977-08192024",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(a)",
+        "211.166(a)",
+        "211.180(e)",
+        "211.188(b)",
+        "211.22(a)",
+        "211.22(d)",
+        "211.25(a)",
+        "211.58",
+        "211.67(b)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kor-chem-inc-661280-09112023",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "207.29",
+        "207.57(b)(ii)",
+        "211.100(a)",
+        "211.160(b)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.67(b)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kor-chem-inc-661280-09112023",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "207.29",
+        "207.57(b)(ii)",
+        "211.100(a)",
+        "211.160(b)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.67(b)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/lcc-ltd-688576-11212024",
+      "category": "other",
+      "kind": "fp",
+      "charge_sections": [
+        "211.160(b)",
+        "211.166(a)",
+        "211.186(a)",
+        "211.188(b)",
+        "211.194(a)",
+        "211.22",
+        "211.22(a)",
+        "211.22(d)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/lico-industries-llc-dba-american-towelette-company-729921-07302026",
+      "category": "testing_specifications",
+      "kind": "fp",
+      "charge_sections": [
+        "211.188(b)",
+        "211.192",
+        "211.198(a)",
+        "211.22(a)",
+        "211.22(d)",
+        "211.67(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/maison-terre-llc-610315-04012021",
+      "category": "contamination_sterility",
+      "kind": "fn",
+      "charge_sections": [
+        "201.5",
+        "211.113(a)",
+        "211.130(c)",
+        "211.137(a)",
+        "211.150",
+        "211.165(b)",
+        "211.22",
+        "211.22(a)",
+        "211.42(c)",
+        "211.67(b)",
+        "211.84(d)(6)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/maison-terre-llc-610315-04012021",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "201.5",
+        "211.113(a)",
+        "211.130(c)",
+        "211.137(a)",
+        "211.150",
+        "211.165(b)",
+        "211.22",
+        "211.22(a)",
+        "211.42(c)",
+        "211.67(b)",
+        "211.84(d)(6)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/maison-terre-llc-610315-04012021",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "201.5",
+        "211.113(a)",
+        "211.130(c)",
+        "211.137(a)",
+        "211.150",
+        "211.165(b)",
+        "211.22",
+        "211.22(a)",
+        "211.42(c)",
+        "211.67(b)",
+        "211.84(d)(6)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/maison-terre-llc-610315-04012021",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "201.5",
+        "211.113(a)",
+        "211.130(c)",
+        "211.137(a)",
+        "211.150",
+        "211.165(b)",
+        "211.22",
+        "211.22(a)",
+        "211.42(c)",
+        "211.67(b)",
+        "211.84(d)(6)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/max-chemical-inc-682037-06202024",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.137(a)",
+        "211.165(a)",
+        "211.165(b)",
+        "211.192",
+        "211.22",
+        "211.25(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medical-products-laboratories-inc-721916-04092026",
+      "category": "contamination_sterility",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.113(a)",
+        "211.166(a)",
+        "211.192"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medical-products-laboratories-inc-721916-04092026",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.113(a)",
+        "211.166(a)",
+        "211.192"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medical-products-laboratories-inc-721916-04092026",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.113(a)",
+        "211.166(a)",
+        "211.192"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medical-products-laboratories-inc-721916-04092026",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.113(a)",
+        "211.166(a)",
+        "211.192"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/midlab-incorporated-642374-02152023",
+      "category": "other",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.192",
+        "211.22",
+        "211.22(d)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/mirfeel-korea-co-ltd-627401-06222022",
+      "category": "contamination_sterility",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.166(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/mirfeel-korea-co-ltd-627401-06222022",
+      "category": "quality_unit_oversight",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.166(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/new-england-life-care-inc-dba-advanced-compounding-solutions-659161-05162023",
+      "category": "testing_specifications",
+      "kind": "fp",
+      "charge_sections": [
+        "200.10(b)",
+        "210.1(b)",
+        "211.113(b)",
+        "211.192",
+        "211.198(a)",
+        "211.42(c)(10)(iii)",
+        "211.42(c)(10)(v)",
+        "211.58"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/new-england-life-care-inc-dba-advanced-compounding-solutions-659161-05162023",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "200.10(b)",
+        "210.1(b)",
+        "211.113(b)",
+        "211.192",
+        "211.198(a)",
+        "211.42(c)(10)(iii)",
+        "211.42(c)(10)(v)",
+        "211.58"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/ningbo-poplar-daily-use-669486-02052024",
+      "category": "quality_unit_oversight",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.166(a)",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nowrez-ismail-shukri-company-682810-07112024",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.166(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nubratori-inc-dba-nubratori-rx-700513-01222025",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "200.10(b)",
+        "210.1(b)",
+        "211.113(b)",
+        "211.165(d)",
+        "211.42(c)(10)(iv)",
+        "211.67(b)",
+        "211.84(d)(2)",
+        "211.84(d)(6)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/nubratori-inc-dba-nubratori-rx-700513-01222025",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "200.10(b)",
+        "210.1(b)",
+        "211.113(b)",
+        "211.165(d)",
+        "211.42(c)(10)(iv)",
+        "211.67(b)",
+        "211.84(d)(2)",
+        "211.84(d)(6)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/omega-tech-labs-llc-679700-07232024",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.113(a)",
+        "211.166(a)",
+        "211.22",
+        "211.84(d)(1)",
+        "221.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.166(a)",
+        "211.188",
+        "211.194",
+        "211.22(a)",
+        "211.22(d)",
+        "211.58",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.166(a)",
+        "211.188",
+        "211.194",
+        "211.22(a)",
+        "211.22(d)",
+        "211.58",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.166(a)",
+        "211.188",
+        "211.194",
+        "211.22(a)",
+        "211.22(d)",
+        "211.58",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/prime-lab-llc-667057-01022024",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.137(a)",
+        "211.165(a)",
+        "211.192",
+        "211.22(a)",
+        "211.22(d)",
+        "211.67(b)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/reliance-life-sciences-private-limited-730801-08182026",
+      "category": "quality_unit_oversight",
+      "kind": "fp",
+      "charge_sections": [
+        "211.113(b)",
+        "211.194(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/safecor-health-llc-657886-09052023",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "211.130(e)",
+        "211.22",
+        "211.67(b)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/safecor-health-llc-657886-09052023",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "211.130(e)",
+        "211.22",
+        "211.67(b)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/saruhan-kimya-ve-temizlik-urunleri-sanayi-ticaret-anonim-sirketi-corlu-subesi-669487-11062023",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/staska-pharmaceuticals-inc-699291-05052025",
+      "category": "testing_specifications",
+      "kind": "fp",
+      "charge_sections": [
+        "200.10(b)",
+        "210.1(b)",
+        "211.100(a)",
+        "211.113(b)",
+        "211.192",
+        "211.25(a)",
+        "211.42(c)(10)(iv)",
+        "211.67(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/staska-pharmaceuticals-inc-699291-05052025",
+      "category": "other",
+      "kind": "fn",
+      "charge_sections": [
+        "200.10(b)",
+        "210.1(b)",
+        "211.100(a)",
+        "211.113(b)",
+        "211.192",
+        "211.25(a)",
+        "211.42(c)(10)(iv)",
+        "211.67(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "211.192",
+        "211.22(a)",
+        "211.67(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.192",
+        "211.22(a)",
+        "211.67(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sudesan-temizlik-urunleri-ve-ambalaj-sanaryi-ticaret-anomin-sirketi-666900-11132023",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.166(a)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sun-pharmaceutical-industries-ltd-636199-10162023",
+      "category": "contamination_sterility",
+      "kind": "fn",
+      "charge_sections": [
+        "211.113(b)",
+        "211.192",
+        "211.42(c)(10)",
+        "211.63",
+        "211.67(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sun-pharmaceutical-industries-ltd-636199-10162023",
+      "category": "equipment_cleaning",
+      "kind": "fn",
+      "charge_sections": [
+        "211.113(b)",
+        "211.192",
+        "211.42(c)(10)",
+        "211.63",
+        "211.67(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sun-pharmaceutical-industries-ltd-636199-10162023",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.113(b)",
+        "211.192",
+        "211.42(c)(10)",
+        "211.63",
+        "211.67(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/suretec-innovations-llc-730122-08132026",
+      "category": "contamination_sterility",
+      "kind": "fp",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.192",
+        "211.22",
+        "211.22(d)",
+        "211.25(c)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/suretec-innovations-llc-730122-08132026",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.192",
+        "211.22",
+        "211.22(d)",
+        "211.25(c)",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tct-nutraceuticals-sdn-bhd-680743-06052024",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.166(a)",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tianjin-darentang-jingwanhong-pharmaceutical-co-ltd-683619-10302024",
+      "category": "testing_specifications",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(a)",
+        "211.166",
+        "211.67(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tianjin-darentang-jingwanhong-pharmaceutical-co-ltd-683619-10302024",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(a)",
+        "211.166",
+        "211.67(a)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/toyobo-co-ltd-614177-08192021",
+      "category": "quality_unit_oversight",
+      "kind": "fn",
+      "charge_sections": [
+        "211.192"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tsp-solutions-pte-ltd-735071-10222026",
+      "category": "process_validation",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(b)",
+        "211.165(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.22",
+        "211.84(d)(1)",
+        "211.84(d)(2)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/usv-private-limited-735938-11022026",
+      "category": "equipment_cleaning",
+      "kind": "fn",
+      "charge_sections": [
+        "211.113(b)",
+        "211.160(b)",
+        "211.42(c)",
+        "211.63"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/usv-private-limited-735938-11022026",
+      "category": "quality_unit_oversight",
+      "kind": "fp",
+      "charge_sections": [
+        "211.113(b)",
+        "211.160(b)",
+        "211.42(c)",
+        "211.63"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/verde-cosmetic-labs-llc-622534-03302022",
+      "category": "data_integrity",
+      "kind": "fn",
+      "charge_sections": [
+        "211.100(a)",
+        "211.160(a)",
+        "211.165(b)",
+        "211.166(a)",
+        "211.180(e)",
+        "211.192",
+        "211.22",
+        "211.67(b)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/viatris-inc-690897-12192024",
+      "category": "data_integrity",
+      "kind": "fp",
+      "charge_sections": [
+        "211.192",
+        "211.22(d)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/viatris-inc-690897-12192024",
+      "category": "testing_specifications",
+      "kind": "fp",
+      "charge_sections": [
+        "211.192",
+        "211.22(d)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/xiamen-wally-bath-manufacture-co-ltd-669407-11152023",
+      "category": "process_validation",
+      "kind": "fp",
+      "charge_sections": [
+        "211.165(a)",
+        "211.166(a)",
+        "211.84(d)(1)"
+      ]
+    },
+    {
+      "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/yiling-pharmaceutical-ltd-699738-03272025",
+      "category": "contamination_sterility",
+      "kind": "fp",
+      "charge_sections": [
+        "211.22",
+        "211.63"
+      ]
+    }
+  ],
+  "accepted_only": {
+    "letters": 109,
+    "letters_evaluated": 81,
+    "per_category": {
+      "data_integrity": {
+        "tp": 17,
+        "fp": 1,
+        "fn": 6,
+        "precision": {
+          "value": 0.9444444444444444,
+          "n": 18,
+          "ci95": [
+            0.7424269900391908,
+            0.990124809131223
+          ]
+        },
+        "recall": {
+          "value": 0.7391304347826086,
+          "n": 23,
+          "ci95": [
+            0.5352999499700668,
+            0.8745138402805501
+          ]
+        },
+        "f1": 0.8292682926829269
+      },
+      "contamination_sterility": {
+        "tp": 13,
+        "fp": 5,
+        "fn": 0,
+        "precision": {
+          "value": 0.7222222222222222,
+          "n": 18,
+          "ci95": [
+            0.4912734325899035,
+            0.8750024669953034
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "n": 13,
+          "ci95": [
+            0.7719046248681998,
+            1.0
+          ]
+        },
+        "f1": 0.8387096774193548
+      },
+      "testing_specifications": {
+        "tp": 61,
+        "fp": 6,
+        "fn": 1,
+        "precision": {
+          "value": 0.9104477611940298,
+          "n": 67,
+          "ci95": [
+            0.8180724770954599,
+            0.9583090496057276
+          ]
+        },
+        "recall": {
+          "value": 0.9838709677419355,
+          "n": 62,
+          "ci95": [
+            0.9141327965227978,
+            0.997147132862919
+          ]
+        },
+        "f1": 0.9457364341085271
+      },
+      "equipment_cleaning": {
+        "tp": 19,
+        "fp": 4,
+        "fn": 2,
+        "precision": {
+          "value": 0.8260869565217391,
+          "n": 23,
+          "ci95": [
+            0.6286235218500337,
+            0.9302134648553532
+          ]
+        },
+        "recall": {
+          "value": 0.9047619047619048,
+          "n": 21,
+          "ci95": [
+            0.7108586073515344,
+            0.9734812328017302
+          ]
+        },
+        "f1": 0.8636363636363636
+      },
+      "process_validation": {
+        "tp": 25,
+        "fp": 10,
+        "fn": 12,
+        "precision": {
+          "value": 0.7142857142857143,
+          "n": 35,
+          "ci95": [
+            0.5494506500237067,
+            0.8367346383775797
+          ]
+        },
+        "recall": {
+          "value": 0.6756756756756757,
+          "n": 37,
+          "ci95": [
+            0.514636671137366,
+            0.8036673355286044
+          ]
+        },
+        "f1": 0.6944444444444444
+      },
+      "quality_unit_oversight": {
+        "tp": 59,
+        "fp": 9,
+        "fn": 0,
+        "precision": {
+          "value": 0.8676470588235294,
+          "n": 68,
+          "ci95": [
+            0.7671994016109834,
+            0.9287775562430499
+          ]
+        },
+        "recall": {
+          "value": 1.0,
+          "n": 59,
+          "ci95": [
+            0.9388706285678009,
+            0.9999999999999999
+          ]
+        },
+        "f1": 0.9291338582677166
+      },
+      "other": {
+        "tp": 4,
+        "fp": 4,
+        "fn": 10,
+        "precision": {
+          "value": 0.5,
+          "n": 8,
+          "ci95": [
+            0.21521606069626764,
+            0.7847839393037324
+          ]
+        },
+        "recall": {
+          "value": 0.2857142857142857,
+          "n": 14,
+          "ci95": [
+            0.11721378562701742,
+            0.5464908452599742
+          ]
+        },
+        "f1": 0.36363636363636365
+      }
+    },
+    "micro": {
+      "precision": {
+        "value": 0.8354430379746836,
+        "n": 237,
+        "ci95": [
+          0.7829607106481619,
+          0.877224627617733
+        ]
+      },
+      "recall": {
+        "value": 0.8646288209606987,
+        "n": 229,
+        "ci95": [
+          0.8142596321997533,
+          0.9029665903224893
+        ]
+      },
+      "f1": 0.849785407725322,
+      "tp": 198,
+      "fp": 39,
+      "fn": 31
+    },
+    "macro": {
+      "precision": 0.7835905939273828,
+      "recall": 0.798450466953773,
+      "f1": 0.7909507421677509
+    },
+    "strict": {
+      "per_category": {
+        "data_integrity": {
+          "tp": 17,
+          "fp": 1,
+          "fn": 16,
+          "precision": {
+            "value": 0.9444444444444444,
+            "n": 18,
+            "ci95": [
+              0.7424269900391908,
+              0.990124809131223
+            ]
+          },
+          "recall": {
+            "value": 0.5151515151515151,
+            "n": 33,
+            "ci95": [
+              0.35218375332643687,
+              0.6749595800367185
+            ]
+          },
+          "f1": 0.6666666666666666
+        },
+        "contamination_sterility": {
+          "tp": 13,
+          "fp": 10,
+          "fn": 1,
+          "precision": {
+            "value": 0.5652173913043478,
+            "n": 23,
+            "ci95": [
+              0.3681137494517215,
+              0.7436536478893558
+            ]
+          },
+          "recall": {
+            "value": 0.9285714285714286,
+            "n": 14,
+            "ci95": [
+              0.6853129533326209,
+              0.9872777848933957
+            ]
+          },
+          "f1": 0.7027027027027025
+        },
+        "testing_specifications": {
+          "tp": 61,
+          "fp": 9,
+          "fn": 1,
+          "precision": {
+            "value": 0.8714285714285714,
+            "n": 70,
+            "ci95": [
+              0.7733524395924436,
+              0.9308589991819813
+            ]
+          },
+          "recall": {
+            "value": 0.9838709677419355,
+            "n": 62,
+            "ci95": [
+              0.9141327965227978,
+              0.997147132862919
+            ]
+          },
+          "f1": 0.9242424242424242
+        },
+        "equipment_cleaning": {
+          "tp": 19,
+          "fp": 5,
+          "fn": 7,
+          "precision": {
+            "value": 0.7916666666666666,
+            "n": 24,
+            "ci95": [
+              0.5952954657887158,
+              0.9075517470563429
+            ]
+          },
+          "recall": {
+            "value": 0.7307692307692307,
+            "n": 26,
+            "ci95": [
+              0.5391695946498539,
+              0.862955517521567
+            ]
+          },
+          "f1": 0.76
+        },
+        "process_validation": {
+          "tp": 25,
+          "fp": 11,
+          "fn": 13,
+          "precision": {
+            "value": 0.6944444444444444,
+            "n": 36,
+            "ci95": [
+              0.5314372701821003,
+              0.819955484830002
+            ]
+          },
+          "recall": {
+            "value": 0.6578947368421053,
+            "n": 38,
+            "ci95": [
+              0.4989210342647263,
+              0.7878758490381226
+            ]
+          },
+          "f1": 0.6756756756756757
+        },
+        "quality_unit_oversight": {
+          "tp": 59,
+          "fp": 9,
+          "fn": 0,
+          "precision": {
+            "value": 0.8676470588235294,
+            "n": 68,
+            "ci95": [
+              0.7671994016109834,
+              0.9287775562430499
+            ]
+          },
+          "recall": {
+            "value": 1.0,
+            "n": 59,
+            "ci95": [
+              0.9388706285678009,
+              0.9999999999999999
+            ]
+          },
+          "f1": 0.9291338582677166
+        },
+        "other": {
+          "tp": 4,
+          "fp": 7,
+          "fn": 10,
+          "precision": {
+            "value": 0.36363636363636365,
+            "n": 11,
+            "ci95": [
+              0.15166470989133157,
+              0.6461988273798758
+            ]
+          },
+          "recall": {
+            "value": 0.2857142857142857,
+            "n": 14,
+            "ci95": [
+              0.11721378562701742,
+              0.5464908452599742
+            ]
+          },
+          "f1": 0.32
+        }
+      },
+      "micro": {
+        "precision": {
+          "value": 0.792,
+          "n": 250,
+          "ci95": [
+            0.7374559714962133,
+            0.8377061814611334
+          ]
+        },
+        "recall": {
+          "value": 0.8048780487804879,
+          "n": 246,
+          "ci95": [
+            0.7508274230678255,
+            0.8495533170689332
+          ]
+        },
+        "f1": 0.7983870967741936,
+        "tp": 198,
+        "fp": 52,
+        "fn": 48
+      },
+      "macro": {
+        "precision": 0.7283549915354811,
+        "recall": 0.7288531663986431,
+        "f1": 0.7286039938116939
+      }
+    }
+  },
+  "quote_verification": {
+    "letters": 127,
+    "rejected_any_reason": {
+      "value": 0.14173228346456693,
+      "n": 127,
+      "ci95": [
+        0.09157080841949806,
+        0.21293098498714363
+      ]
+    },
+    "rejected_for_altered_quotes": {
+      "value": 0.14173228346456693,
+      "n": 127,
+      "ci95": [
+        0.09157080841949806,
+        0.21293098498714363
+      ]
+    },
+    "rejected_for_other_reasons_only": 0,
+    "altered_quote_on_first_attempt": {
+      "value": 0.14173228346456693,
+      "n": 127,
+      "ci95": [
+        0.09157080841949806,
+        0.21293098498714363
+      ]
+    },
+    "recovered_by_retry": 0,
+    "failure_types": {
+      "failed_quotes": 48,
+      "failed_quotes_by_type": {
+        "omitted_or_changed_words": 48
+      },
+      "letters_by_type": {
+        "omitted_or_changed_words": 18
+      }
+    },
+    "failures": [
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "observed a very high number (b)(4) of contaminated units. Ten different microbes were identified",
+        "closest_passage": "erved a very high number ( (b)(4)) of contaminated units. Ten different microbes were identified",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "process_validation",
+        "quote": "investigation lacked sufficient evaluation of the ruggedness of these disposable systems",
+        "closest_passage": "r example, it lacked sufficient evaluation of the ruggedness of these disposable systems",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "observed a very high number (b)(4) of contaminated units. Ten different microbes were identified",
+        "closest_passage": "erved a very high number ( (b)(4)) of contaminated units. Ten different microbes were identified",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/abraxis-bioscience-llc-633713-10312022",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "quality_unit_oversight",
+        "quote": "investigation lacked sufficient evaluation of the ruggedness of these disposable systems",
+        "closest_passage": "r example, it lacked sufficient evaluation of the ruggedness of these disposable systems",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "testing_specifications",
+        "quote": "you failed to perform growth promotion testing on the media used for finished product",
+        "closest_passage": "you failed to perform growth promotion testing on the media used for (b)(4) water (e.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/aqualex-co-ltd-672292-06122024",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "testing_specifications",
+        "quote": "you failed to perform growth promotion testing on the media used for finished product",
+        "closest_passage": "you failed to perform growth promotion testing on the media used for (b)(4) water (e.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bbc-group-limited-614659-08042021",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "L.O.L. SURPRISE! (WATERMELON, STRAWBERRY, and CHERRY) SCENTED HAND SANITIZER products are unapproved new drugs introduced or delivered for introduction into interstate commerce",
+        "closest_passage": ". SURPRISE! (WATERMELON, STRAWBERRY, and CHERRY) SCENTED HAND SANITIZER products that are unapproved new drugs introduced or delivered for introduction into interstate commerce",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/bbc-group-limited-614659-08042021",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "L.O.L. SURPRISE! (WATERMELON, STRAWBERRY, and CHERRY) SCENTED HAND SANITIZER products are unapproved new drugs introduced or delivered for introduction into interstate commerce",
+        "closest_passage": ". SURPRISE! (WATERMELON, STRAWBERRY, and CHERRY) SCENTED HAND SANITIZER products that are unapproved new drugs introduced or delivered for introduction into interstate commerce",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/distribuidora-lagunera-del-norte-sa-de-cv-610939-03232021",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "the drug product, which is manufactured at your facility, is adulterated within the meaning of section 501(c) of the Federal Food, Drug, and Cosmetic Act",
+        "closest_passage": "his drug product, which is manufactured at your facility, is adulterated within the meaning of section 501(c) of the Federal Food, Drug, and Cosmetic Act",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/distribuidora-lagunera-del-norte-sa-de-cv-610939-03232021",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "the product contained an average of only 28% v/v ethanol",
+        "closest_passage": "rug product contained an average of only 28% v/v ethanol",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/distribuidora-lagunera-del-norte-sa-de-cv-610939-03232021",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "the observed lack of active ingredient in your product is of particular concern because this product is labeled for use in 'clinics' and 'doctor\u2019s offices'",
+        "closest_passage": "The observed lack of active ingredient in your product is of particular concern because this product is labeled for use in \"clinics\" and \"doctor's offices.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/distribuidora-lagunera-del-norte-sa-de-cv-610939-03232021",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "the drug product, which is manufactured at your facility, is adulterated within the meaning of section 501(c) of the Federal Food, Drug, and Cosmetic Act",
+        "closest_passage": "his drug product, which is manufactured at your facility, is adulterated within the meaning of section 501(c) of the Federal Food, Drug, and Cosmetic Act",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/distribuidora-lagunera-del-norte-sa-de-cv-610939-03232021",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "the product contained an average of only 28% v/v ethanol",
+        "closest_passage": "rug product contained an average of only 28% v/v ethanol",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/distribuidora-lagunera-del-norte-sa-de-cv-610939-03232021",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "the observed lack of active ingredient in your product is of particular concern because this product is labeled for use in 'clinics' and 'doctor\u2019s offices'",
+        "closest_passage": "The observed lack of active ingredient in your product is of particular concern because this product is labeled for use in \"clinics\" and \"doctor's offices.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-kabi-usa-llc-733107-09222026",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "Your firm failed to adequately investigate drug product failures and discrepancies.",
+        "closest_passage": " use. You failed to adequately investigate drug product failures and discrepancies.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-kabi-usa-llc-733107-09222026",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "quality_unit_oversight",
+        "quote": "Your firm failed to adequately investigate drug product failures and discrepancies.",
+        "closest_passage": " use. You failed to adequately investigate drug product failures and discrepancies.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/fresenius-kabi-usa-llc-733107-09222026",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "Media fill failures also occurred on Restricted Access Barrier System manufacturing Line (b)(4) in April and October 2025.",
+        "closest_passage": "ill failures also occurred on (b)(4) Restricted Access Barrier System manufacturing Line (b)(4) in April and October 2025.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/green-wave-analytical-llc-630965-08192022",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "data_integrity",
+        "quote": "lacked sufficient controls to prevent deletion and alteration of raw data files",
+        "closest_passage": "t have sufficient controls to prevent deletion and alteration of raw data files",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/green-wave-analytical-llc-630965-08192022",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "data_integrity",
+        "quote": "lacked sufficient controls to prevent deletion and alteration of raw data files",
+        "closest_passage": "t have sufficient controls to prevent deletion and alteration of raw data files",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hawaii-health-systems-corporation-dba-kona-community-hospital-pharmacy-611130-02012021",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "equipment_cleaning",
+        "quote": "the HEPA filter was not clamped down in the filter housing, had failed leak testing in 2018",
+        "closest_passage": "his HEPA filter was not clamped down in the filter housing, had failed leak testing in 2018",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hawaii-health-systems-corporation-dba-kona-community-hospital-pharmacy-611130-02012021",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "the HEPA filter was not clamped down in the filter housing, had failed leak testing in 2018",
+        "closest_passage": "his HEPA filter was not clamped down in the filter housing, had failed leak testing in 2018",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hikal-limited-709370-08202025",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "Your firm's supplier qualification procedure stated corrective action is required when a supplier's rejection rate exceeds (b)(4)% during incoming inspection.",
+        "closest_passage": "Your firm's supplier qualification procedure stated corrective action is required when a supplier's rejection rate exceeds (b)(4) % during incoming inspection",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hikal-limited-709370-08202025",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "equipment_cleaning",
+        "quote": "Your firm's supplier qualification procedure stated corrective action is required when a supplier's rejection rate exceeds (b)(4)% during incoming inspection",
+        "closest_passage": "Your firm's supplier qualification procedure stated corrective action is required when a supplier's rejection rate exceeds (b)(4) % during incoming inspectio",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hou-fu-biotech-611644-jiangsu-co-ltd",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "the strength, purity, or quality falls below that which it purports or is represented to possess",
+        "closest_passage": "its strength, purity, or quality falls below that which it purports or is represented to possess",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/hou-fu-biotech-611644-jiangsu-co-ltd",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "the strength, purity, or quality falls below that which it purports or is represented to possess",
+        "closest_passage": "its strength, purity, or quality falls below that which it purports or is represented to possess",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kath-khemicals-llc-711699-09222025",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "you do not perform any microbiological testing on either the water or finished drug product samples",
+        "closest_passage": "and do not perform any microbiological testing on either the water or finished drug product samples",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kath-khemicals-llc-711699-09222025",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "testing_specifications",
+        "quote": "you do not perform any microbiological testing on either the water or finished drug product samples",
+        "closest_passage": "and do not perform any microbiological testing on either the water or finished drug product samples",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/kath-khemicals-llc-711699-09222025",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "you failed to conduct, for each batch of drug product, appropriate laboratory testing, as necessary, required to be free of objectionable microorganisms",
+        "closest_passage": "lso failed to conduct, for each batch of drug product, appropriate laboratory testing, as necessary, required to be free of objectionable microorganisms",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/maison-terre-llc-610315-04012021",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "Your \u201cGoldenseal Root Powder Organic\u201d product was also a misbranded drug under section 502 of the FD&C Act, 21 U.S.C. 352.",
+        "closest_passage": " the FD&C Act, 21 U.S.C. 355(a). This product was also a misbranded drug under section 502 of the FD&C Act, 21 U.S.C. 352.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/maison-terre-llc-610315-04012021",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "other",
+        "quote": "Your \u201cGoldenseal Root Powder Organic\u201d product was also a misbranded drug under section 502 of the FD&C Act, 21 U.S.C. 352.",
+        "closest_passage": " the FD&C Act, 21 U.S.C. 355(a). This product was also a misbranded drug under section 502 of the FD&C Act, 21 U.S.C. 352.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medical-products-laboratories-inc-721916-04092026",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "Your firm failed to adequately establish and follow procedures to prevent contamination with objectionable microorganisms.",
+        "closest_passage": "tion. You failed to adequately establish and follow procedures to prevent contamination with objectionable microorganisms.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/medical-products-laboratories-inc-721916-04092026",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "Your firm failed to adequately establish and follow procedures to prevent contamination with objectionable microorganisms.",
+        "closest_passage": "tion. You failed to adequately establish and follow procedures to prevent contamination with objectionable microorganisms.",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "testing_specifications",
+        "quote": "You continued to use the Indian Pharmacopoeia (IP-(b)(4)) specification for (b)(4) solution which did not require impurities or identity testing for (b)(4).",
+        "closest_passage": "ou continued to use the Indian Pharmacopoeia (IP- (b)(4)) specification for (b)(4) solution which did not require impurities or identity testing for (b)(4).",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "quality_unit_oversight",
+        "quote": "Your QU failed to ensure adequate control over laboratory data including deliberate alteration of original data to conceal out-of-specification results.",
+        "closest_passage": "our QU failed to: Ensure adequate control over laboratory data including deliberate alteration of original data to conceal out-of-specification results ",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "testing_specifications",
+        "quote": "You continued to use the Indian Pharmacopoeia (IP-(b)(4)) specification for (b)(4) solution which did not require impurities or identity testing for (b)(4).",
+        "closest_passage": "ou continued to use the Indian Pharmacopoeia (IP- (b)(4)) specification for (b)(4) solution which did not require impurities or identity testing for (b)(4).",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/patcos-cosmetics-pvt-ltd-718220-03122026",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "quality_unit_oversight",
+        "quote": "Your QU failed to ensure adequate control over laboratory data including deliberate alteration of original data to conceal out-of-specification results.",
+        "closest_passage": "our QU failed to: Ensure adequate control over laboratory data including deliberate alteration of original data to conceal out-of-specification results ",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "quality_unit_oversight",
+        "quote": "quality unit (QU) failed to ensure the chemical and microbial testing methods performed by your contract laboratory were not adequately validated",
+        "closest_passage": "quality unit (QU) failed to ensure the chemical and microbial testing methods performed by your contract laboratory for finished drug product rel",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/strukmyer-llc-dba-strukmyer-medical-692686-01302025",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "quality_unit_oversight",
+        "quote": "quality unit (QU) failed to ensure the chemical and microbial testing methods performed by your contract laboratory were not adequately validated",
+        "closest_passage": "quality unit (QU) failed to ensure the chemical and microbial testing methods performed by your contract laboratory for finished drug product rel",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sun-pharmaceutical-industries-ltd-636199-10162023",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "process_validation",
+        "quote": "Your media fill program fails to incorporate contamination risk factors.",
+        "closest_passage": "If a media fill program fails to incorporate contamination risk factors ",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sun-pharmaceutical-industries-ltd-636199-10162023",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "process_validation",
+        "quote": "Your media fill program fails to incorporate contamination risk factors.",
+        "closest_passage": "If a media fill program fails to incorporate contamination risk factors ",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sun-pharmaceutical-industries-ltd-636199-10162023",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "quality_unit_oversight",
+        "quote": "Your response is inadequate. You failed to perform a timely risk assessment.",
+        "closest_passage": "and risks in your operation. You failed to perform a timely risk assessment ",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tianjin-darentang-jingwanhong-pharmaceutical-co-ltd-683619-10302024",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "testing_specifications",
+        "quote": "the analytical method used for the release and stability testing of your drug product is not stability indicating",
+        "closest_passage": "The analytical method used for the release and stability testing of your drug product \" (b)(4) \" is not stability",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/tianjin-darentang-jingwanhong-pharmaceutical-co-ltd-683619-10302024",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "testing_specifications",
+        "quote": "the analytical method used for the release and stability testing of your drug product is not stability indicating",
+        "closest_passage": "The analytical method used for the release and stability testing of your drug product \" (b)(4) \" is not stability",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/toyobo-co-ltd-614177-08192021",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "your investigation lacked a comprehensive assessment into the extent of the 'falsification of airborne particles measurement records'",
+        "closest_passage": "Your investigation lacked a comprehensive assessment into the extent of the \"falsification of airborne particles measurement records\"",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/toyobo-co-ltd-614177-08192021",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "Your investigation lacked a comprehensive assessment into the extent of the 'falsification of airborne particles measurement records'",
+        "closest_passage": "Your investigation lacked a comprehensive assessment into the extent of the \"falsification of airborne particles measurement records\"",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vita-pharmacy-llc-dba-talon-pharmacy-boerne-639220-08292022",
+        "attempt": 1,
+        "final_status": "rejected",
+        "category": "equipment_cleaning",
+        "quote": "the ISO5-classified area had an unknown foreign substance adhered to the plastic grille of a HEPA filter",
+        "closest_passage": ". Specifically, an unknown foreign substance was observed adhered to the plastic grille of a HEPA filter",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vita-pharmacy-llc-dba-talon-pharmacy-boerne-639220-08292022",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "contamination_sterility",
+        "quote": "the ISO5-classified area had visibly dirty equipment and difficult to clean surfaces",
+        "closest_passage": "The ISO-classified areas had visibly dirty equipment and difficult to clean surfaces",
+        "cause": "omitted_or_changed_words"
+      },
+      {
+        "letter_url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/vita-pharmacy-llc-dba-talon-pharmacy-boerne-639220-08292022",
+        "attempt": 2,
+        "final_status": "rejected",
+        "category": "equipment_cleaning",
+        "quote": "the ISO5-classified area had an unknown foreign substance adhered to the plastic grille of a HEPA filter",
+        "closest_passage": ". Specifically, an unknown foreign substance was observed adhered to the plastic grille of a HEPA filter",
+        "cause": "omitted_or_changed_words"
+      }
+    ]
+  }
+}

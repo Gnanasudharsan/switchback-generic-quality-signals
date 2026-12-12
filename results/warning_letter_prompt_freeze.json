@@ -1,0 +1,17 @@
+{
+  "provenance": {
+    "git_commit": "83e1e428eacad8b3afad0055a4ac7cb7a4f2da16",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-12T01:07:04+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {}
+  },
+  "prompt_version": "v4",
+  "prompt_file": "prompts/warning_letter_v4.md",
+  "prompt_sha256": "032f01cb6e6af82683918f29c9f52b30aeff73bb6252682496d62b7d03d26a61",
+  "model": "qwen3:14b@bdbd181c33f2",
+  "frozen_at_utc": "2026-12-12T01:07:04+00:00",
+  "rule": "No prompt change after the first test-set result (owner R-024.B5)."
+}
