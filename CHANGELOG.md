@@ -18,8 +18,11 @@ phases are tagged `phase-N`.
 - Synthetic catalog with synthetic NDCs checked absent from real NDC data; TE codes from the
   Orange Book.
 - Synthetic FHIR R4 bundle export with a structure check; CDS Hooks discovery and pharmacist cards.
+- Round trip through a local HAPI FHIR 9.0.0 server: `$validate` found non-UUID `urn:uuid`
+  fullUrls (D-035, fixed); after the fix 0 errors, 61/61 resources created, all references resolve.
 - Outreach templates (en, es, zh, vi) with guardrails and readability; optional drafts from the
-  approved local model.
+  approved local model (8/8 English drafts pass guardrails; not more readable than the templates,
+  so templates stay the default).
 
 ### Phase 6 — Synthetic members and behavioral signals (draft, pending owner review; not tagged)
 - Simulation plan v1 frozen by SHA-256 before any replicate (`docs/simulation-plan.md`).

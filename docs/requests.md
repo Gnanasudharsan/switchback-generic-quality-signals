@@ -1,5 +1,25 @@
 # Requests ledger
 
+> **Morning status after unattended run R-048 (written 2026-12-13).** Nothing is running (no jobs, HAPI container removed). Tag `phase-5` pushed; no phase-6 or phase-7 tag (as instructed). All commits pushed; CI status in the final message of the session and the last ledger commit.
+>
+> - **Done by phase:**
+>   - **Phase 5 (tagged `phase-5` on 086de07, CI green):** registered S4 primary kept; post-hoc corrected S4 in two variants: (a) 40/297 = 13.5%, Δ +7.5 (2.5–12.4); (b) 11.1% vs 6.0%, Δ +5.2 (2.1–8.1), Holm 0.002. Composite decision unchanged in both: **no detectable early signal** (D-031; S4 reported as a hypothesis only). S5 asymmetry-free checks: OAI-only Δ +2.6 (−2.1 to 8.1); letter-eligible events Δ −0.2 (−3.2 to 3.5), so S5 is not presented as validated. Lead time stated as conditional on the 98 hits.
+>   - **Phase 6 (done, not tagged, pending your review):** D-030 diagnosed as a simulator cold start (0 switches in weeks 0–3; later-baseline O/E 0.96–1.04). Plan v2 hashed before any replicate (`7039c796…1917c302f`, D-032), v1 archived to `results/simulation/v1/`. D-033 (stockout marker) fixed before any v2 replicate.
+>   - **Phase 7 (in progress, synthetic only, not tagged):** recall response CLI and `POST /recall-response` (demo: 1,132 affected members, 45 pharmacies, 0.015 s; outreach en 863 / es 160 / vi 48 / zh 61); FHIR R4 bundle validated on a local HAPI FHIR 9.0.0 server (found D-035, non-UUID `urn:uuid`; after the fix 0 errors, 61/61 created, 40/40 references resolve); CDS Hooks discovery and cards; outreach templates with guardrails; `qwen3:14b` drafts 8/8 pass guardrails but are not more readable (FK 8.1–12.7 vs 10.0–10.2), so templates stay the default (D-034, U-39).
+>   - **Phase 8 prep (not deployed, not tagged):** Next.js static site with all routes, light/dark, Backtest, Signal Lab and Recall pages from exported JSON; `switchback export-site` with tests; site lint, format and build in CI.
+> - **Phase 6 v2 headline** (`results/simulation/v2/evaluation.json`, 4,500 replicates, clean tree c47bdb1): only **Cox passes** the 20% family-wise false-alarm rule: 104/900 = 11.6% (9.6–13.8). Self-controlled 55.4%, CUSUM/MaxSPRT 99.1%, empirical Bayes 48.0%, composite 74.1% all **fail**. Composite acceptance **not met** (57 / 96 / 78 / 99% at RR2/RR3 × 20k/50k, target 80%). Cox detects RR 2 in 47–88% and RR 3 in 90–100% at ≥ 20,000 members; median 26 weeks to detection. Residual switch O/E 0.93–1.01.
+> - **Running:** nothing.
+> - **Decided unattended, pending your review:** U-25 to U-41 (table under R-048 below; U-14 to U-24 from R-047 still open). Key ones: U-27 tag placement on 086de07; U-28 D-030 fix as a warm-up; U-34 CDS sandbox not tested; U-35 non-English templates need fluent reviewers; U-39 templates stay default; U-40/U-41 HAPI round trip and the D-035 fix.
+> - **Blocked, needs you:**
+>   - Phase 6 and Phase 7 tags (withheld per instruction).
+>   - U-27: moving the pushed `phase-5` tag to a `chore(release)` commit needs your approval (moving a pushed tag).
+>   - CDS Hooks public sandbox: needs a public URL (Hugging Face Space deploy, Phase 8).
+>   - Any method change for (b), (d), (e) or the composite after the v2 failures would be a plan v3 and needs your decision; nothing re-run because of results.
+> - **Deviations this run:** D-031 to D-035.
+> - **Commits this run (34 before this ledger commit, all pushed):** 54de17d, 5f0a25a, 69296d5, 086de07 (tag `phase-5`), e746acf, 5357d6d, 63df630, 05556e5, bd61457, a896ac5, e9f55f1, 6310531, 7dd42cf, 72b2753, d38e24f, 34e0713, f39e560, e1e099f, 76e8f73, 0315218, 400e6d4, ea4ea14, 3608fbf, c47bdb1, d9d7138, 644a9b0, 1b7500f, 5c3604b, 92ed5ea, aa00033, 146ce8f, e940000, 4fadef7, a76e0d3, and this ledger commit.
+
+<details><summary>Previous status (after R-047)</summary>
+
 > **Status after unattended run R-047 (written 2026-12-13, about 02:45 UTC).** Nothing is running. No phase-5 or phase-6 tag. All commits pushed; CI green through ea84b20 (the docs commit 2f07163 and this ledger commit are checked last; see the final message).
 >
 > - **Phase 5 (done, pending your review):**
@@ -27,6 +47,8 @@
 >   - Phase 5 and Phase 6 tags wait for your review.
 > - **Decided unattended, pending your review:** U-14 to U-24 (listed under R-047 below), plus deviations D-027 (before any replicate), D-028 (before any metric), D-029 (provenance bug) and D-030 (finding).
 > - **Commits this run:** f6596a0, 0d9ddb1 (tag `analysis-v1.1`), ef39452, 8c11b66, 70c9ce7, 1d2dfe0, c103cec, 10f016a, 1b75d63, 50ba943, bec6aff, d8858b4, fedbe53, 674f05c, 02b33c2, 67d19c2, ae5aa30, ea84b20, 2f07163, and this ledger commit.
+
+</details>
 
 <details><summary>Previous status (after R-041)</summary>
 
@@ -670,9 +692,9 @@ and in the final message.
 | R-048.C3 | Run v2, results v2 with v1 comparison, Phase 6 summary; no tag | done: 4,500 replicates (exit 0); `results/simulation/v2/`; `docs/simulation-results.md` v2 with v1 comparison; no tag | c47bdb1, 1b7500f, (docs commit) |
 | R-048.C4 | Table of unattended decisions with recommendations | done: U-14 to U-38 table below | 0315218 |
 | R-048.D1 | Recall response CLI + API, tests | done: `switchback recall`, `POST /recall-response`, unit and end-to-end tests; demo 1,132 members, 45 pharmacies | 72b2753, 34e0713 |
-| R-048.D2 | Synthetic FHIR R4 bundle; HAPI after v2 | bundle and structure tests done (`sim/fhir/synthetic_bundle.json`); HAPI: see below | f39e560 |
+| R-048.D2 | Synthetic FHIR R4 bundle; HAPI after v2 | done: bundle and structure tests; HAPI FHIR 9.0.0 in local Docker after v2: `$validate` found 61 non-UUID `urn:uuid` fullUrls (D-035, fixed); rerun 0 errors, 20 warnings (NDC code system unknown to the server), 61/61 created, 40/40 references resolve (`results/recall/fhir_hapi_roundtrip.json`); container removed | f39e560, e940000, 4fadef7, a76e0d3 |
 | R-048.D3 | CDS Hooks service with tests; public sandbox only without login | done: discovery and cards with tests; sandbox not tested (needs a public URL, U-34) | 72b2753 |
-| R-048.D4 | Outreach drafts, local model after v2, guardrails, readability, D-entry | templates with guardrails and readability done; local-model drafts: see below (D-034) | 400e6d4 |
+| R-048.D4 | Outreach drafts, local model after v2, guardrails, readability, D-entry | done: templates with guardrails and readability; `qwen3:14b` English drafts after v2: 8/8 pass guardrails, FK grade 8.1–12.7 vs templates 10.0–10.2 (not more readable); all pending human approval (D-034, `results/recall/llm_drafts.json`) | 400e6d4, 92ed5ea, aa00033, 146ce8f |
 | R-048.E1–E4 | Site scaffold, export script with tests, Backtest and Signal Lab pages from JSON, CI | done: lint, format and build in CI; not deployed | e1e099f, 76e8f73 |
 
 ### Decided unattended - pending owner review (R-047 and R-048): summary table (R-048.C4)
@@ -704,3 +726,6 @@ and in the final message.
 | U-36 | Site uses the Phase 0 design tokens; light/dark toggle; routes Home, Backtest, Signal Lab, Recall response, Methods, Data sources, Responsible use, About | The master prompt's design text is not stored in the repo | Review routes and visual design |
 | U-37 | Site export carries aggregates only (no per-event or per-firm rows) | Lowest risk for real-firm content | Add the event index (FDA-linked) later if wanted |
 | U-38 | Stockout marker fixed (D-033), found by the v2 timing step before any v2 replicate | Implementation bug; v1 draws verified identical | Keep |
+| U-39 | Templates stay the default outreach text; model drafts are an option, still human-approved | Model drafts passed guardrails but were not more readable (FK 8.1–12.7 vs 10.0–10.2) | Keep templates as default |
+| U-40 | HAPI round trip on the official `hapiproject/hapi:latest` image (9.0.0, digest `sha256:08afec00…`), bound to 127.0.0.1, collection re-packed as a transaction; container removed after | Stack names HAPI in Docker; local only, no cost | Keep; pin the digest in a compose file for Phase 9 |
+| U-41 | D-035 fix: fullUrl = UUID v5 of `type/id`; readable synthetic id kept in `resource.id`; one-line generated narratives added | Smallest fix that makes the bundle valid and stable across runs | Keep |
