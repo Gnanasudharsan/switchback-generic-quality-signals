@@ -34,7 +34,7 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 | 3 | Identity resolution and Dataform models | **done** ([data catalog: Phase 3 models](docs/data-catalog.md#phase-3-models-identity-and-marts), [ADR 0004](docs/adr/0004-firm-entity-resolution.md), [ADR 0005](docs/adr/0005-dataform-model-layers.md), [failed steps](docs/phase-3-failed-steps.md)) |
 | 4 | Warning-letter extraction (auto-evaluated) | **done** ([evaluation](docs/warning-letter-evaluation.md#results-frozen-prompt-v4), [ADR 0006](docs/adr/0006-warning-letter-extraction.md), [failed steps](docs/phase-4-failed-steps.md)) |
 | 5 | Historical backtest | **complete, pending owner review** (no tag): no detectable early signal ([results](docs/backtest-results.md), [tables](docs/backtest-results-tables.md), [event index](docs/backtest-event-index.md), [failed steps](docs/phase-5-failed-steps.md)); D-026 open |
-| 6 | Synthetic members and behavioral signals | not started |
+| 6 | Synthetic members and behavioral signals | **in progress, pending owner review** (no tag): simulator, methods and Monte Carlo evaluation done ([results](docs/simulation-results.md), [tables](docs/simulation-results-tables.md), [plan](docs/simulation-plan.md), [failed steps](docs/phase-6-failed-steps.md)); D-030 open |
 | 7 | Recall response, FHIR, CDS Hooks, AI drafts | not started |
 | 8 | Website, dashboard, deployment | not started |
 | 9 | Hardening, docs, release | not started |
@@ -44,7 +44,9 @@ multisource oral solid generics (2014–2024), the composite of five public sign
 14.3% of recalls (95% CI 11.9–17.2) and for 15.3% of matched products without a recall
 (13.8–17.0): Δ −1.0 points (−7.4 to 6.0), **no detectable early signal**. Signals are for review,
 not evidence of a quality defect; FAERS reports do not establish causation. Phase 4 scores are in
-`results/` (see the evaluation write-up). Every number here is generated from a results file
+`results/` (see the evaluation write-up).
+
+**Phase 6 so far** (`results/simulation/evaluation.json`; synthetic data, fictional manufacturers only): of the pre-specified behavioral methods, only the Cox comparison against concurrent manufacturers both detected planted defects (RR ≥ 2, ≥ 20,000 members) and kept no-defect false alarms low (11.7% of replicates). CUSUM/MaxSPRT, empirical Bayes and the composite alarmed in 98–100% of no-defect replicates, so the composite's met acceptance target is not a detection claim (D-030). Every number here is generated from a results file
 in this repo and traced in [docs/numbers-trace.md](docs/numbers-trace.md).
 
 ## Stack

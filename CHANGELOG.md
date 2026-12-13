@@ -5,6 +5,12 @@ phases are tagged `phase-N`.
 
 ## [Unreleased]
 
+### Phase 6 — Synthetic members and behavioral signals (draft, pending owner review; not tagged)
+- Simulation plan v1 frozen by SHA-256 before any replicate (`docs/simulation-plan.md`).
+- Synthea base population (`sim/synthea/VERSION`), dispensing simulator with fictional manufacturers, planted defects and ground truth (`switchback/simulate/`).
+- Behavioral signal methods (a)–(f): switch classification, self-controlled comparison, Cox, CUSUM/MaxSPRT, empirical Bayes, negative controls with BH; CLI `switchback simulate` and `switchback evaluate`; unit tests.
+- Monte Carlo evaluation of 2,700 replicates with power curves (`results/simulation/`), write-up `docs/simulation-results.md`; D-027 to D-030.
+
 ### Phase 5 — Historical backtest (draft, pending owner review; not tagged)
 - Backtest pipeline for every pre-registered metric and sensitivity analysis (`switchback/backtest/`),
   analysis map, dry runs of every query, code frozen as `analysis-v1` before any real-data run.
