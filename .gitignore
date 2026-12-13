@@ -57,5 +57,4 @@ data/.manifest.lock
 logs/
 infra/cds_service/build/
 .vercel/
-.vercel
 .env*
