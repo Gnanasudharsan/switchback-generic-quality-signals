@@ -6,9 +6,9 @@ no secrets. The staged folder is smoke-tested in a subprocess before any deploy.
 
 Targets:
 
-- ``vercel`` (used; ADR 0007): a Vercel Python function. ``api/index.py`` exposes the FastAPI
-  ``app``; ``vercel.json`` routes every path to it. Deployed with the Vercel CLI, which uses its
-  own login (no token in this repo).
+- ``vercel`` (used; ADR 0007): a Vercel Python function using Vercel's zero-config FastAPI
+  support: a root ``index.py`` exposes the FastAPI ``app`` and receives every path unchanged.
+  Deployed with the Vercel CLI, which uses its own login (no token in this repo).
 - ``hf``: a Hugging Face Docker Space (``Dockerfile``). Not used: Docker Spaces on free CPU need a
   paid plan since 2026 (402 on create, R-049).
 
@@ -21,7 +21,6 @@ Usage::
 from __future__ import annotations
 
 import argparse
-import json
 import shutil
 import subprocess
 import sys
@@ -59,19 +58,10 @@ CDS Hooks 2.0 service for pharmacists: `GET /cds-services` (discovery) and
 """
 VERCEL_ENTRY = '''"""Vercel entry point: the Switchback CDS Hooks FastAPI app (synthetic demo)."""
 
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from switchback.cdshooks.service import app  # noqa: E402
+from switchback.cdshooks.service import app
 
 __all__ = ["app"]
 '''
-VERCEL_CONFIG = {
-    "rewrites": [{"source": "/(.*)", "destination": "/api/index"}],
-    "functions": {"api/index.py": {"includeFiles": "{switchback,sim}/**"}},
-}
 SMOKE = (
     "from fastapi.testclient import TestClient\n"
     "from switchback.cdshooks.service import app, SERVICE_ID\n"
@@ -95,9 +85,7 @@ def stage(target: str) -> Path:
     if target == "hf":
         shutil.copy2(HERE / "Dockerfile", BUILD / "Dockerfile")
     else:
-        (BUILD / "api").mkdir()
-        (BUILD / "api" / "index.py").write_text(VERCEL_ENTRY, encoding="utf-8")
-        (BUILD / "vercel.json").write_text(json.dumps(VERCEL_CONFIG, indent=2), encoding="utf-8")
+        (BUILD / "index.py").write_text(VERCEL_ENTRY, encoding="utf-8")
         (BUILD / ".python-version").write_text("3.12\n", encoding="utf-8")
     # The staged folder comes first on sys.path, so the copied modules are the ones imported.
     subprocess.run(  # noqa: S603 (fixed interpreter and fixed script)
