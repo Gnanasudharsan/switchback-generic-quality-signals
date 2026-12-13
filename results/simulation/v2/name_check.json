@@ -1,0 +1,130 @@
+{
+  "provenance": {
+    "git_commit": "bd61457f10329f4e85d25f40a6ddec77f990e2e4",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T06:10:58+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {
+      "master": 20261213
+    }
+  },
+  "threshold": 90.0,
+  "n_real_names": 32976,
+  "names": [
+    {
+      "fictional": "Halden Labs",
+      "exact_matches": [],
+      "fuzzy_matches": [],
+      "closest": [
+        {
+          "name": "Paladin Labs",
+          "score": 78.3
+        },
+        {
+          "name": "ASN-LABS",
+          "score": 73.7
+        },
+        {
+          "name": "LA Labs",
+          "score": 72.7
+        },
+        {
+          "name": "Allure Labs.",
+          "score": 72.7
+        },
+        {
+          "name": "Allure Labs",
+          "score": 72.7
+        }
+      ],
+      "passes": true
+    },
+    {
+      "fictional": "Mireva Pharma",
+      "exact_matches": [],
+      "fuzzy_matches": [],
+      "closest": [
+        {
+          "name": "MITEM PHARMA",
+          "score": 80.0
+        },
+        {
+          "name": "LL Pharma",
+          "score": 80.0
+        },
+        {
+          "name": "LJ Pharma",
+          "score": 80.0
+        },
+        {
+          "name": "JG Pharma",
+          "score": 80.0
+        },
+        {
+          "name": "Pharma Mar SA",
+          "score": 76.9
+        }
+      ],
+      "passes": true
+    },
+    {
+      "fictional": "Ostrava Generics",
+      "exact_matches": [],
+      "fuzzy_matches": [],
+      "closest": [
+        {
+          "name": "raphe Generics Corp",
+          "score": 68.6
+        },
+        {
+          "name": "Pharmaka Generics Inc.",
+          "score": 66.7
+        },
+        {
+          "name": "Laurus Generics, Inc.",
+          "score": 66.7
+        },
+        {
+          "name": "Jubilant Generics Limited",
+          "score": 66.7
+        },
+        {
+          "name": "JUBILANT GENERICS LTD",
+          "score": 66.7
+        }
+      ],
+      "passes": true
+    },
+    {
+      "fictional": "Pellwick Labs",
+      "exact_matches": [],
+      "fuzzy_matches": [],
+      "closest": [
+        {
+          "name": "LA Labs",
+          "score": 72.7
+        },
+        {
+          "name": "Evi Labs LLC",
+          "score": 72.0
+        },
+        {
+          "name": "BPI Labs, LLC",
+          "score": 72.0
+        },
+        {
+          "name": "BPI Labs LLC",
+          "score": 72.0
+        },
+        {
+          "name": "BPI LABS LLC",
+          "score": 72.0
+        }
+      ],
+      "passes": true
+    }
+  ],
+  "all_pass": true
+}
