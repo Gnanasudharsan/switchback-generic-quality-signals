@@ -1,7 +1,8 @@
 """Evaluation of the Monte Carlo replicates (plan section 7).
 
-Refuses to run unless the runner wrote ``COMPLETE``. Writes ``results/simulation/evaluation.json``
-(with provenance) and one power-curve chart per method in ``results/simulation/``.
+Refuses to run unless the runner wrote ``COMPLETE``. Writes ``evaluation.json`` (with provenance)
+and one power-curve chart per method in ``results/simulation/v1/`` or ``results/simulation/v2/``
+(plan version, D-032). Plan v2 adds the family-wise failure rule (v2 section 2).
 """
 
 from __future__ import annotations
@@ -18,7 +19,7 @@ from switchback.provenance import REPO_ROOT, current_provenance, write_results
 from switchback.simulate import config as c
 from switchback.simulate.runner import COMPLETE, REPLICATE_DIR
 
-RESULTS = REPO_ROOT / "results" / "simulation"
+RESULTS = REPO_ROOT / "results" / "simulation" / c.RESULTS_SUBDIR
 METHODS = ("b_self_controlled", "c_cox", "d_sequential", "e_empirical_bayes", "composite")
 MONITORED_YEARS = (c.WEEKS - c.MONITOR_START) / 52.0
 CAVEAT = (
@@ -69,6 +70,8 @@ def null_summary(scenarios: dict[str, Any]) -> dict[str, Any]:
                 np.mean([m["false_alarms_per_cell_year"] for m in metrics])
             ),
         }
+        if c.FAMILY_WISE_FAIL is not None:
+            out[method]["fails_family_wise_rule"] = hits / n > c.FAMILY_WISE_FAIL
     return out
 
 
@@ -200,6 +203,10 @@ def failure_regions(scenarios: dict[str, Any]) -> list[dict[str, Any]]:
             ttd = (m.get("time_to_detection_weeks") or {}).get("median")
             if ttd is not None and ttd > 26:
                 reasons.append("median time to detection > 26 weeks")
+            fw = m.get("family_wise_false_alarm")
+            limit = c.FAMILY_WISE_FAIL
+            if limit is not None and fw is not None and fw["rate"] > limit:
+                reasons.append("family-wise false alarms > 20% of no-defect replicates")
             if reasons:
                 out.append({"scenario": label, "method": method, "reasons": reasons})
     return out
@@ -287,6 +294,7 @@ def evaluate() -> dict[str, Any]:
     payload = {
         "caveat": CAVEAT,
         "plan_sha256": c.plan_hash(),
+        "plan_version": c.PLAN_VERSION,
         "molecules": any_row["molecules"],
         "manufacturers": list(c.MANUFACTURERS),
         "replicates_per_scenario": complete["replicates_per_scenario"],

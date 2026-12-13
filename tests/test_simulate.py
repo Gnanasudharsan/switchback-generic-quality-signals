@@ -242,3 +242,33 @@ def test_method_metrics_family_wise_rate_on_no_defect_rows() -> None:
     assert m is not None
     assert m["family_wise_false_alarm"]["replicates_with_any_alarm"] == 1
     assert m["family_wise_false_alarm"]["rate"] == 0.5
+
+
+# --- plan v2 warm-up (D-032) ---------------------------------------------------------------------
+
+
+def test_v1_has_no_warm_up() -> None:
+    """The default plan is v1: no warm-up, so the v1 grid is reproduced draw for draw."""
+    assert c.PLAN_VERSION == 1
+    assert c.BURN_IN_WEEKS == 0
+
+
+def test_cold_start_has_no_switch_in_first_cycle() -> None:
+    """The D-030 bug: without warm-up nobody has a current manufacturer at week 0."""
+    rep = simulate(_cohort(2_000), "high", Defect(None, None, 1.0), np.random.default_rng(3))
+    assert not rep.fill_switched[rep.fill_week < c.CYCLE_WEEKS].any()
+
+
+def test_warm_up_gives_history_and_observes_nothing_before_week_0(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr(c, "BURN_IN_WEEKS", 52)
+    cohort = _cohort(2_000)
+    rep = simulate(cohort, "high", Defect(None, None, 1.0), np.random.default_rng(3))
+    assert rep.fill_week.min() == 0
+    assert rep.event_week.min() >= 0
+    # members on therapy at week 0 arrive with a current manufacturer: switches in weeks 0-3
+    assert rep.fill_switched[rep.fill_week < c.CYCLE_WEEKS].any()
+    # nobody leaves therapy during the warm-up: every member fills in the first cycle
+    first_cycle = set(rep.fill_member[rep.fill_week < c.CYCLE_WEEKS].tolist())
+    assert first_cycle == set(range(cohort.size))

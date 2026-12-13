@@ -7,7 +7,7 @@ Every step that failed or had to be redone in Phase 6, with the fix. Deviations 
 |---|---|---|---|---|
 | 1 | Synthea run | Full CSV export of 10,000 people was 5.4 GB | Deleted the CSVs the simulator does not read (own, regenerable output); 199 MB kept | U-20, `sim/synthea/VERSION` |
 | 2 | Molecule selection | Hypothyroidism, epilepsy and depression rows below 100 members | Rows dropped by the plan's own rule; 2 molecules, 8 cells | D-027 (1) |
-| 3 | Name check | "Pellwick Pharmaceuticals" scored 90.9 against real labeler names | Replaced by "Pellwick Labs" as the plan requires | D-027 (2), `results/simulation/name_check.json` |
+| 3 | Name check | "Pellwick Pharmaceuticals" scored 90.9 against real labeler names | Replaced by "Pellwick Labs" as the plan requires | D-027 (2), `results/simulation/v1/name_check.json` |
 | 4 | Table build watcher | The first wait loop used `\|` in a `pgrep` pattern and exited at once | Re-armed with an extended-regex pattern; builds finished (MaxSPRT 218 s, CUSUM 477 s) | session log |
 | 5 | Lint and types | ruff (long lines, noqa) and mypy (array vs int, Any returns) errors in the new package | Fixed before the first commit | 1b75d63 |
 | 6 | Empirical Bayes unit test | Point-mass prior made every cell alarm on null data (182/200) | Prior-variance floor at the pooled rate's sampling variance, before any replicate | D-027 (7) |

@@ -452,7 +452,8 @@ def simulate_command(
     ] = "grid",
     workers: Annotated[int, typer.Option(help="Worker processes for the grid")] = 4,
 ) -> None:
-    """Phase 6: synthetic population, simulator and Monte Carlo grid (docs/simulation-plan.md).
+    """Phase 6: synthetic population, simulator and Monte Carlo grid (docs/simulation-plan.md;
+    set SWITCHBACK_SIM_PLAN=2 for docs/simulation-plan-v2.md).
 
     Synthetic data and fictional manufacturers only. Every step refuses to run unless the plan
     file matches its frozen hash and the working tree is clean, so results are traceable.
@@ -467,7 +468,7 @@ def simulate_command(
     if not provenance.git_tree_clean:
         typer.echo("refusing: the working tree must be clean", err=True)
         raise typer.Exit(code=1)
-    out_dir = REPO_ROOT / "results" / "simulation"
+    out_dir = REPO_ROOT / "results" / "simulation" / sim_config.RESULTS_SUBDIR
     if step == "names":
         result = check_names()
         write_results(out_dir / "name_check.json", result, provenance)

@@ -15,7 +15,7 @@ D-030 reported) with the baseline moved to weeks 26-51, a period after the start
 If the monitoring-period O/E falls to about 1, the drift is a start-up transient of the
 simulator rather than a trend.
 
-Writes ``results/simulation/d030_diagnosis.json``. Synthetic data and fictional manufacturers
+Writes ``results/simulation/v1/d030_diagnosis.json``. Synthetic data and fictional manufacturers
 only. Run: ``uv run python infra/audit/simulation_d030_diagnosis.py``
 """
 
@@ -31,7 +31,7 @@ from switchback.simulate import runner, signals
 from switchback.simulate.dispensing import draw_defect, simulate
 from switchback.simulate.population import draw_cohort
 
-OUT = REPO_ROOT / "results" / "simulation" / "d030_diagnosis.json"
+OUT = REPO_ROOT / "results" / "simulation" / "v1" / "d030_diagnosis.json"
 REPLICATES = 10
 BLOCK = 4
 

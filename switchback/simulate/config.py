@@ -8,13 +8,24 @@ these values cannot drift from the plan without a logged deviation.
 from __future__ import annotations
 
 import hashlib
+import os
 from dataclasses import dataclass
 from pathlib import Path
 
 from switchback.provenance import REPO_ROOT
 
-PLAN = REPO_ROOT / "docs" / "simulation-plan.md"
-PLAN_HASH_FILE = REPO_ROOT / "docs" / "simulation-plan.sha256"
+# Plan version (D-032). Version 1 is the default and reproduces the v1 grid exactly; version 2
+# (``SWITCHBACK_SIM_PLAN=2``) adds the warm-up, 100 replicates everywhere with Cox on all of them,
+# and the family-wise failure rule. Worker processes inherit the environment variable.
+PLAN_VERSION = int(os.environ.get("SWITCHBACK_SIM_PLAN", "1"))
+if PLAN_VERSION not in (1, 2):
+    raise ValueError(f"unknown simulation plan version {PLAN_VERSION}")
+_V2 = PLAN_VERSION == 2
+PLAN = REPO_ROOT / "docs" / ("simulation-plan-v2.md" if _V2 else "simulation-plan.md")
+PLAN_HASH_FILE = REPO_ROOT / "docs" / (
+    "simulation-plan-v2.sha256" if _V2 else "simulation-plan.sha256"
+)
+RESULTS_SUBDIR = "v2" if _V2 else "v1"
 MASTER_SEED = 20261213  # plan 6
 
 # --- Plan 3: molecules and fictional manufacturers -----------------------------------------------
@@ -42,6 +53,7 @@ NAME_MATCH_THRESHOLD = 90  # token-set ratio (plan 3)
 # --- Plan 4: dispensing simulator ----------------------------------------------------------------
 
 WEEKS = 104
+BURN_IN_WEEKS = 52 if _V2 else 0  # plan v2 section 1: unobserved warm-up weeks -52..-1
 CYCLE_WEEKS = 4
 MEMBERS_PER_PHARMACY = 400
 MIN_PHARMACIES = 5
@@ -77,7 +89,7 @@ PHARMACY_SWITCH_MIN_SHARE = 0.30
 SWITCHBACK_WITHIN_WEEKS = 12
 FDR_Q = 0.05
 COX_LOOKS = (52, 66, 80, 92)
-COX_REPLICATES = 20
+COX_REPLICATES = 100 if _V2 else 20  # plan v2 section 3
 CUSUM_ARL = 104.0
 CUSUM_GRID = (0.01, 1000.0, 51)  # D-027 (plan: 0.01-100, 41 points)
 MAXSPRT_ALPHA = 0.05
@@ -93,7 +105,8 @@ EFFECT_SIZES = (1.0, 1.25, 1.5, 2.0, 3.0)
 POPULATIONS = (5_000, 20_000, 50_000)
 CHURN_LEVELS = ("low", "medium", "high")
 REPLICATES_NULL = 100
-REPLICATES_DEFECT = 50
+REPLICATES_DEFECT = 100 if _V2 else 50  # plan v2 section 3
+FAMILY_WISE_FAIL = 0.20 if _V2 else None  # plan v2 section 2
 DETECTION_WINDOW = (40, 91)
 BOOTSTRAP_RESAMPLES = 2_000
 

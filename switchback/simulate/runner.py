@@ -38,7 +38,8 @@ from switchback.simulate.population import (
 )
 from switchback.simulate.signals import run_methods
 
-SIM_DIR = REPO_ROOT / "data" / "staged" / "simulation"
+# Plan v1 keeps its original location; plan v2 writes under its own subdirectory (D-032).
+SIM_DIR = REPO_ROOT / "data" / "staged" / "simulation" / ("v2" if c.PLAN_VERSION == 2 else "")
 REPLICATE_DIR = SIM_DIR / "replicates"
 PROGRESS = SIM_DIR / "progress.json"
 COMPLETE = SIM_DIR / "COMPLETE"
@@ -157,6 +158,7 @@ def run_grid(
                 "replicates": total,
                 "replicates_per_scenario": {s.label: wanted[s.index] for s in grid},
                 "plan_sha256": c.plan_hash(),
+                "plan_version": c.PLAN_VERSION,
             },
             indent=2,
         )

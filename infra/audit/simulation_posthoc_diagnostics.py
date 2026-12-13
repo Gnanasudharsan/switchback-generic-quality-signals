@@ -1,6 +1,6 @@
 """Post-hoc diagnostics for the Phase 6 Monte Carlo evaluation (not pre-specified; D-030).
 
-Written after `results/simulation/evaluation.json` showed near-100% family-wise false alarms for
+Written after `results/simulation/v1/evaluation.json` showed near-100% family-wise false alarms for
 methods (d) and (e). Nothing here changes a method, a metric or the simulator; it only helps read
 the pre-specified results:
 
@@ -12,7 +12,7 @@ the pre-specified results:
    drawn as in plan 4 (probability proportional to starting share) has an alarm in the detection
    window (weeks 40-91). A defect scenario's detection rate should be read against this level.
 
-Writes `results/simulation/posthoc_diagnostics.json`. Run on a clean tree.
+Writes `results/simulation/v1/posthoc_diagnostics.json`. Run on a clean tree.
 """
 
 from __future__ import annotations
@@ -30,7 +30,7 @@ from switchback.simulate.dispensing import draw_defect, simulate
 from switchback.simulate.evaluate import METHODS, load_replicates
 from switchback.simulate.population import draw_cohort
 
-OUT = REPO_ROOT / "results" / "simulation" / "posthoc_diagnostics.json"
+OUT = REPO_ROOT / "results" / "simulation" / "v1" / "posthoc_diagnostics.json"
 CALIBRATION_REPLICATES = 10
 
 

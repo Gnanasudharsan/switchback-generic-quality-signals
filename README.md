@@ -50,7 +50,7 @@ conditional on the 98 recalls that hit and is not evidence of general early warn
 not evidence of a quality defect; FAERS reports do not establish causation. Phase 4 scores are in
 `results/` (see the evaluation write-up).
 
-**Phase 6 so far** (`results/simulation/evaluation.json`; synthetic data, fictional manufacturers only): of the pre-specified behavioral methods, only the Cox comparison against concurrent manufacturers both detected planted defects (RR ≥ 2, ≥ 20,000 members) and kept no-defect false alarms low (11.7% of replicates). CUSUM/MaxSPRT, empirical Bayes and the composite alarmed in 98–100% of no-defect replicates, so the composite's met acceptance target is not a detection claim (D-030). Every number here is generated from a results file
+**Phase 6 so far** (`results/simulation/v1/evaluation.json`; synthetic data, fictional manufacturers only): of the pre-specified behavioral methods, only the Cox comparison against concurrent manufacturers both detected planted defects (RR ≥ 2, ≥ 20,000 members) and kept no-defect false alarms low (11.7% of replicates). CUSUM/MaxSPRT, empirical Bayes and the composite alarmed in 98–100% of no-defect replicates, so the composite's met acceptance target is not a detection claim (D-030). Every number here is generated from a results file
 in this repo and traced in [docs/numbers-trace.md](docs/numbers-trace.md).
 
 ## Stack

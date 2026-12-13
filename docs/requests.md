@@ -16,7 +16,7 @@
 >   - Plan v1 frozen by hash before any replicate.
 >   - Synthea population, simulator, methods (a)–(f), CLI and 18 unit tests.
 >   - 2,700-replicate Monte Carlo grid; evaluation, post-hoc diagnostics and write-up `docs/simulation-results.md`.
->   - Results (`results/simulation/evaluation.json`):
+>   - Results (`results/simulation/v1/evaluation.json`):
 >     - Acceptance check met on its metric: composite 96–100% at RR ≥ 2, ≥ 20,000 members, low churn. But the composite also alarms in 99% (98.1–99.5) of no-defect replicates; the chance level is 59–79%.
 >     - CUSUM/MaxSPRT: 100% family-wise false alarms. Empirical Bayes: 98.2%.
 >     - Cox: 11.7% (7.8–17.2) family-wise false alarms; detects RR ≥ 2 at ≥ 20,000 members in 45–95% of replicates (20 per scenario).
@@ -625,7 +625,7 @@ Owner instruction (summary; full text in the session). **A. Rules:** re-read CLA
 | R-047.B5 | Phase 5 summary, no tag | done: status block at the top of this file and in the final message | (this commit) |
 | R-047.C1 | `docs/simulation-plan.md` committed and frozen by hash before any Monte Carlo run | done: version 1, SHA-256 `ec798acbd794693381e1bb18d47164a97d4577bb3f931359f53e1635e9908dc0` (`docs/simulation-plan.sha256`); the runner refuses a different hash | (this commit) |
 | R-047.C2 | Synthea + dispensing simulator + behavioral signal methods with unit tests | done: Synthea 10,000 people (`sim/synthea/VERSION`); `switchback/simulate/` (config, population, dispensing, signals (a)–(f), tables, names, runner, evaluate); CLI `switchback simulate names|cohort|timing|grid` and `switchback evaluate`; 16 unit tests on synthetic data; D-027 logged before any replicate | (this commit) |
-| R-047.C3 | Monte Carlo evaluation after the plan; failure regions | done: 2,700 replicates; `results/simulation/evaluation.json` (clean tree after D-029); post-hoc diagnostics (D-030, blocked); `docs/simulation-results.md` with failure regions, where methods fail, robustness and limitations | 674f05c, 67d19c2, ea84b20, 2f07163 |
+| R-047.C3 | Monte Carlo evaluation after the plan; failure regions | done: 2,700 replicates; `results/simulation/v1/evaluation.json` (clean tree after D-029); post-hoc diagnostics (D-030, blocked); `docs/simulation-results.md` with failure regions, where methods fail, robustness and limitations | 674f05c, 67d19c2, ea84b20, 2f07163 |
 | R-047.D | Status at the top of this file and in the final message | done | (this commit) |
 
 **Decided unattended - pending owner review (R-047):**
@@ -665,5 +665,5 @@ and in the final message.
 | R-048.B2 | S5 structural advantage; asymmetry-free post-hoc S5 | done: OAI-only and letter-eligible-events comparisons; S5 not validated | 54de17d, 69296d5 |
 | R-048.B3 | Lead time conditional on the 98 hits | done: stated in summary, primary results, robustness table, README | (this commit) |
 | R-048.B4 | Docs, then tag `phase-5` if CI green | done: CI green on 086de07; annotated tag `phase-5` on 086de07 pushed | 086de07 |
-| R-048.C1 | Diagnose D-030 | done: simulator bug (cold start), evidence in `results/simulation/d030_diagnosis.json` | e746acf, 5357d6d |
+| R-048.C1 | Diagnose D-030 | done: simulator bug (cold start), evidence in `results/simulation/v1/d030_diagnosis.json` | e746acf, 5357d6d |
 | R-048.C2 | `docs/simulation-plan-v2.md` committed and hashed before any v2 replicate | done: SHA-256 `7039c796…1917c302f` (D-032) | (this commit) |
