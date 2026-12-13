@@ -5,6 +5,22 @@ phases are tagged `phase-N`.
 
 ## [Unreleased]
 
+### Phase 8 — Website (prep; not deployed, not tagged)
+- Static Next.js site (TypeScript, Tailwind, static export) with design tokens, light/dark toggle,
+  skip link and all routes; Backtest, Signal Lab and Recall pages read `site/public/data/*.json`.
+- `switchback export-site`: results files to site JSON (public aggregates and synthetic demo data
+  only), with checks for caveats and fictional manufacturers.
+
+### Phase 7 — Recall response, FHIR, CDS Hooks, AI drafts (in progress; not tagged)
+- Recall response (`switchback recall`, FastAPI `POST /recall-response`): affected synthetic
+  members and pharmacies, same-TE-code alternatives from fictional manufacturers, time to list,
+  outreach queue pending human approval.
+- Synthetic catalog with synthetic NDCs checked absent from real NDC data; TE codes from the
+  Orange Book.
+- Synthetic FHIR R4 bundle export with a structure check; CDS Hooks discovery and pharmacist cards.
+- Outreach templates (en, es, zh, vi) with guardrails and readability; optional drafts from the
+  approved local model.
+
 ### Phase 6 — Synthetic members and behavioral signals (draft, pending owner review; not tagged)
 - Simulation plan v1 frozen by SHA-256 before any replicate (`docs/simulation-plan.md`).
 - Synthea base population (`sim/synthea/VERSION`), dispensing simulator with fictional manufacturers, planted defects and ground truth (`switchback/simulate/`).

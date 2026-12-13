@@ -35,8 +35,8 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 | 4 | Warning-letter extraction (auto-evaluated) | **done** ([evaluation](docs/warning-letter-evaluation.md#results-frozen-prompt-v4), [ADR 0006](docs/adr/0006-warning-letter-extraction.md), [failed steps](docs/phase-4-failed-steps.md)) |
 | 5 | Historical backtest | **done** (tag `phase-5`): no detectable early signal ([results](docs/backtest-results.md), [tables](docs/backtest-results-tables.md), [event index](docs/backtest-event-index.md), [failed steps](docs/phase-5-failed-steps.md)); D-026 corrected S4 reported post hoc (D-031) |
 | 6 | Synthetic members and behavioral signals | **in progress, pending owner review** (no tag): simulator, methods and Monte Carlo evaluation done ([results](docs/simulation-results.md), [tables](docs/simulation-results-tables.md), [plan](docs/simulation-plan.md), [failed steps](docs/phase-6-failed-steps.md)); D-030 open |
-| 7 | Recall response, FHIR, CDS Hooks, AI drafts | not started |
-| 8 | Website, dashboard, deployment | not started |
+| 7 | Recall response, FHIR, CDS Hooks, AI drafts | **in progress** (no tag; synthetic data only): recall-response CLI and API, synthetic FHIR R4 bundle, CDS Hooks service, guardrailed outreach drafts ([demo results](results/recall/demo_response.json)) |
+| 8 | Website, dashboard, deployment | **prep** (no deploy, no tag): static Next.js site with every number read from exported JSON (`switchback export-site`) |
 | 9 | Hardening, docs, release | not started |
 
 **Phase 5 headline** (`results/backtest/primary.json`): across 684 real Class I/II recalls of
