@@ -12,7 +12,8 @@ the pre-specified results:
    drawn as in plan 4 (probability proportional to starting share) has an alarm in the detection
    window (weeks 40-91). A defect scenario's detection rate should be read against this level.
 
-Writes `results/simulation/v1/posthoc_diagnostics.json`. Run on a clean tree.
+Writes `results/simulation/<v1|v2>/posthoc_diagnostics.json` for the plan version selected by
+``SWITCHBACK_SIM_PLAN`` (plan v2 section 5 runs it on v2). Run on a clean tree.
 """
 
 from __future__ import annotations
@@ -30,7 +31,7 @@ from switchback.simulate.dispensing import draw_defect, simulate
 from switchback.simulate.evaluate import METHODS, load_replicates
 from switchback.simulate.population import draw_cohort
 
-OUT = REPO_ROOT / "results" / "simulation" / "v1" / "posthoc_diagnostics.json"
+OUT = REPO_ROOT / "results" / "simulation" / c.RESULTS_SUBDIR / "posthoc_diagnostics.json"
 CALIBRATION_REPLICATES = 10
 
 
