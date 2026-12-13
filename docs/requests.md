@@ -556,5 +556,26 @@ Owner instruction (summary; full text in the session): before any real outcome d
 |---|---|---|---|
 | R-044.1 | Re-read protocol, D-001–D-022, ledger; map metrics and SAs to code; synthetic suite; tag `analysis-v1` before any real-data run | done: map in `docs/backtest-analysis-map.md` (from `backtest/plan.py`, `design.py`); clarifications D-023; every query validated by BigQuery dry run and S1 run end to end on a synthetic series (`results/backtest_dry_run.json`); full synthetic suite green; tag `analysis-v1` on this commit, pushed before the run | (this commit), tag `analysis-v1` |
 | R-044.2 | SA3(b): ingest FDA drug safety communications only (option A); commit the ingredient-matching rule for DSC titles with tests and example matches/non-matches before `analysis-v1`; report DSC coverage by year 2012–2024; limitation: press announcements and general media are not captured, so SA3(b) is a partial publicity control | done: rule `backtest/dsc_match.py`, tests `tests/unit/test_dsc.py`, examples in `docs/dsc-matching-rule.md`; 189 DSCs 2012–2024 with counts per year in `results/dsc_coverage.json`; matches `results/dsc_ingredient_matches.json`; 2012–2019 via the Wayback captures FDA's index links (D-023); limitation recorded in D-023 and to be repeated in the results write-up | (this commit) |
-| R-044.3 | Run analysis-v1 once on real data; results with commit, tag, snapshot dates, seeds | pending | |
+| R-044.3 | Run analysis-v1 once on real data; results with commit, tag, snapshot dates, seeds | in progress: the `analysis-v1` run (22:38 UTC) stalled in S3b and was stopped without results (D-024, R-046); rerun once as `analysis-v1.1` | |
 | R-044.4 | Outputs and Phase 5 summary; no phase-5 tag | pending | |
+
+## R-045 — Review of D-023: SA13, firm-resolution check, S4 and DSC wording, 2026-12-12
+
+Owner instruction: act as soon as the run exits and before opening or summarizing any results. (1) Record in the ledger and a new D-entry, committed before any results are read, a new pre-specified sensitivity analysis: S5 restricted to drug-quality (CGMP) warning letters (the 638 in-scope letters) plus OAI inspections; run it after committing, and report whether any conclusion changes. (2) Confirm whether S5 applies the same firm-resolution rule to events and controls; if events can be unresolved while controls cannot, report S5 also restricted to events with resolved firms. (3) Limitation: S4 treats a product with no sales as share 0, so market exits for business reasons can look like share drops, for events and controls alike. (4) Word the DSC precision claim carefully: 2012–2019 pages came from Wayback copies linked from FDA's index, with no independent count to verify coverage.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-045.1 | SA13 recorded and committed before any result is read; run it; report conclusion changes | logged as D-025 (D-024 went to the bug found first); in the `analysis-v1.1` registry | (this commit) |
+| R-045.2 | Firm-resolution rule for events vs controls; SA14 if they differ | answered from the code without results: events need step-8 resolution (96 of 684 primary events are not resolved), controls are drawn only from resolved SDUD firms, so only events can be unresolved; SA14 added (D-025) | (this commit) |
+| R-045.3 | S4 share-0 market-exit limitation | pending (results write-up) | |
+| R-045.4 | Careful DSC coverage wording | pending (results write-up) | |
+
+## R-046 — "Stop and fix": stop the stalled analysis-v1 run, fix S3b speed, 2026-12-13
+
+Owner instruction: "Stop and fix", answering the proposal to stop the `analysis-v1` run (stalled in the S3b MaxSPRT critical value, about 3,000 h by extrapolation), log the bug as a deviation before any result, fix it with the same numbers, fold SA13/SA14 into the rerun, tag `analysis-v1.1` and run once from the cached inputs.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-046.1 | Stop the run | done 01:12 UTC; no results file written | |
+| R-046.2 | Log the bug and the new analyses before any result | done: D-024 (bug), D-025 (SA13, SA14) | (this commit) |
+| R-046.3 | Fix, test, tag `analysis-v1.1`, run once | pending | |
