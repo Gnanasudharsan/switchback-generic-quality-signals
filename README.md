@@ -1,6 +1,12 @@
 # Switchback
 
+[![Live site](https://img.shields.io/badge/live%20site-switchback--signals.vercel.app-0f6e6e)](https://switchback-signals.vercel.app)
+[![CI](https://github.com/Gnanasudharsan/switchback-generic-quality-signals/actions/workflows/ci.yml/badge.svg)](https://github.com/Gnanasudharsan/switchback-generic-quality-signals/actions/workflows/ci.yml)
+
 **Real-world quality signals for generic drugs, from the way patients actually use them.**
+
+**Live site: <https://switchback-signals.vercel.app>** · CDS Hooks demo service:
+<https://switchback-cds-hooks.vercel.app/cds-services> (synthetic data only)
 
 Generic drugs are made by many manufacturers. When one manufacturer's version has a quality problem,
 patients often notice before any recall: they stop it, get switched back, need add-on medication, or
@@ -36,7 +42,7 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 | 5 | Historical backtest | **done** (tag `phase-5`): no detectable early signal ([results](docs/backtest-results.md), [tables](docs/backtest-results-tables.md), [event index](docs/backtest-event-index.md), [failed steps](docs/phase-5-failed-steps.md)); D-026 corrected S4 reported post hoc (D-031) |
 | 6 | Synthetic members and behavioral signals | **done** (tag `phase-6`): only Cox passes the 20% family-wise false-alarm rule; plan v2 ([results](docs/simulation-results.md), [v2 tables](docs/simulation-results-tables-v2.md), [plan v2](docs/simulation-plan-v2.md), [failed steps](docs/phase-6-failed-steps.md)) |
 | 7 | Recall response, FHIR, CDS Hooks, AI drafts | **done** (tag `phase-7`; synthetic data only; public CDS Hooks sandbox test in Phase 8; [write-up](docs/recall-response.md)): recall-response CLI and API, synthetic FHIR R4 bundle (validated and loaded on a local HAPI FHIR server, [round trip](results/recall/fhir_hapi_roundtrip.json)), CDS Hooks service, guardrailed outreach drafts ([demo results](results/recall/demo_response.json)) |
-| 8 | Website, dashboard, deployment | **prep** (no deploy, no tag): static Next.js site with every number read from exported JSON (`switchback export-site`) |
+| 8 | Website, dashboard, deployment | **deployed, pending owner review** (no tag): [live site](https://switchback-signals.vercel.app) with every number read from exported JSON; CDS Hooks demo on Vercel ([ADR 0007](docs/adr/0007-cds-hooks-demo-hosting.md)), public sandbox check passed; Playwright 44/44 and Lighthouse 100 on production ([results](results/deploy/)); Looker Studio report: [owner click-steps](docs/looker-studio.md) |
 | 9 | Hardening, docs, release | not started |
 
 **Phase 5 headline** (`results/backtest/primary.json`): across 684 real Class I/II recalls of

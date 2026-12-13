@@ -5,11 +5,29 @@ phases are tagged `phase-N`.
 
 ## [Unreleased]
 
-### Phase 8 — Website (prep; not deployed, not tagged)
+### Phase 8 — Website, dashboard, deployment (deployed; pending owner review, not tagged)
 - Static Next.js site (TypeScript, Tailwind, static export) with design tokens, light/dark toggle,
-  skip link and all routes; Backtest, Signal Lab and Recall pages read `site/public/data/*.json`.
+  skip link, site icon, Open Graph metadata, robots.txt and sitemap. Pages: Home, Backtest, Signal
+  Lab, Recall drill, For pharmacists, Methods & data, Responsible use, About. Every number is read
+  from `site/public/data/*.json`; caveats are labelled by content (synthetic, for review, note).
 - `switchback export-site`: results files to site JSON (public aggregates and synthetic demo data
-  only), with checks for caveats and fictional manufacturers.
+  only), with checks for caveats and fictional manufacturers; new `pharmacists.json` with CDS Hooks
+  discovery, example cards produced by the service code, and the public sandbox check.
+- Deployed on Vercel, production on `main` (root directory `site/`; builds skipped when `site/` is
+  unchanged): https://switchback-signals.vercel.app. Repository homepage set; README live-site link
+  and badges.
+- CDS Hooks demo deployed as a Vercel Python function (https://switchback-cds-hooks.vercel.app):
+  Hugging Face Docker Spaces need a paid plan (D-036, ADR 0007). CORS for browser sandboxes;
+  molecule-level demo card for RxNorm-coded orders.
+- Public CDS Hooks sandbox check passed: card for metformin 500 mg (RxNorm 861007), none for
+  amlodipine 5 mg (197361) (`results/deploy/cds_sandbox_check.json`).
+- Playwright production checks: 44/44 pass across desktop and mobile, light and dark (every page:
+  HTTP 200, heading, footer caveats, no horizontal overflow, color scheme, no console errors or
+  failed requests; theme toggle; synthetic labels; site icon).
+- Lighthouse on production: 100 in performance, accessibility, best practices and SEO on every
+  page, mobile and desktop, one cold run each (after D-037, missing site icon).
+- Looker Studio report: click-steps for the owner (`docs/looker-studio.md`), factual public FDA
+  records only.
 
 ## phase-7 — 2026-12-13 — Recall response, FHIR, CDS Hooks, AI drafts
 - Recall response (`switchback recall`, FastAPI `POST /recall-response`): affected synthetic

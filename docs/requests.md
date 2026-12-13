@@ -1,5 +1,14 @@
 # Requests ledger
 
+> **Status after R-049 (2026-12-13).** Phase 8 deployed and stopped before the `phase-8` tag, as instructed. Nothing is running.
+>
+> - **Tags:** `phase-6` (e331ce9) and `phase-7` (3243288) pushed; `phase-5` left where it is (U-27, CHANGELOG note).
+> - **Phase 8:** site https://switchback-signals.vercel.app (Vercel, production on `main`, 8 pages, every number from exported JSON). CDS Hooks demo https://switchback-cds-hooks.vercel.app (Vercel function; HF Docker Spaces need a paid plan, D-036, ADR 0007). Public CDS Hooks sandbox check passed. Playwright 44/44 on production; Lighthouse 100 in every category on every page, mobile and desktop (D-037 fixed). Repo homepage, README link and badges set.
+> - **USER ACTION REQUIRED:** build and share the Looker Studio report (`docs/looker-studio.md`) and send the link; review U-42 to U-49; approve the `phase-8` tag.
+> - **Deviations:** D-036 (stack change, approved), D-037 (missing site icon).
+
+<details><summary>Previous status (after R-048)</summary>
+
 > **Morning status after unattended run R-048 (written 2026-12-13).** Nothing is running (no jobs, HAPI container removed). Tag `phase-5` pushed; no phase-6 or phase-7 tag (as instructed). All commits pushed; CI status in the final message of the session and the last ledger commit.
 >
 > - **Done by phase:**
@@ -17,6 +26,8 @@
 >   - Any method change for (b), (d), (e) or the composite after the v2 failures would be a plan v3 and needs your decision; nothing re-run because of results.
 > - **Deviations this run:** D-031 to D-035.
 > - **Commits this run (34 before this ledger commit, all pushed):** 54de17d, 5f0a25a, 69296d5, 086de07 (tag `phase-5`), e746acf, 5357d6d, 63df630, 05556e5, bd61457, a896ac5, e9f55f1, 6310531, 7dd42cf, 72b2753, d38e24f, 34e0713, f39e560, e1e099f, 76e8f73, 0315218, 400e6d4, ea4ea14, 3608fbf, c47bdb1, d9d7138, 644a9b0, 1b7500f, 5c3604b, 92ed5ea, aa00033, 146ce8f, e940000, 4fadef7, a76e0d3, and this ledger commit.
+
+</details>
 
 <details><summary>Previous status (after R-047)</summary>
 
@@ -740,15 +751,28 @@ printed, sandbox test, Looker Studio click-steps, Playwright and Lighthouse on p
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-049.1 | Approve U-14 to U-41 as recorded | done: approved by owner | (this commit) |
+| R-049.1 | Approve U-14 to U-41 as recorded | done: approved by owner | e92cf5b |
 | R-049.1a | U-27: leave `phase-5` tag where it is; note it in the CHANGELOG | done: tag untouched; note under phase-5 in CHANGELOG | cdd83e8 |
 | R-049.1b | U-35: label non-English templates "unreviewed translation - demo only, not for member use" in code, docs and site | done: queue-item field and bracketed first line of every es/zh/vi draft (test), demo rerun, recall page and responsible-use doc | cc3d232, 4ac7506, cdd83e8, 0e1772b |
-| R-049.1c | U-34: CDS Hooks sandbox test in Phase 8 once the HF Space is live | pending | |
+| R-049.1c | U-34: CDS Hooks sandbox test in Phase 8 once the HF Space is live | done on the Vercel service instead (HF needs a paid plan; owner chose Vercel): public sandbox discovered the service; Rx View metformin 500 mg → 1 card, amlodipine 5 mg → none; pass | 47f1936, d30bf18, 63eb3fe |
 | R-049.2 | Phase 6: no plan v3; v2 is the finding; finalize simulation-results (v1 vs v2), README, CHANGELOG; tag `phase-6` | done: final statement in `docs/simulation-results.md`, README, CHANGELOG `## phase-6`; tagged | (this commit), tag `phase-6` |
 | R-049.3 | Phase 7: finish, document recall drill, FHIR round trip (D-035), outreach finding; tag `phase-7` noting sandbox test in Phase 8 | done: `docs/recall-response.md`, wrong-hook test added, README, CHANGELOG `## phase-7`; tagged with the sandbox note | (this commit), tag `phase-7` |
-| R-049.4a | Finish all site pages from exported JSON; synthetic labeled; real firms only with public records | pending | |
-| R-049.4b | Deploy site to Vercel (production on main) and CDS Hooks demo to a Hugging Face Space; sandbox test | pending | |
-| R-049.4c | Looker Studio click-steps | pending | |
-| R-049.4d | Playwright on production (pages, mobile/desktop, light/dark, no console errors); Lighthouse ≥ 90 | pending | |
-| R-049.4e | `gh repo edit --homepage`; live-site link and badge at README top | pending | |
-| R-049.4f | Stop with the Phase 8 summary before tagging `phase-8` | pending | |
+| R-049.4a | Finish all site pages from exported JSON; synthetic labeled; real firms only with public records | done: 8 pages; headlines computed from JSON; synthetic caveats on every synthetic page; site names no real firm (aggregates only) | e50a3d8, 720e861, 1d6259c, 605fa4f |
+| R-049.4b | Deploy site to Vercel (production on main) and CDS Hooks demo to a Hugging Face Space; sandbox test | done with one change: site https://switchback-signals.vercel.app (Git, production on `main`); CDS Hooks on Vercel https://switchback-cds-hooks.vercel.app because HF Docker Spaces returned 402 (paid plan); owner approved Vercel (D-036, ADR 0007) | e00dad1, e9c930e, da3db3d |
+| R-049.4c | Looker Studio click-steps | done: `docs/looker-studio.md`; **USER ACTION**: build and share the report, send the link | (this commit) |
+| R-049.4d | Playwright on production (pages, mobile/desktop, light/dark, no console errors); Lighthouse ≥ 90 | done: Playwright 44/44; Lighthouse 100/100/100/100 on all 8 pages, mobile and desktop (after D-037) | 6755a43, 3baa26d |
+| R-049.4e | `gh repo edit --homepage`; live-site link and badge at README top | done: homepage set; live-site and CI badges, live links | (this commit) |
+| R-049.4f | Stop with the Phase 8 summary before tagging `phase-8` | done: stopped; no `phase-8` tag | (this commit) |
+
+### Decided during R-049 without asking - pending owner review
+
+| ID | Decision | Why | Recommendation |
+|---|---|---|---|
+| U-42 | CDS service answers RxNorm-coded orders for the two demo molecules (861007, 197361) with an info card that says it covers no real product | The public sandbox sends RxNorm, never our synthetic NDCs; without this no card could appear | Keep |
+| U-43 | Vercel projects `switchback-signals` (site) and `switchback-cds-hooks` (service) | Short, descriptive `*.vercel.app` names | Keep, or add a custom domain later |
+| U-44 | Site builds skipped when `site/` is unchanged (Vercel ignore command) | Docs and data commits do not need a site build | Keep |
+| U-45 | "Lighthouse ≥ 90" read as every category on every page, mobile and desktop, one cold run each | Strictest simple reading | Keep |
+| U-46 | Added `@playwright/test` and `lighthouse` (site dev dependencies); production checks run manually, not in CI | CI should not depend on the live site | Keep; add a scheduled check in Phase 9 if wanted |
+| U-47 | Routes renamed: `/recall-response/` → `/recall-drill/`; `/data-sources/` merged into `/methods/` (Methods & data) | Matches the page list in R-049; the old routes were never deployed | Keep |
+| U-48 | Looker report on factual public records only (timeline + firm name + FDA link), owner's credentials, link sharing | Rule: real manufacturers only with factual public records | Keep |
+| U-49 | `huggingface_hub` added for the Space attempt, then removed when the Space was not possible | No unused dependency | Keep |
