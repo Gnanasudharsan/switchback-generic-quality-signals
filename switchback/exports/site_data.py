@@ -222,6 +222,67 @@ def recall_export() -> dict[str, Any]:
     }  # fmt: skip
 
 
+CDS_SERVICE_URL = "https://switchback-cds-hooks.vercel.app"  # ADR 0007
+
+
+def pharmacists_export() -> dict[str, Any]:
+    """CDS Hooks discovery, example cards from the service code, and the public sandbox check."""
+    from switchback.cdshooks import service
+
+    catalog, recalls, signals = service.demo_inputs()
+    recalled = recalls[0].ndcs[0]
+    examples = [
+        (
+            "Order for the recalled synthetic NDC",
+            "NDC",
+            recalled,
+            service.cards_for([recalled], recalls, signals, catalog),
+        ),
+        (
+            "Order for a synthetic NDC with an open review signal",
+            "NDC",
+            signals[0].ndc,
+            service.cards_for([signals[0].ndc], recalls, signals, catalog),
+        ),
+        (
+            "Order coded with RxNorm (as the public sandbox sends it)",
+            "RxNorm",
+            "861007",
+            service.molecule_cards(["861007"], recalls, catalog),
+        ),
+    ]
+    sandbox_path = RESULTS / "deploy" / "cds_sandbox_check.json"
+    sandbox = _load(sandbox_path)
+    makers = sorted({p.manufacturer for p in catalog})
+    return {
+        "kind": "synthetic demo",
+        "caveats": [SYNTHETIC_CAVEAT, SIGNAL_CAVEAT, "Not medical advice. Any change is the "
+                    "pharmacist's and prescriber's decision."],
+        "sources": [_source(sandbox_path, sandbox)],
+        "manufacturers": makers,
+        "service": {
+            "base_url": CDS_SERVICE_URL,
+            "discovery_url": f"{CDS_SERVICE_URL}/cds-services",
+            "service_url": f"{CDS_SERVICE_URL}/cds-services/{service.SERVICE_ID}",
+            "hook": "order-select",
+        },
+        "discovery": service.discovery(),
+        "examples": [
+            {"label": label, "code_system": system, "code": code,
+             "cards": [{k: v for k, v in card.items() if k != "uuid"} for card in cards]}
+            for label, system, code, cards in examples
+        ],
+        "sandbox_check": {
+            "pass": sandbox["pass"],
+            "generated_at_utc": sandbox["provenance"]["generated_at_utc"],
+            "checks": [
+                {k: c[k] for k in ("order", "hook", "coding", "cards", "expected_cards", "pass")}
+                for c in sandbox["checks"]
+            ],
+        },
+    }  # fmt: skip
+
+
 def check_export(name: str, payload: dict[str, Any]) -> None:
     """Refuse exports without caveats, or synthetic exports naming a non-fictional maker."""
     if not payload.get("caveats"):
@@ -243,6 +304,7 @@ def export_all(out_dir: Path = OUT_DIR) -> list[str]:
         "backtest.json": backtest_export(),
         "signal_lab.json": simulation_export(),
         "recall_demo.json": recall_export(),
+        "pharmacists.json": pharmacists_export(),
     }
     out_dir.mkdir(parents=True, exist_ok=True)
     written = []

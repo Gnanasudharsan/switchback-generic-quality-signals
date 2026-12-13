@@ -47,3 +47,15 @@ def test_recall_export_alternatives_are_fictional() -> None:
     payload = site_data.recall_export()
     site_data.check_export("recall_demo.json", payload)
     assert payload["outreach"]["status"] == ["pending_human_approval"]
+
+
+def test_pharmacists_export_cards_come_from_the_service_and_are_labelled() -> None:
+    payload = site_data.pharmacists_export()
+    site_data.check_export("pharmacists.json", payload)
+    assert payload["discovery"]["services"][0]["hook"] == "order-select"
+    cards = [card for example in payload["examples"] for card in example["cards"]]
+    assert len(cards) == 3
+    assert all("synthetic demo" in card["summary"].lower() for card in cards)
+    assert all("uuid" not in card for card in cards)
+    assert any("not evidence of a quality defect" in card["detail"] for card in cards)
+    assert isinstance(payload["sandbox_check"]["pass"], bool)

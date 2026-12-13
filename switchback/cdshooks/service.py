@@ -204,7 +204,8 @@ def create_app(
     return api
 
 
-def _default_app() -> FastAPI:
+def demo_inputs() -> tuple[list[Product], list[RecallRecord], list[OpenSignal]]:
+    """The synthetic catalog, the demo recall and one illustrative demo signal."""
     from switchback.recall.build import demo_recall
     from switchback.recall.catalog import load_catalog, synthetic_ndc
 
@@ -213,7 +214,11 @@ def _default_app() -> FastAPI:
         description="Illustrative demo signal: patient-driven switches away from this "
         "fictional product, of the kind the Signal Lab evaluates on synthetic data.",
     )
-    return create_app(load_catalog(), [demo_recall()], [demo_signal])
+    return load_catalog(), [demo_recall()], [demo_signal]
+
+
+def _default_app() -> FastAPI:
+    return create_app(*demo_inputs())
 
 
 app = _default_app()
