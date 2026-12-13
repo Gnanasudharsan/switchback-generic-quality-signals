@@ -37,6 +37,9 @@ website, and anything written about the project. They are not optional and are c
   a human must review and approve every message before it could be sent. The project sends nothing.
 - AI-generated text is checked by automated guardrail tests (no stop/change instructions, required
   pharmacist/prescriber line, reading level reported).
+- The Spanish, Chinese and Vietnamese templates are **unreviewed translations - demo only, not for
+  member use**. Every non-English draft starts with that label, in the code, the docs and the site,
+  until a fluent speaker has checked the template.
 
 ## 6. Data sources are used politely
 - Each source's terms of use, rate limits, and robots.txt are respected.
