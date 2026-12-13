@@ -1,0 +1,548 @@
+{
+  "provenance": {
+    "git_commit": "6755a430b0d11ea5c264ee5a20ccd898b329f818",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T18:46:07+00:00",
+    "tool": "lighthouse 13.8.0, Chromium chromium-1259",
+    "note": "One cold run per page and form factor; scores vary a few points between runs."
+  },
+  "base_url": "https://switchback-signals.vercel.app",
+  "threshold": 90,
+  "minimum_by_category": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "pass": true,
+  "runs": [
+    {
+      "page": "/",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "display": "Est savings of 150 ms"
+        }
+      ]
+    },
+    {
+      "page": "/backtest/",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "display": "Est savings of 130 ms"
+        }
+      ]
+    },
+    {
+      "page": "/signal-lab/",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "display": "Est savings of 150 ms"
+        }
+      ]
+    },
+    {
+      "page": "/recall-drill/",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "display": "Est savings of 140 ms"
+        }
+      ]
+    },
+    {
+      "page": "/pharmacists/",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "display": "Est savings of 150 ms"
+        }
+      ]
+    },
+    {
+      "page": "/methods/",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "display": "Est savings of 150 ms"
+        }
+      ]
+    },
+    {
+      "page": "/responsible-use/",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "display": "Est savings of 150 ms"
+        }
+      ]
+    },
+    {
+      "page": "/about/",
+      "form_factor": "mobile",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0,
+          "display": "Est savings of 140 ms"
+        }
+      ]
+    },
+    {
+      "page": "/",
+      "form_factor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0.5,
+          "display": null
+        }
+      ]
+    },
+    {
+      "page": "/backtest/",
+      "form_factor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0.5,
+          "display": null
+        }
+      ]
+    },
+    {
+      "page": "/signal-lab/",
+      "form_factor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0.5,
+          "display": null
+        }
+      ]
+    },
+    {
+      "page": "/recall-drill/",
+      "form_factor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0.5,
+          "display": null
+        }
+      ]
+    },
+    {
+      "page": "/pharmacists/",
+      "form_factor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0.5,
+          "display": null
+        }
+      ]
+    },
+    {
+      "page": "/methods/",
+      "form_factor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0.5,
+          "display": null
+        }
+      ]
+    },
+    {
+      "page": "/responsible-use/",
+      "form_factor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0.5,
+          "display": null
+        }
+      ]
+    },
+    {
+      "page": "/about/",
+      "form_factor": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "pass": true,
+      "audits_below_0_9": [
+        {
+          "id": "unused-javascript",
+          "score": 0.5,
+          "display": "Est savings of 30 KiB"
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "score": 0,
+          "display": null
+        },
+        {
+          "id": "render-blocking-insight",
+          "score": 0.5,
+          "display": null
+        }
+      ]
+    }
+  ]
+}
