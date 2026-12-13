@@ -539,6 +539,30 @@ def recall_command(
         raise typer.Exit(code=2)
 
 
+@app.command("fhir-export")
+def fhir_export_command(
+    fills: Annotated[int, typer.Option(help="Number of synthetic fills in the bundle")] = 20,
+) -> None:
+    """Phase 7: write a small synthetic FHIR R4 bundle (Patient, Organization,
+    MedicationDispense with NDC coding) from the recall demo data, after a structure check."""
+    import json
+
+    from switchback.fhir.bundle import build_bundle, validate_bundle
+    from switchback.recall.build import DEMO_DATA
+    from switchback.recall.catalog import load_catalog
+    from switchback.recall.synthetic import DispensingData
+
+    bundle = build_bundle(DispensingData.load(DEMO_DATA), load_catalog(), max_fills=fills)
+    problems = validate_bundle(bundle)
+    if problems:
+        typer.echo(f"bundle fails the structure check: {problems[:5]}", err=True)
+        raise typer.Exit(code=1)
+    out = REPO_ROOT / "sim" / "fhir" / "synthetic_bundle.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + "\n")
+    typer.echo(f"wrote {out.relative_to(REPO_ROOT)}: {len(bundle['entry'])} resources")
+
+
 @app.command("evaluate")
 def evaluate_command() -> None:
     """Phase 6: metrics, failure regions and power curves from a COMPLETE simulation grid."""

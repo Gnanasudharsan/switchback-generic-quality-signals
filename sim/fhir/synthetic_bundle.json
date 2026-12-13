@@ -1,0 +1,2200 @@
+{
+  "resourceType": "Bundle",
+  "id": "switchback-synthetic-demo",
+  "meta": {
+    "tag": [
+      {
+        "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+        "code": "synthetic",
+        "display": "Synthetic data (fictional manufacturers, synthetic members)"
+      }
+    ]
+  },
+  "type": "collection",
+  "timestamp": "2026-01-05T00:00:00+00:00",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:SYN-M000001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000001",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000004",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000004",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000005",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000005",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000010",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000010",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000018",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000018",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000023",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000023",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000028",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000028",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "es",
+                  "display": "Spanish"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000038",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000038",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000039",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000039",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000041",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000041",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "zh",
+                  "display": "Chinese"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000042",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000042",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000047",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000047",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000049",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000049",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000052",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000052",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000055",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000055",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "es",
+                  "display": "Spanish"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000061",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000061",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000063",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000063",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000075",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000075",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "en",
+                  "display": "English"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000078",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000078",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "es",
+                  "display": "Spanish"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-M000080",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "SYN-M000080",
+        "communication": [
+          {
+            "language": {
+              "coding": [
+                {
+                  "system": "urn:ietf:bcp:47",
+                  "code": "es",
+                  "display": "Spanish"
+                }
+              ]
+            },
+            "preferred": true
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0000",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0000",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0000",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0002",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0002",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0002",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0010",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0010",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0010",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0013",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0013",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0013",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0016",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0016",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0016",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0021",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0021",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0021",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0024",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0024",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0024",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0028",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0028",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0028",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0029",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0029",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0029",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0031",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0031",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0031",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0033",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0033",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0033",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0035",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0035",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0035",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0037",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0037",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0037",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0038",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0038",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0038",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0040",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0040",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0040",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0043",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0043",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0043",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-PH0047",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "SYN-PH0047",
+        "active": true,
+        "type": [
+          {
+            "text": "Pharmacy (synthetic)"
+          }
+        ],
+        "name": "Synthetic Pharmacy 0047",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:MFR-Halden-Labs",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "MFR-Halden-Labs",
+        "active": true,
+        "type": [
+          {
+            "text": "Manufacturer (fictional)"
+          }
+        ],
+        "name": "Halden Labs",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:MFR-Mireva-Pharma",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "MFR-Mireva-Pharma",
+        "active": true,
+        "type": [
+          {
+            "text": "Manufacturer (fictional)"
+          }
+        ],
+        "name": "Mireva Pharma",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:MFR-Ostrava-Generics",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "MFR-Ostrava-Generics",
+        "active": true,
+        "type": [
+          {
+            "text": "Manufacturer (fictional)"
+          }
+        ],
+        "name": "Ostrava Generics",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:MFR-Pellwick-Labs",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "MFR-Pellwick-Labs",
+        "active": true,
+        "type": [
+          {
+            "text": "Manufacturer (fictional)"
+          }
+        ],
+        "name": "Pellwick Labs",
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000000",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000000",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99901-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Halden Labs, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000001"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0000"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Halden Labs (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000001",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000001",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99904-0101-30",
+              "display": "metformin 500MG TABLET (Pellwick Labs, synthetic)"
+            }
+          ],
+          "text": "metformin 500mg tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000004"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0028"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Pellwick Labs (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000002",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000002",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99903-0101-30",
+              "display": "metformin 500MG TABLET (Ostrava Generics, synthetic)"
+            }
+          ],
+          "text": "metformin 500mg tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000005"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0035"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Ostrava Generics (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000003",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000003",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99902-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Mireva Pharma, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000010"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0033"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Mireva Pharma (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000004",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000004",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99901-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Halden Labs, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000018"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0002"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Halden Labs (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000005",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000005",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99901-0101-30",
+              "display": "metformin 500MG TABLET (Halden Labs, synthetic)"
+            }
+          ],
+          "text": "metformin 500mg tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000023"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0043"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Halden Labs (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000006",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000006",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99903-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Ostrava Generics, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000028"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0029"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Ostrava Generics (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000007",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000007",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99901-0101-30",
+              "display": "metformin 500MG TABLET (Halden Labs, synthetic)"
+            }
+          ],
+          "text": "metformin 500mg tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000038"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0010"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Halden Labs (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000008",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000008",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99902-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Mireva Pharma, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000039"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0024"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Mireva Pharma (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000009",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000009",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99901-0101-30",
+              "display": "metformin 500MG TABLET (Halden Labs, synthetic)"
+            }
+          ],
+          "text": "metformin 500mg tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000041"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0038"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Halden Labs (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000010",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000010",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99902-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Mireva Pharma, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000042"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0037"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Mireva Pharma (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000011",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000011",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99903-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Ostrava Generics, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000047"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0016"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Ostrava Generics (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000012",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000012",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99903-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Ostrava Generics, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000049"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0047"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Ostrava Generics (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000013",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000013",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99903-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Ostrava Generics, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000052"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0043"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Ostrava Generics (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000014",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000014",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99902-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Mireva Pharma, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000055"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0033"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Mireva Pharma (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000015",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000015",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99903-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Ostrava Generics, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000061"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0021"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Ostrava Generics (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000016",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000016",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99902-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Mireva Pharma, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000063"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0040"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Mireva Pharma (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000017",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000017",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99902-0101-30",
+              "display": "metformin 500MG TABLET (Mireva Pharma, synthetic)"
+            }
+          ],
+          "text": "metformin 500mg tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000075"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0031"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Mireva Pharma (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000018",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000018",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99902-0202-30",
+              "display": "amlodipine EQ 5MG BASE TABLET (Mireva Pharma, synthetic)"
+            }
+          ],
+          "text": "amlodipine eq 5mg base tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000078"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0013"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Mireva Pharma (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:SYN-MD00000019",
+      "resource": {
+        "resourceType": "MedicationDispense",
+        "id": "SYN-MD00000019",
+        "status": "completed",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/ndc",
+              "code": "99901-0101-30",
+              "display": "metformin 500MG TABLET (Halden Labs, synthetic)"
+            }
+          ],
+          "text": "metformin 500mg tablet"
+        },
+        "subject": {
+          "reference": "urn:uuid:SYN-M000080"
+        },
+        "performer": [
+          {
+            "actor": {
+              "reference": "urn:uuid:SYN-PH0013"
+            }
+          }
+        ],
+        "quantity": {
+          "value": 30,
+          "unit": "tablet",
+          "system": "http://terminology.hl7.org/CodeSystem/v3-orderableDrugForm",
+          "code": "TAB"
+        },
+        "daysSupply": {
+          "value": 28,
+          "unit": "day",
+          "system": "http://unitsofmeasure.org",
+          "code": "d"
+        },
+        "whenHandedOver": "2026-01-05",
+        "note": [
+          {
+            "text": "Manufacturer: Halden Labs (fictional)"
+          }
+        ],
+        "meta": {
+          "tag": [
+            {
+              "system": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals/tags",
+              "code": "synthetic",
+              "display": "Synthetic data (fictional manufacturers, synthetic members)"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
