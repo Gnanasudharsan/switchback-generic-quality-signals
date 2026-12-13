@@ -1,0 +1,19 @@
+# Synthea base population for Phase 6 (docs/simulation-plan.md Section 2; D-027)
+jar: synthea-with-dependencies.jar (official release asset, github.com/synthetichealth/synthea)
+jar_build: 0857400 (2026-11-25)
+jar_bytes: 197026845
+jar_sha256: 1f3db1eba5fc4bb0808e1eab7a863801ddf77887ab71705f142ea9092390c15f
+java: 17.0.21.1
+command: java -jar synthea-with-dependencies.jar -p 10000 -s 20261213 --exporter.years_of_history=5 --exporter.fhir.export=false --exporter.csv.export=true
+run_id: 6d41ba1d-215c-4d74-b704-9ec0b37ff2a6
+run_start_utc: 2026-12-13T02:19:18Z
+run_seconds: 143
+state: Massachusetts (default), modules: all (default)
+records: total 11498, alive 10000, dead 1498
+reference_time_ms: 1797128358624 (Synthea default = the run time; export end 2026-12-13)
+clinician_seed: 1797128358624 (Synthea default = the reference time)
+exact_rerun: add -r 20261213 -cs 1797128358624 to the command above
+output_bytes_full: about 5.4 GB; every CSV not read by the simulator was deleted afterwards
+  (kept: medications.csv and the smaller tables; the simulator reads medications.csv only)
+medications_csv_bytes: 95535352
+medications_csv_sha256: baccd43cf42bbb376f503bf0302f13ec4ac814a5acc026b82b906d35920f323e

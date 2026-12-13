@@ -593,6 +593,19 @@ Owner instruction (summary; full text in the session). **A. Rules:** re-read CLA
 | R-047.B4 | Timelines, tables, numbers trace, README, CHANGELOG, failed steps | done: 684 charts from the run; generated tables and linked event index (`infra/audit/backtest_report.py`); numbers trace; README status; CHANGELOG draft; `docs/phase-5-failed-steps.md` | (this commit) |
 | R-047.B5 | Phase 5 summary, no tag | pending | |
 | R-047.C1 | `docs/simulation-plan.md` committed and frozen by hash before any Monte Carlo run | done: version 1, SHA-256 `ec798acbd794693381e1bb18d47164a97d4577bb3f931359f53e1635e9908dc0` (`docs/simulation-plan.sha256`); the runner refuses a different hash | (this commit) |
-| R-047.C2 | Synthea + dispensing simulator + behavioral signal methods with unit tests | pending | |
+| R-047.C2 | Synthea + dispensing simulator + behavioral signal methods with unit tests | done: Synthea 10,000 people (`sim/synthea/VERSION`); `switchback/simulate/` (config, population, dispensing, signals (a)–(f), tables, names, runner, evaluate); CLI `switchback simulate names|cohort|timing|grid` and `switchback evaluate`; 16 unit tests on synthetic data; D-027 logged before any replicate | (this commit) |
 | R-047.C3 | Monte Carlo evaluation after the plan; failure regions | pending | |
 | R-047.D | Status at the top of this file and in the final message | pending | |
+
+**Decided unattended - pending owner review (R-047):**
+
+- **U-14:** S1–S3 results are read as descriptive only (16 assessable events, below the protocol's 20-event minimum for inference); written that way in `docs/backtest-results.md`.
+- **U-15:** D-026 (S4 share lookup by `firm_id`) logged and **not fixed**; one post-hoc diagnostic (`results/backtest_s4_share_coverage.json`) only. Blocked pending owner review.
+- **U-16:** per-event results are an event index with FDA source links (`docs/backtest-event-index.md`) next to the 684 timeline charts from the run; the SVGs were not regenerated.
+- **U-17:** the S5 control-exclusion construction (controls can fire S5 only through OAI inspections) is written as a limitation, not logged as a deviation.
+- **U-18:** simulation plan sizing: Synthea 10,000 people; 2,700 replicates; Cox (method c) on the first 20 replicates per scenario.
+- **U-19:** downloaded the official Synthea release jar from GitHub (no account, no cost); version and hash in `sim/synthea/VERSION`.
+- **U-20:** deleted the large Synthea CSVs the simulator does not read (own, regenerable local output; 5.4 GB to 199 MB). No cloud resource touched.
+- **U-21:** added the `lifelines` dependency (Cox model; brings pandas and matplotlib updates).
+- **U-22:** D-027 as a whole: 2 molecules (8 cells) under the plan's 100-member rule; M4 renamed "Pellwick Labs" under the plan's name check; CUSUM grid to 1,000; MaxSPRT critical values interpolated in log length; window placement for the start offset; empirical Bayes prior-variance floor (found by a unit test before any replicate).
+- **U-23:** plan Section 6 timing rule read as total single-process seconds over the grid (the stricter reading); see the timing results file.

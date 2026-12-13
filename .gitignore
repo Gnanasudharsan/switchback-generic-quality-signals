@@ -28,6 +28,8 @@ data/manual/
 .cache/
 sim/output/
 synthea/
+data/synthea/
+!sim/synthea/
 
 # Dataform
 dataform/node_modules/

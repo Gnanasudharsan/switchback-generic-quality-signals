@@ -34,11 +34,14 @@ models:  ## Phase 3: build all Dataform tables and assertions from scratch (need
 backtest:  ## Phase 5: run the analysis on real data (needs the analysis-v1.1 tag, clean tree)
 	caffeinate -i uv run switchback backtest
 
-simulate:  ## Phase 6
-	@echo "simulate: implemented in Phase 6"; exit 1
+simulate:  ## Phase 6: name check, cohort, timing check, then the Monte Carlo grid (clean tree)
+	uv run switchback simulate names
+	uv run switchback simulate cohort
+	caffeinate -i uv run switchback simulate timing
+	caffeinate -i uv run switchback simulate grid
 
-evaluate:  ## Phase 6
-	@echo "evaluate: implemented in Phase 6"; exit 1
+evaluate:  ## Phase 6: metrics and power curves from the COMPLETE grid
+	uv run switchback evaluate
 
 export:  ## Phase 8
 	@echo "export: implemented in Phase 8"; exit 1

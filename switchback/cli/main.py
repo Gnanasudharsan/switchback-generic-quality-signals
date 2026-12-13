@@ -443,3 +443,70 @@ def backtest(
         raise typer.Exit(code=1)
     payload = run_backtest(load_settings(), typer.echo, n_resamples=resamples)
     typer.echo(f"backtest complete: primary decision {payload['primary'].get('decision')}")
+
+
+@app.command("simulate")
+def simulate_command(
+    step: Annotated[
+        str, typer.Argument(help="names | cohort | timing | grid (run in this order)")
+    ] = "grid",
+    workers: Annotated[int, typer.Option(help="Worker processes for the grid")] = 4,
+) -> None:
+    """Phase 6: synthetic population, simulator and Monte Carlo grid (docs/simulation-plan.md).
+
+    Synthetic data and fictional manufacturers only. Every step refuses to run unless the plan
+    file matches its frozen hash and the working tree is clean, so results are traceable.
+    """
+    from switchback.simulate import config as sim_config
+    from switchback.simulate import runner
+    from switchback.simulate.names import check_names
+    from switchback.simulate.population import members_per_molecule, select_molecules
+
+    sim_config.check_plan_frozen()
+    provenance = current_provenance(seeds={"master": sim_config.MASTER_SEED})
+    if not provenance.git_tree_clean:
+        typer.echo("refusing: the working tree must be clean", err=True)
+        raise typer.Exit(code=1)
+    out_dir = REPO_ROOT / "results" / "simulation"
+    if step == "names":
+        result = check_names()
+        write_results(out_dir / "name_check.json", result, provenance)
+        typer.echo(f"name check: all pass = {result['all_pass']}")
+        if not result["all_pass"]:
+            raise typer.Exit(code=1)
+    elif step == "cohort":
+        episodes, export_end, molecules = runner.base_population()
+        counts = members_per_molecule(episodes)
+        payload = {
+            "synthea_version_file": "sim/synthea/VERSION",
+            "export_end": export_end.isoformat(),
+            "members_per_molecule": dict(sorted(counts.items())),
+            "selection_by_condition": select_molecules(counts),
+            "molecules_used": list(molecules),
+            "cells": len(molecules) * len(sim_config.MANUFACTURERS),
+            "manufacturers": list(sim_config.MANUFACTURERS),
+            "rule": "first molecule of each row with >= 100 members (plan 2); D-027",
+        }
+        write_results(out_dir / "cohort.json", payload, provenance)
+        typer.echo(f"cohort: molecules {list(molecules)}")
+    elif step == "timing":
+        timing = runner.timing_check(typer.echo)
+        write_results(out_dir / "timing.json", timing, provenance)
+    elif step == "grid":
+        runner.run_grid(workers=workers, log=typer.echo)
+        typer.echo("simulation grid complete")
+    else:
+        typer.echo(f"unknown step {step!r}", err=True)
+        raise typer.Exit(code=2)
+
+
+@app.command("evaluate")
+def evaluate_command() -> None:
+    """Phase 6: metrics, failure regions and power curves from a COMPLETE simulation grid."""
+    from switchback.simulate.evaluate import evaluate
+
+    if not current_provenance().git_tree_clean:
+        typer.echo("refusing: the working tree must be clean", err=True)
+        raise typer.Exit(code=1)
+    payload = evaluate()
+    typer.echo(f"evaluation written: acceptance {payload.get('acceptance')}")
