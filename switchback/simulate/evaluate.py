@@ -260,6 +260,9 @@ def evaluate() -> dict[str, Any]:
     if not COMPLETE.exists():
         raise RuntimeError("simulation incomplete: no COMPLETE marker; refusing to evaluate")
     c.check_plan_frozen()
+    # Captured before any output is written: the power-curve files would otherwise make the tree
+    # look dirty (D-029).
+    provenance = current_provenance(seeds={"master": c.MASTER_SEED, "bootstrap": c.MASTER_SEED})
     complete = json.loads(COMPLETE.read_text())
     rows = load_replicates()
     scenarios: dict[str, Any] = {}
@@ -294,9 +297,5 @@ def evaluate() -> dict[str, Any]:
         "acceptance": acceptance(scenarios),
         "power_curves": power_curves(scenarios),
     }
-    write_results(
-        RESULTS / "evaluation.json",
-        payload,
-        current_provenance(seeds={"master": c.MASTER_SEED, "bootstrap": c.MASTER_SEED}),
-    )
+    write_results(RESULTS / "evaluation.json", payload, provenance)
     return payload
