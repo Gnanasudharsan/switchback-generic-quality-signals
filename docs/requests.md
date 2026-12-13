@@ -1,5 +1,35 @@
 # Requests ledger
 
+> **Status after unattended run R-047 (written 2026-12-13, about 02:45 UTC).** Nothing is running. No phase-5 or phase-6 tag. All commits pushed; CI green through ea84b20 (the docs commit 2f07163 and this ledger commit are checked last; see the final message).
+>
+> - **Phase 5 (done, pending your review):**
+>   - The analysis-v1.1 run finished with exit 0 (D-024 fix, SA13/SA14 from D-025).
+>   - Write-up `docs/backtest-results.md`, plus tables, event index, timelines, numbers trace and failed steps.
+>   - Headline (`results/backtest/primary.json`), composite of five public signals over 684 recalls:
+>     - Fired before 14.3% of recalls (95% CI 11.9–17.2), against 15.3% of matched controls (13.8–17.0).
+>     - Δ −1.0 points (−7.4 to 6.0); permutation p = 0.528; MDE 4.7 points.
+>     - Decision: **no detectable early signal**, unchanged in all 26 sensitivity analyses.
+>     - Only S5 (regulatory actions) is informative (Holm p = 0.0005). Part of its difference comes from warning letters and import alerts, which controls cannot have by construction: S5 without inspections fired for 19/588 events and 0/1,975 controls (limitation, U-17).
+>     - Lead time among the 98 hits: 26.1 weeks (18.6–35.6) by data date, 17.0 (13.4–20.1) availability-adjusted.
+>     - SA13 read 638 drug-quality letters, as expected.
+> - **Phase 6 (in progress, pending your review):**
+>   - Plan v1 frozen by hash before any replicate.
+>   - Synthea population, simulator, methods (a)–(f), CLI and 18 unit tests.
+>   - 2,700-replicate Monte Carlo grid; evaluation, post-hoc diagnostics and write-up `docs/simulation-results.md`.
+>   - Results (`results/simulation/evaluation.json`):
+>     - Acceptance check met on its metric: composite 96–100% at RR ≥ 2, ≥ 20,000 members, low churn. But the composite also alarms in 99% (98.1–99.5) of no-defect replicates; the chance level is 59–79%.
+>     - CUSUM/MaxSPRT: 100% family-wise false alarms. Empirical Bayes: 98.2%.
+>     - Cox: 11.7% (7.8–17.2) family-wise false alarms; detects RR ≥ 2 at ≥ 20,000 members in 45–95% of replicates (20 per scenario).
+>     - Self-controlled (b): low power everywhere.
+> - **Blocked, needs you:**
+>   - **D-026:** S4 share lookup by `firm_id` leaves 380/684 events without a share series. Not fixed; a fix changes analysis logic after results.
+>   - **D-030:** the simulator's switch rate drifts up after baseline (O/E 1.10–1.20; dental 0.99–1.01), so the fixed-baseline methods (d) and (e) alarm everywhere. Not fixed; a burn-in or concurrent expected counts needs plan v2, a new hash and a full re-run.
+>   - Phase 5 and Phase 6 tags wait for your review.
+> - **Decided unattended, pending your review:** U-14 to U-24 (listed under R-047 below), plus deviations D-027 (before any replicate), D-028 (before any metric), D-029 (provenance bug) and D-030 (finding).
+> - **Commits this run:** f6596a0, 0d9ddb1 (tag `analysis-v1.1`), ef39452, 8c11b66, 70c9ce7, 1d2dfe0, c103cec, 10f016a, 1b75d63, 50ba943, bec6aff, d8858b4, fedbe53, 674f05c, 02b33c2, 67d19c2, ae5aa30, ea84b20, 2f07163, and this ledger commit.
+
+<details><summary>Previous status (after R-041)</summary>
+
 > **Status after unattended run R-041 (written 2026-12-12 16:15 EST).** Owner approved Phase 4, including U-9 to U-13, and the phase-4 tag (R-043).
 >
 > - **Done (all pushed; CI green through 3431b5a):**
@@ -22,6 +52,7 @@
 > - **Blocked, needs you:** nothing. Phase 4 approved and tagged `phase-4` (R-043). Next: Phase 5, which runs on real outcome data and waits for your go-ahead.
 > - **Not re-run:** R-041.D (MGPS and R cross-checks) was already done in D-020; not repeated.
 
+</details>
 
 Every instruction from the owner, with status and the commit that satisfies it.
 Status: `done` · `in progress` · `pending` · `blocked (reason)`.
@@ -586,16 +617,16 @@ Owner instruction (summary; full text in the session). **A. Rules:** re-read CLA
 
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
-| R-047.A | Rules for working unattended | in progress: docs re-read 01:20 UTC; keep-awake on; disk guard 20 GB (33 GB free at start); nothing committed while the run could still write results | |
+| R-047.A | Rules for working unattended | done: docs re-read at start and after the compaction; keep-awake on during runs; disk guard 20 GB never tripped (33 GB free at the end); small commits pushed, CI green; no phase-5 or phase-6 tag | |
 | R-047.B1 | Let the run finish; operational fixes only | done: exit 0 at 02:09 UTC, no restart or fix needed | (results commit) |
 | R-047.B2 | SA13 drug-quality letter count vs 638 | done: 638 read, as expected (`results/backtest/primary.json`, `required.sa13_s5_drug_quality_letters_oai`) | |
 | R-047.B3 | `docs/backtest-results.md` | done: primary, required and other sensitivity analyses each with a conclusion check, robustness table, limitations; D-026 found while reading the results (decided unattended: logged, not fixed, blocked) | (this commit) |
 | R-047.B4 | Timelines, tables, numbers trace, README, CHANGELOG, failed steps | done: 684 charts from the run; generated tables and linked event index (`infra/audit/backtest_report.py`); numbers trace; README status; CHANGELOG draft; `docs/phase-5-failed-steps.md` | (this commit) |
-| R-047.B5 | Phase 5 summary, no tag | pending | |
+| R-047.B5 | Phase 5 summary, no tag | done: status block at the top of this file and in the final message | (this commit) |
 | R-047.C1 | `docs/simulation-plan.md` committed and frozen by hash before any Monte Carlo run | done: version 1, SHA-256 `ec798acbd794693381e1bb18d47164a97d4577bb3f931359f53e1635e9908dc0` (`docs/simulation-plan.sha256`); the runner refuses a different hash | (this commit) |
 | R-047.C2 | Synthea + dispensing simulator + behavioral signal methods with unit tests | done: Synthea 10,000 people (`sim/synthea/VERSION`); `switchback/simulate/` (config, population, dispensing, signals (a)–(f), tables, names, runner, evaluate); CLI `switchback simulate names|cohort|timing|grid` and `switchback evaluate`; 16 unit tests on synthetic data; D-027 logged before any replicate | (this commit) |
-| R-047.C3 | Monte Carlo evaluation after the plan; failure regions | pending | |
-| R-047.D | Status at the top of this file and in the final message | pending | |
+| R-047.C3 | Monte Carlo evaluation after the plan; failure regions | done: 2,700 replicates; `results/simulation/evaluation.json` (clean tree after D-029); post-hoc diagnostics (D-030, blocked); `docs/simulation-results.md` with failure regions, where methods fail, robustness and limitations | 674f05c, 67d19c2, ea84b20, 2f07163 |
+| R-047.D | Status at the top of this file and in the final message | done | (this commit) |
 
 **Decided unattended - pending owner review (R-047):**
 
