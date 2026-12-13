@@ -14,7 +14,7 @@
   "timestamp": "2026-01-05T00:00:00+00:00",
   "entry": [
     {
-      "fullUrl": "urn:uuid:SYN-M000001",
+      "fullUrl": "urn:uuid:9e3b166f-d737-5533-bbc2-bc352fb01e72",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000001",
@@ -40,11 +40,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000001 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000004",
+      "fullUrl": "urn:uuid:9e776e2c-eab1-5bdb-a35d-cf7410113c78",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000004",
@@ -70,11 +74,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000004 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000005",
+      "fullUrl": "urn:uuid:468fc983-a44f-5258-9a54-d40f5ac036b3",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000005",
@@ -100,11 +108,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000005 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000010",
+      "fullUrl": "urn:uuid:b6291375-ffec-5c40-9c90-5817668c962b",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000010",
@@ -130,11 +142,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000010 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000018",
+      "fullUrl": "urn:uuid:d2378be6-d511-5959-bd9c-363d74c60b7d",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000018",
@@ -160,11 +176,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000018 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000023",
+      "fullUrl": "urn:uuid:719a3293-0f24-56b3-ad5e-96e401b00d94",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000023",
@@ -190,11 +210,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000023 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000028",
+      "fullUrl": "urn:uuid:2cae5b7f-9e98-527d-851d-883b52784579",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000028",
@@ -220,11 +244,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000028 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000038",
+      "fullUrl": "urn:uuid:85e804e6-db0c-5c07-a0cd-df1692e73a60",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000038",
@@ -250,11 +278,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000038 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000039",
+      "fullUrl": "urn:uuid:114c1e8c-89ce-5fdd-8b60-e223c88e1fa9",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000039",
@@ -280,11 +312,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000039 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000041",
+      "fullUrl": "urn:uuid:057dde6a-4585-566e-a030-7c756d397fe8",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000041",
@@ -310,11 +346,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000041 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000042",
+      "fullUrl": "urn:uuid:dd32f2cc-f5c0-5fa1-ae85-6ccae3ff975d",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000042",
@@ -340,11 +380,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000042 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000047",
+      "fullUrl": "urn:uuid:8ef9b297-1f79-5782-b952-b624d519389e",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000047",
@@ -370,11 +414,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000047 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000049",
+      "fullUrl": "urn:uuid:256f416e-eadc-5d8c-97e7-973a7684ad77",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000049",
@@ -400,11 +448,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000049 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000052",
+      "fullUrl": "urn:uuid:fb0bd653-7502-5c46-9a37-9c670640c7bc",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000052",
@@ -430,11 +482,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000052 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000055",
+      "fullUrl": "urn:uuid:a9b116bf-d0f4-5938-93de-c73e541284a7",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000055",
@@ -460,11 +516,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000055 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000061",
+      "fullUrl": "urn:uuid:6365a278-040f-5954-b8b5-79f9e09fa796",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000061",
@@ -490,11 +550,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000061 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000063",
+      "fullUrl": "urn:uuid:3c5ee352-a011-58f7-9386-759c980b7eb2",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000063",
@@ -520,11 +584,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000063 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000075",
+      "fullUrl": "urn:uuid:28422f7b-97f7-56e1-b66b-ab75b2250c74",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000075",
@@ -550,11 +618,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000075 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000078",
+      "fullUrl": "urn:uuid:6c7008f9-461d-5dc7-86d6-4375cb632bd4",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000078",
@@ -580,11 +652,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000078 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-M000080",
+      "fullUrl": "urn:uuid:0672d8f0-24b9-5450-b442-086ababe874c",
       "resource": {
         "resourceType": "Patient",
         "id": "SYN-M000080",
@@ -610,11 +686,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic member SYN-M000080 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0000",
+      "fullUrl": "urn:uuid:dd542b3a-c9a1-59ac-90d0-13aa5488cbb3",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0000",
@@ -633,11 +713,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0000 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0002",
+      "fullUrl": "urn:uuid:4a801f36-711c-5eb2-8e2c-d76cc229277c",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0002",
@@ -656,11 +740,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0002 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0010",
+      "fullUrl": "urn:uuid:f9590468-c5f6-505b-bd86-7071d3e01ff9",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0010",
@@ -679,11 +767,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0010 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0013",
+      "fullUrl": "urn:uuid:3c2a2d45-8d2e-5271-aa59-b381b02a7ae1",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0013",
@@ -702,11 +794,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0013 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0016",
+      "fullUrl": "urn:uuid:b055edf3-4f80-53bd-a74d-96a178616fd3",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0016",
@@ -725,11 +821,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0016 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0021",
+      "fullUrl": "urn:uuid:79e057de-ace7-51ce-89ef-a75b97fe1123",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0021",
@@ -748,11 +848,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0021 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0024",
+      "fullUrl": "urn:uuid:6f4d1d48-b1d6-52d3-8662-9afda7655fbc",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0024",
@@ -771,11 +875,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0024 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0028",
+      "fullUrl": "urn:uuid:ac39d112-2624-52ad-bc5d-256694a84784",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0028",
@@ -794,11 +902,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0028 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0029",
+      "fullUrl": "urn:uuid:0155677a-6ed7-52b6-bcf8-45a1c8379d8f",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0029",
@@ -817,11 +929,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0029 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0031",
+      "fullUrl": "urn:uuid:c2b593d7-30a8-5466-abeb-78b78c368028",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0031",
@@ -840,11 +956,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0031 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0033",
+      "fullUrl": "urn:uuid:2e11bb61-550e-5de8-9f5d-887904de1195",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0033",
@@ -863,11 +983,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0033 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0035",
+      "fullUrl": "urn:uuid:0b23b16f-86ca-5cfa-9bbf-f3ddf1fa31e3",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0035",
@@ -886,11 +1010,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0035 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0037",
+      "fullUrl": "urn:uuid:967fed32-a538-539b-be38-7347c99a7f82",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0037",
@@ -909,11 +1037,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0037 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0038",
+      "fullUrl": "urn:uuid:67c96dc9-d732-52cb-844f-2385c0f53a4c",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0038",
@@ -932,11 +1064,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0038 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0040",
+      "fullUrl": "urn:uuid:44a4b650-c8ba-5e03-ad76-6b6f30a96ff6",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0040",
@@ -955,11 +1091,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0040 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0043",
+      "fullUrl": "urn:uuid:6e0a4290-75ef-531f-9210-585a515ea50b",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0043",
@@ -978,11 +1118,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0043 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-PH0047",
+      "fullUrl": "urn:uuid:c668475c-cd5d-506e-a07f-2d2b51b30cd7",
       "resource": {
         "resourceType": "Organization",
         "id": "SYN-PH0047",
@@ -1001,11 +1145,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Synthetic pharmacy SYN-PH0047 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:MFR-Halden-Labs",
+      "fullUrl": "urn:uuid:f1930482-28fa-511e-8bf9-31df3b5294c1",
       "resource": {
         "resourceType": "Organization",
         "id": "MFR-Halden-Labs",
@@ -1024,11 +1172,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Fictional manufacturer Halden Labs (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:MFR-Mireva-Pharma",
+      "fullUrl": "urn:uuid:12ffaa69-b378-58cf-be01-5168a20ca6b2",
       "resource": {
         "resourceType": "Organization",
         "id": "MFR-Mireva-Pharma",
@@ -1047,11 +1199,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Fictional manufacturer Mireva Pharma (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:MFR-Ostrava-Generics",
+      "fullUrl": "urn:uuid:e4f796ef-3b6b-51f0-ba43-45462ca0308d",
       "resource": {
         "resourceType": "Organization",
         "id": "MFR-Ostrava-Generics",
@@ -1070,11 +1226,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Fictional manufacturer Ostrava Generics (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:MFR-Pellwick-Labs",
+      "fullUrl": "urn:uuid:f08eb2ec-702f-5eaf-9f98-fd05dadd2089",
       "resource": {
         "resourceType": "Organization",
         "id": "MFR-Pellwick-Labs",
@@ -1093,11 +1253,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Fictional manufacturer Pellwick Labs (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000000",
+      "fullUrl": "urn:uuid:2237676d-6b07-5cea-a170-871366a0c8ac",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000000",
@@ -1113,12 +1277,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000001"
+          "reference": "urn:uuid:9e3b166f-d737-5533-bbc2-bc352fb01e72"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0000"
+              "reference": "urn:uuid:dd542b3a-c9a1-59ac-90d0-13aa5488cbb3"
             }
           }
         ],
@@ -1148,11 +1312,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99901-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000001",
+      "fullUrl": "urn:uuid:0b8aae70-9044-54ab-8c5d-56f18f1971b0",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000001",
@@ -1168,12 +1336,12 @@
           "text": "metformin 500mg tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000004"
+          "reference": "urn:uuid:9e776e2c-eab1-5bdb-a35d-cf7410113c78"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0028"
+              "reference": "urn:uuid:ac39d112-2624-52ad-bc5d-256694a84784"
             }
           }
         ],
@@ -1203,11 +1371,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99904-0101-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000002",
+      "fullUrl": "urn:uuid:4dd7da3d-d476-5d88-8c21-b77a79491b05",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000002",
@@ -1223,12 +1395,12 @@
           "text": "metformin 500mg tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000005"
+          "reference": "urn:uuid:468fc983-a44f-5258-9a54-d40f5ac036b3"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0035"
+              "reference": "urn:uuid:0b23b16f-86ca-5cfa-9bbf-f3ddf1fa31e3"
             }
           }
         ],
@@ -1258,11 +1430,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99903-0101-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000003",
+      "fullUrl": "urn:uuid:9fc55005-5ad2-525d-b1df-0563dcc537b5",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000003",
@@ -1278,12 +1454,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000010"
+          "reference": "urn:uuid:b6291375-ffec-5c40-9c90-5817668c962b"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0033"
+              "reference": "urn:uuid:2e11bb61-550e-5de8-9f5d-887904de1195"
             }
           }
         ],
@@ -1313,11 +1489,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99902-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000004",
+      "fullUrl": "urn:uuid:c3da8f56-87ec-5d13-81dc-a36673024c10",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000004",
@@ -1333,12 +1513,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000018"
+          "reference": "urn:uuid:d2378be6-d511-5959-bd9c-363d74c60b7d"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0002"
+              "reference": "urn:uuid:4a801f36-711c-5eb2-8e2c-d76cc229277c"
             }
           }
         ],
@@ -1368,11 +1548,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99901-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000005",
+      "fullUrl": "urn:uuid:a54e5a06-1062-5853-90d5-8c7edc4dfad8",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000005",
@@ -1388,12 +1572,12 @@
           "text": "metformin 500mg tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000023"
+          "reference": "urn:uuid:719a3293-0f24-56b3-ad5e-96e401b00d94"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0043"
+              "reference": "urn:uuid:6e0a4290-75ef-531f-9210-585a515ea50b"
             }
           }
         ],
@@ -1423,11 +1607,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99901-0101-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000006",
+      "fullUrl": "urn:uuid:6b815de9-ad11-5e8a-9097-f952aa4609bb",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000006",
@@ -1443,12 +1631,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000028"
+          "reference": "urn:uuid:2cae5b7f-9e98-527d-851d-883b52784579"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0029"
+              "reference": "urn:uuid:0155677a-6ed7-52b6-bcf8-45a1c8379d8f"
             }
           }
         ],
@@ -1478,11 +1666,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99903-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000007",
+      "fullUrl": "urn:uuid:b48fa8d8-db02-57d4-bd90-c0123047f6c1",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000007",
@@ -1498,12 +1690,12 @@
           "text": "metformin 500mg tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000038"
+          "reference": "urn:uuid:85e804e6-db0c-5c07-a0cd-df1692e73a60"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0010"
+              "reference": "urn:uuid:f9590468-c5f6-505b-bd86-7071d3e01ff9"
             }
           }
         ],
@@ -1533,11 +1725,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99901-0101-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000008",
+      "fullUrl": "urn:uuid:4e5fee95-8a00-55dd-9c45-fad6b6efa0da",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000008",
@@ -1553,12 +1749,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000039"
+          "reference": "urn:uuid:114c1e8c-89ce-5fdd-8b60-e223c88e1fa9"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0024"
+              "reference": "urn:uuid:6f4d1d48-b1d6-52d3-8662-9afda7655fbc"
             }
           }
         ],
@@ -1588,11 +1784,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99902-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000009",
+      "fullUrl": "urn:uuid:04d28664-680f-5a1d-a0e5-34f292ec34b5",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000009",
@@ -1608,12 +1808,12 @@
           "text": "metformin 500mg tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000041"
+          "reference": "urn:uuid:057dde6a-4585-566e-a030-7c756d397fe8"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0038"
+              "reference": "urn:uuid:67c96dc9-d732-52cb-844f-2385c0f53a4c"
             }
           }
         ],
@@ -1643,11 +1843,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99901-0101-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000010",
+      "fullUrl": "urn:uuid:67abbc6a-e274-52ec-828b-c97a53745a86",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000010",
@@ -1663,12 +1867,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000042"
+          "reference": "urn:uuid:dd32f2cc-f5c0-5fa1-ae85-6ccae3ff975d"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0037"
+              "reference": "urn:uuid:967fed32-a538-539b-be38-7347c99a7f82"
             }
           }
         ],
@@ -1698,11 +1902,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99902-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000011",
+      "fullUrl": "urn:uuid:d2e6f8f4-5226-5fab-8c62-3c577d7410b9",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000011",
@@ -1718,12 +1926,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000047"
+          "reference": "urn:uuid:8ef9b297-1f79-5782-b952-b624d519389e"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0016"
+              "reference": "urn:uuid:b055edf3-4f80-53bd-a74d-96a178616fd3"
             }
           }
         ],
@@ -1753,11 +1961,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99903-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000012",
+      "fullUrl": "urn:uuid:ee7121dc-a913-503d-890c-ee8fb67d6a3f",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000012",
@@ -1773,12 +1985,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000049"
+          "reference": "urn:uuid:256f416e-eadc-5d8c-97e7-973a7684ad77"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0047"
+              "reference": "urn:uuid:c668475c-cd5d-506e-a07f-2d2b51b30cd7"
             }
           }
         ],
@@ -1808,11 +2020,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99903-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000013",
+      "fullUrl": "urn:uuid:fee3d6e3-bffa-54a4-a8fc-4c2f31d5ebfd",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000013",
@@ -1828,12 +2044,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000052"
+          "reference": "urn:uuid:fb0bd653-7502-5c46-9a37-9c670640c7bc"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0043"
+              "reference": "urn:uuid:6e0a4290-75ef-531f-9210-585a515ea50b"
             }
           }
         ],
@@ -1863,11 +2079,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99903-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000014",
+      "fullUrl": "urn:uuid:311441f5-c75c-5b87-a19d-0fe2069f595a",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000014",
@@ -1883,12 +2103,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000055"
+          "reference": "urn:uuid:a9b116bf-d0f4-5938-93de-c73e541284a7"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0033"
+              "reference": "urn:uuid:2e11bb61-550e-5de8-9f5d-887904de1195"
             }
           }
         ],
@@ -1918,11 +2138,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99902-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000015",
+      "fullUrl": "urn:uuid:9722c602-d24e-5acb-9ecf-78aa358ebde8",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000015",
@@ -1938,12 +2162,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000061"
+          "reference": "urn:uuid:6365a278-040f-5954-b8b5-79f9e09fa796"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0021"
+              "reference": "urn:uuid:79e057de-ace7-51ce-89ef-a75b97fe1123"
             }
           }
         ],
@@ -1973,11 +2197,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99903-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000016",
+      "fullUrl": "urn:uuid:be9df993-d546-5deb-9b9d-6c16ff0f2083",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000016",
@@ -1993,12 +2221,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000063"
+          "reference": "urn:uuid:3c5ee352-a011-58f7-9386-759c980b7eb2"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0040"
+              "reference": "urn:uuid:44a4b650-c8ba-5e03-ad76-6b6f30a96ff6"
             }
           }
         ],
@@ -2028,11 +2256,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99902-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000017",
+      "fullUrl": "urn:uuid:3fb593f5-732d-5bdd-a49e-48f882ab228a",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000017",
@@ -2048,12 +2280,12 @@
           "text": "metformin 500mg tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000075"
+          "reference": "urn:uuid:28422f7b-97f7-56e1-b66b-ab75b2250c74"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0031"
+              "reference": "urn:uuid:c2b593d7-30a8-5466-abeb-78b78c368028"
             }
           }
         ],
@@ -2083,11 +2315,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99902-0101-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000018",
+      "fullUrl": "urn:uuid:a91602f4-472e-591d-ab9a-54beb8f67d02",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000018",
@@ -2103,12 +2339,12 @@
           "text": "amlodipine eq 5mg base tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000078"
+          "reference": "urn:uuid:6c7008f9-461d-5dc7-86d6-4375cb632bd4"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0013"
+              "reference": "urn:uuid:3c2a2d45-8d2e-5271-aa59-b381b02a7ae1"
             }
           }
         ],
@@ -2138,11 +2374,15 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99902-0202-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     },
     {
-      "fullUrl": "urn:uuid:SYN-MD00000019",
+      "fullUrl": "urn:uuid:c1915323-78cf-504d-b7c5-a169fa5b8c37",
       "resource": {
         "resourceType": "MedicationDispense",
         "id": "SYN-MD00000019",
@@ -2158,12 +2398,12 @@
           "text": "metformin 500mg tablet"
         },
         "subject": {
-          "reference": "urn:uuid:SYN-M000080"
+          "reference": "urn:uuid:0672d8f0-24b9-5450-b442-086ababe874c"
         },
         "performer": [
           {
             "actor": {
-              "reference": "urn:uuid:SYN-PH0013"
+              "reference": "urn:uuid:3c2a2d45-8d2e-5271-aa59-b381b02a7ae1"
             }
           }
         ],
@@ -2193,6 +2433,10 @@
               "display": "Synthetic data (fictional manufacturers, synthetic members)"
             }
           ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\">Dispense of NDC 99901-0101-30 on 2026-01-05 (synthetic data)</div>"
         }
       }
     }
