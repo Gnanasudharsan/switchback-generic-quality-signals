@@ -1,8 +1,8 @@
 {
   "provenance": {
-    "git_commit": "fedbe53f1dfd0d0f8985021e5bc2e1b8d1527017",
-    "git_tree_clean": false,
-    "generated_at_utc": "2026-12-13T02:38:42+00:00",
+    "git_commit": "02b33c28bf7e0d7e5604e3c5101a80f1b81ea84b",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T02:39:07+00:00",
     "python_version": "3.12.16",
     "data_snapshot_date": null,
     "source_versions": {},
