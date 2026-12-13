@@ -1,0 +1,41 @@
+{
+  "provenance": {
+    "git_commit": "bec6affbda1e634456aea1009ef1506bc6f19bc5",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T02:34:17+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {
+      "master": 20261213
+    }
+  },
+  "scenario": "RR1_N50000_high",
+  "seconds": [
+    {
+      "simulate": 0.115,
+      "methods": 1.529,
+      "cox": 1.298
+    },
+    {
+      "simulate": 0.113,
+      "methods": 1.312,
+      "cox": 1.087
+    },
+    {
+      "simulate": 0.109,
+      "methods": 1.339,
+      "cox": 1.109
+    },
+    {
+      "simulate": 0.11,
+      "methods": 1.335,
+      "cox": 1.108
+    },
+    {
+      "simulate": 0.111,
+      "methods": 1.372,
+      "cox": 1.139
+    }
+  ]
+}
