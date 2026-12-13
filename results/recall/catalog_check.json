@@ -1,0 +1,39 @@
+{
+  "provenance": {
+    "git_commit": "72b2753087c0a84af533645c898165c3d2bab555",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T06:16:34+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {
+      "demo": 20261213
+    }
+  },
+  "orange_book_te_codes": {
+    "metformin": {
+      "te_code": "AB",
+      "anda_products": 36
+    },
+    "amlodipine": {
+      "te_code": "AB",
+      "anda_products": 40
+    }
+  },
+  "labeler_check": {
+    "synthetic_labeler_codes": [
+      "99901",
+      "99902",
+      "99903",
+      "99904"
+    ],
+    "real_labeler_codes_checked": 7301,
+    "sources": [
+      "openFDA NDC directory (ndc_products)",
+      "Medicaid SDUD NDCs 2012-2025"
+    ],
+    "clashes": [],
+    "all_absent": true
+  },
+  "products": 8
+}
