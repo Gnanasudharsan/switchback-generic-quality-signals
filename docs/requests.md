@@ -641,3 +641,27 @@ Owner instruction (summary; full text in the session). **A. Rules:** re-read CLA
 - **U-22:** D-027 as a whole: 2 molecules (8 cells) under the plan's 100-member rule; M4 renamed "Pellwick Labs" under the plan's name check; CUSUM grid to 1,000; MaxSPRT critical values interpolated in log length; window placement for the start offset; empirical Bayes prior-variance floor (found by a unit test before any replicate).
 - **U-23:** plan Section 6 timing rule read as total single-process seconds over the grid (the stricter reading); see the timing results file.
 - **U-24:** D-028 evaluation definitions (distinct alarming cells as the primary false-alarm count, alarm weeks also reported; 8-cell denominators; pooled no-defect summary).
+
+## R-048 — Unattended overnight run: Phase 5 additions and tag, Phase 6 plan v2, Phase 7, Phase 8 prep, 2026-12-13
+
+Owner instruction (summary; full text in the session). **A. Rules:** as R-047 (re-read docs; never
+wait; reversible choices recorded as "decided unattended - pending owner review"; stop on anything
+irreversible or protocol-changing; caffeinate tied to jobs, disk guard 20 GB, one heavy job at a
+time; small meaningful commits, CI green; standing rules). **B. Phase 5:** D-026 as a bug found
+after results, registered S4 primary plus a labelled post-hoc corrected S4; S5 structural advantage
+stated plus a post-hoc asymmetry-free comparison, S5 not presented as validated; lead time stated as
+conditional on the 98 hits; update docs; tag `phase-5` if CI green and all done. **C. Phase 6:**
+diagnose D-030; `docs/simulation-plan-v2.md` committed and hashed before any v2 replicate (fix,
+family-wise false-alarm failure rule at 20%, Cox replicates for ±10-point intervals, v1 archived);
+run v2; results v2 with v1 comparison; U-table; no tag. **D. Phase 7** (synthetic only, no tag):
+recall-response CLI + API, FHIR R4 bundle, CDS Hooks service, outreach drafts with the approved
+local model only after v2. **E. Phase 8 prep** (no deploy, no tag): Next.js scaffold, export
+script, Backtest and Signal Lab pages from exported JSON, CI. **F.** Status at the top of this file
+and in the final message.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-048.B1 | D-026 post-hoc corrected S4 | done: registered S4 primary; variants (a) minimal and (b) labeler lookup; composite decision unchanged in both (D-031) | 54de17d, 5f0a25a |
+| R-048.B2 | S5 structural advantage; asymmetry-free post-hoc S5 | done: OAI-only and letter-eligible-events comparisons; S5 not validated | 54de17d, 69296d5 |
+| R-048.B3 | Lead time conditional on the 98 hits | done: stated in summary, primary results, robustness table, README | (this commit) |
+| R-048.B4 | Docs, then tag `phase-5` if CI green | in progress | |

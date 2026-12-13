@@ -11,7 +11,7 @@ phases are tagged `phase-N`.
 - Behavioral signal methods (a)–(f): switch classification, self-controlled comparison, Cox, CUSUM/MaxSPRT, empirical Bayes, negative controls with BH; CLI `switchback simulate` and `switchback evaluate`; unit tests.
 - Monte Carlo evaluation of 2,700 replicates with power curves (`results/simulation/`), write-up `docs/simulation-results.md`; D-027 to D-030.
 
-### Phase 5 — Historical backtest (draft, pending owner review; not tagged)
+## phase-5 — 2026-12-13 — Historical backtest
 - Backtest pipeline for every pre-registered metric and sensitivity analysis (`switchback/backtest/`),
   analysis map, dry runs of every query, code frozen as `analysis-v1` before any real-data run.
 - `analysis-v1` stopped without results: the exact S3b MaxSPRT critical value was too slow on large
@@ -21,8 +21,12 @@ phases are tagged `phase-N`.
 - Single run of `analysis-v1.1` on real data: no detectable early signal for the composite (Δ −1.0
   points, 95% CI −7.4 to 6.0), unchanged in every sensitivity analysis; S5 Holm-informative largely
   by construction of the control rule (`docs/backtest-results.md`).
-- D-026 (found after results, not fixed): S4 cannot fire for 380 events without a share series of
-  their own; post-hoc diagnostic only.
+- D-026 (bug found after results): S4 cannot fire for 380 events without a share series of their
+  own. The registered S4 stays primary; a corrected S4 (product identified by recalled labeler
+  codes) is reported as a labelled post-hoc analysis: composite decision unchanged (D-031).
+- Post-hoc S5 comparisons without the control-selection asymmetry: S5's advantage is largely
+  structural (Δ −0.2 points among events whose firm could have been a control); S5 is not a
+  validated signal. Lead time stated as conditional on the 98 hits.
 - Generated results tables, event index with FDA source links, 684 timeline charts.
 
 ## phase-4 — 2026-12-12 — Warning-letter extraction

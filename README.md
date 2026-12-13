@@ -33,7 +33,7 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 | 2 | Ingestion | **done** ([data catalog](docs/data-catalog.md), [failed steps](docs/phase-2-failed-steps.md)) |
 | 3 | Identity resolution and Dataform models | **done** ([data catalog: Phase 3 models](docs/data-catalog.md#phase-3-models-identity-and-marts), [ADR 0004](docs/adr/0004-firm-entity-resolution.md), [ADR 0005](docs/adr/0005-dataform-model-layers.md), [failed steps](docs/phase-3-failed-steps.md)) |
 | 4 | Warning-letter extraction (auto-evaluated) | **done** ([evaluation](docs/warning-letter-evaluation.md#results-frozen-prompt-v4), [ADR 0006](docs/adr/0006-warning-letter-extraction.md), [failed steps](docs/phase-4-failed-steps.md)) |
-| 5 | Historical backtest | **complete, pending owner review** (no tag): no detectable early signal ([results](docs/backtest-results.md), [tables](docs/backtest-results-tables.md), [event index](docs/backtest-event-index.md), [failed steps](docs/phase-5-failed-steps.md)); D-026 open |
+| 5 | Historical backtest | **done** (tag `phase-5`): no detectable early signal ([results](docs/backtest-results.md), [tables](docs/backtest-results-tables.md), [event index](docs/backtest-event-index.md), [failed steps](docs/phase-5-failed-steps.md)); D-026 corrected S4 reported post hoc (D-031) |
 | 6 | Synthetic members and behavioral signals | **in progress, pending owner review** (no tag): simulator, methods and Monte Carlo evaluation done ([results](docs/simulation-results.md), [tables](docs/simulation-results-tables.md), [plan](docs/simulation-plan.md), [failed steps](docs/phase-6-failed-steps.md)); D-030 open |
 | 7 | Recall response, FHIR, CDS Hooks, AI drafts | not started |
 | 8 | Website, dashboard, deployment | not started |
@@ -42,7 +42,11 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 **Phase 5 headline** (`results/backtest/primary.json`): across 684 real Class I/II recalls of
 multisource oral solid generics (2014–2024), the composite of five public signals fired before
 14.3% of recalls (95% CI 11.9–17.2) and for 15.3% of matched products without a recall
-(13.8–17.0): Δ −1.0 points (−7.4 to 6.0), **no detectable early signal**. Signals are for review,
+(13.8–17.0): Δ −1.0 points (−7.4 to 6.0), **no detectable early signal**. A post-hoc corrected
+S4 for a bug found after the results (D-026) does not change this (Δ +1.8, −4.1 to 8.6). S5's
+apparent advantage is partly built into control selection and disappears in a post-hoc
+comparison without that asymmetry; S5 is not a validated signal. The 17-week lead time is
+conditional on the 98 recalls that hit and is not evidence of general early warning. Signals are for review,
 not evidence of a quality defect; FAERS reports do not establish causation. Phase 4 scores are in
 `results/` (see the evaluation write-up).
 

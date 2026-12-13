@@ -29,12 +29,18 @@ Two findings need care:
   protocol excludes controls whose firm had a warning letter or import alert in the window, so a
   control can fire S5 only through an OAI inspection. Without inspections, 0 of 1,975 controls
   can fire. S5 therefore does not show that regulatory actions anticipate recalls more often than
-  chance; see [S5](#s5-why-informative-does-not-mean-early-warning).
-- **A gap in S4 found after the results (D-026, not fixed).** S4 can fire only for 301 of 684
-  events, because 380 events have no Medicaid share series under their firm id and are counted as
-  "no signal". Controls almost always have one. The issue biases S4 and the composite against
-  events. Fixing it would change analysis logic after the results were seen, so it is **blocked
-  for the owner's decision**; the results below are reported as computed. See
+  chance. **Part of S5's advantage is structural:** 19 of 588 events and 0 of 1,975 controls had a
+  warning letter or import alert in the window, because of how controls were selected. A
+  **post-hoc** comparison that removes this asymmetry (events restricted to firms that could have
+  been controls) gives S5 4.3% vs 4.6%, Δ −0.2 points (−3.2 to 3.5), p = 0.73. S5 is **not** a
+  validated signal; see [S5](#s5-why-informative-does-not-mean-early-warning).
+- **A gap in S4 found after the results (D-026, a bug).** The registered S4 can fire only for
+  301 of 684 events, because 380 events have no Medicaid share series under their firm id and are
+  counted as "no signal". The registered S4 stays the primary result. A clearly labelled
+  **post-hoc corrected S4**, which identifies the recalled product by its NDCs' labeler codes,
+  does **not** change the composite decision (Δ +1.8 points, −4.1 to 8.6, p = 0.30: still "no
+  detectable early signal"). It does make S4 Holm-informative post hoc (11.1% vs 6.0%), which is
+  a hypothesis for a pre-specified test, not a finding. See
   [D-026](#s4-gap-found-after-the-results-d-026).
 
 FAERS-based signals (S1–S3, S3b) could be assessed for only **16 events** and 156 controls,
@@ -87,7 +93,8 @@ Composite and per-signal results, primary analysis (generated table, abbreviated
 - **Lead time** among the 98 events that hit: median **26.1 weeks** by data date (bootstrap 95%
   CI 18.6–35.6) and **17.0 weeks** after adjusting for publication lags (13.4–20.1). Because
   controls fire as often as events, these lead times describe when the rules fired, not an early
-  warning.
+  warning. **The 17.0-week figure is conditional on the 98 events that hit** (14% of events); it
+  says nothing about the 586 that did not, and it is **not evidence of general early warning**.
 - **Multiplicity:** Holm over S1–S5. Only S5 is "informative" (adjusted p < 0.05).
 - **S1–S3 and S3b are descriptive only:** 16 assessable events is below the protocol's 20-event
   threshold for inferential claims (Section 8), so although the decision rules are applied only
@@ -114,6 +121,26 @@ gives it, and the robustness table marks the early-warning reading as not suppor
 property of the protocol was not noticed before the results; it is a limitation, not a
 deviation, since no rule was changed.
 
+**Post-hoc S5 comparisons without the asymmetry** (owner R-048.B2;
+`results/backtest/posthoc_s5_symmetric.json`; written after the results were read, not
+pre-specified, same units, windows and seeds). Part of S5's advantage is structural: 19 of 588
+events vs 0 of 1,975 controls had a warning letter or import alert in W, because of control
+selection. Two comparisons let both groups fire the same way:
+
+| Post-hoc comparison | Events | Controls | Δ, points (95% CI) | Permutation p (unadjusted) |
+|---|---|---|---|---|
+| Registered S5 (for reference) | 54/588 (9.2%) | 80/1,975 (4.1%) | +5.1 (−1.6 to 13.6) | < 0.001 |
+| S5 = OAI inspections only, both groups | 39/588 (6.6%; 4.9–8.9) | 80/1,975 (4.1%; 3.3–5.0) | +2.6 (−2.1 to 8.1) | 0.037 |
+| Registered S5, events whose firm could have been a control (557 of 588) | 24/557 (4.3%; 2.9–6.3) | 73/1,603 (4.6%; 3.6–5.7) | −0.2 (−3.2 to 3.5) | 0.73 |
+
+Once events are restricted to firms that the control rule would also have allowed, S5 fires no
+more often before recalls than for controls. Restricted to inspections, a small difference
+remains whose firm-bootstrap CI includes 0 and which is unadjusted for multiplicity (inspections
+are also dated at their end date, which biases them earlier; D-016). **S5 is not presented as a
+validated early-warning signal.** The composite with OAI-only S5 is 12.6% vs 15.3%, Δ −2.8
+(−7.9 to 2.5); with the restricted events 12.2% vs 14.6%, Δ −2.4 (−6.8 to 2.2): the null
+composite result does not change.
+
 ### S4 gap found after the results (D-026)
 
 S4 looks up the product's Medicaid share by the event firm's id. For **380 of 684 events** that
@@ -131,10 +158,43 @@ the product"; the code does not use the event's labeler codes.
   analysis, no conclusion drawn): among units that do have their own share series, S4 fired for
   40/297 events (13.5%, Wilson 10.0–17.8) and 117/1,962 controls (6.0%, 5.0–7.1). This is a
   question for a pre-specified follow-up, not a result.
-- **Status:** no fix applied and no rerun. A fix changes analysis logic after the results were
-  seen, which the owner's rules for this run (R-047) reserve for the owner. SA14 (pre-specified)
-  removes the 96 unresolved events; its composite Δ is +2.1 (−4.8 to 9.8), still "no detectable
-  early signal".
+- **Status (owner R-048.B1):** treated as a **bug found after the results**. The registered S4
+  and composite above remain the **primary** result. SA14 (pre-specified) removes the 96
+  unresolved events; its composite Δ is +2.1 (−4.8 to 9.8), still "no detectable early signal".
+
+**Post-hoc corrected S4** (`results/backtest/posthoc_s4_d026.json`, `infra/audit/backtest_s4_posthoc.py`;
+**not pre-specified**, written after the results were read; units, matched sets, windows, the
+3 SD / 2-point threshold, seeds, the event set and S1–S3 and S5 are unchanged). Two variants:
+
+- **(a) Minimal fix:** a unit whose own firm-level product has no SDUD record in quarters −8..−1
+  is *not assessable* for S4, instead of "0, no signal" (380 events and 2 controls).
+- **(b) Corrected S4, labeler lookup:** an event's product is identified, as protocol step 8
+  says, by the labeler codes of its recalled NDCs; its share is those labeler codes' SDUD units
+  over the ingredient-family market. All 684 events have labeler codes; 573 have an SDUD record
+  in quarters −8..−1 (the other 111 are not assessable). Controls keep their registered
+  firm-level product, with the same not-assessable rule.
+
+| | Registered S4 (primary) | (a) Minimal fix | (b) Corrected S4 (labeler lookup) |
+|---|---|---|---|
+| S4 events | 40/677 (5.9%) | 40/297 (13.5%; 10.0–17.8) | 63/567 (11.1%; 8.8–14.0) |
+| S4 controls | 117/1,962 (6.0%) | 117/1,962 (6.0%; 5.0–7.1) | 117/1,962 (6.0%; 5.0–7.1) |
+| S4 Δ, points (95% CI) | −0.1 (−3.0 to 3.0) | +7.5 (2.5 to 12.4) | +5.2 (2.1 to 8.1) |
+| S4 Holm-adjusted p | 1.0 | < 0.001 | 0.002 |
+| Composite events | 98/684 (14.3%) | 98/588 (16.7%; 13.9–19.9) | 117/682 (17.2%; 14.5–20.2) |
+| Composite Δ, points (95% CI) | −1.0 (−7.4 to 6.0) | +1.3 (−5.7 to 8.9) | +1.8 (−4.1 to 8.6) |
+| Composite permutation p | 0.53 | 0.25 | 0.30 |
+| **Decision (composite)** | no detectable early signal | **no detectable early signal** | **no detectable early signal** |
+| Informative signals (Holm) | S5 | S4, S5 | S4, S5 |
+
+**Does any conclusion change?** The headline does **not**: with either correction the composite
+is still "no detectable early signal", and so is the composite without inspections. What changes
+is S4 on its own: post hoc, it fires more often before recalls than for controls. In (b), 26
+events gained an S4 hit and 3 lost one. This is a **hypothesis for a future pre-specified test,
+not a finding**: the correction was designed after the results were read; in (b) event shares are
+labeler-level series while control shares are firm-level (smaller series move more, which can
+make the 2-point fall easier to reach); and S4 treats a market exit as share 0, so a
+business-driven exit can look like a fall. Variant (a), which keeps both groups at the firm
+level, points the same way but on the 297 events that happen to have a firm-level series.
 
 ## Required analyses
 
@@ -195,13 +255,13 @@ the product"; the code does not use the event's labeler codes.
 
 | Claim | Verdict | Why |
 |---|---|---|
-| The composite shows **no detectable early signal** | **Robust** | Same decision in all 26 analyses with controls; every Δ CI includes 0. Caveat: D-026 biases S4 and the composite against events, size unknown. |
+| The composite shows **no detectable early signal** | **Robust** | Same decision in all 26 analyses with controls; every Δ CI includes 0. Also unchanged under both post-hoc S4 corrections for D-026 (Δ +1.3 and +1.8, CIs include 0) and with asymmetry-free S5. |
 | Δ is negative (signals fire *less* often before recalls) | **Fragile** | Sign flips in 5 analyses; no CI excludes 0. |
-| Any advantage, if present, is small (below about 5–7 points) | **Robust within design** | MDE 4.7 points in the primary, 3.8–7.3 across analyses; D-026 could hide part of an S4 effect. |
-| S5 (regulatory actions) anticipates recalls | **Not supported** | Holm-informative in 25 of 26 analyses, but largely by construction of the control rule; firm bootstrap CI includes 0. |
+| Any advantage, if present, is small (below about 5–7 points) | **Robust within design** | MDE 4.7 points in the primary, 3.8–7.3 across analyses; the post-hoc corrected S4 composite Δ upper limit is 8.6 points. |
+| S5 (regulatory actions) anticipates recalls | **Not supported** | Holm-informative in 25 of 26 analyses, but partly by construction of the control rule; post hoc, with events restricted to firms that could have been controls, Δ −0.2 (−3.2 to 3.5). |
 | FAERS signals (S1–S3, S3b) anticipate recalls | **Not supported** | 16 assessable events; descriptive only. |
-| S4 (Medicaid share drop) anticipates recalls | **Not supported** | Primary Δ −0.1 (−3.0 to 3.0), but D-026 makes S4 unable to fire for 380 events; a post-hoc look suggests a question worth a pre-specified test. |
-| Signals that fire do so a median of about 26 weeks before the recall | **Not supported as early warning** | True for the 98 events that hit, but controls hit at the same rate. |
+| S4 (Medicaid share drop) anticipates recalls | **Not supported (post-hoc hypothesis)** | Registered Δ −0.1 (−3.0 to 3.0), but D-026 makes S4 unable to fire for 380 events. The post-hoc corrected S4 gives +5.2 (2.1 to 8.1): worth a pre-specified test on new data, not a finding. |
+| Signals that fire do so a median of about 26 weeks before the recall | **Not supported as early warning** | Conditional on the 98 events that hit (17.0 weeks availability-adjusted); controls hit at the same rate, so it is not evidence of general early warning. |
 | Excluding publicity-driven events changes nothing | **Robust (partial control)** | SA3 unchanged; press announcements and general media are not captured. |
 
 ## Limitations
@@ -238,7 +298,8 @@ the product"; the code does not use the event's labeler codes.
 ## Deviations that apply
 
 D-006, D-008, D-009, D-011–D-017, D-019, D-020, D-023, D-024 and D-025 were logged before any
-outcome result. **D-026** was found after the results and is unresolved. Full text in
+outcome result. **D-026** was found after the results; it is treated as a bug, the registered
+result stays primary and the corrected S4 is reported as a post-hoc analysis (D-031). Full text in
 [deviations.md](deviations.md).
 
 ## Files
@@ -250,6 +311,8 @@ outcome result. **D-026** was found after the results and is unresolved. Full te
 | Every event and control with its signals | `results/backtest/units_primary.json` |
 | Per-event timeline charts (684) | `results/backtest/timelines/*.svg` |
 | D-026 diagnostic (post hoc) | `results/backtest_s4_share_coverage.json` |
+| D-026 corrected S4 (post hoc) | `results/backtest/posthoc_s4_d026.json` |
+| S5 without the control-selection asymmetry (post hoc) | `results/backtest/posthoc_s5_symmetric.json` |
 | Generated tables | [backtest-results-tables.md](backtest-results-tables.md) |
 | Event index with FDA source links | [backtest-event-index.md](backtest-event-index.md) |
 | Analysis map (pre-registered metric → code) | [backtest-analysis-map.md](backtest-analysis-map.md) |
