@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "git_commit": "a896ac5f4b0b4caadad876d7ababf89bfe12f6d0",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T06:11:01+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {
+      "master": 20261213
+    }
+  },
+  "synthea_version_file": "sim/synthea/VERSION",
+  "export_end": "2026-12-13",
+  "members_per_molecule": {
+    "amlodipine": 1360,
+    "fluoxetine": 52,
+    "hydrochlorothiazide": 1436,
+    "levothyroxine": 67,
+    "lisinopril": 1964,
+    "metformin": 455,
+    "sertraline": 34
+  },
+  "selection_by_condition": {
+    "hypothyroidism": null,
+    "epilepsy": null,
+    "depression": null,
+    "type 2 diabetes": "metformin",
+    "hypertension": "amlodipine"
+  },
+  "molecules_used": [
+    "metformin",
+    "amlodipine"
+  ],
+  "cells": 8,
+  "manufacturers": [
+    "Halden Labs",
+    "Mireva Pharma",
+    "Ostrava Generics",
+    "Pellwick Labs"
+  ],
+  "rule": "first molecule of each row with >= 100 members (plan 2); D-027"
+}
