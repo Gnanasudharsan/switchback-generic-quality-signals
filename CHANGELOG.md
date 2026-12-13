@@ -5,6 +5,20 @@ phases are tagged `phase-N`.
 
 ## [Unreleased]
 
+### Phase 5 — Historical backtest (draft, pending owner review; not tagged)
+- Backtest pipeline for every pre-registered metric and sensitivity analysis (`switchback/backtest/`),
+  analysis map, dry runs of every query, code frozen as `analysis-v1` before any real-data run.
+- `analysis-v1` stopped without results: the exact S3b MaxSPRT critical value was too slow on large
+  counts; vectorized with identical numbers and S1 detections reused from the cache (D-024).
+- New pre-specified sensitivity analyses SA13 (S5 with drug-quality letters and OAI inspections only)
+  and SA14 (resolved event firms) (D-025); FDA drug safety communications ingested for SA3(b).
+- Single run of `analysis-v1.1` on real data: no detectable early signal for the composite (Δ −1.0
+  points, 95% CI −7.4 to 6.0), unchanged in every sensitivity analysis; S5 Holm-informative largely
+  by construction of the control rule (`docs/backtest-results.md`).
+- D-026 (found after results, not fixed): S4 cannot fire for 380 events without a share series of
+  their own; post-hoc diagnostic only.
+- Generated results tables, event index with FDA source links, 684 timeline charts.
+
 ## phase-4 — 2026-12-12 — Warning-letter extraction
 - Local extraction with `qwen3:14b` on Ollama (pinned digest, temperature 0, fixed seed); each
   evidence quote must appear in the letter after normalization, or the letter gets one retry
