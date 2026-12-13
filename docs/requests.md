@@ -96,11 +96,11 @@ with acceptance criteria (6), and the start instruction (7). `CLAUDE.md` holds t
 | R-001.1 | Phase 1 — landscape, literature, pre-registered protocol (tag protocol-v1) | done: landscape 21 sources, literature 45, protocol tagged before outcome data | protocol-v1, phase-1 |
 | R-001.2 | Phase 2 — ingestion | done (R-005 to R-015) | phase-2 |
 | R-001.3 | Phase 3 — identity resolution + Dataform models (full text below) | done (tag phase-3) | |
-| R-001.4 | Phase 4 — warning-letter extraction, auto-evaluated | pending | |
-| R-001.5 | Phase 5 — historical backtest | pending | |
-| R-001.6 | Phase 6 — synthetic members + behavioral signals | pending | |
-| R-001.7 | Phase 7 — recall response, FHIR, CDS Hooks, AI drafts | pending | |
-| R-001.8 | Phase 8 — website, dashboard, deployment | pending | |
+| R-001.4 | Phase 4 — warning-letter extraction, auto-evaluated | done (R-024 to R-043) | phase-4 |
+| R-001.5 | Phase 5 — historical backtest | done (R-044 to R-048) | phase-5 |
+| R-001.6 | Phase 6 — synthetic members + behavioral signals | done (R-047 to R-049) | phase-6 |
+| R-001.7 | Phase 7 — recall response, FHIR, CDS Hooks, AI drafts | done (R-048, R-049); public sandbox test in Phase 8 | phase-7 |
+| R-001.8 | Phase 8 — website, dashboard, deployment | in progress (R-049) | |
 | R-001.9 | Phase 9 — hardening, docs, v1.0.0 | pending | |
 
 ### R-001.3 full text (Phase 3, from the master spec)
@@ -729,3 +729,26 @@ and in the final message.
 | U-39 | Templates stay the default outreach text; model drafts are an option, still human-approved | Model drafts passed guardrails but were not more readable (FK 8.1–12.7 vs 10.0–10.2) | Keep templates as default |
 | U-40 | HAPI round trip on the official `hapiproject/hapi:latest` image (9.0.0, digest `sha256:08afec00…`), bound to 127.0.0.1, collection re-packed as a transaction; container removed after | Stack names HAPI in Docker; local only, no cost | Keep; pin the digest in a compose file for Phase 9 |
 | U-41 | D-035 fix: fullUrl = UUID v5 of `type/id`; readable synthetic id kept in `resource.id`; one-line generated narratives added | Smallest fix that makes the bundle valid and stable across runs | Keep |
+
+## R-049 — Review of R-048; tag phases 6 and 7; start Phase 8 deploy, 2026-12-13
+
+Owner reviewed the R-048 morning status. Decisions: approve U-14 to U-41 as recorded, with
+specifics for U-27, U-35 and U-34; no plan v3; tag phase-6 and phase-7; then Phase 8 (all pages,
+Vercel production on `main`, CDS Hooks demo on a Hugging Face Space with `HF_TOKEN` never
+printed, sandbox test, Looker Studio click-steps, Playwright and Lighthouse on production,
+`gh repo edit --homepage`, README link and badge); stop with the Phase 8 summary before tagging.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-049.1 | Approve U-14 to U-41 as recorded | done: approved by owner | (this commit) |
+| R-049.1a | U-27: leave `phase-5` tag where it is; note it in the CHANGELOG | pending | |
+| R-049.1b | U-35: label non-English templates "unreviewed translation - demo only, not for member use" in code, docs and site | pending | |
+| R-049.1c | U-34: CDS Hooks sandbox test in Phase 8 once the HF Space is live | pending | |
+| R-049.2 | Phase 6: no plan v3; v2 is the finding; finalize simulation-results (v1 vs v2), README, CHANGELOG; tag `phase-6` | pending | |
+| R-049.3 | Phase 7: finish, document recall drill, FHIR round trip (D-035), outreach finding; tag `phase-7` noting sandbox test in Phase 8 | pending | |
+| R-049.4a | Finish all site pages from exported JSON; synthetic labeled; real firms only with public records | pending | |
+| R-049.4b | Deploy site to Vercel (production on main) and CDS Hooks demo to a Hugging Face Space; sandbox test | pending | |
+| R-049.4c | Looker Studio click-steps | pending | |
+| R-049.4d | Playwright on production (pages, mobile/desktop, light/dark, no console errors); Lighthouse ≥ 90 | pending | |
+| R-049.4e | `gh repo edit --homepage`; live-site link and badge at README top | pending | |
+| R-049.4f | Stop with the Phase 8 summary before tagging `phase-8` | pending | |
