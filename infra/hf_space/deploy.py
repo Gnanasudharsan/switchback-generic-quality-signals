@@ -6,8 +6,8 @@ the synthetic catalog (``sim/catalog/products.json``). No real data, no secrets.
 
 Usage::
 
-    uv run python infra/hf_space/deploy.py --stage-only     # build infra/hf_space/build/ and check it
-    uv run --with huggingface_hub python infra/hf_space/deploy.py --space <user>/<name>
+    uv run python infra/hf_space/deploy.py --stage-only   # build and check infra/hf_space/build/
+    uv run python infra/hf_space/deploy.py --space <user>/<name>
 
 The token is read from ``~/.switchback/keys.env`` (``HF_TOKEN``) inside the process and is never
 printed. The staged folder is smoke-tested in a subprocess before any upload.
@@ -86,8 +86,8 @@ def stage() -> Path:
     for name in ("Dockerfile", "requirements.txt"):
         shutil.copy2(HERE / name, BUILD / name)
     (BUILD / "README.md").write_text(SPACE_README, encoding="utf-8")
-    # -I would drop the cwd from sys.path; run with the staged folder as the only project path.
-    subprocess.run(
+    # The staged folder comes first on sys.path, so the copied modules are the ones imported.
+    subprocess.run(  # noqa: S603 (fixed interpreter and fixed script)
         [sys.executable, "-c", SMOKE], cwd=BUILD, check=True, env={"PYTHONPATH": str(BUILD)}
     )
     return BUILD
