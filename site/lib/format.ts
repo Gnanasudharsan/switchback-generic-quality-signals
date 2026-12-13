@@ -36,3 +36,8 @@ export function weeks(value: number | null | undefined, digits = 1): string {
   if (value === null || value === undefined) return "n/a";
   return `${value.toFixed(digits)} weeks`;
 }
+
+export function magnitude(value: number | null | undefined, digits = 1): string {
+  if (value === null || value === undefined) return "n/a";
+  return (Math.abs(value) * 100).toFixed(digits);
+}

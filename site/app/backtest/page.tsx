@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Callout, PageHeader, Section, Sources, Stat, Table } from "@/components/ui";
 import { backtest } from "@/lib/data";
-import { ciPct, ciPoints, count, pct, points, pValue, weeks } from "@/lib/format";
+import { ciPct, ciPoints, count, magnitude, pct, points, pValue, weeks } from "@/lib/format";
 
 export const metadata: Metadata = { title: "Backtest" };
 
@@ -33,8 +33,8 @@ export default function BacktestPage() {
           />
         </div>
         <p className="mt-4">
-          The study could detect a difference of about {points(h.minimum_detectable_delta)} points
-          with 80% power, so a smaller real advantage may have been missed.
+          The study could detect a difference of about {magnitude(h.minimum_detectable_delta)}{" "}
+          points with 80% power, so a smaller real advantage may have been missed.
         </p>
       </Section>
 
