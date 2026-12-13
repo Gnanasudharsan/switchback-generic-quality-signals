@@ -11,7 +11,7 @@ phases are tagged `phase-N`.
 - `switchback export-site`: results files to site JSON (public aggregates and synthetic demo data
   only), with checks for caveats and fictional manufacturers.
 
-### Phase 7 — Recall response, FHIR, CDS Hooks, AI drafts (in progress; not tagged)
+## phase-7 — 2026-12-13 — Recall response, FHIR, CDS Hooks, AI drafts
 - Recall response (`switchback recall`, FastAPI `POST /recall-response`): affected synthetic
   members and pharmacies, same-TE-code alternatives from fictional manufacturers, time to list,
   outreach queue pending human approval.
@@ -23,6 +23,10 @@ phases are tagged `phase-N`.
 - Outreach templates (en, es, zh, vi) with guardrails and readability; optional drafts from the
   approved local model (8/8 English drafts pass guardrails; not more readable than the templates,
   so templates stay the default).
+- Non-English outreach templates labelled "unreviewed translation - demo only, not for member use"
+  in code, docs and site until a fluent speaker checks them (U-35).
+- Write-up `docs/recall-response.md`: recall drill, FHIR round trip (D-035), outreach finding.
+- Not in this phase: the public CDS Hooks sandbox test needs a public URL and moves to Phase 8.
 
 ## phase-6 — 2026-12-13 — Synthetic members and behavioral signals
 - Simulation plan v1 frozen by SHA-256 before any replicate (`docs/simulation-plan.md`).
