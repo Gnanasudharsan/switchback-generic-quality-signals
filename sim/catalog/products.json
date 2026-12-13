@@ -1,0 +1,85 @@
+{
+  "note": "Synthetic catalog: fictional manufacturers, synthetic NDCs. TE codes are the Orange Book codes of approved generic tablets of the same ingredient and strength (public fact about the molecule), not about any fictional product.",
+  "products": [
+    {
+      "ndc": "99901-0101-30",
+      "molecule": "metformin",
+      "manufacturer": "Halden Labs",
+      "ingredient": "METFORMIN HYDROCHLORIDE",
+      "strength": "500MG",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    },
+    {
+      "ndc": "99902-0101-30",
+      "molecule": "metformin",
+      "manufacturer": "Mireva Pharma",
+      "ingredient": "METFORMIN HYDROCHLORIDE",
+      "strength": "500MG",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    },
+    {
+      "ndc": "99903-0101-30",
+      "molecule": "metformin",
+      "manufacturer": "Ostrava Generics",
+      "ingredient": "METFORMIN HYDROCHLORIDE",
+      "strength": "500MG",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    },
+    {
+      "ndc": "99904-0101-30",
+      "molecule": "metformin",
+      "manufacturer": "Pellwick Labs",
+      "ingredient": "METFORMIN HYDROCHLORIDE",
+      "strength": "500MG",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    },
+    {
+      "ndc": "99901-0202-30",
+      "molecule": "amlodipine",
+      "manufacturer": "Halden Labs",
+      "ingredient": "AMLODIPINE BESYLATE",
+      "strength": "EQ 5MG BASE",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    },
+    {
+      "ndc": "99902-0202-30",
+      "molecule": "amlodipine",
+      "manufacturer": "Mireva Pharma",
+      "ingredient": "AMLODIPINE BESYLATE",
+      "strength": "EQ 5MG BASE",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    },
+    {
+      "ndc": "99903-0202-30",
+      "molecule": "amlodipine",
+      "manufacturer": "Ostrava Generics",
+      "ingredient": "AMLODIPINE BESYLATE",
+      "strength": "EQ 5MG BASE",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    },
+    {
+      "ndc": "99904-0202-30",
+      "molecule": "amlodipine",
+      "manufacturer": "Pellwick Labs",
+      "ingredient": "AMLODIPINE BESYLATE",
+      "strength": "EQ 5MG BASE",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    }
+  ]
+}

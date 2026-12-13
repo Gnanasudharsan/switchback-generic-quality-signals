@@ -501,6 +501,44 @@ def simulate_command(
         raise typer.Exit(code=2)
 
 
+@app.command("recall")
+def recall_command(
+    step: Annotated[str, typer.Argument(help="catalog | demo-data | demo")] = "demo",
+) -> None:
+    """Phase 7: recall response on synthetic data (fictional manufacturers, synthetic members).
+
+    ``catalog`` checks the synthetic NDC labeler codes against real ones and reads TE codes from
+    the Orange Book; ``demo-data`` builds synthetic dispensing records with the simulator;
+    ``demo`` runs a synthetic recall and writes the outreach queue (every item pending human
+    approval). Results files need a clean tree.
+    """
+    from switchback.recall import build
+
+    out_dir = REPO_ROOT / "results" / "recall"
+    if step == "demo-data":
+        data = build.build_demo_data()
+        typer.echo(f"demo data: {len(data.members)} members, {len(data.fills)} fills")
+        return
+    provenance = current_provenance(seeds={"demo": build.DEMO_SEED})
+    if not provenance.git_tree_clean:
+        typer.echo("refusing: the working tree must be clean", err=True)
+        raise typer.Exit(code=1)
+    if step == "catalog":
+        result = build.build_catalog()
+        write_results(out_dir / "catalog_check.json", result, provenance)
+        typer.echo(f"catalog: {result['products']} products; labelers absent: "
+                   f"{result['labeler_check']['all_absent']}")  # fmt: skip
+    elif step == "demo":
+        result = build.run_demo()
+        write_results(out_dir / "demo_response.json", result, provenance)
+        typer.echo(f"demo recall: {result['affected_members']} members, "
+                   f"{result['affected_pharmacies']} pharmacies, "
+                   f"{result['time_to_list_seconds']:.4f} s to list")  # fmt: skip
+    else:
+        typer.echo(f"unknown step {step!r}", err=True)
+        raise typer.Exit(code=2)
+
+
 @app.command("evaluate")
 def evaluate_command() -> None:
     """Phase 6: metrics, failure regions and power curves from a COMPLETE simulation grid."""
