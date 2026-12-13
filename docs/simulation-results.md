@@ -4,6 +4,12 @@
 Pellwick Labs). No real patient, no real outcome and no real manufacturer is involved. Every alarm
 is a *signal for review*, not evidence of a quality defect.
 
+**Final (owner decision R-049, tag `phase-6`):** there is no plan v3. The plan v2 result is the
+Phase 6 finding: **only the Cox comparison against concurrent manufacturers passes the
+pre-specified 20% family-wise false-alarm rule; the composite and the other methods fail it, and
+the composite acceptance check is not met.** The v1 results are kept below, unchanged, for
+comparison.
+
 - **Plan v2:** `docs/simulation-plan-v2.md`, SHA-256 `7039c796…1917c302f`, committed before any v2
   code change or replicate (D-032). Implementation bug found before any v2 replicate: D-033.
 - **Results files:** `results/simulation/v2/evaluation.json` (clean tree, commit c47bdb1),

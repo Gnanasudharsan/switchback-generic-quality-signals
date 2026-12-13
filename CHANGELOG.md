@@ -24,12 +24,14 @@ phases are tagged `phase-N`.
   approved local model (8/8 English drafts pass guardrails; not more readable than the templates,
   so templates stay the default).
 
-### Phase 6 — Synthetic members and behavioral signals (draft, pending owner review; not tagged)
+## phase-6 — 2026-12-13 — Synthetic members and behavioral signals
 - Simulation plan v1 frozen by SHA-256 before any replicate (`docs/simulation-plan.md`).
 - Synthea base population (`sim/synthea/VERSION`), dispensing simulator with fictional manufacturers, planted defects and ground truth (`switchback/simulate/`).
 - Behavioral signal methods (a)–(f): switch classification, self-controlled comparison, Cox, CUSUM/MaxSPRT, empirical Bayes, negative controls with BH; CLI `switchback simulate` and `switchback evaluate`; unit tests.
 - Monte Carlo evaluation of 2,700 replicates with power curves (`results/simulation/v1/`), write-up `docs/simulation-results.md`; D-027 to D-030.
 - D-030 diagnosed as a simulator cold-start bug; plan v2 (warm-up, 20% family-wise failure rule, 100 replicates with Cox everywhere) frozen by hash and run: 4,500 replicates; only Cox passes the family-wise rule; composite acceptance not met (D-032, D-033).
+- Final (owner R-049): no plan v3. The v2 result is the Phase 6 finding: only the Cox comparison
+  against concurrent manufacturers passes the 20% family-wise false-alarm rule.
 
 ## phase-5 — 2026-12-13 — Historical backtest
 - Backtest pipeline for every pre-registered metric and sensitivity analysis (`switchback/backtest/`),

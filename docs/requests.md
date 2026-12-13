@@ -741,10 +741,10 @@ printed, sandbox test, Looker Studio click-steps, Playwright and Lighthouse on p
 | ID | Instruction | Status | Commit |
 |---|---|---|---|
 | R-049.1 | Approve U-14 to U-41 as recorded | done: approved by owner | (this commit) |
-| R-049.1a | U-27: leave `phase-5` tag where it is; note it in the CHANGELOG | pending | |
-| R-049.1b | U-35: label non-English templates "unreviewed translation - demo only, not for member use" in code, docs and site | pending | |
+| R-049.1a | U-27: leave `phase-5` tag where it is; note it in the CHANGELOG | done: tag untouched; note under phase-5 in CHANGELOG | cdd83e8 |
+| R-049.1b | U-35: label non-English templates "unreviewed translation - demo only, not for member use" in code, docs and site | done: queue-item field and bracketed first line of every es/zh/vi draft (test), demo rerun, recall page and responsible-use doc | cc3d232, 4ac7506, cdd83e8, 0e1772b |
 | R-049.1c | U-34: CDS Hooks sandbox test in Phase 8 once the HF Space is live | pending | |
-| R-049.2 | Phase 6: no plan v3; v2 is the finding; finalize simulation-results (v1 vs v2), README, CHANGELOG; tag `phase-6` | pending | |
+| R-049.2 | Phase 6: no plan v3; v2 is the finding; finalize simulation-results (v1 vs v2), README, CHANGELOG; tag `phase-6` | done: final statement in `docs/simulation-results.md`, README, CHANGELOG `## phase-6`; tagged | (this commit), tag `phase-6` |
 | R-049.3 | Phase 7: finish, document recall drill, FHIR round trip (D-035), outreach finding; tag `phase-7` noting sandbox test in Phase 8 | pending | |
 | R-049.4a | Finish all site pages from exported JSON; synthetic labeled; real firms only with public records | pending | |
 | R-049.4b | Deploy site to Vercel (production on main) and CDS Hooks demo to a Hugging Face Space; sandbox test | pending | |
