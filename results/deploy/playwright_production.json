@@ -1,0 +1,334 @@
+{
+  "provenance": {
+    "git_commit": "e80805b7ce897eaac0d0d8a7dfb525bb3121c549",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T18:43:25+00:00",
+    "tool": "@playwright/test 1.66.0"
+  },
+  "base_url": null,
+  "projects": [
+    "desktop-light",
+    "desktop-dark",
+    "mobile-light",
+    "mobile-dark"
+  ],
+  "stats": {
+    "startTime": "2026-12-13T18:43:14.157Z",
+    "duration": 11381.358,
+    "expected": 44,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "pass": true,
+  "tests": [
+    {
+      "title": "/ renders without errors",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/ renders without errors",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/ renders without errors",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/ renders without errors",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/backtest/ renders without errors",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/backtest/ renders without errors",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/backtest/ renders without errors",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/backtest/ renders without errors",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/signal-lab/ renders without errors",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/signal-lab/ renders without errors",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/signal-lab/ renders without errors",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/signal-lab/ renders without errors",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/recall-drill/ renders without errors",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/recall-drill/ renders without errors",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/recall-drill/ renders without errors",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/recall-drill/ renders without errors",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/pharmacists/ renders without errors",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/pharmacists/ renders without errors",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/pharmacists/ renders without errors",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/pharmacists/ renders without errors",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/methods/ renders without errors",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/methods/ renders without errors",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/methods/ renders without errors",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/methods/ renders without errors",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/responsible-use/ renders without errors",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/responsible-use/ renders without errors",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/responsible-use/ renders without errors",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/responsible-use/ renders without errors",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/about/ renders without errors",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/about/ renders without errors",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/about/ renders without errors",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "/about/ renders without errors",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "theme toggle cycles system, light and dark",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "theme toggle cycles system, light and dark",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "theme toggle cycles system, light and dark",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "theme toggle cycles system, light and dark",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "synthetic pages carry the synthetic-data label",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "synthetic pages carry the synthetic-data label",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "synthetic pages carry the synthetic-data label",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "synthetic pages carry the synthetic-data label",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "the site icon loads",
+      "project": "desktop-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "the site icon loads",
+      "project": "desktop-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "the site icon loads",
+      "project": "mobile-light",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    },
+    {
+      "title": "the site icon loads",
+      "project": "mobile-dark",
+      "status": "expected",
+      "attempts": 1,
+      "error": null
+    }
+  ]
+}
