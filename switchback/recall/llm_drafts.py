@@ -48,7 +48,7 @@ def model_draft(client: Any, recalled: Product, catalog: list[Product]) -> dict[
     return {
         "recalled_ndc": recalled.ndc,
         "model": response.model_version,
-        "cached": response.cached,
+        "cached": response.from_cache,
         "model_draft": text,
         "guardrail_problems": problems,
         "accepted": not problems,

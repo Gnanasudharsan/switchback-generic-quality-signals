@@ -251,7 +251,7 @@ class _FakeResponse:
     def __init__(self, text: str) -> None:
         self.data = {"text": text}
         self.model_version = "fake"
-        self.cached = False
+        self.from_cache = False
 
 
 class _FakeClient:
