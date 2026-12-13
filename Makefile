@@ -43,8 +43,8 @@ simulate:  ## Phase 6: name check, cohort, timing check, then the Monte Carlo gr
 evaluate:  ## Phase 6: metrics and power curves from the COMPLETE grid
 	uv run switchback evaluate
 
-export:  ## Phase 8
-	@echo "export: implemented in Phase 8"; exit 1
+export:  ## Phase 8: results files -> site/public/data/*.json
+	uv run switchback export-site
 
 site:  ## Build the static site
 	cd site && npm run build

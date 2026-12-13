@@ -1,0 +1,766 @@
+{
+  "kind": "public-data aggregates",
+  "caveats": [
+    "Signals are for review, not evidence of a quality defect.",
+    "FAERS reports do not establish causation.",
+    "Real manufacturers appear only through public FDA records linked in the event index; no per-firm score is exported."
+  ],
+  "sources": [
+    {
+      "file": "results/backtest/primary.json",
+      "git_commit": "0d9ddb197da50095b7bd8ed8815855c7f2fb8006",
+      "git_tree_clean": true,
+      "generated_at_utc": "2026-12-13T02:09:26+00:00"
+    },
+    {
+      "file": "results/backtest/sensitivity.json",
+      "git_commit": "0d9ddb197da50095b7bd8ed8815855c7f2fb8006",
+      "git_tree_clean": false,
+      "generated_at_utc": "2026-12-13T02:09:26+00:00"
+    },
+    {
+      "file": "results/backtest/posthoc_s4_d026.json",
+      "git_commit": "54de17dc0f93f5f41ea68a4e8b65a27d2c695874",
+      "git_tree_clean": true,
+      "generated_at_utc": "2026-12-13T06:03:57+00:00"
+    },
+    {
+      "file": "results/backtest/posthoc_s5_symmetric.json",
+      "git_commit": "5f0a25aca5ba48933715d697a78c6fca800b4ccc",
+      "git_tree_clean": true,
+      "generated_at_utc": "2026-12-13T06:04:04+00:00"
+    }
+  ],
+  "headline": {
+    "events": 684,
+    "controls": 1975,
+    "composite": {
+      "signal": "Any",
+      "label": "Composite (any of S1-S5)",
+      "events": {
+        "hits": 98,
+        "n": 684,
+        "value": 0.14327485380116958,
+        "ci95": [
+          0.1190089945698743,
+          0.171525192197986
+        ]
+      },
+      "controls": {
+        "hits": 303,
+        "n": 1975,
+        "value": 0.15341772151898733,
+        "ci95": [
+          0.13819758242603344,
+          0.16998347783235593
+        ]
+      },
+      "delta": -0.01014286771781775,
+      "delta_ci95": [
+        -0.07384043607516651,
+        0.05957172680403113
+      ],
+      "permutation_p": 0.5282471752824718,
+      "holm_p": null
+    },
+    "decision": "no detectable early signal",
+    "minimum_detectable_delta": 0.04688977361227644,
+    "lead_time_data_date": {
+      "n": 98,
+      "median_weeks": 26.142857142857142,
+      "ci95": [
+        18.571428571428573,
+        35.57142857142857
+      ]
+    },
+    "lead_time_availability_adjusted": {
+      "n": 98,
+      "median_weeks": 17.0,
+      "ci95": [
+        13.425000000000004,
+        20.071428571428573
+      ]
+    },
+    "lead_time_caveat": "Conditional on the events where the composite fired; controls fire as often, so this is not evidence of general early warning."
+  },
+  "signals": [
+    {
+      "signal": "S1",
+      "label": "FAERS report count (ARIMA anomaly)",
+      "events": {
+        "hits": 12,
+        "n": 16,
+        "value": 0.75,
+        "ci95": [
+          0.5050168327029684,
+          0.8981793257983292
+        ]
+      },
+      "controls": {
+        "hits": 117,
+        "n": 156,
+        "value": 0.75,
+        "ci95": [
+          0.6765953756232355,
+          0.8113881584730442
+        ]
+      },
+      "delta": 0.0,
+      "delta_ci95": [
+        -0.20298030720997107,
+        0.19875329597890573
+      ],
+      "permutation_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "signal": "S2",
+      "label": "FAERS quality-term disproportionality",
+      "events": {
+        "hits": 0,
+        "n": 16,
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.1936076829974049
+        ]
+      },
+      "controls": {
+        "hits": 4,
+        "n": 156,
+        "value": 0.02564102564102564,
+        "ci95": [
+          0.010015466003460486,
+          0.06406705904462413
+        ]
+      },
+      "delta": -0.02564102564102564,
+      "delta_ci95": [
+        -0.0546875,
+        -0.0055248618784530384
+      ],
+      "permutation_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "signal": "S3",
+      "label": "FAERS CUSUM",
+      "events": {
+        "hits": 6,
+        "n": 16,
+        "value": 0.375,
+        "ci95": [
+          0.18481232451546453,
+          0.6135895962338866
+        ]
+      },
+      "controls": {
+        "hits": 81,
+        "n": 156,
+        "value": 0.5192307692307693,
+        "ci95": [
+          0.44131177958564405,
+          0.5962254153448392
+        ]
+      },
+      "delta": -0.14423076923076927,
+      "delta_ci95": [
+        -0.38443563183645924,
+        0.10446089657394168
+      ],
+      "permutation_p": 1.0,
+      "holm_p": 1.0
+    },
+    {
+      "signal": "S4",
+      "label": "Medicaid market-share drop",
+      "events": {
+        "hits": 40,
+        "n": 677,
+        "value": 0.059084194977843424,
+        "ci95": [
+          0.04368735533366895,
+          0.07945652462196352
+        ]
+      },
+      "controls": {
+        "hits": 117,
+        "n": 1962,
+        "value": 0.05963302752293578,
+        "ci95": [
+          0.04999018628891167,
+          0.07099691458169706
+        ]
+      },
+      "delta": -0.0005488325450923592,
+      "delta_ci95": [
+        -0.02975511057594861,
+        0.029609012940835757
+      ],
+      "permutation_p": 0.9231076892310769,
+      "holm_p": 1.0
+    },
+    {
+      "signal": "S5",
+      "label": "Regulatory actions (warning letter, import alert, OAI inspection)",
+      "events": {
+        "hits": 54,
+        "n": 588,
+        "value": 0.09183673469387756,
+        "ci95": [
+          0.07106891005332407,
+          0.11790308101451989
+        ]
+      },
+      "controls": {
+        "hits": 80,
+        "n": 1975,
+        "value": 0.04050632911392405,
+        "ci95": [
+          0.03266654262832094,
+          0.0501301150553729
+        ]
+      },
+      "delta": 0.051330405579953504,
+      "delta_ci95": [
+        -0.01605243715439893,
+        0.1356616280363686
+      ],
+      "permutation_p": 9.999000099990002e-05,
+      "holm_p": 0.0004999500049995
+    },
+    {
+      "signal": "Any",
+      "label": "Composite (any of S1-S5)",
+      "events": {
+        "hits": 98,
+        "n": 684,
+        "value": 0.14327485380116958,
+        "ci95": [
+          0.1190089945698743,
+          0.171525192197986
+        ]
+      },
+      "controls": {
+        "hits": 303,
+        "n": 1975,
+        "value": 0.15341772151898733,
+        "ci95": [
+          0.13819758242603344,
+          0.16998347783235593
+        ]
+      },
+      "delta": -0.01014286771781775,
+      "delta_ci95": [
+        -0.07384043607516651,
+        0.05957172680403113
+      ],
+      "permutation_p": 0.5282471752824718,
+      "holm_p": null
+    }
+  ],
+  "informative_signals": [
+    "S5"
+  ],
+  "sensitivity": [
+    {
+      "analysis_id": "recall_set_current",
+      "description": "Current-directory recall set (377 events)",
+      "decision": "no detectable early signal",
+      "composite_delta": 0.01033189441653104,
+      "composite_delta_ci95": [
+        -0.07354825441964219,
+        0.10548363663547823
+      ],
+      "changed_conclusions": [
+        "delta_sign"
+      ]
+    },
+    {
+      "analysis_id": "without_37_too_long_ingredient_events",
+      "description": "Primary without matched sets of the 37 events in too-long FAERS ingredients",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.018490846881780598,
+      "composite_delta_ci95": [
+        -0.08363882350972245,
+        0.05284321322170436
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "without_22_directly_affected_events",
+      "description": "Primary without matched sets of the 22 events with a too-long series of their own",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.01444525907292471,
+      "composite_delta_ci95": [
+        -0.07806330214810285,
+        0.055778853575909816
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa1_s1_p095",
+      "description": "S1 anomaly probability 0.95",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.015206158857058255,
+      "composite_delta_ci95": [
+        -0.07848720765506592,
+        0.05404064565114344
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa1_s1_p0999",
+      "description": "S1 anomaly probability 0.999",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.007047893996594862,
+      "composite_delta_ci95": [
+        -0.06983703699729357,
+        0.06339992174435558
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa1_s2_mgps_eb05_1.5",
+      "description": "S2 as MGPS, EB05 >= 1.5 and N >= 3",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.009636538603893713,
+      "composite_delta_ci95": [
+        -0.07349116221388823,
+        0.06034005728816185
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa1_s2_mgps_eb05_3",
+      "description": "S2 as MGPS, EB05 >= 3 and N >= 3",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.009636538603893713,
+      "composite_delta_ci95": [
+        -0.07349116221388823,
+        0.06034005728816185
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa1_s3_arl52",
+      "description": "S3 in-control ARL 52 weeks",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.012674513287438016,
+      "composite_delta_ci95": [
+        -0.07620283365352963,
+        0.05715640452987395
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa1_s3_arl208",
+      "description": "S3 in-control ARL 208 weeks",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.011604856021911303,
+      "composite_delta_ci95": [
+        -0.07521215145285909,
+        0.05807825609059299
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa1_s4_2sd",
+      "description": "S4 fall > 2 SD",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.010320527056036727,
+      "composite_delta_ci95": [
+        -0.07452046770511589,
+        0.06014894430841332
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa1_s4_4sd",
+      "description": "S4 fall > 4 SD",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.009351543415500763,
+      "composite_delta_ci95": [
+        -0.07181738169804701,
+        0.0601472420439344
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa2_w26",
+      "description": "W = 26 weeks (B unchanged)",
+      "decision": "no detectable early signal",
+      "composite_delta": 0.018117551262121542,
+      "composite_delta_ci95": [
+        -0.03759539904611762,
+        0.0837774999894501
+      ],
+      "changed_conclusions": [
+        "delta_sign"
+      ]
+    },
+    {
+      "analysis_id": "sa2_w104",
+      "description": "W = 104 weeks, B = weeks -156..-105",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.020242755441550964,
+      "composite_delta_ci95": [
+        -0.10686020832291741,
+        0.07355648546844655
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa3_publicity_excluded",
+      "description": "Exclude matched sets with ingredient-wide FAERS surge (a), an FDA drug safety communication naming the ingredient in W (b; partial, no press announcements), or a nitrosamine recall reason (c)",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.022059263653691902,
+      "composite_delta_ci95": [
+        -0.09708177609577268,
+        0.060842747984385555
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa4_report_date",
+      "description": "Index date = first enforcement report date",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.012733829163849436,
+      "composite_delta_ci95": [
+        -0.07222113414604969,
+        0.05301564803732614
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa5_patient_perceptible",
+      "description": "Events whose primary recall reason is patient-perceptible",
+      "decision": "no detectable early signal",
+      "composite_delta": 0.0012225530781707628,
+      "composite_delta_ci95": [
+        -0.08955438930250244,
+        0.10301713445992682
+      ],
+      "changed_conclusions": [
+        "delta_sign"
+      ]
+    },
+    {
+      "analysis_id": "sa5_other_reasons",
+      "description": "Events with other primary recall reasons",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.018696203678535833,
+      "composite_delta_ci95": [
+        -0.08718566449927952,
+        0.05679829494662754
+      ],
+      "changed_conclusions": [
+        "informative_signals"
+      ]
+    },
+    {
+      "analysis_id": "sa7_serious",
+      "description": "FAERS serious reports only",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.005921237693389592,
+      "composite_delta_ci95": [
+        -0.06833378722853398,
+        0.06388308490152725
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa7_consumer",
+      "description": "FAERS consumer-reported only",
+      "decision": "no detectable early signal",
+      "composite_delta": 0.0005470427122659105,
+      "composite_delta_ci95": [
+        -0.06114074140251128,
+        0.07044962768656865
+      ],
+      "changed_conclusions": [
+        "delta_sign"
+      ]
+    },
+    {
+      "analysis_id": "sa8_mgps",
+      "description": "S2 as MGPS, EB05 >= 2 and N >= 3",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.009636538603893713,
+      "composite_delta_ci95": [
+        -0.07349116221388823,
+        0.06034005728816185
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa8_prr",
+      "description": "S2 as PRR >= 2, a >= 3, chi-squared >= 4",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.01014286771781775,
+      "composite_delta_ci95": [
+        -0.07384043607516651,
+        0.05957172680403113
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa9_sham_dates",
+      "description": "Events re-analyzed at placebo index dates",
+      "decision": null,
+      "composite_delta": null,
+      "composite_delta_ci95": null,
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa10_arima_no_cleaning",
+      "description": "ARIMA_PLUS without spike cleaning and step-change adjustment",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.004402250351617426,
+      "composite_delta_ci95": [
+        -0.0674563145263212,
+        0.06532856941174874
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa11_dedup_counting",
+      "description": "Per-name attribution with latest-version dedup counts for the bulk series (compared with sa12_per_name)",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.01115552594566585,
+      "composite_delta_ci95": [
+        -0.07482982922164035,
+        0.059434039804104916
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa12_per_name",
+      "description": "Per-name FAERS attribution",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.01115552594566585,
+      "composite_delta_ci95": [
+        -0.07482982922164035,
+        0.059434039804104916
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa13_s5_drug_quality_letters_oai",
+      "description": "S5 counts only the 638 in-scope drug-quality (CGMP) warning letters and OAI inspections (no import alerts, no other letters)",
+      "decision": "no detectable early signal",
+      "composite_delta": -0.01014286771781775,
+      "composite_delta_ci95": [
+        -0.07384043607516651,
+        0.05957172680403113
+      ],
+      "changed_conclusions": []
+    },
+    {
+      "analysis_id": "sa14_resolved_event_firms",
+      "description": "Primary restricted to matched sets whose event firm is resolved for S5",
+      "decision": "no detectable early signal",
+      "composite_delta": 0.02102987421383648,
+      "composite_delta_ci95": [
+        -0.04753773407100911,
+        0.09815427510896806
+      ],
+      "changed_conclusions": [
+        "delta_sign"
+      ]
+    }
+  ],
+  "posthoc": {
+    "label": "Post hoc: written after the results were read; not pre-specified. The registered results above remain primary.",
+    "s4_corrected": {
+      "posthoc_s4_no_series_not_assessable": {
+        "s4": {
+          "signal": "S4",
+          "label": "Medicaid market-share drop",
+          "events": {
+            "hits": 40,
+            "n": 297,
+            "value": 0.13468013468013468,
+            "ci95": [
+              0.10048771025763643,
+              0.17820213253553258
+            ]
+          },
+          "controls": {
+            "hits": 117,
+            "n": 1962,
+            "value": 0.05963302752293578,
+            "ci95": [
+              0.04999018628891167,
+              0.07099691458169706
+            ]
+          },
+          "delta": 0.0750471071571989,
+          "delta_ci95": [
+            0.02470055018346383,
+            0.12401309108513732
+          ],
+          "permutation_p": 9.999000099990002e-05,
+          "holm_p": 0.0004999500049995
+        },
+        "composite": {
+          "signal": "Any",
+          "label": "Composite (any of S1-S5)",
+          "events": {
+            "hits": 98,
+            "n": 588,
+            "value": 0.16666666666666666,
+            "ci95": [
+              0.13872764514014074,
+              0.19893281423193182
+            ]
+          },
+          "controls": {
+            "hits": 303,
+            "n": 1975,
+            "value": 0.15341772151898733,
+            "ci95": [
+              0.13819758242603344,
+              0.16998347783235593
+            ]
+          },
+          "delta": 0.013248945147679325,
+          "delta_ci95": [
+            -0.05663473930345934,
+            0.08936474849582174
+          ],
+          "permutation_p": 0.24977502249775022,
+          "holm_p": null
+        },
+        "decision": "no detectable early signal"
+      },
+      "posthoc_s4_labeler_lookup": {
+        "s4": {
+          "signal": "S4",
+          "label": "Medicaid market-share drop",
+          "events": {
+            "hits": 63,
+            "n": 567,
+            "value": 0.1111111111111111,
+            "ci95": [
+              0.08781505019727404,
+              0.13964120207941275
+            ]
+          },
+          "controls": {
+            "hits": 117,
+            "n": 1962,
+            "value": 0.05963302752293578,
+            "ci95": [
+              0.04999018628891167,
+              0.07099691458169706
+            ]
+          },
+          "delta": 0.05147808358817532,
+          "delta_ci95": [
+            0.021350896360967115,
+            0.08065063865607332
+          ],
+          "permutation_p": 0.0005999400059994001,
+          "holm_p": 0.0023997600239976003
+        },
+        "composite": {
+          "signal": "Any",
+          "label": "Composite (any of S1-S5)",
+          "events": {
+            "hits": 117,
+            "n": 682,
+            "value": 0.17155425219941348,
+            "ci95": [
+              0.14511971189315134,
+              0.20166810007325978
+            ]
+          },
+          "controls": {
+            "hits": 303,
+            "n": 1975,
+            "value": 0.15341772151898733,
+            "ci95": [
+              0.13819758242603344,
+              0.16998347783235593
+            ]
+          },
+          "delta": 0.018136530680426144,
+          "delta_ci95": [
+            -0.04103593544434927,
+            0.08571288805388118
+          ],
+          "permutation_p": 0.295970402959704,
+          "holm_p": null
+        },
+        "decision": "no detectable early signal"
+      }
+    },
+    "s5_symmetric": {
+      "s5_oai_only": {
+        "definition": "S5 = OAI inspection dated in W, for events and controls; composite recomputed with this S5",
+        "s5": {
+          "signal": "S5",
+          "label": "Regulatory actions (warning letter, import alert, OAI inspection)",
+          "events": {
+            "hits": 39,
+            "n": 588,
+            "value": 0.0663265306122449,
+            "ci95": [
+              0.048896017375999606,
+              0.08938672313358462
+            ]
+          },
+          "controls": {
+            "hits": 80,
+            "n": 1975,
+            "value": 0.04050632911392405,
+            "ci95": [
+              0.03266654262832094,
+              0.0501301150553729
+            ]
+          },
+          "delta": 0.02582020149832085,
+          "delta_ci95": [
+            -0.02110340374532088,
+            0.08134305802020712
+          ],
+          "permutation_p": 0.037396260373962605,
+          "holm_p": null
+        }
+      },
+      "s5_letter_eligible_events": {
+        "definition": "registered S5, restricted to S5-assessable events whose firm had no warning letter and no import-alert addition in [t0 - 52 weeks, t0 + 12 weeks], and their matched controls",
+        "s5": {
+          "signal": "S5",
+          "label": "Regulatory actions (warning letter, import alert, OAI inspection)",
+          "events": {
+            "hits": 24,
+            "n": 557,
+            "value": 0.04308797127468582,
+            "ci95": [
+              0.02912350580189835,
+              0.0633116343974435
+            ]
+          },
+          "controls": {
+            "hits": 73,
+            "n": 1603,
+            "value": 0.045539613225202745,
+            "ci95": [
+              0.03637457233476924,
+              0.05687760139593447
+            ]
+          },
+          "delta": -0.0024516419505169265,
+          "delta_ci95": [
+            -0.03163336697611307,
+            0.034604557192460764
+          ],
+          "permutation_p": 0.732026797320268,
+          "holm_p": null
+        }
+      }
+    }
+  }
+}

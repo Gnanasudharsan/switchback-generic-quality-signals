@@ -563,6 +563,16 @@ def fhir_export_command(
     typer.echo(f"wrote {out.relative_to(REPO_ROOT)}: {len(bundle['entry'])} resources")
 
 
+@app.command("export-site")
+def export_site_command() -> None:
+    """Phase 8: write site/public/data/*.json from the results files (aggregates and synthetic
+    demo data only)."""
+    from switchback.exports.site_data import export_all
+
+    for path in export_all():
+        typer.echo(f"wrote {path}")
+
+
 @app.command("evaluate")
 def evaluate_command() -> None:
     """Phase 6: metrics, failure regions and power curves from a COMPLETE simulation grid."""

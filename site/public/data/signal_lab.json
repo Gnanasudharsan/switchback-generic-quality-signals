@@ -1,0 +1,2652 @@
+{
+  "kind": "synthetic demo",
+  "plan_version": "v1",
+  "caveats": [
+    "Synthetic data: Synthea members and fictional manufacturers only. Nothing here concerns a real manufacturer.",
+    "Signals are for review, not evidence of a quality defect."
+  ],
+  "sources": [
+    {
+      "file": "results/simulation/v1/evaluation.json",
+      "git_commit": "02b33c28bf7e0d7e5604e3c5101a80f1b81ea84b",
+      "git_tree_clean": true,
+      "generated_at_utc": "2026-12-13T02:39:07+00:00"
+    }
+  ],
+  "manufacturers": [
+    "Halden Labs",
+    "Mireva Pharma",
+    "Ostrava Generics",
+    "Pellwick Labs"
+  ],
+  "molecules": [
+    "metformin",
+    "amlodipine"
+  ],
+  "methods": {
+    "b_self_controlled": "(b) Self-controlled ratio of ratios",
+    "c_cox": "(c) Cox model vs concurrent manufacturers",
+    "d_sequential": "(d) CUSUM / MaxSPRT vs baseline",
+    "e_empirical_bayes": "(e) Empirical Bayes shrinkage",
+    "composite": "Composite: (b), or (d) and (e) together"
+  },
+  "no_defect_family_wise": {
+    "b_self_controlled": {
+      "replicates": 900,
+      "with_any_alarm": 483,
+      "rate": 0.5366666666666666,
+      "ci95": [
+        0.504001646191457,
+        0.5690200097101096
+      ],
+      "fails_20_percent_rule": null
+    },
+    "c_cox": {
+      "replicates": 180,
+      "with_any_alarm": 21,
+      "rate": 0.11666666666666667,
+      "ci95": [
+        0.0775856707944689,
+        0.1717675445262125
+      ],
+      "fails_20_percent_rule": null
+    },
+    "d_sequential": {
+      "replicates": 900,
+      "with_any_alarm": 900,
+      "rate": 1.0,
+      "ci95": [
+        0.9957498532031818,
+        1.0
+      ],
+      "fails_20_percent_rule": null
+    },
+    "e_empirical_bayes": {
+      "replicates": 900,
+      "with_any_alarm": 884,
+      "rate": 0.9822222222222222,
+      "ci95": [
+        0.9713174587319248,
+        0.989027955246255
+      ],
+      "fails_20_percent_rule": null
+    },
+    "composite": {
+      "replicates": 900,
+      "with_any_alarm": 891,
+      "rate": 0.99,
+      "ci95": [
+        0.9811046783211855,
+        0.9947301778179324
+      ],
+      "fails_20_percent_rule": null
+    }
+  },
+  "acceptance": {
+    "target": 0.8,
+    "composite_detection": {
+      "RR2_N20000_low": 0.96,
+      "RR3_N20000_low": 0.98,
+      "RR2_N50000_low": 1.0,
+      "RR3_N50000_low": 1.0
+    },
+    "met": true
+  },
+  "detection": [
+    {
+      "scenario": "RR1.25_N5000_low",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.16,
+      "detection_ci95": [
+        0.08337420635400901,
+        0.2851421617674486
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 20.0
+    },
+    {
+      "scenario": "RR1.25_N5000_low",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.05,
+      "detection_ci95": [
+        0.008881448702335523,
+        0.23613119546428119
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 12.0
+    },
+    {
+      "scenario": "RR1.25_N5000_low",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.66,
+      "detection_ci95": [
+        0.5215382593969471,
+        0.7756305085458965
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR1.25_N5000_low",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.68,
+      "detection_ci95": [
+        0.5418970258032244,
+        0.7924178381324746
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.25_N5000_low",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 0.5,
+      "detection_ci95": [
+        0.3664451421899842,
+        0.6335548578100159
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.0
+    },
+    {
+      "scenario": "RR1.5_N5000_low",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.06,
+      "detection_ci95": [
+        0.020614970188436152,
+        0.16217091796874428
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 14.0
+    },
+    {
+      "scenario": "RR1.5_N5000_low",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.0,
+      "detection_ci95": [
+        0.0,
+        0.16112516018512965
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": null
+    },
+    {
+      "scenario": "RR1.5_N5000_low",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.66,
+      "detection_ci95": [
+        0.5215382593969471,
+        0.7756305085458965
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 16.0
+    },
+    {
+      "scenario": "RR1.5_N5000_low",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.74,
+      "detection_ci95": [
+        0.6044684262151608,
+        0.8412847256991044
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.5_N5000_low",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 0.54,
+      "detection_ci95": [
+        0.40398871297392647,
+        0.6703034790117844
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 12.0
+    },
+    {
+      "scenario": "RR2_N5000_low",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.04,
+      "detection_ci95": [
+        0.011038884228173514,
+        0.13460090793615148
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 36.0
+    },
+    {
+      "scenario": "RR2_N5000_low",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.02786648096169142,
+        0.3010336471864123
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N5000_low",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.88,
+      "detection_ci95": [
+        0.7619518250454469,
+        0.9438239988188064
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.0
+    },
+    {
+      "scenario": "RR2_N5000_low",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.86,
+      "detection_ci95": [
+        0.7381380617631021,
+        0.9304916661082956
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR2_N5000_low",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 0.78,
+      "detection_ci95": [
+        0.6475845030451719,
+        0.8724608408548042
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR3_N5000_low",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.04347576465675888,
+        0.2136023154861324
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 22.0
+    },
+    {
+      "scenario": "RR3_N5000_low",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.45,
+      "detection_ci95": [
+        0.25819785703764037,
+        0.6579146589808726
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N5000_low",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.9,
+      "detection_ci95": [
+        0.7863976845138676,
+        0.956524235343241
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 7.0
+    },
+    {
+      "scenario": "RR3_N5000_low",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.86,
+      "detection_ci95": [
+        0.7381380617631021,
+        0.9304916661082956
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR3_N5000_low",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 0.86,
+      "detection_ci95": [
+        0.7381380617631021,
+        0.9304916661082956
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.0
+    },
+    {
+      "scenario": "RR1.25_N20000_low",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.04,
+      "detection_ci95": [
+        0.011038884228173514,
+        0.13460090793615148
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 18.0
+    },
+    {
+      "scenario": "RR1.25_N20000_low",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.0,
+      "detection_ci95": [
+        0.0,
+        0.16112516018512965
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": null
+    },
+    {
+      "scenario": "RR1.25_N20000_low",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.74,
+      "detection_ci95": [
+        0.6044684262151608,
+        0.8412847256991044
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 11.0
+    },
+    {
+      "scenario": "RR1.25_N20000_low",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.25_N20000_low",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 0.72,
+      "detection_ci95": [
+        0.5833487619095525,
+        0.8252582940118571
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.5
+    },
+    {
+      "scenario": "RR1.5_N20000_low",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.04,
+      "detection_ci95": [
+        0.011038884228173514,
+        0.13460090793615148
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.5_N20000_low",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.2,
+      "detection_ci95": [
+        0.08065766201776073,
+        0.41601743409331715
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.5_N20000_low",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.84,
+      "detection_ci95": [
+        0.7148578382325514,
+        0.916625793645991
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.5_N20000_low",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.5_N20000_low",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 0.8,
+      "detection_ci95": [
+        0.6696289395351799,
+        0.8875625003576518
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR2_N20000_low",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.08,
+      "detection_ci95": [
+        0.031549513869311444,
+        0.1883824702807244
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 38.0
+    },
+    {
+      "scenario": "RR2_N20000_low",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.6,
+      "detection_ci95": [
+        0.3865814992347542,
+        0.7811934687282198
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N20000_low",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.96,
+      "detection_ci95": [
+        0.8653990920638485,
+        0.9889611157718264
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 7.0
+    },
+    {
+      "scenario": "RR2_N20000_low",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR2_N20000_low",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 0.96,
+      "detection_ci95": [
+        0.8653990920638485,
+        0.9889611157718264
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 7.0
+    },
+    {
+      "scenario": "RR3_N20000_low",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.12,
+      "detection_ci95": [
+        0.056176001181193605,
+        0.23804817495455316
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 22.0
+    },
+    {
+      "scenario": "RR3_N20000_low",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.9,
+      "detection_ci95": [
+        0.6989663528135878,
+        0.9721335190383086
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N20000_low",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR3_N20000_low",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR3_N20000_low",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.25_N50000_low",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.0,
+      "detection_ci95": [
+        0.0,
+        0.07134760017861413
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": null
+    },
+    {
+      "scenario": "RR1.25_N50000_low",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.05,
+      "detection_ci95": [
+        0.008881448702335523,
+        0.23613119546428119
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.25_N50000_low",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.8,
+      "detection_ci95": [
+        0.6696289395351799,
+        0.8875625003576518
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR1.25_N50000_low",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.25_N50000_low",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 0.8,
+      "detection_ci95": [
+        0.6696289395351799,
+        0.8875625003576518
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.0
+    },
+    {
+      "scenario": "RR1.5_N50000_low",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.08,
+      "detection_ci95": [
+        0.031549513869311444,
+        0.1883824702807244
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 24.0
+    },
+    {
+      "scenario": "RR1.5_N50000_low",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.2,
+      "detection_ci95": [
+        0.08065766201776073,
+        0.41601743409331715
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.5_N50000_low",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.0
+    },
+    {
+      "scenario": "RR1.5_N50000_low",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.5_N50000_low",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.0
+    },
+    {
+      "scenario": "RR2_N50000_low",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.08,
+      "detection_ci95": [
+        0.031549513869311444,
+        0.1883824702807244
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 34.0
+    },
+    {
+      "scenario": "RR2_N50000_low",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 0.9,
+      "detection_ci95": [
+        0.6989663528135878,
+        0.9721335190383086
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N50000_low",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.0
+    },
+    {
+      "scenario": "RR2_N50000_low",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR2_N50000_low",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 4.0
+    },
+    {
+      "scenario": "RR3_N50000_low",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "b_self_controlled",
+      "detection_rate": 0.26,
+      "detection_ci95": [
+        0.15871527430089563,
+        0.39553157378483916
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 30.0
+    },
+    {
+      "scenario": "RR3_N50000_low",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "c_cox",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.8388748398148705,
+        1.0
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 12.0
+    },
+    {
+      "scenario": "RR3_N50000_low",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "d_sequential",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 4.0
+    },
+    {
+      "scenario": "RR3_N50000_low",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR3_N50000_low",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "low",
+      "method": "composite",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 4.0
+    },
+    {
+      "scenario": "RR1.25_N5000_medium",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.02,
+      "detection_ci95": [
+        0.003539259232504602,
+        0.10495443693896496
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.25_N5000_medium",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.02786648096169142,
+        0.3010336471864123
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.25_N5000_medium",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 0.62,
+      "detection_ci95": [
+        0.4815044682285895,
+        0.741372107728543
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 8.0
+    },
+    {
+      "scenario": "RR1.25_N5000_medium",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.74,
+      "detection_ci95": [
+        0.6044684262151608,
+        0.8412847256991044
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR1.25_N5000_medium",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 0.5,
+      "detection_ci95": [
+        0.3664451421899842,
+        0.6335548578100159
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR1.5_N5000_medium",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.04347576465675888,
+        0.2136023154861324
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.5_N5000_medium",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.05,
+      "detection_ci95": [
+        0.008881448702335523,
+        0.23613119546428119
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 40.0
+    },
+    {
+      "scenario": "RR1.5_N5000_medium",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 0.66,
+      "detection_ci95": [
+        0.5215382593969471,
+        0.7756305085458965
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.0
+    },
+    {
+      "scenario": "RR1.5_N5000_medium",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.8,
+      "detection_ci95": [
+        0.6696289395351799,
+        0.8875625003576518
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.5_N5000_medium",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 0.64,
+      "detection_ci95": [
+        0.5014101676670928,
+        0.7586125042828953
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 12.0
+    },
+    {
+      "scenario": "RR2_N5000_medium",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.04,
+      "detection_ci95": [
+        0.011038884228173514,
+        0.13460090793615148
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 36.0
+    },
+    {
+      "scenario": "RR2_N5000_medium",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.15,
+      "detection_ci95": [
+        0.05236874548672649,
+        0.36041886664286427
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N5000_medium",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 0.82,
+      "detection_ci95": [
+        0.6920394621161083,
+        0.9022980737695785
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 11.0
+    },
+    {
+      "scenario": "RR2_N5000_medium",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.9,
+      "detection_ci95": [
+        0.7863976845138676,
+        0.956524235343241
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR2_N5000_medium",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 0.8,
+      "detection_ci95": [
+        0.6696289395351799,
+        0.8875625003576518
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 17.0
+    },
+    {
+      "scenario": "RR3_N5000_medium",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.04,
+      "detection_ci95": [
+        0.011038884228173514,
+        0.13460090793615148
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 22.0
+    },
+    {
+      "scenario": "RR3_N5000_medium",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.4,
+      "detection_ci95": [
+        0.21880653127178018,
+        0.6134185007652458
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N5000_medium",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 0.96,
+      "detection_ci95": [
+        0.8653990920638485,
+        0.9889611157718264
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.0
+    },
+    {
+      "scenario": "RR3_N5000_medium",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.96,
+      "detection_ci95": [
+        0.8653990920638485,
+        0.9889611157718264
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR3_N5000_medium",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 0.9,
+      "detection_ci95": [
+        0.7863976845138676,
+        0.956524235343241
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR1.25_N20000_medium",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.04,
+      "detection_ci95": [
+        0.011038884228173514,
+        0.13460090793615148
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 8.0
+    },
+    {
+      "scenario": "RR1.25_N20000_medium",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.15,
+      "detection_ci95": [
+        0.05236874548672649,
+        0.36041886664286427
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.25_N20000_medium",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 0.8,
+      "detection_ci95": [
+        0.6696289395351799,
+        0.8875625003576518
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 12.0
+    },
+    {
+      "scenario": "RR1.25_N20000_medium",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.25_N20000_medium",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 0.8,
+      "detection_ci95": [
+        0.6696289395351799,
+        0.8875625003576518
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.5
+    },
+    {
+      "scenario": "RR1.5_N20000_medium",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.06,
+      "detection_ci95": [
+        0.020614970188436152,
+        0.16217091796874428
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 38.0
+    },
+    {
+      "scenario": "RR1.5_N20000_medium",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.02786648096169142,
+        0.3010336471864123
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.5_N20000_medium",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 0.84,
+      "detection_ci95": [
+        0.7148578382325514,
+        0.916625793645991
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.5
+    },
+    {
+      "scenario": "RR1.5_N20000_medium",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.5_N20000_medium",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 0.84,
+      "detection_ci95": [
+        0.7148578382325514,
+        0.916625793645991
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR2_N20000_medium",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.04,
+      "detection_ci95": [
+        0.011038884228173514,
+        0.13460090793615148
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 20.0
+    },
+    {
+      "scenario": "RR2_N20000_medium",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.45,
+      "detection_ci95": [
+        0.25819785703764037,
+        0.6579146589808726
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N20000_medium",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR2_N20000_medium",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR2_N20000_medium",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR3_N20000_medium",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.16,
+      "detection_ci95": [
+        0.08337420635400901,
+        0.2851421617674486
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N20000_medium",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.8388748398148705,
+        1.0
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N20000_medium",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.0
+    },
+    {
+      "scenario": "RR3_N20000_medium",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR3_N20000_medium",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.25_N50000_medium",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.04347576465675888,
+        0.2136023154861324
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR1.25_N50000_medium",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.2,
+      "detection_ci95": [
+        0.08065766201776073,
+        0.41601743409331715
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.25_N50000_medium",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 0.76,
+      "detection_ci95": [
+        0.6258731612803865,
+        0.8570260866267341
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.5
+    },
+    {
+      "scenario": "RR1.25_N50000_medium",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.25_N50000_medium",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 0.88,
+      "detection_ci95": [
+        0.7619518250454469,
+        0.9438239988188064
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.5_N50000_medium",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.08,
+      "detection_ci95": [
+        0.031549513869311444,
+        0.1883824702807244
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 36.0
+    },
+    {
+      "scenario": "RR1.5_N50000_medium",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.35,
+      "detection_ci95": [
+        0.18119182312398308,
+        0.5671457249315559
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.5_N50000_medium",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 0.92,
+      "detection_ci95": [
+        0.8116175297192756,
+        0.9684504861306886
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 8.5
+    },
+    {
+      "scenario": "RR1.5_N50000_medium",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.5_N50000_medium",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 0.96,
+      "detection_ci95": [
+        0.8653990920638485,
+        0.9889611157718264
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 7.0
+    },
+    {
+      "scenario": "RR2_N50000_medium",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.12,
+      "detection_ci95": [
+        0.056176001181193605,
+        0.23804817495455316
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 18.0
+    },
+    {
+      "scenario": "RR2_N50000_medium",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 0.95,
+      "detection_ci95": [
+        0.7638688045357189,
+        0.9911185512976646
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N50000_medium",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR2_N50000_medium",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR2_N50000_medium",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.5
+    },
+    {
+      "scenario": "RR3_N50000_medium",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "b_self_controlled",
+      "detection_rate": 0.34,
+      "detection_ci95": [
+        0.2243694914541036,
+        0.478461740603053
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 30.0
+    },
+    {
+      "scenario": "RR3_N50000_medium",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "c_cox",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.8388748398148705,
+        1.0
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 12.0
+    },
+    {
+      "scenario": "RR3_N50000_medium",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "d_sequential",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 4.0
+    },
+    {
+      "scenario": "RR3_N50000_medium",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR3_N50000_medium",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "medium",
+      "method": "composite",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 4.0
+    },
+    {
+      "scenario": "RR1.25_N5000_high",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.04,
+      "detection_ci95": [
+        0.011038884228173514,
+        0.13460090793615148
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 36.0
+    },
+    {
+      "scenario": "RR1.25_N5000_high",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.05,
+      "detection_ci95": [
+        0.008881448702335523,
+        0.23613119546428119
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.25_N5000_high",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.74,
+      "detection_ci95": [
+        0.6044684262151608,
+        0.8412847256991044
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.0
+    },
+    {
+      "scenario": "RR1.25_N5000_high",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.9,
+      "detection_ci95": [
+        0.7863976845138676,
+        0.956524235343241
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.25_N5000_high",
+      "effect_size": 1.25,
+      "population": 5000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 0.68,
+      "detection_ci95": [
+        0.5418970258032244,
+        0.7924178381324746
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.0
+    },
+    {
+      "scenario": "RR1.5_N5000_high",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.04,
+      "detection_ci95": [
+        0.011038884228173514,
+        0.13460090793615148
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 28.0
+    },
+    {
+      "scenario": "RR1.5_N5000_high",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.02786648096169142,
+        0.3010336471864123
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR1.5_N5000_high",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.7,
+      "detection_ci95": [
+        0.5624964942316114,
+        0.8089644656969429
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 11.0
+    },
+    {
+      "scenario": "RR1.5_N5000_high",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.86,
+      "detection_ci95": [
+        0.7381380617631021,
+        0.9304916661082956
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR1.5_N5000_high",
+      "effect_size": 1.5,
+      "population": 5000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 0.64,
+      "detection_ci95": [
+        0.5014101676670928,
+        0.7586125042828953
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.5
+    },
+    {
+      "scenario": "RR2_N5000_high",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.04347576465675888,
+        0.2136023154861324
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N5000_high",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.02786648096169142,
+        0.3010336471864123
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N5000_high",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.78,
+      "detection_ci95": [
+        0.6475845030451719,
+        0.8724608408548042
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 7.0
+    },
+    {
+      "scenario": "RR2_N5000_high",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.92,
+      "detection_ci95": [
+        0.8116175297192756,
+        0.9684504861306886
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR2_N5000_high",
+      "effect_size": 2.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 0.82,
+      "detection_ci95": [
+        0.6920394621161083,
+        0.9022980737695785
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR3_N5000_high",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.04347576465675888,
+        0.2136023154861324
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N5000_high",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.3,
+      "detection_ci95": [
+        0.14547724402157294,
+        0.518972820052479
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N5000_high",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.9,
+      "detection_ci95": [
+        0.7863976845138676,
+        0.956524235343241
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 8.0
+    },
+    {
+      "scenario": "RR3_N5000_high",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR3_N5000_high",
+      "effect_size": 3.0,
+      "population": 5000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 0.9,
+      "detection_ci95": [
+        0.7863976845138676,
+        0.956524235343241
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR1.25_N20000_high",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.14,
+      "detection_ci95": [
+        0.0695083338917044,
+        0.2618619382368978
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 14.0
+    },
+    {
+      "scenario": "RR1.25_N20000_high",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.0,
+      "detection_ci95": [
+        0.0,
+        0.16112516018512965
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": null
+    },
+    {
+      "scenario": "RR1.25_N20000_high",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.82,
+      "detection_ci95": [
+        0.6920394621161083,
+        0.9022980737695785
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR1.25_N20000_high",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.25_N20000_high",
+      "effect_size": 1.25,
+      "population": 20000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 0.86,
+      "detection_ci95": [
+        0.7381380617631021,
+        0.9304916661082956
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.0
+    },
+    {
+      "scenario": "RR1.5_N20000_high",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.18,
+      "detection_ci95": [
+        0.09770192623042152,
+        0.30796053788389155
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 10.0
+    },
+    {
+      "scenario": "RR1.5_N20000_high",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.0,
+      "detection_ci95": [
+        0.0,
+        0.16112516018512965
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": null
+    },
+    {
+      "scenario": "RR1.5_N20000_high",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.94,
+      "detection_ci95": [
+        0.8378290820312557,
+        0.9793850298115638
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.0
+    },
+    {
+      "scenario": "RR1.5_N20000_high",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.5_N20000_high",
+      "effect_size": 1.5,
+      "population": 20000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 0.94,
+      "detection_ci95": [
+        0.8378290820312557,
+        0.9793850298115638
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 9.0
+    },
+    {
+      "scenario": "RR2_N20000_high",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.04347576465675888,
+        0.2136023154861324
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N20000_high",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.55,
+      "detection_ci95": [
+        0.3420853410191274,
+        0.7418021429623598
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N20000_high",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.96,
+      "detection_ci95": [
+        0.8653990920638485,
+        0.9889611157718264
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.5
+    },
+    {
+      "scenario": "RR2_N20000_high",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR2_N20000_high",
+      "effect_size": 2.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 0.96,
+      "detection_ci95": [
+        0.8653990920638485,
+        0.9889611157718264
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 6.0
+    },
+    {
+      "scenario": "RR3_N20000_high",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.12,
+      "detection_ci95": [
+        0.056176001181193605,
+        0.23804817495455316
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N20000_high",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.95,
+      "detection_ci95": [
+        0.7638688045357189,
+        0.9911185512976646
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N20000_high",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.0
+    },
+    {
+      "scenario": "RR3_N20000_high",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR3_N20000_high",
+      "effect_size": 3.0,
+      "population": 20000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 4.0
+    },
+    {
+      "scenario": "RR1.25_N50000_high",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.06,
+      "detection_ci95": [
+        0.020614970188436152,
+        0.16217091796874428
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 14.0
+    },
+    {
+      "scenario": "RR1.25_N50000_high",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.05,
+      "detection_ci95": [
+        0.008881448702335523,
+        0.23613119546428119
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 40.0
+    },
+    {
+      "scenario": "RR1.25_N50000_high",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.86,
+      "detection_ci95": [
+        0.7381380617631021,
+        0.9304916661082956
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 7.0
+    },
+    {
+      "scenario": "RR1.25_N50000_high",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.25_N50000_high",
+      "effect_size": 1.25,
+      "population": 50000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 4.0
+    },
+    {
+      "scenario": "RR1.5_N50000_high",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.1,
+      "detection_ci95": [
+        0.04347576465675888,
+        0.2136023154861324
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 18.0
+    },
+    {
+      "scenario": "RR1.5_N50000_high",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.45,
+      "detection_ci95": [
+        0.25819785703764037,
+        0.6579146589808726
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 40.0
+    },
+    {
+      "scenario": "RR1.5_N50000_high",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.86,
+      "detection_ci95": [
+        0.7381380617631021,
+        0.9304916661082956
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 7.0
+    },
+    {
+      "scenario": "RR1.5_N50000_high",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR1.5_N50000_high",
+      "effect_size": 1.5,
+      "population": 50000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 0.94,
+      "detection_ci95": [
+        0.8378290820312557,
+        0.9793850298115638
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.0
+    },
+    {
+      "scenario": "RR2_N50000_high",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.28,
+      "detection_ci95": [
+        0.17474170598814281,
+        0.4166512380904474
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 24.0
+    },
+    {
+      "scenario": "RR2_N50000_high",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.8,
+      "detection_ci95": [
+        0.583982565906683,
+        0.9193423379822393
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR2_N50000_high",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 0.98,
+      "detection_ci95": [
+        0.8950455630610349,
+        0.9964607407674954
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 5.0
+    },
+    {
+      "scenario": "RR2_N50000_high",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR2_N50000_high",
+      "effect_size": 2.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 4.0
+    },
+    {
+      "scenario": "RR3_N50000_high",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "b_self_controlled",
+      "detection_rate": 0.66,
+      "detection_ci95": [
+        0.5215382593969471,
+        0.7756305085458965
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 26.0
+    },
+    {
+      "scenario": "RR3_N50000_high",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "c_cox",
+      "detection_rate": 0.95,
+      "detection_ci95": [
+        0.7638688045357189,
+        0.9911185512976646
+      ],
+      "replicates": 20,
+      "median_weeks_to_detection": 12.0
+    },
+    {
+      "scenario": "RR3_N50000_high",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "d_sequential",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 4.0
+    },
+    {
+      "scenario": "RR3_N50000_high",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "e_empirical_bayes",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.0
+    },
+    {
+      "scenario": "RR3_N50000_high",
+      "effect_size": 3.0,
+      "population": 50000,
+      "churn": "high",
+      "method": "composite",
+      "detection_rate": 1.0,
+      "detection_ci95": [
+        0.9286523998213857,
+        0.9999999999999999
+      ],
+      "replicates": 50,
+      "median_weeks_to_detection": 2.5
+    }
+  ],
+  "switch_classification_by_churn": {
+    "low": {
+      "true_patient": 3110387,
+      "true_patient_classified_patient": 2967936,
+      "true_pharmacy": 21514446,
+      "true_pharmacy_classified_pharmacy": 20226743,
+      "true_pharmacy_classified_patient": 116558,
+      "unclassified": 1171145,
+      "sensitivity_patient": 0.95420151897497,
+      "specificity_patient": 0.994582337839422,
+      "pharmacy_recall": 0.9401470528220899
+    },
+    "medium": {
+      "true_patient": 3143639,
+      "true_patient_classified_patient": 2848322,
+      "true_pharmacy": 58332690,
+      "true_pharmacy_classified_pharmacy": 56766920,
+      "true_pharmacy_classified_patient": 275211,
+      "unclassified": 1290559,
+      "sensitivity_patient": 0.9060588699911154,
+      "specificity_patient": 0.9952820451105546,
+      "pharmacy_recall": 0.9731579325417703
+    },
+    "high": {
+      "true_patient": 3213852,
+      "true_patient_classified_patient": 2673860,
+      "true_pharmacy": 129638029,
+      "true_pharmacy_classified_pharmacy": 127752408,
+      "true_pharmacy_classified_patient": 485765,
+      "unclassified": 1399856,
+      "sensitivity_patient": 0.8319798173655788,
+      "specificity_patient": 0.9962529127930508,
+      "pharmacy_recall": 0.9854547233204232
+    }
+  }
+}
