@@ -1,0 +1,3695 @@
+{
+  "provenance": {
+    "git_commit": "0d9ddb197da50095b7bd8ed8815855c7f2fb8006",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T02:09:26+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": "2026-12-09T17:43:05+00:00",
+    "source_versions": {
+      "fda_import_alerts": "accessdata.fda.gov import alert pages (manual save)",
+      "fda_inspections": "FDA Data Dashboard inspections dataset (manual download)",
+      "fda_warning_letters": "fda.gov listing, 3874 letters reported",
+      "labels": "openFDA drug/label and DailyMed SPL (current versions)",
+      "openfda_enforcement": "openFDA export 2026-12-08",
+      "openfda_faers": "openFDA drug/event, latest receivedate 20260930",
+      "openfda_faers_bulk": "openFDA drug/event bulk export 2026-12-07",
+      "openfda_faers_firm": "openFDA drug/event, last_updated 2026-10-28 (same as Phase 2)",
+      "openfda_ndc": "openFDA export 2026-12-09",
+      "orange_book": "Orange Book data files dated 2026-11-13",
+      "rxnorm": "RxNav REST (live), see retrieved_at_utc",
+      "sdud": "2012:2026-04-03T16:08:16+00:00; 2013:2026-04-03T16:17:41+00:00; 2014:2026-04-03T04:31:11+00:00; 2015:2026-04-03T16:44:56+00:00; 2016:2026-04-03T17:28:43+00:00; 2017:2026-04-03T11:59:02+00:00; 2018:2026-04-03T13:49:18+00:00; 2019:2026-04-03T13:29:08+00:00; 2020:2026-11-24T17:16:50+00:00; 2021:2026-11-24T17:12:19+00:00; 2022:2026-11-24T16:54:01+00:00; 2023:2026-11-24T16:43:41+00:00; 2024:2026-11-24T16:37:28+00:00; 2025:2026-11-24T16:28:32+00:00"
+    },
+    "seeds": {
+      "control_selection": 20261208,
+      "bootstrap": 20261208,
+      "permutation": 20261208,
+      "sham_dates": 20261208,
+      "cusum_simulation": 20261208
+    }
+  },
+  "tags_at_commit": [
+    "analysis-v1.1"
+  ],
+  "protocol": "protocol-v1",
+  "caveat": "Signals are for review, not evidence of a quality defect. FAERS reports do not establish causation. No behavioral score is attached to any real manufacturer.",
+  "primary": {
+    "analysis_id": "primary",
+    "required_by": "protocol 6-8",
+    "description": "Primary analysis",
+    "exploratory": false,
+    "matched_sets": 684,
+    "events": 684,
+    "controls": 1975,
+    "assessable_events_composite": 684,
+    "assessable_controls_composite": 1975,
+    "signals": {
+      "Any": {
+        "events": {
+          "hits": 98,
+          "n": 684,
+          "value": 0.14327485380116958,
+          "ci95": [
+            0.1190089945698743,
+            0.171525192197986
+          ]
+        },
+        "controls": {
+          "hits": 303,
+          "n": 1975,
+          "value": 0.15341772151898733,
+          "ci95": [
+            0.13819758242603344,
+            0.16998347783235593
+          ]
+        },
+        "delta": -0.01014286771781775,
+        "insufficient_data": {
+          "events": 0,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 98,
+          "median_weeks": 26.142857142857142,
+          "ci95": [
+            18.571428571428573,
+            35.57142857142857
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 98,
+          "median_weeks": 17.0,
+          "ci95": [
+            13.425000000000004,
+            20.071428571428573
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.15394456809013773,
+        "alarms_per_control": {
+          "controls": 1975,
+          "alarms": 1125,
+          "per_control": 0.569620253164557,
+          "per_product_year": 0.5715763666713034,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.07384043607516651,
+          0.05957172680403113
+        ],
+        "permutation_p": 0.5282471752824718
+      },
+      "S1": {
+        "events": {
+          "hits": 12,
+          "n": 16,
+          "value": 0.75,
+          "ci95": [
+            0.5050168327029684,
+            0.8981793257983292
+          ]
+        },
+        "controls": {
+          "hits": 117,
+          "n": 156,
+          "value": 0.75,
+          "ci95": [
+            0.6765953756232355,
+            0.8113881584730442
+          ]
+        },
+        "delta": 0.0,
+        "insufficient_data": {
+          "events": 668,
+          "controls": 1819
+        },
+        "lead_time_data_date": {
+          "n": 12,
+          "median_weeks": 42.142857142857146,
+          "ci95": [
+            33.642857142857146,
+            48.642857142857146
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 12,
+          "median_weeks": 23.0,
+          "ci95": [
+            15.42857142857143,
+            28.0
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.7525755494505495,
+        "alarms_per_control": {
+          "controls": 156,
+          "alarms": 561,
+          "per_control": 3.5961538461538463,
+          "per_product_year": 3.6085032755705835,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.20298030720997107,
+          0.19875329597890573
+        ],
+        "permutation_p": 1.0
+      },
+      "S2": {
+        "events": {
+          "hits": 0,
+          "n": 16,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.1936076829974049
+          ]
+        },
+        "controls": {
+          "hits": 4,
+          "n": 156,
+          "value": 0.02564102564102564,
+          "ci95": [
+            0.010015466003460486,
+            0.06406705904462413
+          ]
+        },
+        "delta": -0.02564102564102564,
+        "insufficient_data": {
+          "events": 668,
+          "controls": 1819
+        },
+        "lead_time_data_date": {
+          "n": 0,
+          "median_weeks": null,
+          "ci95": null
+        },
+        "lead_time_availability_adjusted": {
+          "n": 0,
+          "median_weeks": null,
+          "ci95": null
+        },
+        "false_alarms_per_control_product_year": 0.025729078613694,
+        "alarms_per_control": {
+          "controls": 156,
+          "alarms": 8,
+          "per_control": 0.05128205128205128,
+          "per_product_year": 0.051458157227388,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.0546875,
+          -0.0055248618784530384
+        ],
+        "permutation_p": 1.0
+      },
+      "S3": {
+        "events": {
+          "hits": 6,
+          "n": 16,
+          "value": 0.375,
+          "ci95": [
+            0.18481232451546453,
+            0.6135895962338866
+          ]
+        },
+        "controls": {
+          "hits": 81,
+          "n": 156,
+          "value": 0.5192307692307693,
+          "ci95": [
+            0.44131177958564405,
+            0.5962254153448392
+          ]
+        },
+        "delta": -0.14423076923076927,
+        "insufficient_data": {
+          "events": 668,
+          "controls": 1819
+        },
+        "lead_time_data_date": {
+          "n": 6,
+          "median_weeks": 23.142857142857146,
+          "ci95": [
+            2.142857142857143,
+            43.142857142857146
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 6,
+          "median_weeks": 4.642857142857142,
+          "ci95": [
+            -21.285714285714285,
+            23.571428571428573
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.5210138419273035,
+        "alarms_per_control": {
+          "controls": 156,
+          "alarms": 300,
+          "per_control": 1.9230769230769231,
+          "per_product_year": 1.92968089602705,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.38443563183645924,
+          0.10446089657394168
+        ],
+        "permutation_p": 1.0
+      },
+      "S4": {
+        "events": {
+          "hits": 40,
+          "n": 677,
+          "value": 0.059084194977843424,
+          "ci95": [
+            0.04368735533366895,
+            0.07945652462196352
+          ]
+        },
+        "controls": {
+          "hits": 117,
+          "n": 1962,
+          "value": 0.05963302752293578,
+          "ci95": [
+            0.04999018628891167,
+            0.07099691458169706
+          ]
+        },
+        "delta": -0.0005488325450923592,
+        "insufficient_data": {
+          "events": 7,
+          "controls": 13
+        },
+        "lead_time_data_date": {
+          "n": 40,
+          "median_weeks": 28.357142857142858,
+          "ci95": [
+            23.857142857142858,
+            33.42857142857143
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 40,
+          "median_weeks": 2.357142857142857,
+          "ci95": [
+            -2.142857142857143,
+            7.428571428571429
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.05983781127129752,
+        "alarms_per_control": {
+          "controls": 1962,
+          "alarms": 172,
+          "per_control": 0.08766564729867482,
+          "per_product_year": 0.08796669691165104,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.02975511057594861,
+          0.029609012940835757
+        ],
+        "permutation_p": 0.9231076892310769
+      },
+      "S5": {
+        "events": {
+          "hits": 54,
+          "n": 588,
+          "value": 0.09183673469387756,
+          "ci95": [
+            0.07106891005332407,
+            0.11790308101451989
+          ]
+        },
+        "controls": {
+          "hits": 80,
+          "n": 1975,
+          "value": 0.04050632911392405,
+          "ci95": [
+            0.03266654262832094,
+            0.0501301150553729
+          ]
+        },
+        "delta": 0.051330405579953504,
+        "insufficient_data": {
+          "events": 96,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 54,
+          "median_weeks": 18.571428571428573,
+          "ci95": [
+            13.428571428571429,
+            26.0
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 54,
+          "median_weeks": 18.571428571428573,
+          "ci95": [
+            13.428571428571429,
+            26.0
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.040645430518848245,
+        "alarms_per_control": {
+          "controls": 1975,
+          "alarms": 84,
+          "per_control": 0.042531645569620254,
+          "per_product_year": 0.042677702044790655,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.01605243715439893,
+          0.1356616280363686
+        ],
+        "permutation_p": 9.999000099990002e-05
+      },
+      "S3b": {
+        "events": {
+          "hits": 1,
+          "n": 16,
+          "value": 0.0625,
+          "ci95": [
+            0.011119344641247308,
+            0.283287377981482
+          ]
+        },
+        "controls": {
+          "hits": 39,
+          "n": 156,
+          "value": 0.25,
+          "ci95": [
+            0.1886118415269558,
+            0.32340462437676454
+          ]
+        },
+        "delta": -0.1875,
+        "insufficient_data": {
+          "events": 668,
+          "controls": 1819
+        },
+        "lead_time_data_date": {
+          "n": 1,
+          "median_weeks": 20.142857142857142,
+          "ci95": [
+            20.142857142857142,
+            20.142857142857142
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 1,
+          "median_weeks": 4.285714285714286,
+          "ci95": [
+            4.285714285714286,
+            4.285714285714286
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.2508585164835165,
+        "alarms_per_control": {
+          "controls": 156,
+          "alarms": 39,
+          "per_control": 0.25,
+          "per_product_year": 0.2508585164835165,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.31007751937984496,
+          -0.06494748948276387
+        ],
+        "permutation_p": 1.0
+      },
+      "S5_no_inspections": {
+        "events": {
+          "hits": 19,
+          "n": 588,
+          "value": 0.03231292517006803,
+          "ci95": [
+            0.020782445971985027,
+            0.049914627126586175
+          ]
+        },
+        "controls": {
+          "hits": 0,
+          "n": 1975,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0019412666255070794
+          ]
+        },
+        "delta": 0.03231292517006803,
+        "insufficient_data": {
+          "events": 96,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 19,
+          "median_weeks": 21.857142857142858,
+          "ci95": [
+            13.428571428571429,
+            51.0
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 19,
+          "median_weeks": 21.857142857142858,
+          "ci95": [
+            13.428571428571429,
+            49.714285714285715
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.0,
+        "alarms_per_control": {
+          "controls": 1975,
+          "alarms": 0,
+          "per_control": 0.0,
+          "per_product_year": 0.0,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          0.0,
+          0.08582218753876047
+        ],
+        "permutation_p": 9.999000099990002e-05
+      },
+      "Any_no_inspections": {
+        "events": {
+          "hits": 66,
+          "n": 684,
+          "value": 0.09649122807017543,
+          "ci95": [
+            0.07656445663758593,
+            0.1209250333129446
+          ]
+        },
+        "controls": {
+          "hits": 229,
+          "n": 1975,
+          "value": 0.11594936708860759,
+          "ci95": [
+            0.10256885115002151,
+            0.13082097237954518
+          ]
+        },
+        "delta": -0.019458139018432158,
+        "insufficient_data": {
+          "events": 0,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 66,
+          "median_weeks": 32.57142857142857,
+          "ci95": [
+            26.285714285714285,
+            44.142857142857146
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 66,
+          "median_weeks": 13.428571428571429,
+          "ci95": [
+            6.428571428571429,
+            21.285714285714285
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.1163475448602031,
+        "alarms_per_control": {
+          "controls": 1975,
+          "alarms": 1041,
+          "per_control": 0.5270886075949367,
+          "per_product_year": 0.5288986646265128,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.06419819426535121,
+          0.02814030864761831
+        ],
+        "permutation_p": 0.1508849115088491
+      }
+    },
+    "holm_adjusted_p": {
+      "S5": 0.0004999500049995,
+      "S4": 1.0,
+      "S1": 1.0,
+      "S2": 1.0,
+      "S3": 1.0
+    },
+    "decision": "no detectable early signal",
+    "decision_without_inspections": "no detectable early signal",
+    "minimum_detectable_delta": 0.04688977361227644,
+    "informative_signals": [
+      "S5"
+    ]
+  },
+  "required": {
+    "s5_without_inspections": {
+      "signal_S5_no_inspections": {
+        "events": {
+          "hits": 19,
+          "n": 588,
+          "value": 0.03231292517006803,
+          "ci95": [
+            0.020782445971985027,
+            0.049914627126586175
+          ]
+        },
+        "controls": {
+          "hits": 0,
+          "n": 1975,
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0019412666255070794
+          ]
+        },
+        "delta": 0.03231292517006803,
+        "insufficient_data": {
+          "events": 96,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 19,
+          "median_weeks": 21.857142857142858,
+          "ci95": [
+            13.428571428571429,
+            51.0
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 19,
+          "median_weeks": 21.857142857142858,
+          "ci95": [
+            13.428571428571429,
+            49.714285714285715
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.0,
+        "alarms_per_control": {
+          "controls": 1975,
+          "alarms": 0,
+          "per_control": 0.0,
+          "per_product_year": 0.0,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          0.0,
+          0.08582218753876047
+        ],
+        "permutation_p": 9.999000099990002e-05
+      },
+      "composite_without_inspections": {
+        "events": {
+          "hits": 66,
+          "n": 684,
+          "value": 0.09649122807017543,
+          "ci95": [
+            0.07656445663758593,
+            0.1209250333129446
+          ]
+        },
+        "controls": {
+          "hits": 229,
+          "n": 1975,
+          "value": 0.11594936708860759,
+          "ci95": [
+            0.10256885115002151,
+            0.13082097237954518
+          ]
+        },
+        "delta": -0.019458139018432158,
+        "insufficient_data": {
+          "events": 0,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 66,
+          "median_weeks": 32.57142857142857,
+          "ci95": [
+            26.285714285714285,
+            44.142857142857146
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 66,
+          "median_weeks": 13.428571428571429,
+          "ci95": [
+            6.428571428571429,
+            21.285714285714285
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.1163475448602031,
+        "alarms_per_control": {
+          "controls": 1975,
+          "alarms": 1041,
+          "per_control": 0.5270886075949367,
+          "per_product_year": 0.5288986646265128,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.06419819426535121,
+          0.02814030864761831
+        ],
+        "permutation_p": 0.1508849115088491
+      },
+      "decision_without_inspections": "no detectable early signal",
+      "note": "Inspections are dated at their end date (D-016), which biases S5 toward looking earlier; this analysis removes them."
+    },
+    "recall_set_current": {
+      "analysis_id": "recall_set_current",
+      "required_by": "D-017; owner R-019.1",
+      "description": "Current-directory recall set (377 events)",
+      "exploratory": true,
+      "matched_sets": 377,
+      "events": 377,
+      "controls": 1087,
+      "assessable_events_composite": 377,
+      "assessable_controls_composite": 1087,
+      "signals": {
+        "Any": {
+          "events": {
+            "hits": 58,
+            "n": 377,
+            "value": 0.15384615384615385,
+            "ci95": [
+              0.12093358862794945,
+              0.19374186512470837
+            ]
+          },
+          "controls": {
+            "hits": 156,
+            "n": 1087,
+            "value": 0.14351425942962281,
+            "ci95": [
+              0.12392646093549127,
+              0.16561282665741411
+            ]
+          },
+          "delta": 0.01033189441653104,
+          "insufficient_data": {
+            "events": 0,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 58,
+            "median_weeks": 31.92857142857143,
+            "ci95": [
+              24.142857142857142,
+              46.57142857142857
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 58,
+            "median_weeks": 18.0,
+            "ci95": [
+              13.428571428571429,
+              24.428571428571427
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.14400709685898277,
+          "alarms_per_control": {
+            "controls": 1087,
+            "alarms": 544,
+            "per_control": 0.500459981600736,
+            "per_product_year": 0.5021785941749143,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.07354825441964219,
+            0.10548363663547823
+          ],
+          "permutation_p": 0.672932706729327
+        },
+        "S1": {
+          "events": {
+            "hits": 10,
+            "n": 14,
+            "value": 0.7142857142857143,
+            "ci95": [
+              0.45350915474002584,
+              0.8827862143729825
+            ]
+          },
+          "controls": {
+            "hits": 70,
+            "n": 101,
+            "value": 0.693069306930693,
+            "ci95": [
+              0.5974265166646796,
+              0.774563728569858
+            ]
+          },
+          "delta": 0.021216407355021283,
+          "insufficient_data": {
+            "events": 363,
+            "controls": 986
+          },
+          "lead_time_data_date": {
+            "n": 10,
+            "median_weeks": 39.642857142857146,
+            "ci95": [
+              32.142857142857146,
+              49.142857142857146
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 10,
+            "median_weeks": 22.0,
+            "ci95": [
+              10.285714285714286,
+              28.857142857142858
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.6954493526275705,
+          "alarms_per_control": {
+            "controls": 101,
+            "alarms": 297,
+            "per_control": 2.9405940594059405,
+            "per_product_year": 2.950692253291263,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.18328248690780669,
+            0.24242981283422452
+          ],
+          "permutation_p": 1.0
+        },
+        "S2": {
+          "events": {
+            "hits": 0,
+            "n": 14,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.21531080540298042
+            ]
+          },
+          "controls": {
+            "hits": 1,
+            "n": 98,
+            "value": 0.01020408163265306,
+            "ci95": [
+              0.0018035477368670456,
+              0.05555481049427992
+            ]
+          },
+          "delta": -0.01020408163265306,
+          "insufficient_data": {
+            "events": 363,
+            "controls": 989
+          },
+          "lead_time_data_date": {
+            "n": 0,
+            "median_weeks": null,
+            "ci95": null
+          },
+          "lead_time_availability_adjusted": {
+            "n": 0,
+            "median_weeks": null,
+            "ci95": null
+          },
+          "false_alarms_per_control_product_year": 0.010239123121776184,
+          "alarms_per_control": {
+            "controls": 98,
+            "alarms": 1,
+            "per_control": 0.01020408163265306,
+            "per_product_year": 0.010239123121776184,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.030303030303030304,
+            0.0
+          ],
+          "permutation_p": 1.0
+        },
+        "S3": {
+          "events": {
+            "hits": 5,
+            "n": 14,
+            "value": 0.35714285714285715,
+            "ci95": [
+              0.16344731650094954,
+              0.6123557707570447
+            ]
+          },
+          "controls": {
+            "hits": 45,
+            "n": 101,
+            "value": 0.44554455445544555,
+            "ci95": [
+              0.3523795047130096,
+              0.5427001697080183
+            ]
+          },
+          "delta": -0.0884016973125884,
+          "insufficient_data": {
+            "events": 363,
+            "controls": 986
+          },
+          "lead_time_data_date": {
+            "n": 5,
+            "median_weeks": 13.142857142857142,
+            "ci95": [
+              2.142857142857143,
+              33.142857142857146
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 5,
+            "median_weeks": -8.142857142857142,
+            "ci95": [
+              -21.285714285714285,
+              17.428571428571427
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.4470745838320096,
+          "alarms_per_control": {
+            "controls": 101,
+            "alarms": 134,
+            "per_control": 1.3267326732673268,
+            "per_product_year": 1.3312887607442063,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.3750032249742002,
+            0.20362044758596468
+          ],
+          "permutation_p": 0.5049495050494951
+        },
+        "S4": {
+          "events": {
+            "hits": 22,
+            "n": 372,
+            "value": 0.05913978494623656,
+            "ci95": [
+              0.03937603596598559,
+              0.08791555933512253
+            ]
+          },
+          "controls": {
+            "hits": 51,
+            "n": 1077,
+            "value": 0.04735376044568245,
+            "ci95": [
+              0.03619850862000053,
+              0.0617265459859221
+            ]
+          },
+          "delta": 0.011786024500554111,
+          "insufficient_data": {
+            "events": 5,
+            "controls": 10
+          },
+          "lead_time_data_date": {
+            "n": 22,
+            "median_weeks": 28.357142857142858,
+            "ci95": [
+              24.142857142857142,
+              42.42857142857143
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 22,
+            "median_weeks": 2.357142857142857,
+            "ci95": [
+              -1.8571428571428572,
+              16.428571428571427
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.04751637638127889,
+          "alarms_per_control": {
+            "controls": 1077,
+            "alarms": 67,
+            "per_control": 0.06220984215413185,
+            "per_product_year": 0.06242347485383698,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.02271776899097484,
+            0.04592065894004952
+          ],
+          "permutation_p": 0.49455054494550543
+        },
+        "S5": {
+          "events": {
+            "hits": 33,
+            "n": 316,
+            "value": 0.10443037974683544,
+            "ci95": [
+              0.07533095240725268,
+              0.14303179245258907
+            ]
+          },
+          "controls": {
+            "hits": 42,
+            "n": 1087,
+            "value": 0.03863845446182153,
+            "ci95": [
+              0.028711121096974504,
+              0.051815208523263004
+            ]
+          },
+          "delta": 0.06579192528501392,
+          "insufficient_data": {
+            "events": 61,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 33,
+            "median_weeks": 18.571428571428573,
+            "ci95": [
+              13.428571428571429,
+              50.0
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 33,
+            "median_weeks": 18.571428571428573,
+            "ci95": [
+              13.428571428571429,
+              48.0
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.03877114146203383,
+          "alarms_per_control": {
+            "controls": 1087,
+            "alarms": 45,
+            "per_control": 0.04139834406623735,
+            "per_product_year": 0.04154050870932196,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.01296013239640533,
+            0.17924642136672017
+          ],
+          "permutation_p": 9.999000099990002e-05
+        },
+        "S3b": {
+          "events": {
+            "hits": 1,
+            "n": 14,
+            "value": 0.07142857142857142,
+            "ci95": [
+              0.012722215106604151,
+              0.31468704666737907
+            ]
+          },
+          "controls": {
+            "hits": 23,
+            "n": 101,
+            "value": 0.22772277227722773,
+            "ci95": [
+              0.1568082700877408,
+              0.31859010201739835
+            ]
+          },
+          "delta": -0.1562942008486563,
+          "insufficient_data": {
+            "events": 363,
+            "controls": 986
+          },
+          "lead_time_data_date": {
+            "n": 1,
+            "median_weeks": 20.142857142857142,
+            "ci95": [
+              20.142857142857142,
+              20.142857142857142
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 1,
+            "median_weeks": 4.285714285714286,
+            "ci95": [
+              4.285714285714286,
+              4.285714285714286
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.228504787291916,
+          "alarms_per_control": {
+            "controls": 101,
+            "alarms": 23,
+            "per_control": 0.22772277227722773,
+            "per_product_year": 0.228504787291916,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.3125,
+            0.003851214574898725
+          ],
+          "permutation_p": 0.5049495050494951
+        },
+        "S5_no_inspections": {
+          "events": {
+            "hits": 18,
+            "n": 316,
+            "value": 0.056962025316455694,
+            "ci95": [
+              0.03633150886093153,
+              0.08823476538209121
+            ]
+          },
+          "controls": {
+            "hits": 0,
+            "n": 1087,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.003521555630307248
+            ]
+          },
+          "delta": 0.056962025316455694,
+          "insufficient_data": {
+            "events": 61,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 18,
+            "median_weeks": 23.357142857142858,
+            "ci95": [
+              13.428571428571429,
+              51.0
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 18,
+            "median_weeks": 23.357142857142858,
+            "ci95": [
+              13.428571428571429,
+              49.714285714285715
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.0,
+          "alarms_per_control": {
+            "controls": 1087,
+            "alarms": 0,
+            "per_control": 0.0,
+            "per_product_year": 0.0,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            0.0,
+            0.14102664576802507
+          ],
+          "permutation_p": 9.999000099990002e-05
+        },
+        "Any_no_inspections": {
+          "events": {
+            "hits": 46,
+            "n": 377,
+            "value": 0.1220159151193634,
+            "ci95": [
+              0.09273608119767188,
+              0.15892102347477058
+            ]
+          },
+          "controls": {
+            "hits": 119,
+            "n": 1087,
+            "value": 0.10947562097516099,
+            "ci95": [
+              0.0922710390417883,
+              0.12943070955998803
+            ]
+          },
+          "delta": 0.012540294144202407,
+          "insufficient_data": {
+            "events": 0,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 46,
+            "median_weeks": 32.78571428571429,
+            "ci95": [
+              27.571428571428573,
+              47.5
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 46,
+            "median_weeks": 16.928571428571427,
+            "ci95": [
+              7.428571428571429,
+              24.214285714285715
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.10985156747576251,
+          "alarms_per_control": {
+            "controls": 1087,
+            "alarms": 499,
+            "per_control": 0.45906163753449863,
+            "per_product_year": 0.4606380854655924,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.05754849223295318,
+            0.08667651972424861
+          ],
+          "permutation_p": 0.5671432856714329
+        }
+      },
+      "holm_adjusted_p": {
+        "S5": 0.0004999500049995,
+        "S4": 1.0,
+        "S3": 1.0,
+        "S1": 1.0,
+        "S2": 1.0
+      },
+      "decision": "no detectable early signal",
+      "decision_without_inspections": "no detectable early signal",
+      "minimum_detectable_delta": 0.06259278750382194,
+      "informative_signals": [
+        "S5"
+      ]
+    },
+    "without_37_too_long_ingredient_events": {
+      "analysis_id": "without_37_too_long_ingredient_events",
+      "required_by": "D-015; owner R-022.1",
+      "description": "Primary without matched sets of the 37 events in too-long FAERS ingredients",
+      "exploratory": true,
+      "matched_sets": 647,
+      "events": 647,
+      "controls": 1867,
+      "assessable_events_composite": 647,
+      "assessable_controls_composite": 1867,
+      "signals": {
+        "Any": {
+          "events": {
+            "hits": 92,
+            "n": 647,
+            "value": 0.14219474497681608,
+            "ci95": [
+              0.11739203207550832,
+              0.17122120286525405
+            ]
+          },
+          "controls": {
+            "hits": 300,
+            "n": 1867,
+            "value": 0.16068559185859668,
+            "ci95": [
+              0.1447267003294499,
+              0.17803793374188076
+            ]
+          },
+          "delta": -0.018490846881780598,
+          "insufficient_data": {
+            "events": 0,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 92,
+            "median_weeks": 26.142857142857142,
+            "ci95": [
+              18.571428571428573,
+              34.142857142857146
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 92,
+            "median_weeks": 18.0,
+            "ci95": [
+              12.926785714285716,
+              19.571428571428573
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.16123739677569351,
+          "alarms_per_control": {
+            "controls": 1867,
+            "alarms": 1120,
+            "per_control": 0.5998928762720943,
+            "per_product_year": 0.6019529479625891,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.08363882350972245,
+            0.05284321322170436
+          ],
+          "permutation_p": 0.25377462253774624
+        },
+        "S1": {
+          "events": {
+            "hits": 12,
+            "n": 16,
+            "value": 0.75,
+            "ci95": [
+              0.5050168327029684,
+              0.8981793257983292
+            ]
+          },
+          "controls": {
+            "hits": 117,
+            "n": 156,
+            "value": 0.75,
+            "ci95": [
+              0.6765953756232355,
+              0.8113881584730442
+            ]
+          },
+          "delta": 0.0,
+          "insufficient_data": {
+            "events": 631,
+            "controls": 1711
+          },
+          "lead_time_data_date": {
+            "n": 12,
+            "median_weeks": 42.142857142857146,
+            "ci95": [
+              33.642857142857146,
+              48.642857142857146
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 12,
+            "median_weeks": 23.0,
+            "ci95": [
+              15.42857142857143,
+              28.0
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.7525755494505495,
+          "alarms_per_control": {
+            "controls": 156,
+            "alarms": 561,
+            "per_control": 3.5961538461538463,
+            "per_product_year": 3.6085032755705835,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.20062321937321936,
+            0.1978726839994503
+          ],
+          "permutation_p": 1.0
+        },
+        "S2": {
+          "events": {
+            "hits": 0,
+            "n": 16,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.1936076829974049
+            ]
+          },
+          "controls": {
+            "hits": 4,
+            "n": 156,
+            "value": 0.02564102564102564,
+            "ci95": [
+              0.010015466003460486,
+              0.06406705904462413
+            ]
+          },
+          "delta": -0.02564102564102564,
+          "insufficient_data": {
+            "events": 631,
+            "controls": 1711
+          },
+          "lead_time_data_date": {
+            "n": 0,
+            "median_weeks": null,
+            "ci95": null
+          },
+          "lead_time_availability_adjusted": {
+            "n": 0,
+            "median_weeks": null,
+            "ci95": null
+          },
+          "false_alarms_per_control_product_year": 0.025729078613694,
+          "alarms_per_control": {
+            "controls": 156,
+            "alarms": 8,
+            "per_control": 0.05128205128205128,
+            "per_product_year": 0.051458157227388,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.055001146788990825,
+            -0.005555555555555556
+          ],
+          "permutation_p": 1.0
+        },
+        "S3": {
+          "events": {
+            "hits": 6,
+            "n": 16,
+            "value": 0.375,
+            "ci95": [
+              0.18481232451546453,
+              0.6135895962338866
+            ]
+          },
+          "controls": {
+            "hits": 81,
+            "n": 156,
+            "value": 0.5192307692307693,
+            "ci95": [
+              0.44131177958564405,
+              0.5962254153448392
+            ]
+          },
+          "delta": -0.14423076923076927,
+          "insufficient_data": {
+            "events": 631,
+            "controls": 1711
+          },
+          "lead_time_data_date": {
+            "n": 6,
+            "median_weeks": 23.142857142857146,
+            "ci95": [
+              2.142857142857143,
+              43.142857142857146
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 6,
+            "median_weeks": 4.642857142857142,
+            "ci95": [
+              -21.285714285714285,
+              23.571428571428573
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.5210138419273035,
+          "alarms_per_control": {
+            "controls": 156,
+            "alarms": 300,
+            "per_control": 1.9230769230769231,
+            "per_product_year": 1.92968089602705,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.3787878787878788,
+            0.09740397314549852
+          ],
+          "permutation_p": 1.0
+        },
+        "S4": {
+          "events": {
+            "hits": 35,
+            "n": 641,
+            "value": 0.054602184087363496,
+            "ci95": [
+              0.039519780606076145,
+              0.07499124821238715
+            ]
+          },
+          "controls": {
+            "hits": 115,
+            "n": 1855,
+            "value": 0.06199460916442048,
+            "ci95": [
+              0.05190005575507372,
+              0.07389951567369595
+            ]
+          },
+          "delta": -0.007392425077056987,
+          "insufficient_data": {
+            "events": 6,
+            "controls": 12
+          },
+          "lead_time_data_date": {
+            "n": 35,
+            "median_weeks": 28.857142857142858,
+            "ci95": [
+              25.214285714285715,
+              33.42857142857143
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 35,
+            "median_weeks": 2.857142857142857,
+            "ci95": [
+              -0.7857142857142858,
+              7.428571428571429
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.06220750273984776,
+          "alarms_per_control": {
+            "controls": 1855,
+            "alarms": 168,
+            "per_control": 0.09056603773584905,
+            "per_product_year": 0.09087704748082107,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.03585229387691874,
+            0.022280954767454876
+          ],
+          "permutation_p": 0.44925507449255075
+        },
+        "S5": {
+          "events": {
+            "hits": 52,
+            "n": 555,
+            "value": 0.0936936936936937,
+            "ci95": [
+              0.07216575789745448,
+              0.12080750342280612
+            ]
+          },
+          "controls": {
+            "hits": 79,
+            "n": 1867,
+            "value": 0.04231387252276379,
+            "ci95": [
+              0.034083528379846066,
+              0.05242377992947057
+            ]
+          },
+          "delta": 0.0513798211709299,
+          "insufficient_data": {
+            "events": 92,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 52,
+            "median_weeks": 18.571428571428573,
+            "ci95": [
+              13.857142857142858,
+              25.142857142857142
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 52,
+            "median_weeks": 18.571428571428573,
+            "ci95": [
+              13.857142857142858,
+              25.142857142857142
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.042459181150932626,
+          "alarms_per_control": {
+            "controls": 1867,
+            "alarms": 83,
+            "per_control": 0.044456347080878415,
+            "per_product_year": 0.044609013107941874,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.01795257807808296,
+            0.13711278246945008
+          ],
+          "permutation_p": 9.999000099990002e-05
+        },
+        "S3b": {
+          "events": {
+            "hits": 1,
+            "n": 16,
+            "value": 0.0625,
+            "ci95": [
+              0.011119344641247308,
+              0.283287377981482
+            ]
+          },
+          "controls": {
+            "hits": 39,
+            "n": 156,
+            "value": 0.25,
+            "ci95": [
+              0.1886118415269558,
+              0.32340462437676454
+            ]
+          },
+          "delta": -0.1875,
+          "insufficient_data": {
+            "events": 631,
+            "controls": 1711
+          },
+          "lead_time_data_date": {
+            "n": 1,
+            "median_weeks": 20.142857142857142,
+            "ci95": [
+              20.142857142857142,
+              20.142857142857142
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 1,
+            "median_weeks": 4.285714285714286,
+            "ci95": [
+              4.285714285714286,
+              4.285714285714286
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.2508585164835165,
+          "alarms_per_control": {
+            "controls": 156,
+            "alarms": 39,
+            "per_control": 0.25,
+            "per_product_year": 0.2508585164835165,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.3076923076923077,
+            -0.06620681896669008
+          ],
+          "permutation_p": 1.0
+        },
+        "S5_no_inspections": {
+          "events": {
+            "hits": 17,
+            "n": 555,
+            "value": 0.03063063063063063,
+            "ci95": [
+              0.01921074903812716,
+              0.048503373240932186
+            ]
+          },
+          "controls": {
+            "hits": 0,
+            "n": 1867,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0020533321319450935
+            ]
+          },
+          "delta": 0.03063063063063063,
+          "insufficient_data": {
+            "events": 92,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 17,
+            "median_weeks": 21.857142857142858,
+            "ci95": [
+              13.428571428571429,
+              51.42857142857143
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 17,
+            "median_weeks": 21.857142857142858,
+            "ci95": [
+              13.428571428571429,
+              51.42857142857143
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.0,
+          "alarms_per_control": {
+            "controls": 1867,
+            "alarms": 0,
+            "per_control": 0.0,
+            "per_product_year": 0.0,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            0.0,
+            0.0830125646227341
+          ],
+          "permutation_p": 9.999000099990002e-05
+        },
+        "Any_no_inspections": {
+          "events": {
+            "hits": 60,
+            "n": 647,
+            "value": 0.09273570324574962,
+            "ci95": [
+              0.0727258283269775,
+              0.11755316695116884
+            ]
+          },
+          "controls": {
+            "hits": 227,
+            "n": 1867,
+            "value": 0.12158543117300483,
+            "ci95": [
+              0.10753326213697026,
+              0.1371916217957766
+            ]
+          },
+          "delta": -0.02884972792725521,
+          "insufficient_data": {
+            "events": 0,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 60,
+            "median_weeks": 32.57142857142857,
+            "ci95": [
+              28.857142857142858,
+              43.142857142857146
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 60,
+            "median_weeks": 13.428571428571429,
+            "ci95": [
+              6.571428571428571,
+              21.142857142857142
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.12200296356027476,
+          "alarms_per_control": {
+            "controls": 1867,
+            "alarms": 1037,
+            "per_control": 0.5554365291912159,
+            "per_product_year": 0.5573439348546473,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.07219365842717054,
+            0.017192878526653927
+          ],
+          "permutation_p": 0.038896110388961104
+        }
+      },
+      "holm_adjusted_p": {
+        "S5": 0.0004999500049995,
+        "S4": 1.0,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0
+      },
+      "decision": "no detectable early signal",
+      "decision_without_inspections": "no detectable early signal",
+      "minimum_detectable_delta": 0.049098534127798084,
+      "informative_signals": [
+        "S5"
+      ]
+    },
+    "without_22_directly_affected_events": {
+      "analysis_id": "without_22_directly_affected_events",
+      "required_by": "D-015; owner R-022.1",
+      "description": "Primary without matched sets of the 22 events with a too-long series of their own",
+      "exploratory": true,
+      "matched_sets": 662,
+      "events": 662,
+      "controls": 1912,
+      "assessable_events_composite": 662,
+      "assessable_controls_composite": 1912,
+      "signals": {
+        "Any": {
+          "events": {
+            "hits": 95,
+            "n": 662,
+            "value": 0.14350453172205438,
+            "ci95": [
+              0.11885276830506171,
+              0.17226977490060763
+            ]
+          },
+          "controls": {
+            "hits": 302,
+            "n": 1912,
+            "value": 0.1579497907949791,
+            "ci95": [
+              0.14229084045713408,
+              0.1749804327286068
+            ]
+          },
+          "delta": -0.01444525907292471,
+          "insufficient_data": {
+            "events": 0,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 95,
+            "median_weeks": 26.0,
+            "ci95": [
+              18.571428571428573,
+              35.142857142857146
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 95,
+            "median_weeks": 17.428571428571427,
+            "ci95": [
+              13.214285714285715,
+              20.571428571428573
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.15849220079084098,
+          "alarms_per_control": {
+            "controls": 1912,
+            "alarms": 1123,
+            "per_control": 0.5873430962343096,
+            "per_product_year": 0.5893600711526967,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.07806330214810285,
+            0.055778853575909816
+          ],
+          "permutation_p": 0.37806219378062195
+        },
+        "S1": {
+          "events": {
+            "hits": 12,
+            "n": 16,
+            "value": 0.75,
+            "ci95": [
+              0.5050168327029684,
+              0.8981793257983292
+            ]
+          },
+          "controls": {
+            "hits": 117,
+            "n": 156,
+            "value": 0.75,
+            "ci95": [
+              0.6765953756232355,
+              0.8113881584730442
+            ]
+          },
+          "delta": 0.0,
+          "insufficient_data": {
+            "events": 646,
+            "controls": 1756
+          },
+          "lead_time_data_date": {
+            "n": 12,
+            "median_weeks": 42.142857142857146,
+            "ci95": [
+              33.642857142857146,
+              48.642857142857146
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 12,
+            "median_weeks": 23.0,
+            "ci95": [
+              15.42857142857143,
+              28.0
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.7525755494505495,
+          "alarms_per_control": {
+            "controls": 156,
+            "alarms": 561,
+            "per_control": 3.5961538461538463,
+            "per_product_year": 3.6085032755705835,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.20000000000000007,
+            0.19834237030088644
+          ],
+          "permutation_p": 1.0
+        },
+        "S2": {
+          "events": {
+            "hits": 0,
+            "n": 16,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.1936076829974049
+            ]
+          },
+          "controls": {
+            "hits": 4,
+            "n": 156,
+            "value": 0.02564102564102564,
+            "ci95": [
+              0.010015466003460486,
+              0.06406705904462413
+            ]
+          },
+          "delta": -0.02564102564102564,
+          "insufficient_data": {
+            "events": 646,
+            "controls": 1756
+          },
+          "lead_time_data_date": {
+            "n": 0,
+            "median_weeks": null,
+            "ci95": null
+          },
+          "lead_time_availability_adjusted": {
+            "n": 0,
+            "median_weeks": null,
+            "ci95": null
+          },
+          "false_alarms_per_control_product_year": 0.025729078613694,
+          "alarms_per_control": {
+            "controls": 156,
+            "alarms": 8,
+            "per_control": 0.05128205128205128,
+            "per_product_year": 0.051458157227388,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.05517241379310345,
+            -0.005376344086021506
+          ],
+          "permutation_p": 1.0
+        },
+        "S3": {
+          "events": {
+            "hits": 6,
+            "n": 16,
+            "value": 0.375,
+            "ci95": [
+              0.18481232451546453,
+              0.6135895962338866
+            ]
+          },
+          "controls": {
+            "hits": 81,
+            "n": 156,
+            "value": 0.5192307692307693,
+            "ci95": [
+              0.44131177958564405,
+              0.5962254153448392
+            ]
+          },
+          "delta": -0.14423076923076927,
+          "insufficient_data": {
+            "events": 646,
+            "controls": 1756
+          },
+          "lead_time_data_date": {
+            "n": 6,
+            "median_weeks": 23.142857142857146,
+            "ci95": [
+              2.142857142857143,
+              43.142857142857146
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 6,
+            "median_weeks": 4.642857142857142,
+            "ci95": [
+              -21.285714285714285,
+              23.571428571428573
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.5210138419273035,
+          "alarms_per_control": {
+            "controls": 156,
+            "alarms": 300,
+            "per_control": 1.9230769230769231,
+            "per_product_year": 1.92968089602705,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.3793601437258154,
+            0.09750510153353736
+          ],
+          "permutation_p": 1.0
+        },
+        "S4": {
+          "events": {
+            "hits": 38,
+            "n": 656,
+            "value": 0.057926829268292686,
+            "ci95": [
+              0.04249142045277533,
+              0.07850955304873862
+            ]
+          },
+          "controls": {
+            "hits": 116,
+            "n": 1900,
+            "value": 0.061052631578947365,
+            "ci95": [
+              0.05114702772585221,
+              0.07272959959577217
+            ]
+          },
+          "delta": -0.0031258023106546795,
+          "insufficient_data": {
+            "events": 6,
+            "controls": 12
+          },
+          "lead_time_data_date": {
+            "n": 38,
+            "median_weeks": 28.357142857142858,
+            "ci95": [
+              24.142857142857142,
+              33.42857142857143
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 38,
+            "median_weeks": 2.357142857142857,
+            "ci95": [
+              -1.8571428571428572,
+              7.428571428571429
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.061262290341237716,
+          "alarms_per_control": {
+            "controls": 1900,
+            "alarms": 170,
+            "per_control": 0.08947368421052632,
+            "per_product_year": 0.08978094274146907,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.03190369525059359,
+            0.025667595102581507
+          ],
+          "permutation_p": 0.7051294870512949
+        },
+        "S5": {
+          "events": {
+            "hits": 53,
+            "n": 566,
+            "value": 0.09363957597173145,
+            "ci95": [
+              0.07230315623659261,
+              0.12045477172627456
+            ]
+          },
+          "controls": {
+            "hits": 80,
+            "n": 1912,
+            "value": 0.04184100418410042,
+            "ci95": [
+              0.03374693753839743,
+              0.05177238250855823
+            ]
+          },
+          "delta": 0.05179857178763103,
+          "insufficient_data": {
+            "events": 96,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 53,
+            "median_weeks": 18.571428571428573,
+            "ci95": [
+              13.428571428571429,
+              25.714285714285715
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 53,
+            "median_weeks": 18.571428571428573,
+            "ci95": [
+              13.428571428571429,
+              25.714285714285715
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.041984688951216154,
+          "alarms_per_control": {
+            "controls": 1912,
+            "alarms": 84,
+            "per_control": 0.043933054393305436,
+            "per_product_year": 0.04408392339877696,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.015753846704946135,
+            0.13444409826985865
+          ],
+          "permutation_p": 9.999000099990002e-05
+        },
+        "S3b": {
+          "events": {
+            "hits": 1,
+            "n": 16,
+            "value": 0.0625,
+            "ci95": [
+              0.011119344641247308,
+              0.283287377981482
+            ]
+          },
+          "controls": {
+            "hits": 39,
+            "n": 156,
+            "value": 0.25,
+            "ci95": [
+              0.1886118415269558,
+              0.32340462437676454
+            ]
+          },
+          "delta": -0.1875,
+          "insufficient_data": {
+            "events": 646,
+            "controls": 1756
+          },
+          "lead_time_data_date": {
+            "n": 1,
+            "median_weeks": 20.142857142857142,
+            "ci95": [
+              20.142857142857142,
+              20.142857142857142
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 1,
+            "median_weeks": 4.285714285714286,
+            "ci95": [
+              4.285714285714286,
+              4.285714285714286
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.2508585164835165,
+          "alarms_per_control": {
+            "controls": 156,
+            "alarms": 39,
+            "per_control": 0.25,
+            "per_product_year": 0.2508585164835165,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.308411214953271,
+            -0.06278563029653647
+          ],
+          "permutation_p": 1.0
+        },
+        "S5_no_inspections": {
+          "events": {
+            "hits": 18,
+            "n": 566,
+            "value": 0.03180212014134275,
+            "ci95": [
+              0.020209444360073325,
+              0.04970729872757798
+            ]
+          },
+          "controls": {
+            "hits": 0,
+            "n": 1912,
+            "value": 0.0,
+            "ci95": [
+              0.0,
+              0.0020051026996456777
+            ]
+          },
+          "delta": 0.03180212014134275,
+          "insufficient_data": {
+            "events": 96,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 18,
+            "median_weeks": 23.357142857142858,
+            "ci95": [
+              13.428571428571429,
+              51.0
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 18,
+            "median_weeks": 23.357142857142858,
+            "ci95": [
+              13.428571428571429,
+              49.714285714285715
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.0,
+          "alarms_per_control": {
+            "controls": 1912,
+            "alarms": 0,
+            "per_control": 0.0,
+            "per_product_year": 0.0,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            0.0,
+            0.08128618010086275
+          ],
+          "permutation_p": 9.999000099990002e-05
+        },
+        "Any_no_inspections": {
+          "events": {
+            "hits": 63,
+            "n": 662,
+            "value": 0.09516616314199396,
+            "ci95": [
+              0.07509085742748993,
+              0.11991270858572779
+            ]
+          },
+          "controls": {
+            "hits": 228,
+            "n": 1912,
+            "value": 0.1192468619246862,
+            "ci95": [
+              0.10547852275004149,
+              0.13454209938943767
+            ]
+          },
+          "delta": -0.024080698782692242,
+          "insufficient_data": {
+            "events": 0,
+            "controls": 0
+          },
+          "lead_time_data_date": {
+            "n": 63,
+            "median_weeks": 32.714285714285715,
+            "ci95": [
+              28.214285714285715,
+              44.85714285714286
+            ]
+          },
+          "lead_time_availability_adjusted": {
+            "n": 63,
+            "median_weeks": 13.428571428571429,
+            "ci95": [
+              6.428571428571429,
+              21.285714285714285
+            ]
+          },
+          "false_alarms_per_control_product_year": 0.11965636351096602,
+          "alarms_per_control": {
+            "controls": 1912,
+            "alarms": 1039,
+            "per_control": 0.5434100418410042,
+            "per_product_year": 0.5452761477539197,
+            "assessable_without_count": 0
+          },
+          "delta_ci95": [
+            -0.06757786651747401,
+            0.021940405309617377
+          ],
+          "permutation_p": 0.08399160083991601
+        }
+      },
+      "holm_adjusted_p": {
+        "S5": 0.0004999500049995,
+        "S4": 1.0,
+        "S1": 1.0,
+        "S2": 1.0,
+        "S3": 1.0
+      },
+      "decision": "no detectable early signal",
+      "decision_without_inspections": "no detectable early signal",
+      "minimum_detectable_delta": 0.04820670785347554,
+      "informative_signals": [
+        "S5"
+      ]
+    },
+    "insufficient_data": {
+      "events_without_any_firm_level_faers_series": 383,
+      "per_signal_primary": {
+        "Any": {
+          "events": 0,
+          "controls": 0
+        },
+        "S1": {
+          "events": 668,
+          "controls": 1819
+        },
+        "S2": {
+          "events": 668,
+          "controls": 1819
+        },
+        "S3": {
+          "events": 668,
+          "controls": 1819
+        },
+        "S4": {
+          "events": 7,
+          "controls": 13
+        },
+        "S5": {
+          "events": 96,
+          "controls": 0
+        },
+        "S3b": {
+          "events": 668,
+          "controls": 1819
+        },
+        "S5_no_inspections": {
+          "events": 96,
+          "controls": 0
+        },
+        "Any_no_inspections": {
+          "events": 0,
+          "controls": 0
+        }
+      }
+    },
+    "unit_level_changes": {
+      "sa12_per_name_vs_primary": {
+        "units_compared": 2659,
+        "fired_changed": {
+          "S1": 27,
+          "S2": 19,
+          "S3": 25,
+          "Any": 22
+        },
+        "first_date_changed": {
+          "S1": 19,
+          "S3": 6,
+          "Any": 22
+        },
+        "examples": [
+          {
+            "unit_id": "E090ce9461926|control|F39bc3180b8",
+            "signal": "S1",
+            "fired": [
+              false,
+              null
+            ]
+          },
+          {
+            "unit_id": "E090ce9461926|control|F39bc3180b8",
+            "signal": "S2",
+            "fired": [
+              false,
+              null
+            ]
+          },
+          {
+            "unit_id": "E090ce9461926|control|F39bc3180b8",
+            "signal": "S3",
+            "fired": [
+              false,
+              null
+            ]
+          },
+          {
+            "unit_id": "E0fefeeb8c525|control|Fd3d4d27a78",
+            "signal": "S1",
+            "fired": [
+              null,
+              true
+            ]
+          },
+          {
+            "unit_id": "E0fefeeb8c525|control|Fd3d4d27a78",
+            "signal": "S2",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E0fefeeb8c525|control|Fd3d4d27a78",
+            "signal": "S3",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E0fefeeb8c525|control|Fd3d4d27a78",
+            "signal": "Any",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E1128c568d160|control|Fe1d3203989",
+            "signal": "S1",
+            "fired": [
+              true,
+              null
+            ]
+          },
+          {
+            "unit_id": "E1128c568d160|control|Fe1d3203989",
+            "signal": "S2",
+            "fired": [
+              false,
+              null
+            ]
+          },
+          {
+            "unit_id": "E1128c568d160|control|Fe1d3203989",
+            "signal": "S3",
+            "fired": [
+              true,
+              null
+            ]
+          },
+          {
+            "unit_id": "E1128c568d160|control|Fe1d3203989",
+            "signal": "Any",
+            "fired": [
+              true,
+              false
+            ]
+          },
+          {
+            "unit_id": "E1ec9a406a3ac|control|Fb0ba228cce",
+            "signal": "S1",
+            "fired": [
+              true,
+              false
+            ]
+          },
+          {
+            "unit_id": "E1ec9a406a3ac|control|Fb0ba228cce",
+            "signal": "Any",
+            "fired": [
+              true,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3193cb58d1a4|control|Fb0ba228cce",
+            "signal": "S1",
+            "fired": [
+              null,
+              true
+            ]
+          },
+          {
+            "unit_id": "E3193cb58d1a4|control|Fb0ba228cce",
+            "signal": "S2",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3193cb58d1a4|control|Fb0ba228cce",
+            "signal": "S3",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3193cb58d1a4|control|Fb0ba228cce",
+            "signal": "Any",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E36af0c27013a|control|F6b073e1ec9",
+            "signal": "S1",
+            "fired": [
+              true,
+              false
+            ]
+          },
+          {
+            "unit_id": "E36af0c27013a|control|F6b073e1ec9",
+            "signal": "Any",
+            "fired": [
+              true,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3766cf178e42|control|Fd3d4d27a78",
+            "signal": "S1",
+            "fired": [
+              null,
+              true
+            ]
+          },
+          {
+            "unit_id": "E3766cf178e42|control|Fd3d4d27a78",
+            "signal": "S2",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3766cf178e42|control|Fd3d4d27a78",
+            "signal": "S3",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3766cf178e42|control|Fd3d4d27a78",
+            "signal": "Any",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E3ce409c65fb7",
+            "signal": "S1",
+            "fired": [
+              true,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3ce409c65fb7",
+            "signal": "Any",
+            "fired": [
+              true,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3ce409c65fb7|control|F1c9ae2fab0",
+            "signal": "S3",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E3f3b3e0e8191|control|Fb0ba228cce",
+            "signal": "S1",
+            "fired": [
+              null,
+              true
+            ]
+          },
+          {
+            "unit_id": "E3f3b3e0e8191|control|Fb0ba228cce",
+            "signal": "S2",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3f3b3e0e8191|control|Fb0ba228cce",
+            "signal": "S3",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E3f3b3e0e8191|control|Fb0ba228cce",
+            "signal": "Any",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E548a942629d4|control|F4e5fa859ab",
+            "signal": "S1",
+            "fired": [
+              true,
+              null
+            ]
+          },
+          {
+            "unit_id": "E548a942629d4|control|F4e5fa859ab",
+            "signal": "S2",
+            "fired": [
+              false,
+              null
+            ]
+          },
+          {
+            "unit_id": "E548a942629d4|control|F4e5fa859ab",
+            "signal": "S3",
+            "fired": [
+              true,
+              null
+            ]
+          },
+          {
+            "unit_id": "E548a942629d4|control|F4e5fa859ab",
+            "signal": "Any",
+            "fired": [
+              true,
+              false
+            ]
+          },
+          {
+            "unit_id": "E57bd5aa53b4b|control|Fc7f43d8fec",
+            "signal": "S1",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E57bd5aa53b4b|control|Fc7f43d8fec",
+            "signal": "Any",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E78c533ca6aec|control|F7d0da0df9d",
+            "signal": "S1",
+            "fired": [
+              null,
+              true
+            ]
+          },
+          {
+            "unit_id": "E78c533ca6aec|control|F7d0da0df9d",
+            "signal": "S2",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E78c533ca6aec|control|F7d0da0df9d",
+            "signal": "S3",
+            "fired": [
+              null,
+              true
+            ]
+          },
+          {
+            "unit_id": "E78c533ca6aec|control|F7d0da0df9d",
+            "signal": "Any",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E8490a14074bc",
+            "signal": "S1",
+            "fired": [
+              null,
+              true
+            ]
+          },
+          {
+            "unit_id": "E8490a14074bc",
+            "signal": "S2",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E8490a14074bc",
+            "signal": "S3",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E8490a14074bc",
+            "signal": "Any",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E8859ababb290",
+            "signal": "S1",
+            "fired": [
+              null,
+              true
+            ]
+          },
+          {
+            "unit_id": "E8859ababb290",
+            "signal": "S2",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E8859ababb290",
+            "signal": "S3",
+            "fired": [
+              null,
+              false
+            ]
+          },
+          {
+            "unit_id": "E8859ababb290",
+            "signal": "Any",
+            "fired": [
+              false,
+              true
+            ]
+          },
+          {
+            "unit_id": "E8859ababb290|control|Fb0ba228cce",
+            "signal": "S1",
+            "fired": [
+              null,
+              true
+            ]
+          },
+          {
+            "unit_id": "E8859ababb290|control|Fb0ba228cce",
+            "signal": "S2",
+            "fired": [
+              null,
+              false
+            ]
+          }
+        ]
+      },
+      "sa11_dedup_vs_sa12_affected_sets": {
+        "units_compared": 32,
+        "fired_changed": {},
+        "first_date_changed": {},
+        "examples": []
+      },
+      "sa11_affected_events": 8
+    },
+    "sa6_fractional_attribution": "Not computable with aggregate FAERS access (D-009).",
+    "sa13_s5_drug_quality_letters_oai": {
+      "drug_quality_letters": 638,
+      "result": {
+        "analysis_id": "sa13_s5_drug_quality_letters_oai",
+        "required_by": "owner R-045; D-025",
+        "description": "S5 counts only the 638 in-scope drug-quality (CGMP) warning letters and OAI inspections (no import alerts, no other letters)",
+        "exploratory": true,
+        "matched_sets": 684,
+        "events": 684,
+        "controls": 1975,
+        "assessable_events_composite": 684,
+        "assessable_controls_composite": 1975,
+        "signals": {
+          "Any": {
+            "events": {
+              "hits": 98,
+              "n": 684,
+              "value": 0.14327485380116958,
+              "ci95": [
+                0.1190089945698743,
+                0.171525192197986
+              ]
+            },
+            "controls": {
+              "hits": 303,
+              "n": 1975,
+              "value": 0.15341772151898733,
+              "ci95": [
+                0.13819758242603344,
+                0.16998347783235593
+              ]
+            },
+            "delta": -0.01014286771781775,
+            "insufficient_data": {
+              "events": 0,
+              "controls": 0
+            },
+            "lead_time_data_date": {
+              "n": 98,
+              "median_weeks": 25.57142857142857,
+              "ci95": [
+                18.571428571428573,
+                35.142857142857146
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 98,
+              "median_weeks": 16.5,
+              "ci95": [
+                13.0,
+                19.571428571428573
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.15394456809013773,
+            "alarms_per_control": {
+              "controls": 1975,
+              "alarms": 1125,
+              "per_control": 0.569620253164557,
+              "per_product_year": 0.5715763666713034,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.07384043607516651,
+              0.05957172680403113
+            ],
+            "permutation_p": 0.5282471752824718
+          },
+          "S1": {
+            "events": {
+              "hits": 12,
+              "n": 16,
+              "value": 0.75,
+              "ci95": [
+                0.5050168327029684,
+                0.8981793257983292
+              ]
+            },
+            "controls": {
+              "hits": 117,
+              "n": 156,
+              "value": 0.75,
+              "ci95": [
+                0.6765953756232355,
+                0.8113881584730442
+              ]
+            },
+            "delta": 0.0,
+            "insufficient_data": {
+              "events": 668,
+              "controls": 1819
+            },
+            "lead_time_data_date": {
+              "n": 12,
+              "median_weeks": 42.142857142857146,
+              "ci95": [
+                33.642857142857146,
+                48.642857142857146
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 12,
+              "median_weeks": 23.0,
+              "ci95": [
+                15.42857142857143,
+                28.0
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.7525755494505495,
+            "alarms_per_control": {
+              "controls": 156,
+              "alarms": 561,
+              "per_control": 3.5961538461538463,
+              "per_product_year": 3.6085032755705835,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.20298030720997107,
+              0.19875329597890573
+            ],
+            "permutation_p": 1.0
+          },
+          "S2": {
+            "events": {
+              "hits": 0,
+              "n": 16,
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.1936076829974049
+              ]
+            },
+            "controls": {
+              "hits": 4,
+              "n": 156,
+              "value": 0.02564102564102564,
+              "ci95": [
+                0.010015466003460486,
+                0.06406705904462413
+              ]
+            },
+            "delta": -0.02564102564102564,
+            "insufficient_data": {
+              "events": 668,
+              "controls": 1819
+            },
+            "lead_time_data_date": {
+              "n": 0,
+              "median_weeks": null,
+              "ci95": null
+            },
+            "lead_time_availability_adjusted": {
+              "n": 0,
+              "median_weeks": null,
+              "ci95": null
+            },
+            "false_alarms_per_control_product_year": 0.025729078613694,
+            "alarms_per_control": {
+              "controls": 156,
+              "alarms": 8,
+              "per_control": 0.05128205128205128,
+              "per_product_year": 0.051458157227388,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.0546875,
+              -0.0055248618784530384
+            ],
+            "permutation_p": 1.0
+          },
+          "S3": {
+            "events": {
+              "hits": 6,
+              "n": 16,
+              "value": 0.375,
+              "ci95": [
+                0.18481232451546453,
+                0.6135895962338866
+              ]
+            },
+            "controls": {
+              "hits": 81,
+              "n": 156,
+              "value": 0.5192307692307693,
+              "ci95": [
+                0.44131177958564405,
+                0.5962254153448392
+              ]
+            },
+            "delta": -0.14423076923076927,
+            "insufficient_data": {
+              "events": 668,
+              "controls": 1819
+            },
+            "lead_time_data_date": {
+              "n": 6,
+              "median_weeks": 23.142857142857146,
+              "ci95": [
+                2.142857142857143,
+                43.142857142857146
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 6,
+              "median_weeks": 4.642857142857142,
+              "ci95": [
+                -21.285714285714285,
+                23.571428571428573
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.5210138419273035,
+            "alarms_per_control": {
+              "controls": 156,
+              "alarms": 300,
+              "per_control": 1.9230769230769231,
+              "per_product_year": 1.92968089602705,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.38443563183645924,
+              0.10446089657394168
+            ],
+            "permutation_p": 1.0
+          },
+          "S4": {
+            "events": {
+              "hits": 40,
+              "n": 677,
+              "value": 0.059084194977843424,
+              "ci95": [
+                0.04368735533366895,
+                0.07945652462196352
+              ]
+            },
+            "controls": {
+              "hits": 117,
+              "n": 1962,
+              "value": 0.05963302752293578,
+              "ci95": [
+                0.04999018628891167,
+                0.07099691458169706
+              ]
+            },
+            "delta": -0.0005488325450923592,
+            "insufficient_data": {
+              "events": 7,
+              "controls": 13
+            },
+            "lead_time_data_date": {
+              "n": 40,
+              "median_weeks": 28.357142857142858,
+              "ci95": [
+                23.857142857142858,
+                33.42857142857143
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 40,
+              "median_weeks": 2.357142857142857,
+              "ci95": [
+                -2.142857142857143,
+                7.428571428571429
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.05983781127129752,
+            "alarms_per_control": {
+              "controls": 1962,
+              "alarms": 172,
+              "per_control": 0.08766564729867482,
+              "per_product_year": 0.08796669691165104,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.02975511057594861,
+              0.029609012940835757
+            ],
+            "permutation_p": 0.9231076892310769
+          },
+          "S5": {
+            "events": {
+              "hits": 54,
+              "n": 588,
+              "value": 0.09183673469387756,
+              "ci95": [
+                0.07106891005332407,
+                0.11790308101451989
+              ]
+            },
+            "controls": {
+              "hits": 80,
+              "n": 1975,
+              "value": 0.04050632911392405,
+              "ci95": [
+                0.03266654262832094,
+                0.0501301150553729
+              ]
+            },
+            "delta": 0.051330405579953504,
+            "insufficient_data": {
+              "events": 96,
+              "controls": 0
+            },
+            "lead_time_data_date": {
+              "n": 54,
+              "median_weeks": 18.571428571428573,
+              "ci95": [
+                13.428571428571429,
+                25.57142857142857
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 54,
+              "median_weeks": 18.571428571428573,
+              "ci95": [
+                13.428571428571429,
+                25.57142857142857
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.040645430518848245,
+            "alarms_per_control": {
+              "controls": 1975,
+              "alarms": 84,
+              "per_control": 0.042531645569620254,
+              "per_product_year": 0.042677702044790655,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.01605243715439893,
+              0.1356616280363686
+            ],
+            "permutation_p": 9.999000099990002e-05
+          },
+          "S3b": {
+            "events": {
+              "hits": 1,
+              "n": 16,
+              "value": 0.0625,
+              "ci95": [
+                0.011119344641247308,
+                0.283287377981482
+              ]
+            },
+            "controls": {
+              "hits": 39,
+              "n": 156,
+              "value": 0.25,
+              "ci95": [
+                0.1886118415269558,
+                0.32340462437676454
+              ]
+            },
+            "delta": -0.1875,
+            "insufficient_data": {
+              "events": 668,
+              "controls": 1819
+            },
+            "lead_time_data_date": {
+              "n": 1,
+              "median_weeks": 20.142857142857142,
+              "ci95": [
+                20.142857142857142,
+                20.142857142857142
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 1,
+              "median_weeks": 4.285714285714286,
+              "ci95": [
+                4.285714285714286,
+                4.285714285714286
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.2508585164835165,
+            "alarms_per_control": {
+              "controls": 156,
+              "alarms": 39,
+              "per_control": 0.25,
+              "per_product_year": 0.2508585164835165,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.31007751937984496,
+              -0.06494748948276387
+            ],
+            "permutation_p": 1.0
+          },
+          "S5_no_inspections": {
+            "events": {
+              "hits": 15,
+              "n": 588,
+              "value": 0.025510204081632654,
+              "ci95": [
+                0.015519399415512808,
+                0.041660540200855786
+              ]
+            },
+            "controls": {
+              "hits": 0,
+              "n": 1975,
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0019412666255070794
+              ]
+            },
+            "delta": 0.025510204081632654,
+            "insufficient_data": {
+              "events": 96,
+              "controls": 0
+            },
+            "lead_time_data_date": {
+              "n": 15,
+              "median_weeks": 13.428571428571429,
+              "ci95": [
+                13.428571428571429,
+                51.0
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 15,
+              "median_weeks": 13.428571428571429,
+              "ci95": [
+                13.428571428571429,
+                47.285714285714285
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.0,
+            "alarms_per_control": {
+              "controls": 1975,
+              "alarms": 0,
+              "per_control": 0.0,
+              "per_product_year": 0.0,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              0.0,
+              0.06431565601417097
+            ],
+            "permutation_p": 9.999000099990002e-05
+          },
+          "Any_no_inspections": {
+            "events": {
+              "hits": 63,
+              "n": 684,
+              "value": 0.09210526315789473,
+              "ci95": [
+                0.07265308695869976,
+                0.11611346266520611
+              ]
+            },
+            "controls": {
+              "hits": 229,
+              "n": 1975,
+              "value": 0.11594936708860759,
+              "ci95": [
+                0.10256885115002151,
+                0.13082097237954518
+              ]
+            },
+            "delta": -0.02384410393071286,
+            "insufficient_data": {
+              "events": 0,
+              "controls": 0
+            },
+            "lead_time_data_date": {
+              "n": 63,
+              "median_weeks": 32.714285714285715,
+              "ci95": [
+                20.428571428571427,
+                44.142857142857146
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 63,
+              "median_weeks": 13.428571428571429,
+              "ci95": [
+                6.428571428571429,
+                21.142857142857142
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.1163475448602031,
+            "alarms_per_control": {
+              "controls": 1975,
+              "alarms": 1041,
+              "per_control": 0.5270886075949367,
+              "per_product_year": 0.5288986646265128,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.06485932515074772,
+              0.01769931613318056
+            ],
+            "permutation_p": 0.0846915308469153
+          }
+        },
+        "holm_adjusted_p": {
+          "S5": 0.0004999500049995,
+          "S4": 1.0,
+          "S1": 1.0,
+          "S2": 1.0,
+          "S3": 1.0
+        },
+        "decision": "no detectable early signal",
+        "decision_without_inspections": "no detectable early signal",
+        "minimum_detectable_delta": 0.04688977361227644,
+        "informative_signals": [
+          "S5"
+        ]
+      }
+    },
+    "sa14_resolved_event_firms": {
+      "events_with_resolved_firm": 588,
+      "events": 684,
+      "result": {
+        "analysis_id": "sa14_resolved_event_firms",
+        "required_by": "owner R-045; D-025",
+        "description": "Primary restricted to matched sets whose event firm is resolved for S5",
+        "exploratory": true,
+        "matched_sets": 588,
+        "events": 588,
+        "controls": 1696,
+        "assessable_events_composite": 588,
+        "assessable_controls_composite": 1696,
+        "signals": {
+          "Any": {
+            "events": {
+              "hits": 98,
+              "n": 588,
+              "value": 0.16666666666666666,
+              "ci95": [
+                0.13872764514014074,
+                0.19893281423193182
+              ]
+            },
+            "controls": {
+              "hits": 247,
+              "n": 1696,
+              "value": 0.14563679245283018,
+              "ci95": [
+                0.1296497530320919,
+                0.16322547734906176
+              ]
+            },
+            "delta": 0.02102987421383648,
+            "insufficient_data": {
+              "events": 0,
+              "controls": 0
+            },
+            "lead_time_data_date": {
+              "n": 98,
+              "median_weeks": 26.142857142857142,
+              "ci95": [
+                18.571428571428573,
+                35.57142857142857
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 98,
+              "median_weeks": 17.0,
+              "ci95": [
+                13.425000000000004,
+                20.071428571428573
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.14613691880053908,
+            "alarms_per_control": {
+              "controls": 1696,
+              "alarms": 867,
+              "per_control": 0.5112028301886793,
+              "per_product_year": 0.5129583344132282,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.04753773407100911,
+              0.09815427510896806
+            ],
+            "permutation_p": 0.24977502249775022
+          },
+          "S1": {
+            "events": {
+              "hits": 12,
+              "n": 16,
+              "value": 0.75,
+              "ci95": [
+                0.5050168327029684,
+                0.8981793257983292
+              ]
+            },
+            "controls": {
+              "hits": 88,
+              "n": 121,
+              "value": 0.7272727272727273,
+              "ci95": [
+                0.6418435158662003,
+                0.7987152575801763
+              ]
+            },
+            "delta": 0.022727272727272707,
+            "insufficient_data": {
+              "events": 572,
+              "controls": 1575
+            },
+            "lead_time_data_date": {
+              "n": 12,
+              "median_weeks": 42.142857142857146,
+              "ci95": [
+                33.642857142857146,
+                48.642857142857146
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 12,
+              "median_weeks": 23.0,
+              "ci95": [
+                15.42857142857143,
+                28.0
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.7297702297702298,
+            "alarms_per_control": {
+              "controls": 121,
+              "alarms": 409,
+              "per_control": 3.3801652892561984,
+              "per_product_year": 3.391772999727545,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.18176292351284576,
+              0.22075498821229356
+            ],
+            "permutation_p": 1.0
+          },
+          "S2": {
+            "events": {
+              "hits": 0,
+              "n": 16,
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.1936076829974049
+              ]
+            },
+            "controls": {
+              "hits": 4,
+              "n": 121,
+              "value": 0.03305785123966942,
+              "ci95": [
+                0.0129291813043333,
+                0.08192279325129337
+              ]
+            },
+            "delta": -0.03305785123966942,
+            "insufficient_data": {
+              "events": 572,
+              "controls": 1575
+            },
+            "lead_time_data_date": {
+              "n": 0,
+              "median_weeks": null,
+              "ci95": null
+            },
+            "lead_time_availability_adjusted": {
+              "n": 0,
+              "median_weeks": null,
+              "ci95": null
+            },
+            "false_alarms_per_control_product_year": 0.03317137408046499,
+            "alarms_per_control": {
+              "controls": 121,
+              "alarms": 8,
+              "per_control": 0.06611570247933884,
+              "per_product_year": 0.06634274816092998,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.06944444444444445,
+              -0.0070921985815602835
+            ],
+            "permutation_p": 1.0
+          },
+          "S3": {
+            "events": {
+              "hits": 6,
+              "n": 16,
+              "value": 0.375,
+              "ci95": [
+                0.18481232451546453,
+                0.6135895962338866
+              ]
+            },
+            "controls": {
+              "hits": 62,
+              "n": 121,
+              "value": 0.512396694214876,
+              "ci95": [
+                0.4243334775911409,
+                0.5996970009604797
+              ]
+            },
+            "delta": -0.137396694214876,
+            "insufficient_data": {
+              "events": 572,
+              "controls": 1575
+            },
+            "lead_time_data_date": {
+              "n": 6,
+              "median_weeks": 23.142857142857146,
+              "ci95": [
+                2.142857142857143,
+                43.142857142857146
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 6,
+              "median_weeks": 4.642857142857142,
+              "ci95": [
+                -21.285714285714285,
+                23.571428571428573
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.5141562982472073,
+            "alarms_per_control": {
+              "controls": 121,
+              "alarms": 240,
+              "per_control": 1.9834710743801653,
+              "per_product_year": 1.9902824448278995,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.3666666666666667,
+              0.10635019945807611
+            ],
+            "permutation_p": 1.0
+          },
+          "S4": {
+            "events": {
+              "hits": 40,
+              "n": 581,
+              "value": 0.06884681583476764,
+              "ci95": [
+                0.05096409812890557,
+                0.09239348640634726
+              ]
+            },
+            "controls": {
+              "hits": 92,
+              "n": 1683,
+              "value": 0.05466428995840761,
+              "ci95": [
+                0.0447829998724775,
+                0.06657391389810972
+              ]
+            },
+            "delta": 0.014182525876360028,
+            "insufficient_data": {
+              "events": 7,
+              "controls": 13
+            },
+            "lead_time_data_date": {
+              "n": 40,
+              "median_weeks": 28.357142857142858,
+              "ci95": [
+                23.857142857142858,
+                33.42857142857143
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 40,
+              "median_weeks": 2.357142857142857,
+              "ci95": [
+                -2.142857142857143,
+                7.428571428571429
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.054852010734363674,
+            "alarms_per_control": {
+              "controls": 1683,
+              "alarms": 134,
+              "per_control": 0.0796197266785502,
+              "per_product_year": 0.07989314606961666,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.018557638334022897,
+              0.04622050560110917
+            ],
+            "permutation_p": 0.26807319268073193
+          },
+          "S5": {
+            "events": {
+              "hits": 54,
+              "n": 588,
+              "value": 0.09183673469387756,
+              "ci95": [
+                0.07106891005332407,
+                0.11790308101451989
+              ]
+            },
+            "controls": {
+              "hits": 73,
+              "n": 1696,
+              "value": 0.04304245283018868,
+              "ci95": [
+                0.03437198723176857,
+                0.053778268251416336
+              ]
+            },
+            "delta": 0.04879428186368888,
+            "insufficient_data": {
+              "events": 0,
+              "controls": 0
+            },
+            "lead_time_data_date": {
+              "n": 54,
+              "median_weeks": 18.571428571428573,
+              "ci95": [
+                13.428571428571429,
+                26.0
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 54,
+              "median_weeks": 18.571428571428573,
+              "ci95": [
+                13.428571428571429,
+                26.0
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.043190263451171475,
+            "alarms_per_control": {
+              "controls": 1696,
+              "alarms": 76,
+              "per_control": 0.04481132075471698,
+              "per_product_year": 0.044965205784781255,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.01911438144580002,
+              0.13450617772794182
+            ],
+            "permutation_p": 9.999000099990002e-05
+          },
+          "S3b": {
+            "events": {
+              "hits": 1,
+              "n": 16,
+              "value": 0.0625,
+              "ci95": [
+                0.011119344641247308,
+                0.283287377981482
+              ]
+            },
+            "controls": {
+              "hits": 29,
+              "n": 121,
+              "value": 0.2396694214876033,
+              "ci95": [
+                0.17237093530460604,
+                0.3229890151113628
+              ]
+            },
+            "delta": -0.1771694214876033,
+            "insufficient_data": {
+              "events": 572,
+              "controls": 1575
+            },
+            "lead_time_data_date": {
+              "n": 1,
+              "median_weeks": 20.142857142857142,
+              "ci95": [
+                20.142857142857142,
+                20.142857142857142
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 1,
+              "median_weeks": 4.285714285714286,
+              "ci95": [
+                4.285714285714286,
+                4.285714285714286
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.2404924620833712,
+            "alarms_per_control": {
+              "controls": 121,
+              "alarms": 29,
+              "per_control": 0.2396694214876033,
+              "per_product_year": 0.2404924620833712,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.3070209973753281,
+              -0.05402484093158084
+            ],
+            "permutation_p": 1.0
+          },
+          "S5_no_inspections": {
+            "events": {
+              "hits": 19,
+              "n": 588,
+              "value": 0.03231292517006803,
+              "ci95": [
+                0.020782445971985027,
+                0.049914627126586175
+              ]
+            },
+            "controls": {
+              "hits": 0,
+              "n": 1696,
+              "value": 0.0,
+              "ci95": [
+                0.0,
+                0.0022598924512784563
+              ]
+            },
+            "delta": 0.03231292517006803,
+            "insufficient_data": {
+              "events": 0,
+              "controls": 0
+            },
+            "lead_time_data_date": {
+              "n": 19,
+              "median_weeks": 21.857142857142858,
+              "ci95": [
+                13.428571428571429,
+                51.0
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 19,
+              "median_weeks": 21.857142857142858,
+              "ci95": [
+                13.428571428571429,
+                49.714285714285715
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.0,
+            "alarms_per_control": {
+              "controls": 1696,
+              "alarms": 0,
+              "per_control": 0.0,
+              "per_product_year": 0.0,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              0.0,
+              0.08620888900696029
+            ],
+            "permutation_p": 9.999000099990002e-05
+          },
+          "Any_no_inspections": {
+            "events": {
+              "hits": 66,
+              "n": 588,
+              "value": 0.11224489795918367,
+              "ci95": [
+                0.08920576985563734,
+                0.1403176216588144
+              ]
+            },
+            "controls": {
+              "hits": 179,
+              "n": 1696,
+              "value": 0.10554245283018868,
+              "ci95": [
+                0.0918005038671249,
+                0.12106726505965015
+              ]
+            },
+            "delta": 0.0067024451289949966,
+            "insufficient_data": {
+              "events": 0,
+              "controls": 0
+            },
+            "lead_time_data_date": {
+              "n": 66,
+              "median_weeks": 32.57142857142857,
+              "ci95": [
+                26.285714285714285,
+                44.142857142857146
+              ]
+            },
+            "lead_time_availability_adjusted": {
+              "n": 66,
+              "median_weeks": 13.428571428571429,
+              "ci95": [
+                6.428571428571429,
+                21.285714285714285
+              ]
+            },
+            "false_alarms_per_control_product_year": 0.1059048925720506,
+            "alarms_per_control": {
+              "controls": 1696,
+              "alarms": 791,
+              "per_control": 0.46639150943396224,
+              "per_product_year": 0.46799312862844705,
+              "assessable_without_count": 0
+            },
+            "delta_ci95": [
+              -0.039638142563224364,
+              0.05650889366078817
+            ],
+            "permutation_p": 0.6971302869713029
+          }
+        },
+        "holm_adjusted_p": {
+          "S5": 0.0004999500049995,
+          "S4": 1.0,
+          "S1": 1.0,
+          "S2": 1.0,
+          "S3": 1.0
+        },
+        "decision": "no detectable early signal",
+        "decision_without_inspections": "no detectable early signal",
+        "minimum_detectable_delta": 0.04978825684419915,
+        "informative_signals": [
+          "S5"
+        ]
+      }
+    }
+  },
+  "event_flags_counts": {
+    "too_long_ingredient": 37,
+    "too_long_series": 22,
+    "publicity_a_ingredient_surge": 81,
+    "publicity_b_dsc": 7,
+    "publicity_c_nitrosamine": 89,
+    "publicity": 175,
+    "patient_perceptible": 294,
+    "s5_resolved": 588
+  },
+  "mgps": {
+    "blocks": 1904,
+    "prior_fits": 1904,
+    "blocks_without_fit": 0,
+    "cells": 398960
+  },
+  "flowchart_recovered": {
+    "step1_records_in_index_period": 12649,
+    "step2_generic": 2348,
+    "step3_oral_solid": 1464,
+    "step4_single_ingredient": 1278,
+    "step5_quality_reason": 1251,
+    "step6_multisource": 1235,
+    "records_added_by_recovery": 654,
+    "records_generic_only_via_history": 1238
+  },
+  "flowchart_current": {
+    "step1_records_in_index_period": 12649,
+    "step2_generic": 1110,
+    "step3_oral_solid": 711,
+    "step4_single_ingredient": 610,
+    "step5_quality_reason": 594,
+    "step6_multisource": 582,
+    "records_citing_no_ndc": 5930,
+    "records_with_rxnorm_only_family": 4
+  }
+}

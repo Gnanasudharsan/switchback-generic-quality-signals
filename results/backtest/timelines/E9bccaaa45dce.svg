@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" font-family="sans-serif" font-size="10">
+<rect width="760" height="300" fill="white"/>
+<text x="50" y="14" font-size="12" fill="#1f2937">betaxolol (TABLET_IR), KVK-Tech, Inc.: recall initiated 2023-09-20</text>
+<text x="50" y="27" fill="#6b7280">Signals are for review, not evidence of a quality defect. FAERS reports do not establish causation.</text>
+<rect x="356.7" y="36" width="306.7" height="110" fill="#fef3c7"/>
+<rect x="55.9" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="91.3" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="138.5" y="76.7" width="4.7" height="69.3" fill="#6b7280"/>
+<rect x="191.5" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="209.2" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="232.8" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="238.7" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="280.0" y="42.0" width="4.7" height="104.0" fill="#6b7280"/>
+<rect x="285.9" y="76.7" width="4.7" height="69.3" fill="#6b7280"/>
+<rect x="291.8" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="297.7" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="309.5" y="76.7" width="4.7" height="69.3" fill="#6b7280"/>
+<rect x="315.4" y="76.7" width="4.7" height="69.3" fill="#6b7280"/>
+<rect x="321.3" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="333.1" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="344.9" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="392.1" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="421.5" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="445.1" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="498.2" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="539.5" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="592.6" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="610.3" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="657.4" y="76.7" width="4.7" height="69.3" fill="#6b7280"/>
+<rect x="686.9" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<rect x="716.4" y="111.3" width="4.7" height="34.7" fill="#6b7280"/>
+<line x1="50" y1="146" x2="740" y2="146" stroke="#1f2937"/>
+<text x="4" y="46" fill="#6b7280">FAERS/wk</text><text x="4" y="58" fill="#6b7280">max 3</text>
+<text x="50.0" y="157" text-anchor="middle" fill="#6b7280">-104</text>
+<text x="356.7" y="157" text-anchor="middle" fill="#6b7280">-52</text>
+<text x="663.3" y="157" text-anchor="middle" fill="#6b7280">0</text>
+<text x="734.1" y="157" text-anchor="middle" fill="#6b7280">12</text>
+<text x="4" y="171" fill="#6b7280">S1 no</text>
+<text x="4" y="179" fill="#6b7280">S2 no</text>
+<text x="4" y="187" fill="#6b7280">S3 no</text>
+<text x="4" y="195" fill="#6b7280">S4 no</text>
+<text x="4" y="203" fill="#6b7280">S5 no</text>
+<line x1="293.5" y1="36" x2="293.5" y2="146" stroke="#2563eb" stroke-dasharray="2,2"/>
+<polyline points="88.3,226.0 165.0,226.0 241.7,226.0 318.3,226.0 395.0,226.0 471.7,226.0 548.3,226.0 625.0,226.0" fill="none" stroke="#1f2937"/>
+<text x="4" y="234" fill="#6b7280">SDUD share (max 1.00)</text>
+<line x1="663.3" y1="36" x2="663.3" y2="276" stroke="#b45309"/>
+<text x="666.3" y="46" fill="#b45309">t0</text>
+<text x="50" y="296" fill="#6b7280">Shaded: detection window W (weeks -52..-1). Dashed: regulatory actions. Weeks relative to t0.</text>
+</svg>

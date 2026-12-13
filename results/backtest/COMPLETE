@@ -1,0 +1,36 @@
+{
+  "finished_utc": "2026-12-13T02:09:27+00:00",
+  "tags": [
+    "analysis-v1.1"
+  ],
+  "analyses": [
+    "primary",
+    "recall_set_current",
+    "sa10_arima_no_cleaning",
+    "sa11_dedup_counting",
+    "sa12_per_name",
+    "sa13_s5_drug_quality_letters_oai",
+    "sa14_resolved_event_firms",
+    "sa1_s1_p095",
+    "sa1_s1_p0999",
+    "sa1_s2_mgps_eb05_1.5",
+    "sa1_s2_mgps_eb05_3",
+    "sa1_s3_arl208",
+    "sa1_s3_arl52",
+    "sa1_s4_2sd",
+    "sa1_s4_4sd",
+    "sa2_w104",
+    "sa2_w26",
+    "sa3_publicity_excluded",
+    "sa4_report_date",
+    "sa5_other_reasons",
+    "sa5_patient_perceptible",
+    "sa7_consumer",
+    "sa7_serious",
+    "sa8_mgps",
+    "sa8_prr",
+    "sa9_sham_dates",
+    "without_22_directly_affected_events",
+    "without_37_too_long_ingredient_events"
+  ]
+}
