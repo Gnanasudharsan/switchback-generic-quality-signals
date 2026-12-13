@@ -72,16 +72,18 @@ async function runOrder(browser, order) {
   };
 }
 
+// Tree state before this script writes anything.
+const status = git("status --porcelain");
+const commit = git("rev-parse HEAD");
 const browser = await chromium.launch();
 fs.mkdirSync(path.join(ROOT, "docs", "img"), { recursive: true });
 const checks = [];
 for (const order of ORDERS) checks.push(await runOrder(browser, order));
 await browser.close();
 
-const status = git("status --porcelain");
 const result = {
   provenance: {
-    git_commit: git("rev-parse HEAD"),
+    git_commit: commit,
     git_tree_clean: status === "",
     generated_at_utc: new Date().toISOString().replace(/\.\d+Z$/, "+00:00"),
     tool: `@playwright/test chromium, sandbox ${SANDBOX}`,
