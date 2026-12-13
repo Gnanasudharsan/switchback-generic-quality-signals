@@ -65,7 +65,6 @@ markers = ["integration: needs live cloud credentials (skipped by default)"]
 
 [dependency-groups]
 dev = [
-    "huggingface-hub>=2.7.0",
     "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",

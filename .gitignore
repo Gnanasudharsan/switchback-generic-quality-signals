@@ -55,4 +55,4 @@ data/.manifest.lock
 
 # Stray run logs (run logs belong in data/logs/)
 logs/
-infra/hf_space/build/
+infra/cds_service/build/
