@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Callout, PageHeader, Section, Sources, Stat, Table } from "@/components/ui";
+import { Callout, caveatTone, PageHeader, Section, Sources, Stat, Table } from "@/components/ui";
 import { backtest } from "@/lib/data";
 import { ciPct, ciPoints, count, magnitude, pct, points, pValue, weeks } from "@/lib/format";
 
@@ -16,7 +16,7 @@ export default function BacktestPage() {
         lede="A pre-registered test on real public FDA and Medicaid data: did five public signals fire in the 52 weeks before real recalls more often than for matched products without a recall?"
       />
       {backtest.caveats.map((c) => (
-        <Callout key={c} tone="review">
+        <Callout key={c} tone={caveatTone(c)}>
           {c}
         </Callout>
       ))}

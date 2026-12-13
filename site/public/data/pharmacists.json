@@ -1,0 +1,123 @@
+{
+  "kind": "synthetic demo",
+  "caveats": [
+    "Synthetic data: Synthea members and fictional manufacturers only. Nothing here concerns a real manufacturer.",
+    "Signals are for review, not evidence of a quality defect.",
+    "Not medical advice. Any change is the pharmacist's and prescriber's decision."
+  ],
+  "sources": [
+    {
+      "file": "results/deploy/cds_sandbox_check.json",
+      "git_commit": "d30bf18e0c142a32e405cfdb438e3e42778bae2b",
+      "git_tree_clean": true,
+      "generated_at_utc": "2026-12-13T18:07:17+00:00"
+    }
+  ],
+  "manufacturers": [
+    "Halden Labs",
+    "Mireva Pharma",
+    "Ostrava Generics",
+    "Pellwick Labs"
+  ],
+  "service": {
+    "base_url": "https://switchback-cds-hooks.vercel.app",
+    "discovery_url": "https://switchback-cds-hooks.vercel.app/cds-services",
+    "service_url": "https://switchback-cds-hooks.vercel.app/cds-services/switchback-generic-quality",
+    "hook": "order-select"
+  },
+  "discovery": {
+    "services": [
+      {
+        "hook": "order-select",
+        "id": "switchback-generic-quality",
+        "title": "Generic quality: recalls and review signals (synthetic demo)",
+        "description": "Shows whether a selected generic product (synthetic NDC) is under a synthetic recall or has an open behavioral signal for review. Fictional manufacturers only."
+      }
+    ]
+  },
+  "examples": [
+    {
+      "label": "Order for the recalled synthetic NDC",
+      "code_system": "NDC",
+      "code": "99902-0101-30",
+      "cards": [
+        {
+          "summary": "Under recall (synthetic demo): metformin from Mireva Pharma",
+          "indicator": "warning",
+          "detail": "Synthetic recall SYN-RCL-0001 (Class II) covers NDC 99902-0101-30. Products with the same Orange Book TE code (AB) from other fictional manufacturers:\n- Halden Labs (synthetic NDC 99901-0101-30)\n- Ostrava Generics (synthetic NDC 99903-0101-30)\n- Pellwick Labs (synthetic NDC 99904-0101-30)\n\nAny change is the pharmacist's and prescriber's decision. Not medical advice.",
+          "source": {
+            "label": "Switchback (synthetic demo)",
+            "url": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Order for a synthetic NDC with an open review signal",
+      "code_system": "NDC",
+      "code": "99903-0202-30",
+      "cards": [
+        {
+          "summary": "Open review signal (synthetic demo): amlodipine from Ostrava Generics",
+          "indicator": "info",
+          "detail": "Illustrative demo signal: patient-driven switches away from this fictional product, of the kind the Signal Lab evaluates on synthetic data. Signal for review, not evidence of a quality defect. Fictional manufacturer, synthetic data.",
+          "source": {
+            "label": "Switchback (synthetic demo)",
+            "url": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals"
+          }
+        }
+      ]
+    },
+    {
+      "label": "Order coded with RxNorm (as the public sandbox sends it)",
+      "code_system": "RxNorm",
+      "code": "861007",
+      "cards": [
+        {
+          "summary": "Synthetic demo: metformin has a synthetic recall in the demo catalog",
+          "indicator": "info",
+          "detail": "This demo knows only synthetic NDCs from fictional manufacturers. The selected order (RxNorm 861007) is matched by molecule only: this card says nothing about the product actually ordered or dispensed, or about any real manufacturer.\n\nIn the demo, synthetic recall SYN-RCL-0001 (Class II) covers Mireva Pharma (fictional) NDC 99902-0101-30. Same Orange Book TE code (AB) from other fictional manufacturers:\n- Halden Labs (synthetic NDC 99901-0101-30)\n- Ostrava Generics (synthetic NDC 99903-0101-30)\n- Pellwick Labs (synthetic NDC 99904-0101-30)\n\nNot medical advice.",
+          "source": {
+            "label": "Switchback (synthetic demo)",
+            "url": "https://github.com/Gnanasudharsan/switchback-generic-quality-signals"
+          }
+        }
+      ]
+    }
+  ],
+  "sandbox_check": {
+    "pass": true,
+    "generated_at_utc": "2026-12-13T18:07:17+00:00",
+    "checks": [
+      {
+        "order": "Metformin hydrochloride 500 MG Oral Tablet",
+        "hook": "order-select",
+        "coding": {
+          "display": "Metformin hydrochloride 500 MG Oral Tablet",
+          "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "code": "861007"
+        },
+        "cards": [
+          {
+            "summary": "Synthetic demo: metformin has a synthetic recall in the demo catalog",
+            "indicator": "info"
+          }
+        ],
+        "expected_cards": 1,
+        "pass": true
+      },
+      {
+        "order": "amlodipine 5 MG Oral Tablet",
+        "hook": "order-select",
+        "coding": {
+          "display": "Amlodipine 5 MG Oral Tablet",
+          "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "code": "197361"
+        },
+        "cards": [],
+        "expected_cards": 0,
+        "pass": true
+      }
+    ]
+  }
+}

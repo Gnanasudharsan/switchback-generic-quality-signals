@@ -1,5 +1,6 @@
 // Typed access to the exported JSON snapshots (site/public/data). No numbers are typed by hand.
 import backtestJson from "@/public/data/backtest.json";
+import pharmacistsJson from "@/public/data/pharmacists.json";
 import recallJson from "@/public/data/recall_demo.json";
 import signalLabJson from "@/public/data/signal_lab.json";
 
@@ -117,6 +118,36 @@ export interface RecallDemo {
   };
 }
 
+export interface Card {
+  summary: string;
+  indicator: string;
+  detail: string;
+  source: { label: string; url: string };
+}
+
+export interface Pharmacists {
+  kind: string;
+  caveats: string[];
+  sources: Source[];
+  manufacturers: string[];
+  service: { base_url: string; discovery_url: string; service_url: string; hook: string };
+  discovery: { services: { hook: string; id: string; title: string; description: string }[] };
+  examples: { label: string; code_system: string; code: string; cards: Card[] }[];
+  sandbox_check: {
+    pass: boolean;
+    generated_at_utc: string;
+    checks: {
+      order: string;
+      hook: string | null;
+      coding: { system: string; code: string; display: string } | null;
+      cards: { summary: string; indicator: string }[];
+      expected_cards: number;
+      pass: boolean;
+    }[];
+  };
+}
+
 export const backtest = backtestJson as unknown as Backtest;
 export const signalLab = signalLabJson as unknown as SignalLab;
 export const recallDemo = recallJson as unknown as RecallDemo;
+export const pharmacists = pharmacistsJson as unknown as Pharmacists;

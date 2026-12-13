@@ -4,9 +4,9 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 export const NAV = [
   { href: "/backtest/", label: "Backtest" },
   { href: "/signal-lab/", label: "Signal Lab" },
-  { href: "/recall-response/", label: "Recall response" },
-  { href: "/methods/", label: "Methods" },
-  { href: "/data-sources/", label: "Data sources" },
+  { href: "/recall-drill/", label: "Recall drill" },
+  { href: "/pharmacists/", label: "For pharmacists" },
+  { href: "/methods/", label: "Methods & data" },
   { href: "/responsible-use/", label: "Responsible use" },
   { href: "/about/", label: "About" },
 ];

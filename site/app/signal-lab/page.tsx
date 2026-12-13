@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Callout, PageHeader, Section, Sources, Table } from "@/components/ui";
+import { Callout, caveatTone, PageHeader, Section, Sources, Table } from "@/components/ui";
 import { signalLab } from "@/lib/data";
 import { ciPct, count, pct } from "@/lib/format";
 
@@ -7,6 +7,9 @@ export const metadata: Metadata = { title: "Signal Lab" };
 
 export default function SignalLabPage() {
   const methods = Object.entries(signalLab.methods);
+  const families = Object.entries(signalLab.no_defect_family_wise);
+  const passing = families.filter(([, v]) => v.fails_20_percent_rule === false);
+  const acceptance = Object.entries(signalLab.acceptance.composite_detection);
   const detection = signalLab.detection.filter(
     (d) => d.method === "c_cox" || d.method === "composite",
   );
@@ -17,7 +20,7 @@ export default function SignalLabPage() {
         lede="A Monte Carlo test of behavioral signal methods on simulated dispensing data with planted defects of known size."
       />
       {signalLab.caveats.map((c) => (
-        <Callout key={c} tone="synthetic">
+        <Callout key={c} tone={caveatTone(c)}>
           {c}
         </Callout>
       ))}
@@ -25,6 +28,22 @@ export default function SignalLabPage() {
         Simulation plan {signalLab.plan_version}. Fictional manufacturers:{" "}
         {signalLab.manufacturers.join(", ")}. Molecules: {signalLab.molecules.join(", ")}.
       </p>
+
+      <Section id="finding" title="Finding">
+        <p>
+          {passing.length === 1 ? "Only " : ""}
+          {passing.map(([key]) => signalLab.methods[key]).join(", ") || "No method"}{" "}
+          {passing.length === 1 ? "passes" : "pass"} the pre-specified rule of at most 20% false
+          alarms across a year of monitoring with no defect. The composite{" "}
+          {signalLab.acceptance.met ? "met" : "did not meet"} its acceptance check of{" "}
+          {pct(signalLab.acceptance.target, 0)} detection:
+        </p>
+        <Table
+          caption="Composite detection in the acceptance scenarios (effect size, members, churn)."
+          head={["Scenario", "Detected"]}
+          rows={acceptance.map(([scenario, rate]) => [scenario, pct(rate, 0)])}
+        />
+      </Section>
 
       <Section id="false-alarms" title="False alarms when nothing is wrong">
         <Table

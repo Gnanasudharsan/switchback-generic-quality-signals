@@ -37,6 +37,13 @@ const TONE: Record<Tone, { label: string; className: string }> = {
   info: { label: "Note", className: "border-line" },
 };
 
+/** Label a caveat by what it says: synthetic-data notes, review-signal notes, or plain notes. */
+export function caveatTone(text: string): Tone {
+  if (/synthetic/i.test(text)) return "synthetic";
+  if (/for review/i.test(text)) return "review";
+  return "info";
+}
+
 export function Callout({ tone, children }: { tone: Tone; children: ReactNode }) {
   const t = TONE[tone];
   return (
