@@ -264,6 +264,7 @@ def subset_filter(subset: str, flags: dict[str, dict[str, bool]]) -> set[str] | 
         "without_publicity": lambda f: not f["publicity"],
         "patient_perceptible": lambda f: f["patient_perceptible"],
         "other_reasons": lambda f: not f["patient_perceptible"],
+        "resolved_event_firm": lambda f: f["s5_resolved"],
     }
     if subset not in rules:
         raise ValueError(f"unknown subset {subset}")

@@ -429,16 +429,17 @@ if __name__ == "__main__":
 def backtest(
     resamples: Annotated[int, typer.Option(help="Bootstrap and permutation resamples")] = 10_000,
 ) -> None:
-    """Phase 5: run analysis-v1 once on real data (protocol-v1); writes results/backtest/.
+    """Phase 5: run the analysis once on real data (protocol-v1); writes results/backtest/.
 
-    Refuses to run unless HEAD carries the tag ``analysis-v1`` and the tree is clean, so the
-    analysis code is fixed before any outcome data is computed (R-044.1).
+    Refuses to run unless HEAD carries the tag ``analysis-v1.1`` and the tree is clean, so the
+    analysis code is fixed before any outcome data is computed (R-044.1). ``analysis-v1`` was
+    stopped without results (D-024); ``analysis-v1.1`` carries its fix and D-025.
     """
     from switchback.backtest.run import git_tags_at_head, run_backtest
 
     provenance = current_provenance()
-    if "analysis-v1" not in git_tags_at_head() or not provenance.git_tree_clean:
-        typer.echo("refusing: HEAD must be tagged analysis-v1 with a clean tree", err=True)
+    if "analysis-v1.1" not in git_tags_at_head() or not provenance.git_tree_clean:
+        typer.echo("refusing: HEAD must be tagged analysis-v1.1 with a clean tree", err=True)
         raise typer.Exit(code=1)
     payload = run_backtest(load_settings(), typer.echo, n_resamples=resamples)
     typer.echo(f"backtest complete: primary decision {payload['primary'].get('decision')}")

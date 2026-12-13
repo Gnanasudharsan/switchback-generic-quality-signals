@@ -151,6 +151,15 @@ WHERE m.firm_id IS NOT NULL
 """
 
 
+# SA13 (D-025): the in-scope drug-quality (CGMP) warning letters (the Phase 4 target list:
+# drug-quality letters with a letter page; 638 at the Phase 4 crawl).
+DRUG_QUALITY_LETTERS_SQL = """
+SELECT letter_url
+FROM `{project}.sb_marts.fct_warning_letters`
+WHERE drug_quality AND letter_url IS NOT NULL
+"""
+
+
 def static_inputs(project: str, run: QueryFn, stage_dir: Path = STAGE_DIR) -> dict[str, list[Row]]:
     """Every input that does not depend on the unit list."""
     project = _checked(project)
@@ -178,7 +187,20 @@ def static_inputs(project: str, run: QueryFn, stage_dir: Path = STAGE_DIR) -> di
         "bulk_pairs": cached_query(
             "bulk_pairs", BULK_PAIRS_SQL.format(project=project), run, stage_dir
         ),
+        "drug_quality_letters": cached_query(
+            "drug_quality_letters", DRUG_QUALITY_LETTERS_SQL.format(project=project), run, stage_dir
+        ),
     }
+
+
+def is_cached(name: str, sql: str, stage_dir: Path = STAGE_DIR) -> bool:
+    """True if ``cached_query`` would answer ``sql`` from the cache without querying."""
+    digest = hashlib.sha256(sql.encode()).hexdigest()[:16]
+    meta_path = stage_dir / "queries" / f"{name}.json"
+    data_path = stage_dir / "queries" / f"{name}.jsonl.gz"
+    if not (meta_path.exists() and data_path.exists()):
+        return False
+    return bool(json.loads(meta_path.read_text()).get("sql_sha256_16") == digest)
 
 
 # --- Unit-dependent FAERS inputs -------------------------------------------------------------

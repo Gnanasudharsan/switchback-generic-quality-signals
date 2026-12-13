@@ -170,6 +170,7 @@ def event_flags(
             "publicity_c_nitrosamine": nitrosamine,
             "publicity": part_a or dsc_in_w or nitrosamine,
             "patient_perceptible": unit.event.get("primary_reason_category") in PATIENT_PERCEPTIBLE,
+            "s5_resolved": unit.s5_assessable,
         }
     return flags
 
@@ -231,11 +232,14 @@ def run_backtest(
         inputs[build] = index_inputs(
             weekly, ingredient, static["too_long"], static["sdud"], static["s5_actions"]
         )
+        inputs[build].drug_quality_letters = {
+            r["letter_url"] for r in static["drug_quality_letters"]
+        }
         progress.step(f"FAERS inputs {name}: {len(weekly)} unit-week rows")
 
     for build, units in builds.items():
         specs = [s for s in ALL_SPECS if s.unit_build == build]
-        bq_steps.run_s1(client, units, specs, inputs[build], run_query, log)
+        bq_steps.run_s1(client, units, specs, inputs[build], run_query, log, stage_dir)
         progress.step(f"S1 {build_name(build)}")
 
     mgps_summary: dict[str, Any] = {}
@@ -353,6 +357,15 @@ def assemble(
             },
             "unit_level_changes": unit_changes,
             "sa6_fractional_attribution": design.NOT_COMPUTABLE["sa6_fractional_attribution"],
+            "sa13_s5_drug_quality_letters_oai": {
+                "drug_quality_letters": len(static["drug_quality_letters"]),
+                "result": results["sa13_s5_drug_quality_letters_oai"],
+            },
+            "sa14_resolved_event_firms": {
+                "events_with_resolved_firm": sum(1 for f in flags.values() if f["s5_resolved"]),
+                "events": len(flags),
+                "result": results["sa14_resolved_event_firms"],
+            },
         },
         "sensitivity": sensitivity,
         "event_flags_counts": flag_counts,

@@ -78,6 +78,7 @@ class Inputs:
     s1: dict[tuple[object, ...], dict[str, list[int]]] = field(default_factory=dict)
     s1_assessable: dict[tuple[object, ...], set[str]] = field(default_factory=dict)
     mgps_eb05: dict[tuple[str, int], tuple[float, int]] = field(default_factory=dict)
+    drug_quality_letters: set[str] = field(default_factory=set)  # SA13 (D-024)
 
 
 def index_inputs(
@@ -299,12 +300,26 @@ def s5_result(
         for a in data.actions.get(unit.firm_id, [])
         if start <= a["action_date"] <= end
         and (include_inspections or a["action_type"] != "inspection_oai")
+        and in_s5_scope(a, spec, data)
     ]
     if not found:
         return SignalResult(False, n_alarms=0)
     first = min(a["action_date"] for a in found)
     available = min(a["available_date"] for a in found)
     return SignalResult(True, first, len(found), available)
+
+
+def in_s5_scope(action: dict[str, Any], spec: Spec, data: Inputs) -> bool:
+    """SA13 (D-024): only drug-quality warning letters and OAI inspections count."""
+    if spec.s5_scope == "all":
+        return True
+    if spec.s5_scope == "drug_quality_letters_oai":
+        if action["action_type"] == "inspection_oai":
+            return True
+        return action["action_type"] == "warning_letter" and (
+            action.get("source_url") in data.drug_quality_letters
+        )
+    raise ValueError(f"unknown S5 scope {spec.s5_scope}")
 
 
 def unit_signals(unit: BacktestUnit, spec: Spec, data: Inputs) -> dict[str, SignalResult]:

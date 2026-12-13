@@ -65,6 +65,7 @@ class Spec:
     s3_arl: float = 104.0
     s4_sd: float = 3.0
     subset: str = "all"  # matched sets kept for the metrics (see units.subset_filter)
+    s5_scope: str = "all"  # all | drug_quality_letters_oai (SA13, D-024)
     exploratory: bool = True
 
     @property
@@ -185,6 +186,21 @@ SENSITIVITY: tuple[Spec, ...] = (
         counting="latest_version_dedup",
     ),
     _sa("sa12_per_name", "D-015", "Per-name FAERS attribution", attribution="name_unique"),
+    # Added by D-025 (owner R-045) before any outcome result existed (the analysis-v1 run
+    # was stopped without results, D-024); part of analysis-v1.1.
+    _sa(
+        "sa13_s5_drug_quality_letters_oai",
+        "owner R-045; D-025",
+        "S5 counts only the 638 in-scope drug-quality (CGMP) warning letters and OAI "
+        "inspections (no import alerts, no other letters)",
+        s5_scope="drug_quality_letters_oai",
+    ),
+    _sa(
+        "sa14_resolved_event_firms",
+        "owner R-045; D-025",
+        "Primary restricted to matched sets whose event firm is resolved for S5",
+        subset="resolved_event_firm",
+    ),
 )
 
 NOT_COMPUTABLE: dict[str, str] = {

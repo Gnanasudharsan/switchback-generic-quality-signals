@@ -550,15 +550,22 @@ def test_assemble_and_write_all_on_a_synthetic_run(tmp_path: Path) -> None:
             "too_long_series": False,
             "publicity": False,
             "patient_perceptible": True,
+            "s5_resolved": i != 0,
         }
         for i in range(12)
     }
-    static = {"bulk_pairs": [{"firm_id": "F1", "ingredient_rxcui": "I1"}]}
+    static = {
+        "bulk_pairs": [{"firm_id": "F1", "ingredient_rxcui": "I1"}],
+        "drug_quality_letters": [{"letter_url": "https://fda.example/cgmp"}],
+    }
     payload = run.assemble(builds, signals, results, flags, static, set(), 0, {}, {})
     assert (
         payload["required"]["insufficient_data"]["events_without_any_firm_level_faers_series"] == 12
     )
     assert len(payload["sensitivity"]) == len(design.SENSITIVITY)
+    d025 = payload["required"]
+    assert d025["sa13_s5_drug_quality_letters_oai"]["drug_quality_letters"] == 1
+    assert d025["sa14_resolved_event_firms"]["events_with_resolved_firm"] == 11
     sham_row = next(r for r in payload["sensitivity"] if r["analysis_id"] == "sa9_sham_dates")
     assert sham_row["comparison"]["Any"]["events_assessable_at_both"] == 12
     inputs = {b: data for b in builds}
@@ -566,3 +573,161 @@ def test_assemble_and_write_all_on_a_synthetic_run(tmp_path: Path) -> None:
     for name in ("primary.json", "sensitivity.json", "units_primary.json", "COMPLETE"):
         assert (tmp_path / name).exists(), name
     assert len(list((tmp_path / "timelines").glob("*.svg"))) == 12
+
+
+# --- D-024 (S1 reuse, MaxSPRT speed) and D-025 (SA13, SA14) -------------------------------------
+
+SA13 = design.SPECS_BY_ID["sa13_s5_drug_quality_letters_oai"]
+SA14 = design.SPECS_BY_ID["sa14_resolved_event_firms"]
+
+
+def test_d025_specs_are_registered_exploratory_sensitivity_analyses() -> None:
+    assert SA13 in design.SENSITIVITY and SA14 in design.SENSITIVITY
+    assert SA13.exploratory and SA14.exploratory
+    assert PRIMARY.s5_scope == "all" and SA13.s5_scope == "drug_quality_letters_oai"
+    assert SA14.subset == "resolved_event_firm"
+    mapped = {a.analysis_id for a in plan.ANALYSES}
+    assert {"sa13_s5_drug_quality_letters_oai", "sa14_resolved_event_firms"} <= mapped
+
+
+def test_sa13_counts_only_drug_quality_letters_and_oai() -> None:
+    data = empty_inputs()
+    week = T0 - dt.timedelta(weeks=20)
+    letter = {"action_type": "warning_letter", "action_date": week, "available_date": week}
+    data.actions["F1"] = [
+        {**letter, "source_url": "https://fda.example/other-letter"},
+        {"action_type": "import_alert", "action_date": week, "available_date": week},
+    ]
+    assert analysis.s5_result(unit(), PRIMARY, data).fired
+    assert analysis.s5_result(unit(), SA13, data).fired is False
+    data.drug_quality_letters = {"https://fda.example/cgmp-letter"}
+    data.actions["F1"].append({**letter, "source_url": "https://fda.example/cgmp-letter"})
+    result = analysis.s5_result(unit(), SA13, data)
+    assert result.fired and result.n_alarms == 1
+    oai = {"action_type": "inspection_oai", "action_date": week, "available_date": week}
+    data.actions["F1"] = [oai]
+    assert analysis.s5_result(unit(), SA13, data).fired
+    assert analysis.s5_result(unit(), SA13, data, include_inspections=False).fired is False
+    assert analysis.s5_result(unit(s5=False), SA13, data).fired is None
+
+
+def test_sa13_letter_without_url_never_matches() -> None:
+    data = empty_inputs()
+    data.drug_quality_letters = {"https://fda.example/cgmp-letter"}
+    week = T0 - dt.timedelta(weeks=5)
+    data.actions["F1"] = [
+        {"action_type": "warning_letter", "action_date": week, "available_date": week}
+    ]
+    assert analysis.s5_result(unit(), SA13, data).fired is False
+    assert "letter_url IS NOT NULL" in warehouse.DRUG_QUALITY_LETTERS_SQL
+
+
+def test_sa14_subset_keeps_resolved_event_firms() -> None:
+    flags = {"A": {"s5_resolved": True}, "B": {"s5_resolved": False}}
+    assert units.subset_filter("resolved_event_firm", flags) == {"A"}
+
+
+def test_is_cached_matches_identical_sql_only(tmp_path: Path) -> None:
+    warehouse.cached_query("q", "SELECT 1", lambda _: [{"x": 1}], tmp_path)
+    assert warehouse.is_cached("q", "SELECT 1", tmp_path)
+    assert not warehouse.is_cached("q", "SELECT 2", tmp_path)
+    assert not warehouse.is_cached("missing", "SELECT 1", tmp_path)
+
+
+class _NoQueryClient:
+    project = "demo-project"
+
+
+def _seed_s1_cache(tmp_path: Path, data: Inputs) -> tuple[Any, list[dict[str, Any]]]:
+    """Write the upload and detection cache that an earlier run would have left."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    from switchback.backtest import bq_steps
+    from switchback.signals import arima
+
+    tag = bq_steps.short_hash(PRIMARY.s1_model_key)
+    rows = bq_steps.series_rows([unit()], PRIMARY, data, {"E1"})
+    path = tmp_path / "uploads" / f"s1_series_{tag}.parquet"
+    path.parent.mkdir(parents=True)
+    pq.write_table(pa.Table.from_pylist(rows, schema=bq_steps.SERIES_SCHEMA), path)
+    model = f"demo-project.{warehouse.SCRATCH_DATASET}.s1_model_{tag}"
+    series = f"demo-project.{warehouse.SCRATCH_DATASET}.s1_series_{tag}"
+    sql = arima.detect_sql(model, series, PRIMARY.s1_threshold, PRIMARY.windows.detection)
+    week = dt.datetime.combine(T0 - dt.timedelta(weeks=3), dt.time())
+    detections = [{"series_key": "E1", "week_start": week}]
+    key = analysis.s1_detect_key(PRIMARY)
+    warehouse.cached_query(
+        f"s1_detect_{bq_steps.short_hash(key)}", sql, lambda _: detections, tmp_path
+    )
+    return key, rows
+
+
+def test_s1_reuses_cached_detections_without_training(tmp_path: Path) -> None:
+    from switchback.backtest import bq_steps
+
+    data = empty_inputs()
+    data.weekly[("E1", "firm_unique", "all")] = flat(1)
+    key, _ = _seed_s1_cache(tmp_path, data)
+
+    def no_query(sql: str) -> list[dict[str, Any]]:
+        raise AssertionError("no query expected when series and detections are cached")
+
+    bq_steps.run_s1(_NoQueryClient(), [unit()], [PRIMARY], data, no_query, print, tmp_path)
+    assert data.s1[key] == {"E1": [-3]}
+    assert data.s1_assessable[key] == {"E1"}
+
+
+def test_s1_does_not_reuse_when_the_series_changed(tmp_path: Path) -> None:
+    from switchback.backtest import bq_steps
+
+    data = empty_inputs()
+    data.weekly[("E1", "firm_unique", "all")] = flat(1)
+    _seed_s1_cache(tmp_path, data)
+    data.weekly[("E1", "firm_unique", "all")] = flat(2)
+    rows = bq_steps.series_rows([unit()], PRIMARY, data, {"E1"})
+    tag = bq_steps.short_hash(PRIMARY.s1_model_key)
+    assert not bq_steps.same_upload(rows, bq_steps.SERIES_SCHEMA, f"s1_series_{tag}", tmp_path)
+
+
+def _reference_type_one_error(cv: float, horizon: float, min_events: int = 1) -> float:
+    """The analysis-v1 implementation (pure-Python loop), kept as the D-024 reference."""
+    import math
+
+    from scipy.stats import poisson
+
+    from switchback.signals import maxsprt
+
+    times: list[tuple[float, int]] = []
+    k = min_events
+    while True:
+        a = maxsprt.boundary(k, cv)
+        if a > horizon:
+            times.append((horizon, k))
+            break
+        if a > 0:
+            times.append((a, k))
+        k += 1
+    dist = [1.0]
+    t_prev = 0.0
+    for t, limit in times:
+        new = [0.0] * limit
+        for n_prev, p in enumerate(dist):
+            if p == 0.0:
+                continue
+            for j in range(limit - n_prev):
+                new[n_prev + j] += p * poisson.pmf(j, t - t_prev)
+        dist = new
+        t_prev = t
+    assert not math.isnan(sum(dist))
+    return 1.0 - sum(dist)
+
+
+@pytest.mark.parametrize("horizon", [1.0, 5.2, 12.7, 30.0])
+@pytest.mark.parametrize("cv", [2.0, 3.0, 4.5])
+def test_maxsprt_vectorized_matches_the_analysis_v1_loop(horizon: float, cv: float) -> None:
+    from switchback.signals import maxsprt
+
+    assert maxsprt.type_one_error(cv, horizon) == pytest.approx(
+        _reference_type_one_error(cv, horizon), abs=1e-12
+    )

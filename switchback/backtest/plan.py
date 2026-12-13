@@ -87,6 +87,14 @@ ANALYSES: tuple[Analysis, ...] = (
              "sa11_dedup_counting, sa12_per_name", "analysis.unit_level_changes"),
     Analysis("sa12_per_name", "D-015", "Per-name vs firm-level attribution; unit-level and "
              "conclusion changes", "sa12_per_name", "analysis.unit_level_changes"),
+    Analysis("sa13_s5_drug_quality_letters_oai", "owner R-045; D-025",
+             "S5 and the composite with only drug-quality (CGMP) warning letters and OAI "
+             "inspections; conclusion changes", "sa13_s5_drug_quality_letters_oai",
+             "analysis.s5_result, analysis.in_s5_scope, analysis.conclusion_changes"),
+    Analysis("sa14_resolved_event_firms", "owner R-045; D-025",
+             "Primary restricted to matched sets whose event firm is resolved for S5; "
+             "conclusion changes", "sa14_resolved_event_firms",
+             "units.subset_filter, analysis.conclusion_changes"),
 )  # fmt: skip
 
 

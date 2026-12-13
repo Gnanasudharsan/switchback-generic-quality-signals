@@ -23,7 +23,13 @@ import pyarrow.parquet as pq
 from switchback.backtest.analysis import Inputs, faers_assessable, s1_detect_key, total_series
 from switchback.backtest.design import Spec
 from switchback.backtest.units import BacktestUnit, as_date
-from switchback.backtest.warehouse import SCRATCH_DATASET, STAGE_DIR, Row, cached_query
+from switchback.backtest.warehouse import (
+    SCRATCH_DATASET,
+    STAGE_DIR,
+    Row,
+    cached_query,
+    is_cached,
+)
 from switchback.signals import arima, mgps
 
 Log = Callable[[str], None]
@@ -74,6 +80,17 @@ BLOCKS_SCHEMA = pa.schema(
 )
 
 
+def same_upload(
+    rows: list[Row], schema: pa.Schema, table: str, stage_dir: Path = STAGE_DIR
+) -> bool:
+    """True if the last upload of ``table`` from this stage dir had exactly these rows."""
+    path = stage_dir / "uploads" / f"{table}.parquet"
+    if not path.exists():
+        return False
+    previous = pq.read_table(path).to_pylist()
+    return bool(previous == pa.Table.from_pylist(rows, schema=schema).to_pylist())
+
+
 def upload_units(client: Any, units: list[BacktestUnit], name: str) -> str:
     rows = [
         {
@@ -114,6 +131,7 @@ def run_s1(
     data: Inputs,
     run_query: Callable[[str], list[Row]],
     log: Log,
+    stage_dir: Path = STAGE_DIR,
 ) -> None:
     """Fill ``data.s1`` and ``data.s1_assessable`` for every detection key of ``specs``.
 
@@ -133,22 +151,40 @@ def run_s1(
         detect_needed = {s1_detect_key(s): s for s in group}
         if all(k in data.s1 for k in detect_needed):
             continue
-        log(f"  S1 model {tag}: {len(union)} series, {len(detect_needed)} detection runs")
-        series_table = upload(
-            client, series_rows(units, group[0], data, union), SERIES_SCHEMA, f"s1_series_{tag}"
-        )
+        rows = series_rows(units, group[0], data, union)
+        series_name = f"s1_series_{tag}"
+        series_table = f"{client.project}.{SCRATCH_DATASET}.{series_name}"
         model = f"{client.project}.{SCRATCH_DATASET}.s1_model_{tag}"
-        run_query(
-            arima.model_sql(
-                model, series_table, sa10=not group[0].s1_clean, baseline=group[0].windows.baseline
-            )
+        detect_sqls = {
+            key: arima.detect_sql(model, series_table, spec.s1_threshold, spec.windows.detection)
+            for key, spec in detect_needed.items()
+        }
+        reusable = same_upload(rows, SERIES_SCHEMA, series_name, stage_dir) and all(
+            is_cached(f"s1_detect_{short_hash(key)}", sql, stage_dir)
+            for key, sql in detect_sqls.items()
         )
-        for detect_key, spec in detect_needed.items():
-            sql = arima.detect_sql(model, series_table, spec.s1_threshold, spec.windows.detection)
-            rows = cached_query(f"s1_detect_{short_hash(detect_key)}", sql, run_query)
+        if reusable:
+            # D-024: identical series and identical detection SQL, so the cached detections are
+            # those of this model; the model is not trained again.
+            log(f"  S1 model {tag}: {len(union)} series, detections reused from the cache")
+        else:
+            log(f"  S1 model {tag}: {len(union)} series, {len(detect_needed)} detection runs")
+            series_table = upload(client, rows, SERIES_SCHEMA, series_name, stage_dir)
+            run_query(
+                arima.model_sql(
+                    model,
+                    series_table,
+                    sa10=not group[0].s1_clean,
+                    baseline=group[0].windows.baseline,
+                )
+            )
+        for detect_key, sql in detect_sqls.items():
+            detections = cached_query(
+                f"s1_detect_{short_hash(detect_key)}", sql, run_query, stage_dir
+            )
             t0_of = {u.unit_id: u.t0 for u in units}
             anomalous: dict[str, list[int]] = defaultdict(list)
-            for row in rows:
+            for row in detections:
                 key = row["series_key"]
                 if key in assessable_by_detect[detect_key]:
                     week = (as_date(row["week_start"]) - t0_of[key]).days // 7

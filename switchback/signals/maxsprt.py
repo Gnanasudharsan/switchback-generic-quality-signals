@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 
+import numpy as np
 from scipy.optimize import brentq
 from scipy.stats import poisson
 
@@ -56,21 +57,21 @@ def type_one_error(cv: float, horizon: float, min_events: int = 1) -> float:
         k += 1
         if k > 10_000:
             break
-    # dist[n] = P(N(t) = n and no signal so far), for n below the current limit
-    dist = [1.0]
+    # dist[n] = P(N(t) = n and no signal so far), for n below the current limit. Each step
+    # convolves dist with the Poisson pmf of the step (one numpy array; terms whose pmf
+    # underflows to 0.0 are dropped, which changes nothing numerically). D-024: the earlier
+    # pure-Python double loop gave the same numbers but grew roughly with the cube of horizon.
+    dist = np.array([1.0])
     t_prev = 0.0
     for t, limit in times:
-        step = t - t_prev
-        size = limit
-        new = [0.0] * size
-        for n_prev, p in enumerate(dist):
-            if p == 0.0:
-                continue
-            for j in range(size - n_prev):
-                new[n_prev + j] += p * poisson.pmf(j, step)
-        dist = new
+        pmf = poisson.pmf(np.arange(limit), t - t_prev)
+        nonzero = np.flatnonzero(pmf)
+        pmf = pmf[: nonzero[-1] + 1] if nonzero.size else pmf[:1]
+        dist = np.convolve(dist, pmf)[:limit]
+        if dist.size < limit:
+            dist = np.pad(dist, (0, limit - dist.size))
         t_prev = t
-    return 1.0 - sum(dist)
+    return float(1.0 - dist.sum())
 
 
 def critical_value(horizon: float, alpha: float = 0.05, min_events: int = 1) -> float:

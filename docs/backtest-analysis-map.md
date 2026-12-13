@@ -1,8 +1,8 @@
-# Backtest analysis map (analysis-v1)
+# Backtest analysis map (analysis-v1.1)
 
 Every pre-registered metric and every required sensitivity analysis, mapped to the code that
 computes it. Generated from `switchback/backtest/plan.py` and `switchback/backtest/design.py`
-before the `analysis-v1` tag and before any outcome data was computed. Operational details are
+before the `analysis-v1` tag (updated for `analysis-v1.1`: D-024, D-025) and before any outcome data was computed. Operational details are
 in D-019 and D-023.
 
 ## Required analyses
@@ -32,6 +32,8 @@ in D-019 and D-023.
 | `sa10_arima_options` | protocol 9 | ARIMA_PLUS without cleaning | sa10_arima_no_cleaning | arima.model_sql(sa10=True) |
 | `sa11_dedup` | D-012 | latest_version_dedup vs api_equivalent for the bulk series; unit-level and conclusion changes for affected events and controls | sa11_dedup_counting, sa12_per_name | analysis.unit_level_changes |
 | `sa12_per_name` | D-015 | Per-name vs firm-level attribution; unit-level and conclusion changes | sa12_per_name | analysis.unit_level_changes |
+| `sa13_s5_drug_quality_letters_oai` | owner R-045; D-025 | S5 and the composite with only drug-quality (CGMP) warning letters and OAI inspections; conclusion changes | sa13_s5_drug_quality_letters_oai | analysis.s5_result, analysis.in_s5_scope, analysis.conclusion_changes |
+| `sa14_resolved_event_firms` | owner R-045; D-025 | Primary restricted to matched sets whose event firm is resolved for S5; conclusion changes | sa14_resolved_event_firms | units.subset_filter, analysis.conclusion_changes |
 
 ## Analysis specs
 
@@ -65,6 +67,8 @@ Each spec changes only the fields its protocol row names; everything else equals
 | `sa10_arima_no_cleaning` | protocol 9 SA10 | ARIMA_PLUS without spike cleaning and step-change adjustment (`s1_clean=False`) |
 | `sa11_dedup_counting` | D-012 | Per-name attribution with latest-version dedup counts for the bulk series (compared with sa12_per_name) (`attribution='name_unique'`, `counting='latest_version_dedup'`) |
 | `sa12_per_name` | D-015 | Per-name FAERS attribution (`attribution='name_unique'`) |
+| `sa13_s5_drug_quality_letters_oai` | owner R-045; D-025 | S5 counts only the 638 in-scope drug-quality (CGMP) warning letters and OAI inspections (no import alerts, no other letters) (`s5_scope='drug_quality_letters_oai'`) |
+| `sa14_resolved_event_firms` | owner R-045; D-025 | Primary restricted to matched sets whose event firm is resolved for S5 (`subset='resolved_event_firm'`) |
 
 Not computable: `sa6_fractional_attribution`: Not computable with aggregate FAERS access (D-009).
 
