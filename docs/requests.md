@@ -556,7 +556,7 @@ Owner instruction (summary; full text in the session): before any real outcome d
 |---|---|---|---|
 | R-044.1 | Re-read protocol, D-001–D-022, ledger; map metrics and SAs to code; synthetic suite; tag `analysis-v1` before any real-data run | done: map in `docs/backtest-analysis-map.md` (from `backtest/plan.py`, `design.py`); clarifications D-023; every query validated by BigQuery dry run and S1 run end to end on a synthetic series (`results/backtest_dry_run.json`); full synthetic suite green; tag `analysis-v1` on this commit, pushed before the run | (this commit), tag `analysis-v1` |
 | R-044.2 | SA3(b): ingest FDA drug safety communications only (option A); commit the ingredient-matching rule for DSC titles with tests and example matches/non-matches before `analysis-v1`; report DSC coverage by year 2012–2024; limitation: press announcements and general media are not captured, so SA3(b) is a partial publicity control | done: rule `backtest/dsc_match.py`, tests `tests/unit/test_dsc.py`, examples in `docs/dsc-matching-rule.md`; 189 DSCs 2012–2024 with counts per year in `results/dsc_coverage.json`; matches `results/dsc_ingredient_matches.json`; 2012–2019 via the Wayback captures FDA's index links (D-023); limitation recorded in D-023 and to be repeated in the results write-up | (this commit) |
-| R-044.3 | Run analysis-v1 once on real data; results with commit, tag, snapshot dates, seeds | in progress: the `analysis-v1` run (22:38 UTC) stalled in S3b and was stopped without results (D-024, R-046); rerun once as `analysis-v1.1` | |
+| R-044.3 | Run analysis-v1 once on real data; results with commit, tag, snapshot dates, seeds | done: `analysis-v1` stopped without results (D-024); `analysis-v1.1` run once, 2026-12-13 01:16–02:09 UTC, exit 0; `results/backtest/` stamped with commit 0d9ddb1, clean tree, tag, snapshot 2026-12-09, seeds | (results commit) |
 | R-044.4 | Outputs and Phase 5 summary; no phase-5 tag | pending | |
 
 ## R-045 — Review of D-023: SA13, firm-resolution check, S4 and DSC wording, 2026-12-12
@@ -578,4 +578,19 @@ Owner instruction: "Stop and fix", answering the proposal to stop the `analysis-
 |---|---|---|---|
 | R-046.1 | Stop the run | done 01:12 UTC; no results file written | |
 | R-046.2 | Log the bug and the new analyses before any result | done: D-024 (bug), D-025 (SA13, SA14) | (this commit) |
-| R-046.3 | Fix, test, tag `analysis-v1.1`, run once | pending | |
+| R-046.3 | Fix, test, tag `analysis-v1.1`, run once | done: CI green on 0d9ddb1, tag `analysis-v1.1`; run 01:16–02:09 UTC, exit 0, completion marker; results committed | 0d9ddb1, tag `analysis-v1.1`, (results commit) |
+
+## R-047 — Unattended run (about 12 hours): finish Phase 5, then start Phase 6, 2026-12-13
+
+Owner instruction (summary; full text in the session). **A. Rules:** re-read CLAUDE.md, requests, deviations, protocol now and after any compaction; never wait for an answer; take the most reasonable reversible option and record it here as "decided unattended - pending owner review"; STOP on anything irreversible or protocol-changing (deleting cloud resources, billing, history rewrites, force-push, changing any threshold/window/metric/seed/event set, or re-running the backtest because of what results show), record it as blocked and do other allowed work; keep the Mac awake, disk guard 20 GB; small commits, CI green; no phase-5 or phase-6 tag; standing rules. **B. Finish Phase 5:** let the run finish (operational fixes only; a real bug gets a deviation, before- and after-fix results kept; a logic-changing fix is blocked); confirm the drug-quality letter count SA13 read vs 638; write `docs/backtest-results.md` (primary metrics with uncertainty and Holm-adjusted p-values; every sensitivity analysis with "does any conclusion change?"; robustness table robust / fragile / not supported; limitations; null results stated plainly; real manufacturers only with factual public records, signals for review); timelines, tables, numbers trace, README, CHANGELOG draft, failed-steps table; Phase 5 summary; no tag. **C. If time remains, Phase 6 (synthetic only):** commit `docs/simulation-plan.md` frozen with a hash before any Monte Carlo run; then build the Synthea + dispensing simulator and behavioral signal methods with unit tests, sized for the machine and the sandbox; Monte Carlo only after the plan is committed; report where methods fail; no tag. **D. When back:** short status at the top of this file and in the final message.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-047.A | Rules for working unattended | in progress: docs re-read 01:20 UTC; keep-awake on; disk guard 20 GB (33 GB free at start); nothing committed while the run could still write results | |
+| R-047.B1 | Let the run finish; operational fixes only | done: exit 0 at 02:09 UTC, no restart or fix needed | (results commit) |
+| R-047.B2 | SA13 drug-quality letter count vs 638 | pending | |
+| R-047.B3 | `docs/backtest-results.md` | pending | |
+| R-047.B4 | Timelines, tables, numbers trace, README, CHANGELOG, failed steps | pending | |
+| R-047.B5 | Phase 5 summary, no tag | pending | |
+| R-047.C | Phase 6 (plan frozen by hash first) | pending | |
+| R-047.D | Status at the top of this file and in the final message | pending | |
