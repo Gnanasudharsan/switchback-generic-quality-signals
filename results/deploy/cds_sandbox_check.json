@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "git_commit": "47f1936d4a1dbe24a3772c7ed2b4b06e7543a875",
+    "git_tree_clean": false,
+    "generated_at_utc": "2026-12-13T18:06:37+00:00",
+    "tool": "@playwright/test chromium, sandbox https://sandbox.cds-hooks.org/?serviceDiscoveryURL=https://switchback-cds-hooks.vercel.app/cds-services"
+  },
+  "discovery_url": "https://switchback-cds-hooks.vercel.app/cds-services",
+  "checks": [
+    {
+      "order": "Metformin hydrochloride 500 MG Oral Tablet",
+      "hook": "order-select",
+      "fhir_server": "https://launch.smarthealthit.org/v/r4/fhir",
+      "coding": {
+        "display": "Metformin hydrochloride 500 MG Oral Tablet",
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "861007"
+      },
+      "service_calls": 2,
+      "http_status": 200,
+      "cards": [
+        {
+          "summary": "Synthetic demo: metformin has a synthetic recall in the demo catalog",
+          "indicator": "info"
+        }
+      ],
+      "cards_rendered_in_sandbox": true,
+      "expected_cards": 1,
+      "pass": true
+    },
+    {
+      "order": "amlodipine 5 MG Oral Tablet",
+      "hook": "order-select",
+      "fhir_server": "https://launch.smarthealthit.org/v/r4/fhir",
+      "coding": {
+        "display": "Amlodipine 5 MG Oral Tablet",
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "197361"
+      },
+      "service_calls": 2,
+      "http_status": 200,
+      "cards": [],
+      "cards_rendered_in_sandbox": true,
+      "expected_cards": 0,
+      "pass": true
+    }
+  ],
+  "pass": true
+}
