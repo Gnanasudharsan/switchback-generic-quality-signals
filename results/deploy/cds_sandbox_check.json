@@ -1,8 +1,8 @@
 {
   "provenance": {
-    "git_commit": "47f1936d4a1dbe24a3772c7ed2b4b06e7543a875",
-    "git_tree_clean": false,
-    "generated_at_utc": "2026-12-13T18:06:37+00:00",
+    "git_commit": "d30bf18e0c142a32e405cfdb438e3e42778bae2b",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T18:07:17+00:00",
     "tool": "@playwright/test chromium, sandbox https://sandbox.cds-hooks.org/?serviceDiscoveryURL=https://switchback-cds-hooks.vercel.app/cds-services"
   },
   "discovery_url": "https://switchback-cds-hooks.vercel.app/cds-services",
