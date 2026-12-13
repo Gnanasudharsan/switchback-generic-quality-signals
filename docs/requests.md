@@ -776,3 +776,21 @@ printed, sandbox test, Looker Studio click-steps, Playwright and Lighthouse on p
 | U-47 | Routes renamed: `/recall-response/` → `/recall-drill/`; `/data-sources/` merged into `/methods/` (Methods & data) | Matches the page list in R-049; the old routes were never deployed | Keep |
 | U-48 | Looker report on factual public records only (timeline + firm name + FDA link), owner's credentials, link sharing | Rule: real manufacturers only with factual public records | Keep |
 | U-49 | `huggingface_hub` added for the Space attempt, then removed when the Space was not possible | No unused dependency | Keep |
+
+## R-050 — Wait for Looker; exact click-steps; live vs extract; runbook refresh step, 2026-12-13
+
+Owner: hold the `phase-8` tag until the Looker Studio report exists. Give exact click-steps
+(project, dataset, tables: public-data marts only, no synthetic member data; 3–4 charts with
+fields; sharing setting), say whether to use a live BigQuery connection or Looker Studio's
+"Extract data" connector given sandbox expiry, and add the refresh step to `docs/runbook.md`.
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-050.1 | Wait for Looker before tagging `phase-8` | in progress: no tag; waiting for the owner's report link | |
+| R-050.2 | Exact click-steps: project, dataset, tables, 3–4 charts with fields, sharing | done: `docs/looker-studio.md` (`switchback-sbx-12012012`, `sb_marts.mart_regulatory_timeline` + `dim_firm`; scorecards, time series, recalls by reason and class, linked records table; anyone with the link can view) | (this commit) |
+| R-050.3 | Live connection or Extract data | done: Extract data, auto update off, refreshed by hand after a rebuild (survives expiry, no per-viewer quota, dated snapshot) | (this commit) |
+| R-050.4 | Refresh step in `docs/runbook.md` | done: "Looker Studio report refresh" section; rebuild steps corrected (`resolve-firms`, `make models` now implemented) | (this commit) |
+
+Note: the earliest expiry the owner cited (2027-02-07) is the `raw_*` inputs; `sb_marts`, which the
+report reads, expires 2027-02-10 (checked 2026-12-13).
+
