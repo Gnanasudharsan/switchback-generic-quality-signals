@@ -592,5 +592,7 @@ Owner instruction (summary; full text in the session). **A. Rules:** re-read CLA
 | R-047.B3 | `docs/backtest-results.md` | done: primary, required and other sensitivity analyses each with a conclusion check, robustness table, limitations; D-026 found while reading the results (decided unattended: logged, not fixed, blocked) | (this commit) |
 | R-047.B4 | Timelines, tables, numbers trace, README, CHANGELOG, failed steps | done: 684 charts from the run; generated tables and linked event index (`infra/audit/backtest_report.py`); numbers trace; README status; CHANGELOG draft; `docs/phase-5-failed-steps.md` | (this commit) |
 | R-047.B5 | Phase 5 summary, no tag | pending | |
-| R-047.C | Phase 6 (plan frozen by hash first) | pending | |
+| R-047.C1 | `docs/simulation-plan.md` committed and frozen by hash before any Monte Carlo run | done: version 1, SHA-256 `ec798acbd794693381e1bb18d47164a97d4577bb3f931359f53e1635e9908dc0` (`docs/simulation-plan.sha256`); the runner refuses a different hash | (this commit) |
+| R-047.C2 | Synthea + dispensing simulator + behavioral signal methods with unit tests | pending | |
+| R-047.C3 | Monte Carlo evaluation after the plan; failure regions | pending | |
 | R-047.D | Status at the top of this file and in the final message | pending | |
