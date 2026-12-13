@@ -14,4 +14,7 @@ Every step that failed or had to be redone in Phase 6, with the fix. Deviations 
 | 7 | `.gitignore` | `synthea/` also ignored `sim/synthea/VERSION` | Ignore `data/synthea/`, un-ignore `sim/synthea/` | 1b75d63 |
 | 8 | Results steps | Each results file dirtied the tree for the next CLI step | Committed between steps | 50ba943, bec6aff |
 | 9 | Evaluation provenance | `evaluation.json` recorded a dirty tree (provenance captured after the SVGs were written) | Provenance captured first; re-run identical | D-029 |
-| 10 | (d), (e), composite | ~100% family-wise false alarms on no-defect replicates; switch-rate drift in the simulator | **Not fixed** (would change the simulator or a method after results); blocked pending owner | D-030 |
+| 10 | (d), (e), composite | ~100% family-wise false alarms on no-defect replicates; switch-rate drift in the simulator | Diagnosed as a simulator cold-start bug (owner R-048.C1); fixed in plan v2 by a warm-up | D-030, D-032 |
+| 11 | v2 timing step | Stockout marker −1 collided with warm-up week −1 (manufacturer −1; `bincount` error) | Marker changed to −10⁶; v1 draws verified identical; regression test | D-033, 6310531 |
+| 12 | v2 code commit | `ruff format --check` piped through `tail` hid a formatting failure | Formatted and pushed before CI ran on it; checks no longer piped without `pipefail` | bd61457 |
+| 13 | Site export CI | Prettier checked the generated JSON in `site/public/data` | Generated JSON added to `.prettierignore` | 76e8f73 |

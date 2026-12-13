@@ -34,7 +34,7 @@ Switchback is an open, reproducible attempt to do that, built to be checked rath
 | 3 | Identity resolution and Dataform models | **done** ([data catalog: Phase 3 models](docs/data-catalog.md#phase-3-models-identity-and-marts), [ADR 0004](docs/adr/0004-firm-entity-resolution.md), [ADR 0005](docs/adr/0005-dataform-model-layers.md), [failed steps](docs/phase-3-failed-steps.md)) |
 | 4 | Warning-letter extraction (auto-evaluated) | **done** ([evaluation](docs/warning-letter-evaluation.md#results-frozen-prompt-v4), [ADR 0006](docs/adr/0006-warning-letter-extraction.md), [failed steps](docs/phase-4-failed-steps.md)) |
 | 5 | Historical backtest | **done** (tag `phase-5`): no detectable early signal ([results](docs/backtest-results.md), [tables](docs/backtest-results-tables.md), [event index](docs/backtest-event-index.md), [failed steps](docs/phase-5-failed-steps.md)); D-026 corrected S4 reported post hoc (D-031) |
-| 6 | Synthetic members and behavioral signals | **in progress, pending owner review** (no tag): simulator, methods and Monte Carlo evaluation done ([results](docs/simulation-results.md), [tables](docs/simulation-results-tables.md), [plan](docs/simulation-plan.md), [failed steps](docs/phase-6-failed-steps.md)); D-030 open |
+| 6 | Synthetic members and behavioral signals | **in progress, pending owner review** (no tag): plan v2 run done ([results](docs/simulation-results.md), [v2 tables](docs/simulation-results-tables-v2.md), [plan v2](docs/simulation-plan-v2.md), [failed steps](docs/phase-6-failed-steps.md)) |
 | 7 | Recall response, FHIR, CDS Hooks, AI drafts | **in progress** (no tag; synthetic data only): recall-response CLI and API, synthetic FHIR R4 bundle, CDS Hooks service, guardrailed outreach drafts ([demo results](results/recall/demo_response.json)) |
 | 8 | Website, dashboard, deployment | **prep** (no deploy, no tag): static Next.js site with every number read from exported JSON (`switchback export-site`) |
 | 9 | Hardening, docs, release | not started |
@@ -50,7 +50,7 @@ conditional on the 98 recalls that hit and is not evidence of general early warn
 not evidence of a quality defect; FAERS reports do not establish causation. Phase 4 scores are in
 `results/` (see the evaluation write-up).
 
-**Phase 6 so far** (`results/simulation/v1/evaluation.json`; synthetic data, fictional manufacturers only): of the pre-specified behavioral methods, only the Cox comparison against concurrent manufacturers both detected planted defects (RR ≥ 2, ≥ 20,000 members) and kept no-defect false alarms low (11.7% of replicates). CUSUM/MaxSPRT, empirical Bayes and the composite alarmed in 98–100% of no-defect replicates, so the composite's met acceptance target is not a detection claim (D-030). Every number here is generated from a results file
+**Phase 6** (`results/simulation/v2/evaluation.json`, plan v2; synthetic data, fictional manufacturers only): after fixing a simulator start-up bug (D-030), only the Cox comparison against concurrent manufacturers passes the 20% family-wise false-alarm rule (11.6% of no-defect replicates, 95% CI 9.6–13.8); it detects RR 2 defects in 47–88% of replicates at 20,000+ members and RR 3 in 90–100%. The composite alarms in 74% of no-defect replicates and misses the 80% acceptance target. Every number here is generated from a results file
 in this repo and traced in [docs/numbers-trace.md](docs/numbers-trace.md).
 
 ## Stack

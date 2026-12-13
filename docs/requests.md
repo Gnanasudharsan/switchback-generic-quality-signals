@@ -666,7 +666,14 @@ and in the final message.
 | R-048.B3 | Lead time conditional on the 98 hits | done: stated in summary, primary results, robustness table, README | (this commit) |
 | R-048.B4 | Docs, then tag `phase-5` if CI green | done: CI green on 086de07; annotated tag `phase-5` on 086de07 pushed | 086de07 |
 | R-048.C1 | Diagnose D-030 | done: simulator bug (cold start), evidence in `results/simulation/v1/d030_diagnosis.json` | e746acf, 5357d6d |
-| R-048.C2 | `docs/simulation-plan-v2.md` committed and hashed before any v2 replicate | done: SHA-256 `7039c796…1917c302f` (D-032) | (this commit) |
+| R-048.C2 | `docs/simulation-plan-v2.md` committed and hashed before any v2 replicate | done: SHA-256 `7039c796…1917c302f` (D-032) | 63df630 |
+| R-048.C3 | Run v2, results v2 with v1 comparison, Phase 6 summary; no tag | done: 4,500 replicates (exit 0); `results/simulation/v2/`; `docs/simulation-results.md` v2 with v1 comparison; no tag | c47bdb1, 1b7500f, (docs commit) |
+| R-048.C4 | Table of unattended decisions with recommendations | done: U-14 to U-38 table below | 0315218 |
+| R-048.D1 | Recall response CLI + API, tests | done: `switchback recall`, `POST /recall-response`, unit and end-to-end tests; demo 1,132 members, 45 pharmacies | 72b2753, 34e0713 |
+| R-048.D2 | Synthetic FHIR R4 bundle; HAPI after v2 | bundle and structure tests done (`sim/fhir/synthetic_bundle.json`); HAPI: see below | f39e560 |
+| R-048.D3 | CDS Hooks service with tests; public sandbox only without login | done: discovery and cards with tests; sandbox not tested (needs a public URL, U-34) | 72b2753 |
+| R-048.D4 | Outreach drafts, local model after v2, guardrails, readability, D-entry | templates with guardrails and readability done; local-model drafts: see below (D-034) | 400e6d4 |
+| R-048.E1–E4 | Site scaffold, export script with tests, Backtest and Signal Lab pages from JSON, CI | done: lint, format and build in CI; not deployed | e1e099f, 76e8f73 |
 
 ### Decided unattended - pending owner review (R-047 and R-048): summary table (R-048.C4)
 

@@ -1,4 +1,94 @@
-# Phase 6 simulation results (Monte Carlo evaluation, plan v1)
+# Phase 6 simulation results (Monte Carlo evaluation, plan v2 with the v1 comparison)
+
+**Synthetic data and fictional manufacturers only** (Halden Labs, Mireva Pharma, Ostrava Generics,
+Pellwick Labs). No real patient, no real outcome and no real manufacturer is involved. Every alarm
+is a *signal for review*, not evidence of a quality defect.
+
+- **Plan v2:** `docs/simulation-plan-v2.md`, SHA-256 `7039c796…1917c302f`, committed before any v2
+  code change or replicate (D-032). Implementation bug found before any v2 replicate: D-033.
+- **Results files:** `results/simulation/v2/evaluation.json` (clean tree, commit c47bdb1),
+  `results/simulation/v2/posthoc_diagnostics.json` (post-hoc calibration and chance levels),
+  generated tables `docs/simulation-results-tables-v2.md`. v1 files are in `results/simulation/v1/`.
+- **Grid:** 45 scenarios × 100 replicates = 4,500 (900 no-defect); Cox on all 4,500. Wilson 95% CIs.
+
+## Why v2
+
+The v1 simulator started every member cold at week 0, so no switch could happen in weeks 0–3 and
+the weeks 0–25 baseline was too low: **a simulator bug** (D-030 diagnosis,
+`results/simulation/v1/d030_diagnosis.json`). Plan v2 adds a 52-week unobserved warm-up, a
+family-wise false-alarm failure rule (> 20% of no-defect replicates with any alarm) and 100
+replicates with Cox in every scenario.
+
+## Summary (v2)
+
+**Only the Cox comparison against concurrent manufacturers passes the family-wise rule.** It
+alarmed in 104 of 900 no-defect replicates (**11.6%, 9.6–13.8**) and detected an RR 2 defect in
+47–88% of replicates at 20,000 or more members (e.g. 47%, 38–57, at 20,000 members and low churn;
+82%, 73–88, at 50,000) and an RR 3 defect in 90–100%. Its median time to detection is 26 weeks at
+RR 2 (its looks are at weeks 52, 66, 80 and 92).
+
+**The composite fails the family-wise rule and the acceptance check.** It alarmed in 74.1%
+(71.2–76.9) of no-defect replicates, and at RR ≥ 2, ≥ 20,000 members and low churn it flagged the
+planted cell in 57%, 96%, 78% and 99% of replicates (target 80% in all four): **acceptance not
+met**. With the start-up bug fixed, part of the v1 "detection" disappears: in v1 the same check
+read 96–100%, mostly because the composite alarmed almost everywhere.
+
+| Method | v1: no-defect replicates with any alarm | v2: same (Wilson 95% CI) | v2: fails 20% rule |
+|---|---|---|---|
+| (b) Self-controlled ratio of ratios | 483/900 (53.7%) | 499/900 (55.4%; 52.2–58.7) | yes |
+| (c) Cox vs concurrent manufacturers | 21/180 (11.7%) | 104/900 (11.6%; 9.6–13.8) | **no** |
+| (d) CUSUM / MaxSPRT vs baseline | 900/900 (100%) | 892/900 (99.1%; 98.3–99.5) | yes |
+| (e) Empirical Bayes | 884/900 (98.2%) | 432/900 (48.0%; 44.8–51.3) | yes |
+| Composite | 891/900 (99.0%) | 667/900 (74.1%; 71.2–76.9) | yes |
+
+| Detection of the planted cell (low churn) | v1 composite | v2 composite | v1 Cox (20 reps) | v2 Cox (100 reps) |
+|---|---|---|---|---|
+| RR 2, 20,000 members | 96% | 57% (47–66) | 60% | 47% (38–57) |
+| RR 2, 50,000 members | 100% | 78% (69–85) | 90% | 82% (73–88) |
+| RR 3, 20,000 members | 98% | 96% (90–98) | 90% | 90% (83–94) |
+| RR 2, 5,000 members | 78% | 32% (24–42) | 10% | 12% (7–20) |
+
+Other v2 results:
+
+- **(d) still alarms almost everywhere**, as plan v2 predicted before the run: it is calibrated per
+  cell (ARL 104 weeks, MaxSPRT α 0.05) and monitors 8 cells for 78 weeks, so the drift was not
+  the main cause for (d). False-alarm cells per cell-year fell from 0.53 to 0.31.
+- **(e) improved most** (98.2% → 48.0%) once the baseline was no longer depressed, but still fails.
+- **(b) is unchanged**: low power (4–5% at RR 2 with ≥ 20,000 members, low churn) and 55%
+  family-wise false alarms.
+- **Chance level:** a cell drawn like the defective cell has an alarm by chance in 0.9–2.0% of
+  no-defect replicates for Cox, 4.4–19.7% for the composite and 20–53% for (d)
+  (`posthoc_diagnostics.json`).
+- **Switch classification** (method a): sensitivity 94.9 / 90.1 / 83.3% (low / medium / high
+  churn), specificity 99.5–99.6%.
+- **Failure regions:** 145 scenario-method pairs (b 45, c 26, d 16, e 29, composite 29), now
+  including the family-wise rule.
+- **Residual calibration (plan v2 section 5):** monitoring-period O/E of patient-driven switches
+  is 0.93–1.01 (v1: 1.10–1.20); the dental control is 1.00–1.02. Three no-defect scenarios fall
+  below 0.95 (5,000 low 0.93; 20,000 low 0.94; 20,000 medium 0.95), reported as **residual
+  drift**, now slightly downward.
+
+## What v2 means for Switchback
+
+- A behavioral score built on **concurrent comparison** (Cox against the other manufacturers of
+  the same molecule in the same weeks) is the only one of the pre-specified methods that keeps
+  false alarms near 10% while detecting large defects (RR ≥ 2–3) in populations of 20,000+.
+- **Fixed-baseline sequential methods need family-wise calibration** before they can be used;
+  per-cell ARL or α settings alarm somewhere in nearly every year of monitoring.
+- Small populations (5,000 members) and RR ≤ 1.5 remain out of reach for every method.
+- All of this is under the simulator's assumptions (synthetic members, fictional manufacturers);
+  it says nothing about real manufacturers.
+
+## v1 vs v2: does any conclusion change?
+
+| v1 conclusion | v2 |
+|---|---|
+| Acceptance met on its metric, but not a detection claim | **Changed:** acceptance not met (57–99%) |
+| Only Cox detects and stays quiet | **Unchanged**, now with ±10-point intervals |
+| (d) and (e) fail on false alarms | **Unchanged** (both above 20%); (e) much improved |
+| (b) has low power | **Unchanged** |
+
+## Plan v1 results (archived, unchanged)
 
 **Synthetic data and fictional manufacturers only** (Halden Labs, Mireva Pharma, Ostrava Generics,
 Pellwick Labs). No real patient, no real outcome and no real manufacturer is involved. Every alarm
@@ -18,7 +108,7 @@ below is a *signal for review*, not evidence of a quality defect.
   Method (c) Cox ran on the first 20 replicates of every scenario. The grid ran 02:34–02:38 UTC
   on 4 worker processes (completion marker); the timing check was well under the plan's 6-hour rule, so nothing was halved.
 
-## Summary
+### Summary
 
 1. **The pre-specified acceptance check is met, but the result does not mean what it was meant to
    mean.** The composite flagged the planted cell in 96% (RR 2, 20,000 members, low churn), 98%
@@ -57,7 +147,7 @@ below is a *signal for review*, not evidence of a quality defect.
    sensitivity 95.4% (low churn), 90.6% (medium) and 83.2% (high), and specificity 99.5–99.6%
    (pooled over replicates; the counts are in the results file).
 
-## What this means for Switchback
+### What this means for Switchback
 
 - Signals that compare a manufacturer with **concurrent** comparators on the same molecule are
   the ones worth carrying forward (Cox here; the ratio-of-ratios idea in (b) is right, but it
@@ -67,7 +157,7 @@ below is a *signal for review*, not evidence of a quality defect.
 - None of these numbers says anything about real manufacturers or real products. They describe
   the methods on a simulator whose parameters are assumptions (plan Section 4).
 
-## Failure regions (pre-specified rule, plan 7)
+### Failure regions (pre-specified rule, plan 7)
 
 The rule lists a scenario when detection < 50%, false alarms > 1 per cell-year, or median time to
 detection > 26 weeks. It lists **60 method-scenario pairs**, all from (b) (35) and (c) (25):
@@ -91,7 +181,7 @@ Where each method fails, in words:
 | (e) empirical Bayes | specificity everywhere (98% family-wise; nearly every cell at ≥ 20,000) | as (d) |
 | composite | specificity, inherited from (d) and (e) | as (d) |
 
-## Robustness of the headline claims
+### Robustness of the headline claims
 
 | Claim | Status |
 |---|---|
@@ -102,7 +192,7 @@ Where each method fails, in words:
 | Switch classification separates pharmacy- from patient-driven switches | **robust** in this simulator (it uses the same rules that generate pharmacy events, so it is optimistic) |
 | The fixed-baseline failure is caused by drift | **supported post hoc** (D-030); not a pre-specified analysis |
 
-## Limitations
+### Limitations
 
 - **Simulator assumptions drive everything.** Outcome probabilities, nocebo, churn rates and
   pharmacy behaviour are assumptions (plan Section 4), not estimates from real data.
@@ -117,7 +207,7 @@ Where each method fails, in words:
 - **Classification is optimistic.** The simulator's pharmacy events follow the same pattern
   (many members switching together) that method (a) looks for.
 
-## Numbers trace
+### Numbers trace
 
 Every number above is in `results/simulation/v1/evaluation.json` (no-defect summary, scenario
 metrics, acceptance, classification, failure regions) or
