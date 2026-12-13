@@ -22,8 +22,8 @@ if PLAN_VERSION not in (1, 2):
     raise ValueError(f"unknown simulation plan version {PLAN_VERSION}")
 _V2 = PLAN_VERSION == 2
 PLAN = REPO_ROOT / "docs" / ("simulation-plan-v2.md" if _V2 else "simulation-plan.md")
-PLAN_HASH_FILE = REPO_ROOT / "docs" / (
-    "simulation-plan-v2.sha256" if _V2 else "simulation-plan.sha256"
+PLAN_HASH_FILE = (
+    REPO_ROOT / "docs" / ("simulation-plan-v2.sha256" if _V2 else "simulation-plan.sha256")
 )
 RESULTS_SUBDIR = "v2" if _V2 else "v1"
 MASTER_SEED = 20261213  # plan 6
