@@ -664,4 +664,6 @@ and in the final message.
 | R-048.B1 | D-026 post-hoc corrected S4 | done: registered S4 primary; variants (a) minimal and (b) labeler lookup; composite decision unchanged in both (D-031) | 54de17d, 5f0a25a |
 | R-048.B2 | S5 structural advantage; asymmetry-free post-hoc S5 | done: OAI-only and letter-eligible-events comparisons; S5 not validated | 54de17d, 69296d5 |
 | R-048.B3 | Lead time conditional on the 98 hits | done: stated in summary, primary results, robustness table, README | (this commit) |
-| R-048.B4 | Docs, then tag `phase-5` if CI green | in progress | |
+| R-048.B4 | Docs, then tag `phase-5` if CI green | done: CI green on 086de07; annotated tag `phase-5` on 086de07 pushed | 086de07 |
+| R-048.C1 | Diagnose D-030 | done: simulator bug (cold start), evidence in `results/simulation/d030_diagnosis.json` | e746acf, 5357d6d |
+| R-048.C2 | `docs/simulation-plan-v2.md` committed and hashed before any v2 replicate | done: SHA-256 `7039c796…1917c302f` (D-032) | (this commit) |
