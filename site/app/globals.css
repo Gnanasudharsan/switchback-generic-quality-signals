@@ -15,7 +15,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ink: #e8edf1;
     --slate: #a3afbd;
     --paper: #0f161c;
@@ -29,6 +29,19 @@
   }
 }
 
+:root[data-theme="dark"] {
+  --ink: #e8edf1;
+  --slate: #a3afbd;
+  --paper: #0f161c;
+  --surface: #161f27;
+  --line: #2a3640;
+  --accent: #5fb8b8;
+  --status-recall: #f97066;
+  --status-review: #f5b54a;
+  --status-clear: #5cc495;
+  --status-insufficient: #9ca3af;
+}
+
 @theme inline {
   --color-ink: var(--ink);
   --color-slate: var(--slate);
@@ -36,6 +49,10 @@
   --color-surface: var(--surface);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-recall: var(--status-recall);
+  --color-review: var(--status-review);
+  --color-clear: var(--status-clear);
+  --color-insufficient: var(--status-insufficient);
   --font-sans: var(--font-source-sans), system-ui, sans-serif;
   --font-serif: var(--font-source-serif), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
