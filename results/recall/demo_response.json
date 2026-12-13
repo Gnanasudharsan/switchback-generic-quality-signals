@@ -1,0 +1,111 @@
+{
+  "provenance": {
+    "git_commit": "d38e24f29f18d2ef798611a57361d937aa40af62",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T06:16:40+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {
+      "demo": 20261213
+    }
+  },
+  "caveat": "Synthetic demo: fictional manufacturers and synthetic members only. Not medical advice; every outreach draft needs human approval before anything is sent.",
+  "recall": {
+    "recall_id": "SYN-RCL-0001",
+    "ndcs": [
+      "99902-0101-30"
+    ],
+    "classification": "Class II",
+    "initiation_week": 60,
+    "reason": "synthetic demo recall (no real event)"
+  },
+  "data": {
+    "members": 19984,
+    "pharmacies": 50,
+    "fills": 430813
+  },
+  "affected_members": 1132,
+  "affected_pharmacies": 45,
+  "alternatives": [
+    {
+      "ndc": "99901-0101-30",
+      "molecule": "metformin",
+      "manufacturer": "Halden Labs",
+      "ingredient": "METFORMIN HYDROCHLORIDE",
+      "strength": "500MG",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    },
+    {
+      "ndc": "99903-0101-30",
+      "molecule": "metformin",
+      "manufacturer": "Ostrava Generics",
+      "ingredient": "METFORMIN HYDROCHLORIDE",
+      "strength": "500MG",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    },
+    {
+      "ndc": "99904-0101-30",
+      "molecule": "metformin",
+      "manufacturer": "Pellwick Labs",
+      "ingredient": "METFORMIN HYDROCHLORIDE",
+      "strength": "500MG",
+      "dosage_form": "TABLET",
+      "te_code": "AB",
+      "synthetic": true
+    }
+  ],
+  "time_to_list_seconds": 0.014876,
+  "outreach_queue": {
+    "items": 1132,
+    "status": [
+      "pending_human_approval"
+    ],
+    "by_language": {
+      "en": 863,
+      "es": 160,
+      "vi": 48,
+      "zh": 61
+    },
+    "english_readability": {
+      "sentences": 7.0,
+      "words": 87.0,
+      "flesch_reading_ease": 45.4,
+      "flesch_kincaid_grade": 10.0
+    },
+    "sample": [
+      {
+        "member_id": "SYN-M000013",
+        "pharmacy_id": "SYN-PH0029",
+        "language": "en",
+        "template": "recall_notice_v1_en",
+        "text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for metformin 500mg tablet from Mireva Pharma (synthetic NDC 99902-0101-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: metformin 500mg tablet from Halden Labs (synthetic NDC 99901-0101-30); metformin 500mg tablet from Ostrava Generics (synthetic NDC 99903-0101-30); metformin 500mg tablet from Pellwick Labs (synthetic NDC 99904-0101-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+        "readability": {
+          "sentences": 7.0,
+          "words": 87.0,
+          "flesch_reading_ease": 45.4,
+          "flesch_kincaid_grade": 10.0
+        },
+        "status": "pending_human_approval"
+      },
+      {
+        "member_id": "SYN-M000026",
+        "pharmacy_id": "SYN-PH0042",
+        "language": "en",
+        "template": "recall_notice_v1_en",
+        "text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for metformin 500mg tablet from Mireva Pharma (synthetic NDC 99902-0101-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: metformin 500mg tablet from Halden Labs (synthetic NDC 99901-0101-30); metformin 500mg tablet from Ostrava Generics (synthetic NDC 99903-0101-30); metformin 500mg tablet from Pellwick Labs (synthetic NDC 99904-0101-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+        "readability": {
+          "sentences": 7.0,
+          "words": 87.0,
+          "flesch_reading_ease": 45.4,
+          "flesch_kincaid_grade": 10.0
+        },
+        "status": "pending_human_approval"
+      }
+    ]
+  }
+}
