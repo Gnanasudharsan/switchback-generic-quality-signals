@@ -1,0 +1,452 @@
+{
+  "provenance": {
+    "git_commit": "d9d713861e8d9d591bbf9fac96cc9b2a3ee81201",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T06:23:29+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {
+      "master": 20261213
+    }
+  },
+  "status": "post hoc, not pre-specified (D-030); no method, metric or simulator change",
+  "caveat": "Synthetic data and fictional manufacturers only.",
+  "calibration_replicates_per_no_defect_scenario": 10,
+  "calibration_oe": {
+    "RR1_N5000_low": {
+      "switch_oe_baseline": 1.0016,
+      "switch_oe_monitoring": 0.93,
+      "dental_oe_baseline": 0.9998,
+      "dental_oe_monitoring": 0.9955
+    },
+    "RR1_N20000_low": {
+      "switch_oe_baseline": 1.0005,
+      "switch_oe_monitoring": 0.9447,
+      "dental_oe_baseline": 1.0005,
+      "dental_oe_monitoring": 1.0044
+    },
+    "RR1_N50000_low": {
+      "switch_oe_baseline": 1.0009,
+      "switch_oe_monitoring": 0.9557,
+      "dental_oe_baseline": 1.0004,
+      "dental_oe_monitoring": 1.0041
+    },
+    "RR1_N5000_medium": {
+      "switch_oe_baseline": 1.0007,
+      "switch_oe_monitoring": 0.9981,
+      "dental_oe_baseline": 1.0002,
+      "dental_oe_monitoring": 1.0185
+    },
+    "RR1_N20000_medium": {
+      "switch_oe_baseline": 0.9999,
+      "switch_oe_monitoring": 0.9459,
+      "dental_oe_baseline": 0.9999,
+      "dental_oe_monitoring": 1.0044
+    },
+    "RR1_N50000_medium": {
+      "switch_oe_baseline": 0.9998,
+      "switch_oe_monitoring": 0.9736,
+      "dental_oe_baseline": 1.0002,
+      "dental_oe_monitoring": 1.0017
+    },
+    "RR1_N5000_high": {
+      "switch_oe_baseline": 0.9942,
+      "switch_oe_monitoring": 1.0058,
+      "dental_oe_baseline": 0.9989,
+      "dental_oe_monitoring": 1.003
+    },
+    "RR1_N20000_high": {
+      "switch_oe_baseline": 0.9957,
+      "switch_oe_monitoring": 0.9894,
+      "dental_oe_baseline": 1.0002,
+      "dental_oe_monitoring": 1.0058
+    },
+    "RR1_N50000_high": {
+      "switch_oe_baseline": 0.999,
+      "switch_oe_monitoring": 0.9919,
+      "dental_oe_baseline": 1.0,
+      "dental_oe_monitoring": 0.9956
+    }
+  },
+  "chance_detection_in_no_defect_replicates": {
+    "RR1_N5000_low": {
+      "b_self_controlled": {
+        "replicates": 100,
+        "chance_detection_rate": 0.08350000000000003,
+        "wilson95_approx": [
+          0.04109346127318457,
+          0.1499810776927723
+        ]
+      },
+      "c_cox": {
+        "replicates": 100,
+        "chance_detection_rate": 0.02,
+        "wilson95_approx": [
+          0.0055019675006616475,
+          0.07001179131757478
+        ]
+      },
+      "d_sequential": {
+        "replicates": 100,
+        "chance_detection_rate": 0.38049999999999984,
+        "wilson95_approx": [
+          0.2909759918806736,
+          0.4779024478238856
+        ]
+      },
+      "e_empirical_bayes": {
+        "replicates": 100,
+        "chance_detection_rate": 0.1065,
+        "wilson95_approx": [
+          0.06254196329419368,
+          0.18631296574562342
+        ]
+      },
+      "composite": {
+        "replicates": 100,
+        "chance_detection_rate": 0.13600000000000004,
+        "wilson95_approx": [
+          0.08526343626497376,
+          0.2213718828487036
+        ]
+      }
+    },
+    "RR1_N20000_low": {
+      "b_self_controlled": {
+        "replicates": 100,
+        "chance_detection_rate": 0.041000000000000016,
+        "wilson95_approx": [
+          0.01566330388275538,
+          0.09837071498472119
+        ]
+      },
+      "c_cox": {
+        "replicates": 100,
+        "chance_detection_rate": 0.0085,
+        "wilson95_approx": [
+          0.0017674320446096452,
+          0.05448619674900669
+        ]
+      },
+      "d_sequential": {
+        "replicates": 100,
+        "chance_detection_rate": 0.25850000000000023,
+        "wilson95_approx": [
+          0.18404698413091963,
+          0.3537098952781987
+        ]
+      },
+      "e_empirical_bayes": {
+        "replicates": 100,
+        "chance_detection_rate": 0.05199999999999999,
+        "wilson95_approx": [
+          0.021543679017992173,
+          0.1117504698741045
+        ]
+      },
+      "composite": {
+        "replicates": 100,
+        "chance_detection_rate": 0.065,
+        "wilson95_approx": [
+          0.027786123800628143,
+          0.12476815511608857
+        ]
+      }
+    },
+    "RR1_N50000_low": {
+      "b_self_controlled": {
+        "replicates": 100,
+        "chance_detection_rate": 0.0395,
+        "wilson95_approx": [
+          0.01566330388275538,
+          0.09837071498472119
+        ]
+      },
+      "c_cox": {
+        "replicates": 100,
+        "chance_detection_rate": 0.0105,
+        "wilson95_approx": [
+          0.0017674320446096452,
+          0.05448619674900669
+        ]
+      },
+      "d_sequential": {
+        "replicates": 100,
+        "chance_detection_rate": 0.19950000000000018,
+        "wilson95_approx": [
+          0.13336693289714838,
+          0.2888291663642495
+        ]
+      },
+      "e_empirical_bayes": {
+        "replicates": 100,
+        "chance_detection_rate": 0.015,
+        "wilson95_approx": [
+          0.0055019675006616475,
+          0.07001179131757478
+        ]
+      },
+      "composite": {
+        "replicates": 100,
+        "chance_detection_rate": 0.044,
+        "wilson95_approx": [
+          0.01566330388275538,
+          0.09837071498472119
+        ]
+      }
+    },
+    "RR1_N5000_medium": {
+      "b_self_controlled": {
+        "replicates": 100,
+        "chance_detection_rate": 0.038,
+        "wilson95_approx": [
+          0.01566330388275538,
+          0.09837071498472119
+        ]
+      },
+      "c_cox": {
+        "replicates": 100,
+        "chance_detection_rate": 0.018500000000000003,
+        "wilson95_approx": [
+          0.0055019675006616475,
+          0.07001179131757478
+        ]
+      },
+      "d_sequential": {
+        "replicates": 100,
+        "chance_detection_rate": 0.4435000000000004,
+        "wilson95_approx": [
+          0.3467202656095169,
+          0.5377189542427627
+        ]
+      },
+      "e_empirical_bayes": {
+        "replicates": 100,
+        "chance_detection_rate": 0.1575,
+        "wilson95_approx": [
+          0.10095288451828571,
+          0.2442026946446318
+        ]
+      },
+      "composite": {
+        "replicates": 100,
+        "chance_detection_rate": 0.1365,
+        "wilson95_approx": [
+          0.08526343626497376,
+          0.2213718828487036
+        ]
+      }
+    },
+    "RR1_N20000_medium": {
+      "b_self_controlled": {
+        "replicates": 100,
+        "chance_detection_rate": 0.056499999999999995,
+        "wilson95_approx": [
+          0.027786123800628143,
+          0.12476815511608857
+        ]
+      },
+      "c_cox": {
+        "replicates": 100,
+        "chance_detection_rate": 0.010500000000000002,
+        "wilson95_approx": [
+          0.0017674320446096452,
+          0.05448619674900669
+        ]
+      },
+      "d_sequential": {
+        "replicates": 100,
+        "chance_detection_rate": 0.3475000000000002,
+        "wilson95_approx": [
+          0.2636424818146032,
+          0.4474555678160957
+        ]
+      },
+      "e_empirical_bayes": {
+        "replicates": 100,
+        "chance_detection_rate": 0.1485,
+        "wilson95_approx": [
+          0.09305985248417561,
+          0.23283559665412182
+        ]
+      },
+      "composite": {
+        "replicates": 100,
+        "chance_detection_rate": 0.11899999999999998,
+        "wilson95_approx": [
+          0.06999406407369686,
+          0.19812099499074032
+        ]
+      }
+    },
+    "RR1_N50000_medium": {
+      "b_self_controlled": {
+        "replicates": 100,
+        "chance_detection_rate": 0.064,
+        "wilson95_approx": [
+          0.027786123800628143,
+          0.12476815511608857
+        ]
+      },
+      "c_cox": {
+        "replicates": 100,
+        "chance_detection_rate": 0.016499999999999997,
+        "wilson95_approx": [
+          0.0055019675006616475,
+          0.07001179131757478
+        ]
+      },
+      "d_sequential": {
+        "replicates": 100,
+        "chance_detection_rate": 0.2600000000000001,
+        "wilson95_approx": [
+          0.18404698413091963,
+          0.3537098952781987
+        ]
+      },
+      "e_empirical_bayes": {
+        "replicates": 100,
+        "chance_detection_rate": 0.038000000000000006,
+        "wilson95_approx": [
+          0.01566330388275538,
+          0.09837071498472119
+        ]
+      },
+      "composite": {
+        "replicates": 100,
+        "chance_detection_rate": 0.08700000000000001,
+        "wilson95_approx": [
+          0.04807253976868698,
+          0.16226212922188998
+        ]
+      }
+    },
+    "RR1_N5000_high": {
+      "b_self_controlled": {
+        "replicates": 100,
+        "chance_detection_rate": 0.0405,
+        "wilson95_approx": [
+          0.01566330388275538,
+          0.09837071498472119
+        ]
+      },
+      "c_cox": {
+        "replicates": 100,
+        "chance_detection_rate": 0.016,
+        "wilson95_approx": [
+          0.0055019675006616475,
+          0.07001179131757478
+        ]
+      },
+      "d_sequential": {
+        "replicates": 100,
+        "chance_detection_rate": 0.5265000000000003,
+        "wilson95_approx": [
+          0.43288856895480055,
+          0.6248918211190597
+        ]
+      },
+      "e_empirical_bayes": {
+        "replicates": 100,
+        "chance_detection_rate": 0.24649999999999994,
+        "wilson95_approx": [
+          0.17545211311910353,
+          0.34304463626539466
+        ]
+      },
+      "composite": {
+        "replicates": 100,
+        "chance_detection_rate": 0.19700000000000004,
+        "wilson95_approx": [
+          0.13336693289714838,
+          0.2888291663642495
+        ]
+      }
+    },
+    "RR1_N20000_high": {
+      "b_self_controlled": {
+        "replicates": 100,
+        "chance_detection_rate": 0.06500000000000002,
+        "wilson95_approx": [
+          0.0343192608798127,
+          0.13749514806152413
+        ]
+      },
+      "c_cox": {
+        "replicates": 100,
+        "chance_detection_rate": 0.0165,
+        "wilson95_approx": [
+          0.0055019675006616475,
+          0.07001179131757478
+        ]
+      },
+      "d_sequential": {
+        "replicates": 100,
+        "chance_detection_rate": 0.3980000000000002,
+        "wilson95_approx": [
+          0.3094012857712627,
+          0.4979974139825367
+        ]
+      },
+      "e_empirical_bayes": {
+        "replicates": 100,
+        "chance_detection_rate": 0.24100000000000008,
+        "wilson95_approx": [
+          0.1669132550788802,
+          0.33232336428099796
+        ]
+      },
+      "composite": {
+        "replicates": 100,
+        "chance_detection_rate": 0.18850000000000008,
+        "wilson95_approx": [
+          0.12514751467908536,
+          0.27778845455769235
+        ]
+      }
+    },
+    "RR1_N50000_high": {
+      "b_self_controlled": {
+        "replicates": 100,
+        "chance_detection_rate": 0.06200000000000001,
+        "wilson95_approx": [
+          0.027786123800628143,
+          0.12476815511608857
+        ]
+      },
+      "c_cox": {
+        "replicates": 100,
+        "chance_detection_rate": 0.013500000000000002,
+        "wilson95_approx": [
+          0.0017674320446096452,
+          0.05448619674900669
+        ]
+      },
+      "d_sequential": {
+        "replicates": 100,
+        "chance_detection_rate": 0.34700000000000025,
+        "wilson95_approx": [
+          0.2636424818146032,
+          0.4474555678160957
+        ]
+      },
+      "e_empirical_bayes": {
+        "replicates": 100,
+        "chance_detection_rate": 0.21949999999999995,
+        "wilson95_approx": [
+          0.15001282338296418,
+          0.3107035359276738
+        ]
+      },
+      "composite": {
+        "replicates": 100,
+        "chance_detection_rate": 0.16699999999999993,
+        "wilson95_approx": [
+          0.10893566075403192,
+          0.2554800484335057
+        ]
+      }
+    }
+  }
+}
