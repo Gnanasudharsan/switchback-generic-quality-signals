@@ -317,3 +317,37 @@ def test_cds_rejects_other_hooks(cds: TestClient) -> None:
     request["hook"] = "patient-view"
     response = cds.post(f"/cds-services/{service.SERVICE_ID}", json=request)
     assert response.status_code == 400
+
+
+def _rxnorm_hook(rxcui: str) -> dict[str, object]:
+    request = _hook(RECALLED)
+    entry = request["context"]["draftOrders"]["entry"][0]  # type: ignore[index]
+    entry["resource"]["medicationCodeableConcept"]["coding"] = [
+        {"system": service.RXNORM_SYSTEM, "code": rxcui}
+    ]
+    return request
+
+
+def test_cds_rxnorm_order_gets_a_molecule_level_demo_card(cds: TestClient) -> None:
+    """Sandbox orders carry RxNorm codes: matched by molecule, with an explicit disclaimer."""
+    body = cds.post(f"/cds-services/{service.SERVICE_ID}", json=_rxnorm_hook("861007")).json()
+    (card,) = body["cards"]
+    assert card["indicator"] == "info"
+    assert card["summary"].startswith("Synthetic demo: metformin")
+    assert "says nothing about the product actually ordered" in card["detail"]
+    assert len(card["summary"]) < 140
+
+
+def test_cds_rxnorm_without_recall_or_unknown_gets_no_card(cds: TestClient) -> None:
+    for rxcui in ("197361", "123"):  # amlodipine has no synthetic recall; 123 is not a demo code
+        body = cds.post(f"/cds-services/{service.SERVICE_ID}", json=_rxnorm_hook(rxcui)).json()
+        assert body["cards"] == []
+
+
+def test_cds_allows_browser_sandbox_cors(cds: TestClient) -> None:
+    response = cds.options(
+        "/cds-services",
+        headers={"Origin": "https://sandbox.cds-hooks.org", "Access-Control-Request-Method": "GET"},
+    )
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] in ("*", "https://sandbox.cds-hooks.org")
