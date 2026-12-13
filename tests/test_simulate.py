@@ -272,3 +272,11 @@ def test_warm_up_gives_history_and_observes_nothing_before_week_0(
     # nobody leaves therapy during the warm-up: every member fills in the first cycle
     first_cycle = set(rep.fill_member[rep.fill_week < c.CYCLE_WEEKS].tolist())
     assert first_cycle == set(range(cohort.size))
+
+
+def test_warm_up_keeps_stock_valid(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Regression: the stockout marker must not collide with warm-up week -1."""
+    monkeypatch.setattr(c, "BURN_IN_WEEKS", 52)
+    rep = simulate(_cohort(2_000), "high", Defect(None, None, 1.0), np.random.default_rng(5))
+    assert rep.fill_manufacturer.min() >= 0
+    assert rep.event_manufacturer.min() >= 0

@@ -36,6 +36,9 @@ from switchback.simulate import config as c
 from switchback.simulate.population import Cohort
 
 TRUE_NONE, TRUE_PHARMACY, TRUE_PATIENT = 0, 1, 2
+# "No stockout" marker. It must not be a week number: warm-up weeks are negative (plan v2), so
+# the v1 marker -1 would collide with week -1 and end every pharmacy's stock there.
+NO_STOCKOUT = -(10**6)
 EVENT_TYPES = (*c.OUTCOMES, *c.NEGATIVE_CONTROLS)  # "switch" here is the latent request
 EVENT_CODE = {name: i for i, name in enumerate(EVENT_TYPES)}
 
@@ -155,8 +158,8 @@ def simulate(cohort: Cohort, churn: str, defect: Defect, rng: np.random.Generato
     weekly_rate = c.CHURN_RATES[churn] / 52.0
 
     stock = rng.choice(k, size=(n_pharm, n_mol), p=shares)
-    stockout_until = np.full((n_pharm, n_mol), -1)
-    stockout_return = np.full((n_pharm, n_mol), -1)
+    stockout_until = np.full((n_pharm, n_mol), NO_STOCKOUT)
+    stockout_return = np.full((n_pharm, n_mol), NO_STOCKOUT)
 
     pharmacy = rng.integers(0, n_pharm, n)
     phase = rng.integers(0, c.CYCLE_WEEKS, n)
@@ -191,13 +194,13 @@ def simulate(cohort: Cohort, churn: str, defect: Defect, rng: np.random.Generato
         # 1. Supply events: stockouts end, then new contract changes and stockouts.
         ending = stockout_until == week
         stock[ending] = stockout_return[ending]
-        stockout_until[ending] = -1
-        stockout_return[ending] = -1
+        stockout_until[ending] = NO_STOCKOUT
+        stockout_return[ending] = NO_STOCKOUT
         hit = np.argwhere(rng.random((n_pharm, n_mol)) < weekly_rate)
         if hit.size:
             contract = rng.random(len(hit)) < c.CONTRACT_SHARE
             for (p, m), is_contract in zip(hit, contract, strict=True):
-                in_stockout = stockout_until[p, m] >= 0
+                in_stockout = stockout_until[p, m] != NO_STOCKOUT
                 if is_contract:
                     base = stockout_return[p, m] if in_stockout else stock[p, m]
                     new = _other_manufacturer(np.array([base]), rng, drift)[0]
