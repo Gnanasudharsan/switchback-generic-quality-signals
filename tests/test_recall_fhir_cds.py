@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import uuid
+
 import numpy as np
 import pytest
 from fastapi.testclient import TestClient
@@ -173,6 +175,20 @@ def test_fhir_validator_catches_broken_reference(data: DispensingData) -> None:
             entry["resource"]["subject"]["reference"] = "urn:uuid:missing"
             break
     assert any("unresolved reference" in p for p in validate_bundle(bundle))
+
+
+def test_fhir_full_urls_are_stable_lowercase_uuids(data: DispensingData) -> None:
+    """Regression for the HAPI $validate finding: urn:uuid must hold a real UUID (D-035)."""
+    first = build_bundle(data, CATALOG, max_fills=5)
+    second = build_bundle(data, CATALOG, max_fills=5)
+    urls = [e["fullUrl"] for e in first["entry"]]
+    assert urls == [e["fullUrl"] for e in second["entry"]]
+    assert len(set(urls)) == len(urls)
+    for url in urls:
+        assert str(uuid.UUID(url.removeprefix("urn:uuid:"))) == url.removeprefix("urn:uuid:")
+    assert all(e["resource"]["text"]["status"] == "generated" for e in first["entry"])
+    first["entry"][0]["fullUrl"] = "urn:uuid:" + first["entry"][0]["resource"]["id"]
+    assert any("not a lowercase urn:uuid" in p for p in validate_bundle(first))
 
 
 # --- CDS Hooks ----------------------------------------------------------------

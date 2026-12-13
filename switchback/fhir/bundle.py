@@ -12,12 +12,18 @@ The bundle is a ``collection`` of plain JSON resources (no FHIR library needed):
 Fills are dated from a fixed synthetic reference date (week 0 = ``REFERENCE_DATE``).
 ``validate_bundle`` checks the structure the tests and the HAPI round trip rely on: resource
 types, required elements, fullUrl/id agreement and that every reference resolves in the bundle.
+
+``fullUrl`` values are ``urn:uuid:`` URIs, which FHIR requires to hold a real lowercase RFC 4122
+UUID. Each one is a name-based UUID (version 5) of ``"<resourceType>/<id>"``, so the same resource
+always gets the same UUID; the readable synthetic id (``SYN-M000001``) stays in ``resource.id``.
+Each resource also carries a one-line generated narrative (``text``), as FHIR recommends (dom-6).
 """
 
 from __future__ import annotations
 
 import datetime as dt
 import re
+import uuid
 from typing import Any
 
 from switchback.recall.catalog import Product, by_ndc
@@ -32,15 +38,33 @@ SYNTHETIC_TAG = {
 REFERENCE_DATE = dt.date(2026, 1, 5)  # synthetic week 0 (a Monday)
 LANGUAGE_DISPLAY = {"en": "English", "es": "Spanish", "zh": "Chinese", "vi": "Vietnamese"}
 _ID = re.compile(r"^[A-Za-z0-9\-.]{1,64}$")  # FHIR id datatype
+_UUID_URN = re.compile(r"^urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+UUID_NAMESPACE = uuid.uuid5(
+    uuid.NAMESPACE_URL, "https://github.com/Gnanasudharsan/switchback-generic-quality-signals"
+)
+
+
+def full_url(resource_type: str, resource_id: str) -> str:
+    """The stable ``urn:uuid:`` fullUrl for one resource (UUID v5 of ``type/id``)."""
+    return f"urn:uuid:{uuid.uuid5(UUID_NAMESPACE, f'{resource_type}/{resource_id}')}"
 
 
 def _org_id(name: str) -> str:
     return "MFR-" + re.sub(r"[^A-Za-z0-9]+", "-", name).strip("-")
 
 
-def _entry(resource: dict[str, Any]) -> dict[str, Any]:
+def _narrative(summary: str) -> dict[str, str]:
+    """A minimal generated narrative; ``summary`` must already be plain, XHTML-safe text."""
+    return {
+        "status": "generated",
+        "div": f'<div xmlns="http://www.w3.org/1999/xhtml">{summary} (synthetic data)</div>',
+    }
+
+
+def _entry(resource: dict[str, Any], summary: str) -> dict[str, Any]:
     resource.setdefault("meta", {})["tag"] = [SYNTHETIC_TAG]
-    return {"fullUrl": f"urn:uuid:{resource['id']}", "resource": resource}
+    resource["text"] = _narrative(summary)
+    return {"fullUrl": full_url(resource["resourceType"], resource["id"]), "resource": resource}
 
 
 def build_bundle(
@@ -75,7 +99,8 @@ def build_bundle(
                             "preferred": True,
                         }
                     ],
-                }
+                },
+                f"Synthetic member {member.member_id}",
             )
         )
     for pharmacy in data.pharmacies:
@@ -89,7 +114,8 @@ def build_bundle(
                     "active": True,
                     "type": [{"text": "Pharmacy (synthetic)"}],
                     "name": pharmacy.name,
-                }
+                },
+                f"Synthetic pharmacy {pharmacy.pharmacy_id}",
             )
         )
     for maker in makers:
@@ -101,7 +127,8 @@ def build_bundle(
                     "active": True,
                     "type": [{"text": "Manufacturer (fictional)"}],
                     "name": maker,
-                }
+                },
+                f"Fictional manufacturer {maker}",
             )
         )
     for index, fill in enumerate(fills):
@@ -124,8 +151,10 @@ def build_bundle(
                         ],
                         "text": f"{product.molecule} {product.strength.lower()} tablet",
                     },
-                    "subject": {"reference": f"urn:uuid:{fill.member_id}"},
-                    "performer": [{"actor": {"reference": f"urn:uuid:{fill.pharmacy_id}"}}],
+                    "subject": {"reference": full_url("Patient", fill.member_id)},
+                    "performer": [
+                        {"actor": {"reference": full_url("Organization", fill.pharmacy_id)}}
+                    ],
                     "quantity": {
                         "value": 30,
                         "unit": "tablet",
@@ -140,7 +169,8 @@ def build_bundle(
                     },
                     "whenHandedOver": handed.isoformat(),
                     "note": [{"text": f"Manufacturer: {product.manufacturer} (fictional)"}],
-                }
+                },
+                f"Dispense of NDC {product.ndc} on {handed.isoformat()}",
             )
         )
     return {
@@ -183,7 +213,10 @@ def validate_bundle(bundle: dict[str, Any]) -> list[str]:
                 problems.append(f"entry {i}: {kind} missing {field}")
         if not _ID.match(str(resource.get("id", ""))):
             problems.append(f"entry {i}: invalid id {resource.get('id')!r}")
-        if entry.get("fullUrl") != f"urn:uuid:{resource.get('id')}":
+        url = str(entry.get("fullUrl", ""))
+        if not _UUID_URN.match(url):
+            problems.append(f"entry {i}: fullUrl is not a lowercase urn:uuid")
+        elif url != full_url(str(kind), str(resource.get("id"))):
             problems.append(f"entry {i}: fullUrl does not match id")
         if kind == "MedicationDispense":
             if resource.get("status") not in DISPENSE_STATUSES:
