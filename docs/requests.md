@@ -609,3 +609,4 @@ Owner instruction (summary; full text in the session). **A. Rules:** re-read CLA
 - **U-21:** added the `lifelines` dependency (Cox model; brings pandas and matplotlib updates).
 - **U-22:** D-027 as a whole: 2 molecules (8 cells) under the plan's 100-member rule; M4 renamed "Pellwick Labs" under the plan's name check; CUSUM grid to 1,000; MaxSPRT critical values interpolated in log length; window placement for the start offset; empirical Bayes prior-variance floor (found by a unit test before any replicate).
 - **U-23:** plan Section 6 timing rule read as total single-process seconds over the grid (the stricter reading); see the timing results file.
+- **U-24:** D-028 evaluation definitions (distinct alarming cells as the primary false-alarm count, alarm weeks also reported; 8-cell denominators; pooled no-defect summary).

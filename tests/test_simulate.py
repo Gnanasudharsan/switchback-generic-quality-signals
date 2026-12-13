@@ -207,3 +207,38 @@ def test_run_methods_returns_every_method_and_negative_controls() -> None:
     assert set(out["negative_controls"]) >= {"b_self_controlled"}
     classification = out["classification"]
     assert sum(classification.values()) > 0
+
+
+# --- evaluation -----------------------------------------------------------------------------------
+
+
+def _row(truth: dict[str, object], alarms: dict[str, list[int]]) -> dict[str, object]:
+    return {"molecules": list(MOLECULES), "truth": truth, "alarms": {"composite": alarms}}
+
+
+def test_method_metrics_detection_time_and_false_alarms() -> None:
+    from switchback.simulate.evaluate import method_metrics
+
+    truth = {"defect": True, "cell": 2}
+    rows = [
+        _row(truth, {"2": [48, 52], "3": [60, 64], "5": [30]}),  # detected at 48; 1 wrong cell
+        _row(truth, {"2": [95]}),  # alarm after the detection window: missed
+    ]
+    m = method_metrics(rows, "composite")
+    assert m is not None
+    assert m["detection"]["detected"] == 1
+    assert m["time_to_detection_weeks"]["median"] == 8.0
+    assert m["wrong_cell_alarms"]["replicates_with_any"] == 1
+    cell_years = 2 * 7 * (c.WEEKS - c.MONITOR_START) / 52.0
+    assert m["false_alarms_per_cell_year"] == pytest.approx(2 / cell_years)
+    assert m["false_alarm_weeks_per_cell_year"] == pytest.approx(3 / cell_years)
+
+
+def test_method_metrics_family_wise_rate_on_no_defect_rows() -> None:
+    from switchback.simulate.evaluate import method_metrics
+
+    rows = [_row({"defect": False}, {}), _row({"defect": False}, {"0": [40]})]
+    m = method_metrics(rows, "composite")
+    assert m is not None
+    assert m["family_wise_false_alarm"]["replicates_with_any_alarm"] == 1
+    assert m["family_wise_false_alarm"]["rate"] == 0.5

@@ -41,6 +41,37 @@ def _alarm_cells(alarms: dict[str, list[int]], lo: int, hi: int) -> set[int]:
     return {int(cell) for cell, weeks in alarms.items() if any(lo <= w <= hi for w in weeks)}
 
 
+def _alarm_weeks(alarms: dict[str, list[int]], exclude: int | None) -> int:
+    """Alarm weeks in the monitored period on every cell except ``exclude`` (D-028)."""
+    return sum(
+        sum(1 for w in weeks if c.MONITOR_START <= w <= c.WEEKS - 1)
+        for cell, weeks in alarms.items()
+        if exclude is None or int(cell) != exclude
+    )
+
+
+def null_summary(scenarios: dict[str, Any]) -> dict[str, Any]:
+    """Per method, pooled over the 9 no-defect scenarios (D-028)."""
+    out: dict[str, Any] = {}
+    nulls = [entry for entry in scenarios.values() if entry["effect_size"] == 1.0]
+    for method in METHODS:
+        metrics = [e["methods"][method] for e in nulls if e["methods"].get(method)]
+        if not metrics:
+            continue
+        n = sum(m["replicates"] for m in metrics)
+        hits = sum(m["family_wise_false_alarm"]["replicates_with_any_alarm"] for m in metrics)
+        out[method] = {
+            "replicates": n,
+            "replicates_with_any_alarm": hits,
+            "family_wise_rate": hits / n,
+            "wilson95": wilson(hits, n),
+            "false_alarms_per_cell_year_mean_of_scenarios": float(
+                np.mean([m["false_alarms_per_cell_year"] for m in metrics])
+            ),
+        }
+    return out
+
+
 def median_ci(values: list[float], seed: int = c.MASTER_SEED) -> list[float] | None:
     """Bootstrap 95% CI of the median (2,000 resamples)."""
     if not values:
@@ -60,6 +91,7 @@ def method_metrics(rows: list[dict[str, Any]], method: str) -> dict[str, Any] | 
     detected = 0
     times: list[float] = []
     false_cells = 0
+    false_alarm_weeks = 0
     cell_years = 0.0
     any_alarm = 0
     wrong_cell = 0
@@ -78,6 +110,7 @@ def method_metrics(rows: list[dict[str, Any]], method: str) -> dict[str, Any] | 
                 detected += 1
                 times.append(float(min(weeks) - c.DEFECT_START))
             false_cells += len(monitored - {cell})
+            false_alarm_weeks += _alarm_weeks(alarms, exclude=cell)
             cell_years += (n_cells - 1) * MONITORED_YEARS
             same_molecule = {cell // k * k + j for j in range(k)} - {cell}
             wrong = _alarm_cells(alarms, lo, hi) & same_molecule
@@ -85,11 +118,13 @@ def method_metrics(rows: list[dict[str, Any]], method: str) -> dict[str, Any] | 
             wrong_any += bool(wrong)
         else:
             false_cells += len(monitored)
+            false_alarm_weeks += _alarm_weeks(alarms, exclude=None)
             cell_years += n_cells * MONITORED_YEARS
     n = len(rows)
     out: dict[str, Any] = {
         "replicates": n,
         "false_alarms_per_cell_year": false_cells / cell_years if cell_years else None,
+        "false_alarm_weeks_per_cell_year": false_alarm_weeks / cell_years if cell_years else None,
     }
     if rows[0]["truth"]["defect"]:
         out["detection"] = {"detected": detected, "n": n, "rate": detected / n,
@@ -254,6 +289,7 @@ def evaluate() -> dict[str, Any]:
         "replicates_per_scenario": complete["replicates_per_scenario"],
         "scenarios": scenarios,
         "switch_classification_by_churn": by_churn,
+        "no_defect_summary": null_summary(scenarios),
         "failure_regions": failure_regions(scenarios),
         "acceptance": acceptance(scenarios),
         "power_curves": power_curves(scenarios),
