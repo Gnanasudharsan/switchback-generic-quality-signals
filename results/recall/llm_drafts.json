@@ -1,0 +1,203 @@
+{
+  "provenance": {
+    "git_commit": "aa000331e15836a343c9ad2cf8554f7a84f2a626",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T06:25:46+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {},
+    "seeds": {
+      "demo": 20261213
+    }
+  },
+  "model": "qwen3:14b@bdbd181c33f2",
+  "caveat": "Synthetic demo; every draft needs human approval; nothing is sent.",
+  "drafts": [
+    {
+      "recalled_ndc": "99901-0101-30",
+      "model": "qwen3:14b@bdbd181c33f2",
+      "cached": true,
+      "model_draft": "Some metformin 500mg tablets from Halden Labs (NDC 99901-0101-30) are being recalled. If you are using this product, please talk to your pharmacist or prescriber about what to do next. Other metformin 500mg tablets with the same FDA rating are available from Mireva Pharma (NDC 99902-0101-30), Ostrava Generics (NDC 99903-0101-30), and Pellwick Labs (NDC 99904-0101-30). Your pharmacist can help you find an alternative if needed. This message is a synthetic demo.",
+      "guardrail_problems": [],
+      "accepted": true,
+      "used_text": "model draft",
+      "model_readability": {
+        "sentences": 5.0,
+        "words": 67.0,
+        "flesch_reading_ease": 60.7,
+        "flesch_kincaid_grade": 8.1
+      },
+      "template_readability": {
+        "sentences": 7.0,
+        "words": 87.0,
+        "flesch_reading_ease": 45.4,
+        "flesch_kincaid_grade": 10.0
+      },
+      "template_text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for metformin 500mg tablet from Halden Labs (synthetic NDC 99901-0101-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: metformin 500mg tablet from Mireva Pharma (synthetic NDC 99902-0101-30); metformin 500mg tablet from Ostrava Generics (synthetic NDC 99903-0101-30); metformin 500mg tablet from Pellwick Labs (synthetic NDC 99904-0101-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+      "status": "pending_human_approval"
+    },
+    {
+      "recalled_ndc": "99902-0101-30",
+      "model": "qwen3:14b@bdbd181c33f2",
+      "cached": false,
+      "model_draft": "There is a recall of metformin 500mg tablet from Mireva Pharma (synthetic NDC 99902-0101-30). If you are using this product, please talk to your pharmacist or prescriber about what to do next. Alternatives with the same FDA therapeutic equivalence rating are available: metformin 500mg tablet from Halden Labs (synthetic NDC 99901-0101-30), metformin 500mg tablet from Ostrava Generics (synthetic NDC 99903-0101-30), and metformin 500mg tablet from Pellwick Labs (synthetic NDC 99904-0101-30). This message is a synthetic demo.",
+      "guardrail_problems": [],
+      "accepted": true,
+      "used_text": "model draft",
+      "model_readability": {
+        "sentences": 4.0,
+        "words": 72.0,
+        "flesch_reading_ease": 40.5,
+        "flesch_kincaid_grade": 12.1
+      },
+      "template_readability": {
+        "sentences": 7.0,
+        "words": 87.0,
+        "flesch_reading_ease": 45.4,
+        "flesch_kincaid_grade": 10.0
+      },
+      "template_text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for metformin 500mg tablet from Mireva Pharma (synthetic NDC 99902-0101-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: metformin 500mg tablet from Halden Labs (synthetic NDC 99901-0101-30); metformin 500mg tablet from Ostrava Generics (synthetic NDC 99903-0101-30); metformin 500mg tablet from Pellwick Labs (synthetic NDC 99904-0101-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+      "status": "pending_human_approval"
+    },
+    {
+      "recalled_ndc": "99903-0101-30",
+      "model": "qwen3:14b@bdbd181c33f2",
+      "cached": false,
+      "model_draft": "There is a recall for metformin 500mg tablet from Ostrava Generics (synthetic NDC 99903-0101-30). If you are using this product, you may want to consider alternatives with the same FDA therapeutic equivalence rating: metformin 500mg tablet from Halden Labs (synthetic NDC 99901-0101-30), metformin 500mg tablet from Mireva Pharma (synthetic NDC 99902-0101-30), or metformin 500mg tablet from Pellwick Labs (synthetic NDC 99904-0101-30). This message is a synthetic demo. Please talk to your pharmacist or prescriber about what to do next.",
+      "guardrail_problems": [],
+      "accepted": true,
+      "used_text": "model draft",
+      "model_readability": {
+        "sentences": 4.0,
+        "words": 75.0,
+        "flesch_reading_ease": 42.3,
+        "flesch_kincaid_grade": 12.0
+      },
+      "template_readability": {
+        "sentences": 7.0,
+        "words": 87.0,
+        "flesch_reading_ease": 45.4,
+        "flesch_kincaid_grade": 10.0
+      },
+      "template_text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for metformin 500mg tablet from Ostrava Generics (synthetic NDC 99903-0101-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: metformin 500mg tablet from Halden Labs (synthetic NDC 99901-0101-30); metformin 500mg tablet from Mireva Pharma (synthetic NDC 99902-0101-30); metformin 500mg tablet from Pellwick Labs (synthetic NDC 99904-0101-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+      "status": "pending_human_approval"
+    },
+    {
+      "recalled_ndc": "99904-0101-30",
+      "model": "qwen3:14b@bdbd181c33f2",
+      "cached": false,
+      "model_draft": "There is a recall of metformin 500mg tablet from Pellwick Labs (synthetic NDC 99904-0101-30). If you are using this product, please talk to your pharmacist or prescriber about what to do next. Alternatives with the same FDA therapeutic equivalence rating are available: metformin 500mg tablet from Halden Labs (synthetic NDC 99901-0101-30), metformin 500mg tablet from Mireva Pharma (synthetic NDC 99902-0101-30), and metformin 500mg tablet from Ostrava Generics (synthetic NDC 99903-0101-30). Your pharmacist can help you find the best option for you. Please talk to your pharmacist or prescriber about what to do next.",
+      "guardrail_problems": [],
+      "accepted": true,
+      "used_text": "model draft",
+      "model_readability": {
+        "sentences": 5.0,
+        "words": 89.0,
+        "flesch_reading_ease": 49.0,
+        "flesch_kincaid_grade": 10.8
+      },
+      "template_readability": {
+        "sentences": 7.0,
+        "words": 87.0,
+        "flesch_reading_ease": 45.4,
+        "flesch_kincaid_grade": 10.0
+      },
+      "template_text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for metformin 500mg tablet from Pellwick Labs (synthetic NDC 99904-0101-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: metformin 500mg tablet from Halden Labs (synthetic NDC 99901-0101-30); metformin 500mg tablet from Mireva Pharma (synthetic NDC 99902-0101-30); metformin 500mg tablet from Ostrava Generics (synthetic NDC 99903-0101-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+      "status": "pending_human_approval"
+    },
+    {
+      "recalled_ndc": "99901-0202-30",
+      "model": "qwen3:14b@bdbd181c33f2",
+      "cached": false,
+      "model_draft": "Amlodipine eq 5mg base tablet from Halden Labs (synthetic NDC 99901-0202-30) is being recalled. If you are currently using this product, please talk to your pharmacist or prescriber about what to do next. Alternatives with the same FDA therapeutic equivalence rating are available: amlodipine eq 5mg base tablet from Mireva Pharma (synthetic NDC 99902-0202-30), Ostrava Generics (synthetic NDC 99903-0202-30), or Pellwick Labs (synthetic NDC 99904-0202-30). This message is a synthetic demo and not related to any actual recall.",
+      "guardrail_problems": [],
+      "accepted": true,
+      "used_text": "model draft",
+      "model_readability": {
+        "sentences": 4.0,
+        "words": 74.0,
+        "flesch_reading_ease": 37.1,
+        "flesch_kincaid_grade": 12.7
+      },
+      "template_readability": {
+        "sentences": 7.0,
+        "words": 95.0,
+        "flesch_reading_ease": 46.1,
+        "flesch_kincaid_grade": 10.2
+      },
+      "template_text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for amlodipine eq 5mg base tablet from Halden Labs (synthetic NDC 99901-0202-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: amlodipine eq 5mg base tablet from Mireva Pharma (synthetic NDC 99902-0202-30); amlodipine eq 5mg base tablet from Ostrava Generics (synthetic NDC 99903-0202-30); amlodipine eq 5mg base tablet from Pellwick Labs (synthetic NDC 99904-0202-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+      "status": "pending_human_approval"
+    },
+    {
+      "recalled_ndc": "99902-0202-30",
+      "model": "qwen3:14b@bdbd181c33f2",
+      "cached": false,
+      "model_draft": "Amlodipine eq 5mg base tablet from Mireva Pharma (synthetic NDC 99902-0202-30) is being recalled. If you are using this product, please talk to your pharmacist or prescriber about what to do next. Alternatives with the same FDA therapeutic equivalence rating are available: amlodipine eq 5mg base tablet from Halden Labs (synthetic NDC 99901-0202-30), Ostrava Generics (synthetic NDC 99903-0202-30), and Pellwick Labs (synthetic NDC 99904-0202-30). Your pharmacist can help you find the best option for you. This message is a synthetic demo.",
+      "guardrail_problems": [],
+      "accepted": true,
+      "used_text": "model draft",
+      "model_readability": {
+        "sentences": 5.0,
+        "words": 77.0,
+        "flesch_reading_ease": 47.3,
+        "flesch_kincaid_grade": 10.5
+      },
+      "template_readability": {
+        "sentences": 7.0,
+        "words": 95.0,
+        "flesch_reading_ease": 46.1,
+        "flesch_kincaid_grade": 10.2
+      },
+      "template_text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for amlodipine eq 5mg base tablet from Mireva Pharma (synthetic NDC 99902-0202-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: amlodipine eq 5mg base tablet from Halden Labs (synthetic NDC 99901-0202-30); amlodipine eq 5mg base tablet from Ostrava Generics (synthetic NDC 99903-0202-30); amlodipine eq 5mg base tablet from Pellwick Labs (synthetic NDC 99904-0202-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+      "status": "pending_human_approval"
+    },
+    {
+      "recalled_ndc": "99903-0202-30",
+      "model": "qwen3:14b@bdbd181c33f2",
+      "cached": false,
+      "model_draft": "Amlodipine eq 5mg base tablet from Ostrava Generics (synthetic NDC 99903-0202-30) is being recalled. If you are using this product, please talk to your pharmacist or prescriber about what to do next. Alternatives with the same FDA therapeutic equivalence rating are available: amlodipine eq 5mg base tablet from Halden Labs (synthetic NDC 99901-0202-30), Mireva Pharma (synthetic NDC 99902-0202-30), and Pellwick Labs (synthetic NDC 99904-0202-30). This message is a synthetic demo.",
+      "guardrail_problems": [],
+      "accepted": true,
+      "used_text": "model draft",
+      "model_readability": {
+        "sentences": 4.0,
+        "words": 66.0,
+        "flesch_reading_ease": 40.1,
+        "flesch_kincaid_grade": 11.8
+      },
+      "template_readability": {
+        "sentences": 7.0,
+        "words": 95.0,
+        "flesch_reading_ease": 46.1,
+        "flesch_kincaid_grade": 10.2
+      },
+      "template_text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for amlodipine eq 5mg base tablet from Ostrava Generics (synthetic NDC 99903-0202-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: amlodipine eq 5mg base tablet from Halden Labs (synthetic NDC 99901-0202-30); amlodipine eq 5mg base tablet from Mireva Pharma (synthetic NDC 99902-0202-30); amlodipine eq 5mg base tablet from Pellwick Labs (synthetic NDC 99904-0202-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+      "status": "pending_human_approval"
+    },
+    {
+      "recalled_ndc": "99904-0202-30",
+      "model": "qwen3:14b@bdbd181c33f2",
+      "cached": false,
+      "model_draft": "Amlodipine eq 5mg base tablet from Pellwick Labs (synthetic NDC 99904-0202-30) is being recalled. If you are currently using this product, please talk to your pharmacist or prescriber about what to do next. Alternatives with the same FDA therapeutic equivalence rating are available: amlodipine eq 5mg base tablet from Halden Labs (synthetic NDC 99901-0202-30), Mireva Pharma (synthetic NDC 99902-0202-30), or Ostrava Generics (synthetic NDC 99903-0202-30). Your pharmacist can help you find the best option for you. This message is a synthetic demo.",
+      "guardrail_problems": [],
+      "accepted": true,
+      "used_text": "model draft",
+      "model_readability": {
+        "sentences": 5.0,
+        "words": 78.0,
+        "flesch_reading_ease": 45.7,
+        "flesch_kincaid_grade": 10.8
+      },
+      "template_readability": {
+        "sentences": 7.0,
+        "words": 95.0,
+        "flesch_reading_ease": 46.1,
+        "flesch_kincaid_grade": 10.2
+      },
+      "template_text": "Hello. This is a message from your pharmacy about a product recall (synthetic demo). A recall was announced for amlodipine eq 5mg base tablet from Pellwick Labs (synthetic NDC 99904-0202-30). Our records show you received this product recently. Other versions of this medicine with the same FDA therapeutic equivalence rating are available: amlodipine eq 5mg base tablet from Halden Labs (synthetic NDC 99901-0202-30); amlodipine eq 5mg base tablet from Mireva Pharma (synthetic NDC 99902-0202-30); amlodipine eq 5mg base tablet from Ostrava Generics (synthetic NDC 99903-0202-30). Please talk to your pharmacist or prescriber about what to do next. Thank you.",
+      "status": "pending_human_approval"
+    }
+  ],
+  "accepted": 8,
+  "rejected": 0
+}
