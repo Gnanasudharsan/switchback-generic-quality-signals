@@ -129,6 +129,18 @@ def test_every_template_passes_guardrails(language: str) -> None:
     assert scores["words"] > 0
 
 
+@pytest.mark.parametrize("language", sorted(TEMPLATES))
+def test_non_english_drafts_are_labelled_unreviewed(language: str) -> None:
+    """U-35 (R-049): non-English templates are demo-only until a fluent speaker checks them."""
+    recalled = [p for p in CATALOG if p.ndc == RECALLED]
+    text, _ = draft_notice(language, recalled, alternatives_for(recalled, CATALOG))
+    label = "unreviewed translation - demo only, not for member use"
+    if language == "en":
+        assert label not in text
+    else:
+        assert text.startswith(f"[{label}]")
+
+
 @pytest.mark.parametrize(
     "bad",
     [

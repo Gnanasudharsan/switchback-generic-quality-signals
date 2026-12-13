@@ -26,6 +26,7 @@ from switchback.recall.catalog import (
     load_catalog,
     synthetic_ndc,
 )
+from switchback.recall.outreach import translation_review_label
 from switchback.recall.response import RecallRecord, respond
 from switchback.recall.synthetic import DispensingData, from_replicate
 
@@ -152,6 +153,9 @@ def run_demo(data_path: Path = DEMO_DATA) -> dict[str, Any]:
             "status": sorted({i.status for i in response.outreach_queue}),
             "by_language": dict(sorted(languages.items())),
             "english_readability": english[0] if english else None,
+            "translation_review": {
+                lang: translation_review_label(lang) for lang in sorted(languages)
+            },
             "sample": [i.model_dump() for i in response.outreach_queue[:2]],
         },
     }

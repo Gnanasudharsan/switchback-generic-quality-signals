@@ -24,7 +24,7 @@ from collections import defaultdict
 from pydantic import BaseModel, Field
 
 from switchback.recall.catalog import Product, by_ndc
-from switchback.recall.outreach import draft_notice
+from switchback.recall.outreach import draft_notice, translation_review_label
 from switchback.recall.synthetic import DispensingData
 
 LOOKBACK_WEEKS = 12
@@ -55,6 +55,7 @@ class OutreachItem(BaseModel):
     template: str
     text: str
     readability: dict[str, float]
+    translation_review: str | None = None
     status: str = APPROVAL_STATUS
 
 
@@ -142,6 +143,7 @@ def respond(recall: RecallRecord, data: DispensingData, catalog: list[Product]) 
                 template=f"recall_notice_v1_{lang}",
                 text=text,
                 readability=readability,
+                translation_review=translation_review_label(lang),
             )
         )
     return RecallResponse(

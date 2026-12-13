@@ -11,7 +11,12 @@ Guardrails (checked on every draft, template or model-written):
 Readability is reported for English drafts as the Flesch Reading Ease score and the
 Flesch-Kincaid grade level (syllables counted by a vowel-group rule, a standard approximation).
 These formulas are defined for English only; for other languages only word and sentence counts
-are reported, and non-English templates are marked for review by a fluent speaker.
+are reported.
+
+The Spanish, Chinese and Vietnamese templates were written in-house and have **not** been checked
+by a fluent speaker (owner decision R-049, U-35). Until they are, every non-English draft carries
+``UNREVIEWED_TRANSLATION_LABEL`` both as a field on the queue item and as a bracketed first line of
+the draft text, so it cannot be mistaken for member-ready text.
 """
 
 from __future__ import annotations
@@ -58,6 +63,13 @@ TEMPLATES = {
     ),
 }
 NEEDS_FLUENT_REVIEW = {"es", "zh", "vi"}
+UNREVIEWED_TRANSLATION_LABEL = "unreviewed translation - demo only, not for member use"
+
+
+def translation_review_label(language: str) -> str | None:
+    """The unreviewed-translation label for ``language``, or None for English."""
+    return UNREVIEWED_TRANSLATION_LABEL if language in NEEDS_FLUENT_REVIEW else None
+
 
 # English phrases a draft must not contain (medical advice, alarm or accusation).
 FORBIDDEN = (
@@ -127,8 +139,10 @@ def draft_notice(
     lang = language if language in TEMPLATES else "en"
     product = "; ".join(describe(p) for p in recalled)
     alts = "; ".join(describe(p) for p in alternatives) or "none in the synthetic catalog"
-    text = TEMPLATES[lang].format(product=product, alternatives=alts)
-    problems = guardrail_problems(text, lang)
+    body = TEMPLATES[lang].format(product=product, alternatives=alts)
+    problems = guardrail_problems(body, lang)
     if problems:
         raise ValueError(f"draft fails guardrails: {problems}")
-    return text, readability(text, lang)
+    label = translation_review_label(lang)
+    text = body if label is None else f"[{label}]\n{body}"
+    return text, readability(body, lang)

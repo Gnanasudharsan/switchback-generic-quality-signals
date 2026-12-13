@@ -217,7 +217,8 @@ def recall_export() -> dict[str, Any]:
         **{k: doc[k] for k in ("recall", "data", "affected_members", "affected_pharmacies",
                                "alternatives", "time_to_list_seconds")},
         "outreach": {k: doc["outreach_queue"][k] for k in ("items", "status", "by_language",
-                                                         "english_readability")},
+                                                         "english_readability",
+                                                         "translation_review")},
     }  # fmt: skip
 
 
