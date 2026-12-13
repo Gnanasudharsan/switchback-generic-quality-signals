@@ -1,0 +1,363 @@
+{
+  "provenance": {
+    "git_commit": "5f0a25aca5ba48933715d697a78c6fca800b4ccc",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T06:04:04+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": "2026-12-09T17:43:05+00:00",
+    "source_versions": {
+      "fda_import_alerts": "accessdata.fda.gov import alert pages (manual save)",
+      "fda_inspections": "FDA Data Dashboard inspections dataset (manual download)",
+      "fda_warning_letters": "fda.gov listing, 3874 letters reported",
+      "labels": "openFDA drug/label and DailyMed SPL (current versions)",
+      "openfda_enforcement": "openFDA export 2026-12-08",
+      "openfda_faers": "openFDA drug/event, latest receivedate 20260930",
+      "openfda_faers_bulk": "openFDA drug/event bulk export 2026-12-07",
+      "openfda_faers_firm": "openFDA drug/event, last_updated 2026-10-28 (same as Phase 2)",
+      "openfda_ndc": "openFDA export 2026-12-09",
+      "orange_book": "Orange Book data files dated 2026-11-13",
+      "rxnorm": "RxNav REST (live), see retrieved_at_utc",
+      "sdud": "2012:2026-04-03T16:08:16+00:00; 2013:2026-04-03T16:17:41+00:00; 2014:2026-04-03T04:31:11+00:00; 2015:2026-04-03T16:44:56+00:00; 2016:2026-04-03T17:28:43+00:00; 2017:2026-04-03T11:59:02+00:00; 2018:2026-04-03T13:49:18+00:00; 2019:2026-04-03T13:29:08+00:00; 2020:2026-11-24T17:16:50+00:00; 2021:2026-11-24T17:12:19+00:00; 2022:2026-11-24T16:54:01+00:00; 2023:2026-11-24T16:43:41+00:00; 2024:2026-11-24T16:37:28+00:00; 2025:2026-11-24T16:28:32+00:00"
+    },
+    "seeds": {
+      "control_selection": 20261208,
+      "bootstrap": 20261208,
+      "permutation": 20261208,
+      "sham_dates": 20261208,
+      "cusum_simulation": 20261208
+    }
+  },
+  "status": "POST-HOC descriptive comparisons written after the analysis-v1.1 results were read (owner R-048.B2). Not pre-specified; S5 is not presented as a validated signal. The registered S5 result in primary.json remains the primary result.",
+  "caveat": "Signals are for review, not evidence of a quality defect. Real firms appear only through public FDA records. No behavioral score is attached to any real manufacturer.",
+  "structural_asymmetry": {
+    "rule": "controls have no warning letter or import-alert addition in [t0 - 52 weeks, t0 + 12 weeks], which contains W (weeks -52..-1)",
+    "registered_s5_without_inspections": {
+      "events": {
+        "hits": 19,
+        "n": 588,
+        "value": 0.03231292517006803,
+        "ci95": [
+          0.020782445971985027,
+          0.049914627126586175
+        ]
+      },
+      "controls": {
+        "hits": 0,
+        "n": 1975,
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0019412666255070794
+        ]
+      }
+    }
+  },
+  "registered_primary": {
+    "S5": {
+      "events": {
+        "hits": 54,
+        "n": 588,
+        "value": 0.09183673469387756,
+        "ci95": [
+          0.07106891005332407,
+          0.11790308101451989
+        ]
+      },
+      "controls": {
+        "hits": 80,
+        "n": 1975,
+        "value": 0.04050632911392405,
+        "ci95": [
+          0.03266654262832094,
+          0.0501301150553729
+        ]
+      },
+      "delta": 0.051330405579953504,
+      "delta_ci95": [
+        -0.01605243715439893,
+        0.1356616280363686
+      ],
+      "permutation_p": 9.999000099990002e-05
+    },
+    "S5_no_inspections": {
+      "events": {
+        "hits": 19,
+        "n": 588,
+        "value": 0.03231292517006803,
+        "ci95": [
+          0.020782445971985027,
+          0.049914627126586175
+        ]
+      },
+      "controls": {
+        "hits": 0,
+        "n": 1975,
+        "value": 0.0,
+        "ci95": [
+          0.0,
+          0.0019412666255070794
+        ]
+      },
+      "delta": 0.03231292517006803,
+      "delta_ci95": [
+        0.0,
+        0.08582218753876047
+      ],
+      "permutation_p": 9.999000099990002e-05
+    },
+    "Any": {
+      "events": {
+        "hits": 98,
+        "n": 684,
+        "value": 0.14327485380116958,
+        "ci95": [
+          0.1190089945698743,
+          0.171525192197986
+        ]
+      },
+      "controls": {
+        "hits": 303,
+        "n": 1975,
+        "value": 0.15341772151898733,
+        "ci95": [
+          0.13819758242603344,
+          0.16998347783235593
+        ]
+      },
+      "delta": -0.01014286771781775,
+      "delta_ci95": [
+        -0.07384043607516651,
+        0.05957172680403113
+      ],
+      "permutation_p": 0.5282471752824718
+    }
+  },
+  "s5_oai_only": {
+    "definition": "S5 = OAI inspection dated in W, for events and controls; composite recomputed with this S5",
+    "metrics": {
+      "S5": {
+        "events": {
+          "hits": 39,
+          "n": 588,
+          "value": 0.0663265306122449,
+          "ci95": [
+            0.048896017375999606,
+            0.08938672313358462
+          ]
+        },
+        "controls": {
+          "hits": 80,
+          "n": 1975,
+          "value": 0.04050632911392405,
+          "ci95": [
+            0.03266654262832094,
+            0.0501301150553729
+          ]
+        },
+        "delta": 0.02582020149832085,
+        "insufficient_data": {
+          "events": 96,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 39,
+          "median_weeks": 18.571428571428573,
+          "ci95": [
+            14.285714285714286,
+            25.142857142857142
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 39,
+          "median_weeks": 18.571428571428573,
+          "ci95": [
+            14.285714285714286,
+            25.142857142857142
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.040645430518848245,
+        "alarms_per_control": {
+          "controls": 1975,
+          "alarms": 84,
+          "per_control": 0.042531645569620254,
+          "per_product_year": 0.042677702044790655,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.02110340374532088,
+          0.08134305802020712
+        ],
+        "permutation_p": 0.037396260373962605
+      },
+      "Any": {
+        "events": {
+          "hits": 86,
+          "n": 684,
+          "value": 0.12573099415204678,
+          "ci95": [
+            0.10295626399811461,
+            0.15268616146324707
+          ]
+        },
+        "controls": {
+          "hits": 303,
+          "n": 1975,
+          "value": 0.15341772151898733,
+          "ci95": [
+            0.13819758242603344,
+            0.16998347783235593
+          ]
+        },
+        "delta": -0.027686727366940556,
+        "insufficient_data": {
+          "events": 0,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 86,
+          "median_weeks": 25.57142857142857,
+          "ci95": [
+            18.571428571428573,
+            33.142857142857146
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 86,
+          "median_weeks": 16.5,
+          "ci95": [
+            10.285714285714286,
+            19.571428571428573
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.15394456809013773,
+        "alarms_per_control": {
+          "controls": 1975,
+          "alarms": 1125,
+          "per_control": 0.569620253164557,
+          "per_product_year": 0.5715763666713034,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.0787655792076869,
+          0.02487556993716706
+        ],
+        "permutation_p": 0.07799220077992201
+      }
+    }
+  },
+  "s5_letter_eligible_events": {
+    "definition": "registered S5, restricted to S5-assessable events whose firm had no warning letter and no import-alert addition in [t0 - 52 weeks, t0 + 12 weeks], and their matched controls",
+    "events_kept": 557,
+    "events_s5_assessable": 588,
+    "metrics": {
+      "S5": {
+        "events": {
+          "hits": 24,
+          "n": 557,
+          "value": 0.04308797127468582,
+          "ci95": [
+            0.02912350580189835,
+            0.0633116343974435
+          ]
+        },
+        "controls": {
+          "hits": 73,
+          "n": 1603,
+          "value": 0.045539613225202745,
+          "ci95": [
+            0.03637457233476924,
+            0.05687760139593447
+          ]
+        },
+        "delta": -0.0024516419505169265,
+        "insufficient_data": {
+          "events": 0,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 24,
+          "median_weeks": 15.071428571428573,
+          "ci95": [
+            7.0,
+            23.428571428571427
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 24,
+          "median_weeks": 15.071428571428573,
+          "ci95": [
+            7.0,
+            23.428571428571427
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.04569599925962995,
+        "alarms_per_control": {
+          "controls": 1603,
+          "alarms": 76,
+          "per_control": 0.047411104179663134,
+          "per_product_year": 0.04757391703742297,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.03163336697611307,
+          0.034604557192460764
+        ],
+        "permutation_p": 0.732026797320268
+      },
+      "Any": {
+        "events": {
+          "hits": 68,
+          "n": 557,
+          "value": 0.12208258527827648,
+          "ci95": [
+            0.09745320805722707,
+            0.15188901988761166
+          ]
+        },
+        "controls": {
+          "hits": 234,
+          "n": 1603,
+          "value": 0.14597629444791016,
+          "ci95": [
+            0.12953806894966557,
+            0.16410724140335348
+          ]
+        },
+        "delta": -0.02389370916963368,
+        "insufficient_data": {
+          "events": 0,
+          "controls": 0
+        },
+        "lead_time_data_date": {
+          "n": 68,
+          "median_weeks": 26.92857142857143,
+          "ci95": [
+            19.571428571428573,
+            33.42857142857143
+          ]
+        },
+        "lead_time_availability_adjusted": {
+          "n": 68,
+          "median_weeks": 12.928571428571429,
+          "ci95": [
+            7.428571428571429,
+            19.571428571428573
+          ]
+        },
+        "false_alarms_per_control_product_year": 0.14647758666785493,
+        "alarms_per_control": {
+          "controls": 1603,
+          "alarms": 823,
+          "per_control": 0.5134123518402994,
+          "per_product_year": 0.5151754437078829,
+          "assessable_without_count": 0
+        },
+        "delta_ci95": [
+          -0.0678029012844044,
+          0.02201649454673232
+        ],
+        "permutation_p": 0.1591840815918408
+      }
+    }
+  }
+}
