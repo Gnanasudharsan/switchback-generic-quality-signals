@@ -1,0 +1,55 @@
+{
+  "provenance": {
+    "git_commit": "4fadef78a74ce9fc974c17b8926c18bd978c1c4a",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T06:34:07+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": null,
+    "source_versions": {
+      "hapi_image": "hapiproject/hapi:latest"
+    },
+    "seeds": {}
+  },
+  "bundle": "sim/fhir/synthetic_bundle.json",
+  "expected": {
+    "Patient": 20,
+    "Organization": 21,
+    "MedicationDispense": 20
+  },
+  "server": {
+    "software": {
+      "name": "HAPI FHIR Server",
+      "version": "9.0.0"
+    },
+    "fhirVersion": "4.0.1"
+  },
+  "counts_before": {
+    "Patient": 0,
+    "Organization": 0,
+    "MedicationDispense": 0
+  },
+  "validate_collection": {
+    "http_status": 200,
+    "by_severity": {
+      "warning": 20
+    },
+    "error_examples": []
+  },
+  "transaction": {
+    "http_status": 200,
+    "accepted": true,
+    "entry_statuses": {
+      "201 Created": 61
+    }
+  },
+  "counts_added": {
+    "Patient": 20,
+    "Organization": 21,
+    "MedicationDispense": 20
+  },
+  "counts_match": true,
+  "reference_check": {
+    "references_checked": 40,
+    "references_unresolved": 0
+  }
+}
