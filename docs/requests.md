@@ -667,3 +667,33 @@ and in the final message.
 | R-048.B4 | Docs, then tag `phase-5` if CI green | done: CI green on 086de07; annotated tag `phase-5` on 086de07 pushed | 086de07 |
 | R-048.C1 | Diagnose D-030 | done: simulator bug (cold start), evidence in `results/simulation/v1/d030_diagnosis.json` | e746acf, 5357d6d |
 | R-048.C2 | `docs/simulation-plan-v2.md` committed and hashed before any v2 replicate | done: SHA-256 `7039c796…1917c302f` (D-032) | (this commit) |
+
+### Decided unattended - pending owner review (R-047 and R-048): summary table (R-048.C4)
+
+| ID | Decision | Why | Recommendation |
+|---|---|---|---|
+| U-14 | S1–S3 read as descriptive only (16 assessable events) | Protocol's 20-event minimum for inference | Keep |
+| U-15 | D-026 logged, not fixed during R-047 | Fix changes logic after results | Superseded by R-048.B1: keep the registered S4 primary, post-hoc corrected S4 reported (D-031) |
+| U-16 | Event index with FDA links next to the 684 timeline charts | Charts from the run were kept as computed | Keep |
+| U-17 | S5 control-exclusion construction written as a limitation | No rule was changed | Keep; now quantified by the post-hoc S5 comparisons (D-031) |
+| U-18 | Simulation sizing: Synthea 10,000; 2,700 replicates; Cox on 20 per scenario | Machine and time budget | Superseded by plan v2 (100 replicates everywhere, Cox on all) |
+| U-19 | Official Synthea release jar from GitHub, hash recorded | No account, no cost | Keep |
+| U-20 | Deleted Synthea CSVs the simulator does not read (local, regenerable) | Disk guard | Keep |
+| U-21 | Added `lifelines` | Plan method (c) | Keep |
+| U-22 | D-027 set-up details (2 molecules, "Pellwick Labs", CUSUM grid, MaxSPRT interpolation, EB prior floor) | Plan rules applied before any replicate | Keep; a larger Synthea population would allow more molecules |
+| U-23 | Timing rule read as total single-process seconds | Stricter reading | Keep |
+| U-24 | D-028 false-alarm definitions (distinct cells primary, alarm weeks also reported) | Avoid counting one episode many times | Keep |
+| U-25 | Corrected S4 = labeler-code lookup (protocol step 8); the minimal "no series → not assessable" fix reported too | Two defensible corrections; showing both shows the conclusion does not hinge on the choice | Keep both; pre-specify the labeler-level S4 for any future data |
+| U-26 | Asymmetry-free S5: OAI-only for both groups, and events whose firm could have been a control | The owner's example (eligible firms) plus the only route open to both groups | Keep |
+| U-27 | Tag `phase-5` placed on the docs commit 086de07 (CI green), not on a separate `chore(release)` commit | That commit completed every R-048.B item | Accept, or re-tag on a release commit (needs your approval: moving a pushed tag) |
+| U-28 | D-030 classified as a simulator bug; fix = 52-week unobserved warm-up in which nobody leaves therapy; no concurrent comparator | Diagnosis shows a cold start; the owner's rule says comparator only if intended behavior | Keep; consider a concurrent comparator for (d)/(e) as a separate, pre-registered method |
+| U-29 | Plan v2: 100 replicates in every scenario, Cox on all of them, same seed scheme | Wilson half-width ≤ 9.6 points | Keep |
+| U-30 | v1 results moved to `results/simulation/v1/` with `git mv`; doc paths updated (frozen plan v1 file untouched) | "v1 archived" | Keep |
+| U-31 | Added `fastapi` and `uvicorn` | CDS Hooks and recall API (stack names FastAPI) | Keep |
+| U-32 | New package `switchback/recall/` (not in the CLAUDE.md layout) | Recall response is its own concern | Keep; add to the layout |
+| U-33 | Synthetic NDC labeler codes 99901–99904, checked absent from the NDC directory and SDUD; TE code "AB" read from the Orange Book for the molecule | Synthetic NDCs must never look like real products | Keep |
+| U-34 | CDS Hooks service on `order-select` (there is no standard dispense hook); public sandbox not tested | The sandbox needs a public URL to the service; no tunnel or deploy in this run | Test after the Hugging Face Space deploy (Phase 8) |
+| U-35 | Outreach templates in en, es, zh, vi written in-house and flagged for review by fluent speakers; readability reported for English only | Readability formulas are English-only | Have fluent reviewers check es/zh/vi before any use |
+| U-36 | Site uses the Phase 0 design tokens; light/dark toggle; routes Home, Backtest, Signal Lab, Recall response, Methods, Data sources, Responsible use, About | The master prompt's design text is not stored in the repo | Review routes and visual design |
+| U-37 | Site export carries aggregates only (no per-event or per-firm rows) | Lowest risk for real-firm content | Add the event index (FDA-linked) later if wanted |
+| U-38 | Stockout marker fixed (D-033), found by the v2 timing step before any v2 replicate | Implementation bug; v1 draws verified identical | Keep |
