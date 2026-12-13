@@ -1,0 +1,129 @@
+{
+  "provenance": {
+    "git_commit": "70c9ce7032d251eb66782637e13ede1b3881d31a",
+    "git_tree_clean": true,
+    "generated_at_utc": "2026-12-13T02:14:36+00:00",
+    "python_version": "3.12.16",
+    "data_snapshot_date": "2026-12-09T17:43:05+00:00",
+    "source_versions": {
+      "fda_import_alerts": "accessdata.fda.gov import alert pages (manual save)",
+      "fda_inspections": "FDA Data Dashboard inspections dataset (manual download)",
+      "fda_warning_letters": "fda.gov listing, 3874 letters reported",
+      "labels": "openFDA drug/label and DailyMed SPL (current versions)",
+      "openfda_enforcement": "openFDA export 2026-12-08",
+      "openfda_faers": "openFDA drug/event, latest receivedate 20260930",
+      "openfda_faers_bulk": "openFDA drug/event bulk export 2026-12-07",
+      "openfda_faers_firm": "openFDA drug/event, last_updated 2026-10-28 (same as Phase 2)",
+      "openfda_ndc": "openFDA export 2026-12-09",
+      "orange_book": "Orange Book data files dated 2026-11-13",
+      "rxnorm": "RxNav REST (live), see retrieved_at_utc",
+      "sdud": "2012:2026-04-03T16:08:16+00:00; 2013:2026-04-03T16:17:41+00:00; 2014:2026-04-03T04:31:11+00:00; 2015:2026-04-03T16:44:56+00:00; 2016:2026-04-03T17:28:43+00:00; 2017:2026-04-03T11:59:02+00:00; 2018:2026-04-03T13:49:18+00:00; 2019:2026-04-03T13:29:08+00:00; 2020:2026-11-24T17:16:50+00:00; 2021:2026-11-24T17:12:19+00:00; 2022:2026-11-24T16:54:01+00:00; 2023:2026-11-24T16:43:41+00:00; 2024:2026-11-24T16:37:28+00:00; 2025:2026-11-24T16:28:32+00:00"
+    },
+    "seeds": {
+      "control_selection": 20261208,
+      "bootstrap": 20261208,
+      "permutation": 20261208,
+      "sham_dates": 20261208,
+      "cusum_simulation": 20261208
+    }
+  },
+  "deviation": "D-026",
+  "status": "post-hoc descriptive diagnostic; not pre-specified; changes no result; no backtest conclusion is drawn from it",
+  "caveat": "Signals are for review, not evidence of a quality defect. No behavioral score is attached to any real manufacturer.",
+  "quarters_checked": [
+    -8,
+    -1
+  ],
+  "units_by_role_resolution_series_and_s4": [
+    {
+      "role": "control",
+      "firm": "resolved firm",
+      "share_series": "no own share series",
+      "s4": "not assessable",
+      "units": 2
+    },
+    {
+      "role": "control",
+      "firm": "resolved firm",
+      "share_series": "own share series",
+      "s4": "fired",
+      "units": 117
+    },
+    {
+      "role": "control",
+      "firm": "resolved firm",
+      "share_series": "own share series",
+      "s4": "not assessable",
+      "units": 11
+    },
+    {
+      "role": "control",
+      "firm": "resolved firm",
+      "share_series": "own share series",
+      "s4": "not fired",
+      "units": 1845
+    },
+    {
+      "role": "event",
+      "firm": "resolved firm",
+      "share_series": "no own share series",
+      "s4": "not assessable",
+      "units": 3
+    },
+    {
+      "role": "event",
+      "firm": "resolved firm",
+      "share_series": "no own share series",
+      "s4": "not fired",
+      "units": 284
+    },
+    {
+      "role": "event",
+      "firm": "resolved firm",
+      "share_series": "own share series",
+      "s4": "fired",
+      "units": 40
+    },
+    {
+      "role": "event",
+      "firm": "resolved firm",
+      "share_series": "own share series",
+      "s4": "not assessable",
+      "units": 4
+    },
+    {
+      "role": "event",
+      "firm": "resolved firm",
+      "share_series": "own share series",
+      "s4": "not fired",
+      "units": 257
+    },
+    {
+      "role": "event",
+      "firm": "unresolved firm",
+      "share_series": "no own share series",
+      "s4": "not fired",
+      "units": 96
+    }
+  ],
+  "s4_hit_rate_among_units_with_own_share_series": {
+    "event": {
+      "hits": 40,
+      "assessable": 297,
+      "value": 0.13468013468013468,
+      "wilson95": [
+        0.10048771025763643,
+        0.17820213253553258
+      ]
+    },
+    "control": {
+      "hits": 117,
+      "assessable": 1962,
+      "value": 0.05963302752293578,
+      "wilson95": [
+        0.04999018628891167,
+        0.07099691458169706
+      ]
+    }
+  }
+}
