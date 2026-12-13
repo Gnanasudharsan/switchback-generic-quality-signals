@@ -503,7 +503,7 @@ def simulate_command(
 
 @app.command("recall")
 def recall_command(
-    step: Annotated[str, typer.Argument(help="catalog | demo-data | demo")] = "demo",
+    step: Annotated[str, typer.Argument(help="catalog | demo-data | demo | llm-drafts")] = "demo",
 ) -> None:
     """Phase 7: recall response on synthetic data (fictional manufacturers, synthetic members).
 
@@ -528,6 +528,28 @@ def recall_command(
         write_results(out_dir / "catalog_check.json", result, provenance)
         typer.echo(f"catalog: {result['products']} products; labelers absent: "
                    f"{result['labeler_check']['all_absent']}")  # fmt: skip
+    elif step == "llm-drafts":
+        from switchback.extract.llm import OllamaClient
+        from switchback.extract.run import OLLAMA_DIGEST, OLLAMA_NAME
+        from switchback.recall.catalog import load_catalog
+        from switchback.recall.llm_drafts import model_draft
+
+        catalog = load_catalog()
+        client = OllamaClient(OLLAMA_NAME, OLLAMA_DIGEST, log=typer.echo)
+        try:
+            drafts = [model_draft(client, product, catalog) for product in catalog]
+        finally:
+            client.close()
+        accepted = sum(d["accepted"] for d in drafts)
+        payload = {
+            "model": f"{OLLAMA_NAME}@{OLLAMA_DIGEST[:12]}",
+            "caveat": "Synthetic demo; every draft needs human approval; nothing is sent.",
+            "drafts": drafts,
+            "accepted": accepted,
+            "rejected": len(drafts) - accepted,
+        }
+        write_results(out_dir / "llm_drafts.json", payload, provenance)
+        typer.echo(f"model drafts: {accepted}/{len(drafts)} passed the guardrails")
     elif step == "demo":
         result = build.run_demo()
         write_results(out_dir / "demo_response.json", result, provenance)

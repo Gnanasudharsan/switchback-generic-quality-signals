@@ -242,3 +242,43 @@ def test_cds_no_card_for_unflagged_product(cds: TestClient) -> None:
         f"/cds-services/{service.SERVICE_ID}", json=_hook(synthetic_ndc(0, "metformin"))
     )
     assert body.json() == {"cards": []}
+
+
+# --- model drafts (fake client; no model call in tests) ------------------------------------------
+
+
+class _FakeResponse:
+    def __init__(self, text: str) -> None:
+        self.data = {"text": text}
+        self.model_version = "fake"
+        self.cached = False
+
+
+class _FakeClient:
+    def __init__(self, text: str) -> None:
+        self.text = text
+
+    def generate_json(self, instructions: str, content: str, schema: object) -> _FakeResponse:
+        assert "talk to your pharmacist or prescriber" in instructions
+        return _FakeResponse(self.text)
+
+
+def test_model_draft_that_gives_advice_is_rejected() -> None:
+    from switchback.recall.llm_drafts import model_draft
+
+    out = model_draft(_FakeClient("Stop taking it now."), CATALOG[1], CATALOG)
+    assert not out["accepted"]
+    assert out["used_text"].startswith("template")
+    assert out["status"] == APPROVAL_STATUS
+
+
+def test_model_draft_that_passes_is_still_pending_approval() -> None:
+    from switchback.recall.llm_drafts import model_draft
+
+    text = (
+        "A recall was announced. Please talk to your pharmacist or prescriber about what to do "
+        "next."
+    )
+    out = model_draft(_FakeClient(text), CATALOG[1], CATALOG)
+    assert out["accepted"]
+    assert out["status"] == APPROVAL_STATUS
