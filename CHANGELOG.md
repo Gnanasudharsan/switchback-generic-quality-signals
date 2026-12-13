@@ -48,6 +48,8 @@ phases are tagged `phase-N`.
   structural (Δ −0.2 points among events whose firm could have been a control); S5 is not a
   validated signal. Lead time stated as conditional on the 98 hits.
 - Generated results tables, event index with FDA source links, 684 timeline charts.
+- Tag note: `phase-5` points at the docs commit 086de07 (CI green), not at a separate
+  `chore(release)` commit. The owner decided to leave the pushed tag where it is (R-049, U-27).
 
 ## phase-4 — 2026-12-12 — Warning-letter extraction
 - Local extraction with `qwen3:14b` on Ollama (pinned digest, temperature 0, fixed seed); each

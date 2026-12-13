@@ -36,9 +36,18 @@ export default function RecallPage() {
         />
         <Table
           caption="Outreach drafts by preferred language."
-          head={["Language", "Drafts"]}
-          rows={Object.entries(r.outreach.by_language).map(([k, v]) => [k, count(v)])}
+          head={["Language", "Drafts", "Template status"]}
+          rows={Object.entries(r.outreach.by_language).map(([k, v]) => [
+            k,
+            count(v),
+            r.outreach.translation_review[k] ?? "English template",
+          ])}
         />
+        <Callout tone="review">
+          Spanish, Chinese and Vietnamese templates are unreviewed translations: demo only, not for
+          member use. Every non-English draft starts with that label until a fluent speaker has
+          checked it.
+        </Callout>
       </Section>
       <Sources sources={r.sources} />
     </>

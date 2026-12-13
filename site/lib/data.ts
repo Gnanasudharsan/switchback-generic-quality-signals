@@ -113,6 +113,7 @@ export interface RecallDemo {
     status: string[];
     by_language: Record<string, number>;
     english_readability: Record<string, number> | null;
+    translation_review: Record<string, string | null>;
   };
 }
 

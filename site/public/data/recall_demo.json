@@ -7,9 +7,9 @@
   "sources": [
     {
       "file": "results/recall/demo_response.json",
-      "git_commit": "d38e24f29f18d2ef798611a57361d937aa40af62",
+      "git_commit": "cc3d2324f58f4a4f5e8d3b3bfe59d1201250d4dd",
       "git_tree_clean": true,
-      "generated_at_utc": "2026-12-13T06:16:40+00:00"
+      "generated_at_utc": "2026-12-13T17:28:36+00:00"
     }
   ],
   "recall": {
@@ -60,7 +60,7 @@
       "synthetic": true
     }
   ],
-  "time_to_list_seconds": 0.014876,
+  "time_to_list_seconds": 0.010388,
   "outreach": {
     "items": 1132,
     "status": [
@@ -77,6 +77,12 @@
       "words": 87.0,
       "flesch_reading_ease": 45.4,
       "flesch_kincaid_grade": 10.0
+    },
+    "translation_review": {
+      "en": null,
+      "es": "unreviewed translation - demo only, not for member use",
+      "vi": "unreviewed translation - demo only, not for member use",
+      "zh": "unreviewed translation - demo only, not for member use"
     }
   }
 }
