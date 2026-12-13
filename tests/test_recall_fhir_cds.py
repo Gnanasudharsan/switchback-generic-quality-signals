@@ -310,3 +310,10 @@ def test_model_draft_that_passes_is_still_pending_approval() -> None:
     out = model_draft(_FakeClient(text), CATALOG[1], CATALOG)
     assert out["accepted"]
     assert out["status"] == APPROVAL_STATUS
+
+
+def test_cds_rejects_other_hooks(cds: TestClient) -> None:
+    request = _hook(RECALLED)
+    request["hook"] = "patient-view"
+    response = cds.post(f"/cds-services/{service.SERVICE_ID}", json=request)
+    assert response.status_code == 400
