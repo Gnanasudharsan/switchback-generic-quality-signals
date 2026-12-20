@@ -1,8 +1,8 @@
 {
   "provenance": {
-    "git_commit": "e80805b7ce897eaac0d0d8a7dfb525bb3121c549",
+    "git_commit": "a30a7f8d41fb324c1f8a7b91f52187fc9f71e6d5",
     "git_tree_clean": true,
-    "generated_at_utc": "2026-12-13T18:43:25+00:00",
+    "generated_at_utc": "2026-12-20T19:55:44+00:00",
     "tool": "@playwright/test 1.66.0"
   },
   "base_url": null,
@@ -13,8 +13,8 @@
     "mobile-dark"
   ],
   "stats": {
-    "startTime": "2026-12-13T18:43:14.157Z",
-    "duration": 11381.358,
+    "startTime": "2026-12-20T19:55:33.724Z",
+    "duration": 11110.482,
     "expected": 44,
     "skipped": 0,
     "unexpected": 0,
