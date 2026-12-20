@@ -58,3 +58,6 @@ logs/
 infra/cds_service/build/
 .vercel/
 .env*
+
+# google-github-actions/auth credentials file (short-lived, created in CI)
+gha-creds-*.json
