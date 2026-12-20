@@ -1,11 +1,26 @@
 # Requests ledger
 
+> **Status after R-051 (2026-12-20).** Phase 9 work done except the release; nothing is running.
+>
+> - **Phase 8:** still untagged, waiting for the Looker Studio report link (R-050.1). The account
+>   that owns the sandbox project is the active gcloud account on the build machine.
+> - **Phase 9 done:** weekly read-only refresh check through Workload Identity Federation (green on
+>   GitHub; ADR 0008); README rewrite with results table, architecture diagram and demo GIF;
+>   `docs/blog-post.md`; `docs/interview-guide.md`; D-038 (expiry extension dropped), D-039 (site
+>   label repeat, fixed; production Playwright 44/44).
+> - **USER ACTION REQUIRED:** send the Looker Studio link; review U-42 to U-51; approve the
+>   `phase-8` tag; then approve tagging `v1.0.0` and publishing the GitHub release.
+
+<details><summary>Previous status (after R-049)</summary>
+
 > **Status after R-049 (2026-12-13).** Phase 8 deployed and stopped before the `phase-8` tag, as instructed. Nothing is running.
 >
 > - **Tags:** `phase-6` (e331ce9) and `phase-7` (3243288) pushed; `phase-5` left where it is (U-27, CHANGELOG note).
 > - **Phase 8:** site https://switchback-signals.vercel.app (Vercel, production on `main`, 8 pages, every number from exported JSON). CDS Hooks demo https://switchback-cds-hooks.vercel.app (Vercel function; HF Docker Spaces need a paid plan, D-036, ADR 0007). Public CDS Hooks sandbox check passed. Playwright 44/44 on production; Lighthouse 100 in every category on every page, mobile and desktop (D-037 fixed). Repo homepage, README link and badges set.
 > - **USER ACTION REQUIRED:** build and share the Looker Studio report (`docs/looker-studio.md`) and send the link; review U-42 to U-49; approve the `phase-8` tag.
 > - **Deviations:** D-036 (stack change, approved), D-037 (missing site icon).
+
+</details>
 
 <details><summary>Previous status (after R-048)</summary>
 
@@ -112,7 +127,7 @@ with acceptance criteria (6), and the start instruction (7). `CLAUDE.md` holds t
 | R-001.6 | Phase 6 — synthetic members + behavioral signals | done (R-047 to R-049) | phase-6 |
 | R-001.7 | Phase 7 — recall response, FHIR, CDS Hooks, AI drafts | done (R-048, R-049); public sandbox test in Phase 8 | phase-7 |
 | R-001.8 | Phase 8 — website, dashboard, deployment | in progress (R-049) | |
-| R-001.9 | Phase 9 — hardening, docs, v1.0.0 | pending | |
+| R-001.9 | Phase 9 — hardening, docs, v1.0.0 | in progress (R-051): refresh check, README, blog post, interview guide done; release waits for `phase-8` | |
 
 ### R-001.3 full text (Phase 3, from the master spec)
 
@@ -794,3 +809,23 @@ fields; sharing setting), say whether to use a live BigQuery connection or Looke
 Note: the earliest expiry the owner cited (2027-02-07) is the `raw_*` inputs; `sb_marts`, which the
 report reads, expires 2027-02-10 (checked 2026-12-13).
 
+## R-051 — Continue the project; scheduled refresh through WIF, 2026-12-20
+
+Owner: "continue working on the project". Asked how the Phase 9 refresh should work; owner chose
+"Set up WIF" (identity pool, provider limited to the repository, service account; weekly
+workflow). The `phase-8` tag stays held for the Looker link (R-050.1).
+
+| ID | Instruction | Status | Commit |
+|---|---|---|---|
+| R-051.1 | Scheduled refresh with WIF | done, read-only after D-038: `refresh.yml` weekly, `switchback refresh-check`, `infra/wif/setup.sh`; manual run green | 9088f9f, 4715f34 |
+| R-051.2 | README: pitch, live site, GIF, architecture, stack, data sources, backtest, synthetic evaluation, recall drill, responsible use, limitations, reproduce in 3 commands, roadmap | done | (README and GIF commits) |
+| R-051.3 | `docs/blog-post.md` (measured facts only) | done | (this commit) |
+| R-051.4 | `docs/interview-guide.md` (2-minute demo, architecture, 10 questions) | done | (this commit) |
+| R-051.5 | Tag `v1.0.0` and GitHub release | waiting: needs `phase-8` first and the owner's go-ahead | |
+
+Decided without asking, pending owner review:
+
+| ID | Decision | Why | Recommendation |
+|---|---|---|---|
+| U-50 | The scheduled job is a read-only expiry warning and freshness report, not a data reload | Two sources are manual downloads and firm resolution reads local staged files; the sandbox refused expiry extension (D-038) | Keep |
+| U-51 | WIF resources: pool `github`, provider `switchback-repo` (repository id + `refs/heads/main`), service account `switchback-refresh`, custom role id `switchbackKeepAlive` (title "Switchback refresh check"; ids cannot be renamed) with `datasets.get`, `tables.list`, `tables.get`; repository variables `WIF_PROVIDER`, `WIF_SERVICE_ACCOUNT`, `GCP_PROJECT_ID` | Least privilege; no key, no secret | Keep |

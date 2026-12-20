@@ -5,6 +5,21 @@ phases are tagged `phase-N`.
 
 ## [Unreleased]
 
+### Phase 9 — Hardening, docs, release (in progress)
+- Scheduled refresh check (`.github/workflows/refresh.yml`, ADR 0008): every Monday, read-only.
+  Fails when a BigQuery table expires within 14 days and reports openFDA exports newer than the
+  repo's snapshot. Signs in with Workload Identity Federation (`infra/wif/setup.sh`): provider
+  limited to this repository on `main`, service account with metadata-only permissions, no key,
+  no GitHub secret. `switchback refresh-check` with unit tests.
+- D-038: extending table expiry from CI was tried and dropped; the sandbox refused it on most
+  existing tables. One table (`raw_fda.inspections`) kept a later expiry (2027-02-17).
+- D-039: site callouts no longer repeat their label when the caveat text starts with it; the
+  production Playwright spec checks for it (44/44 pass after the fix).
+- README rewritten: results table, architecture diagram, demo GIF recorded from production, stack,
+  data sources, recall drill, responsible use, limitations, reproduce in three commands, roadmap.
+- `docs/blog-post.md` (first-person write-up, measured facts only) and `docs/interview-guide.md`
+  (two-minute demo, architecture walk-through, ten questions with answers from the repo).
+
 ### Phase 8 — Website, dashboard, deployment (deployed; pending owner review, not tagged)
 - Static Next.js site (TypeScript, Tailwind, static export) with design tokens, light/dark toggle,
   skip link, site icon, Open Graph metadata, robots.txt and sitemap. Pages: Home, Backtest, Signal
