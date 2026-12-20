@@ -1,9 +1,10 @@
 name: refresh
 
-# Weekly keep-alive and freshness check for the BigQuery sandbox (ADR 0008, docs/runbook.md).
+# Weekly read-only check of the BigQuery sandbox (ADR 0008, docs/runbook.md): fails when a table
+# expires within 14 days, and reports newer openFDA exports than the repo's snapshot.
 # Authenticates with Workload Identity Federation (infra/wif/setup.sh): no service-account key.
-# The service account can list tables and change their expiry; it cannot read table data.
-# A full data rebuild stays local: two sources are manual downloads.
+# The service account reads dataset and table metadata only: no data, no queries, no changes.
+# The data rebuild itself stays local: two sources are manual downloads.
 
 on:
   schedule:
@@ -34,7 +35,7 @@ jobs:
           service_account: ${{ vars.WIF_SERVICE_ACCOUNT }}
       - name: Keys file with the project id only (no secrets needed)
         run: echo "GCP_PROJECT_ID=${{ vars.GCP_PROJECT_ID }}" > "$RUNNER_TEMP/keys.env"
-      - name: Keep tables alive and check upstream freshness
+      - name: Table expiry and upstream freshness
         env:
           SWITCHBACK_KEYS_FILE: ${{ runner.temp }}/keys.env
         run: uv run switchback refresh-check --summary "$GITHUB_STEP_SUMMARY"

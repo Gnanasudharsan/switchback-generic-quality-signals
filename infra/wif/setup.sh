@@ -2,8 +2,8 @@
 # Workload Identity Federation for the scheduled refresh workflow (.github/workflows/refresh.yml).
 #
 # Creates, in the BigQuery sandbox project (no billing; every resource here is free):
-#   1. a custom role that can read table metadata and change table options, and cannot read
-#      table data (no bigquery.tables.getData);
+#   1. a custom role that can read dataset and table metadata only: no table data, no queries,
+#      no changes (D-038 removed the earlier expiry-extension permissions);
 #   2. a service account with that role;
 #   3. a workload identity pool and an OIDC provider that only accepts GitHub Actions tokens
 #      from this repository (by its immutable numeric id) running on refs/heads/main;
@@ -20,7 +20,7 @@ REPO_ID="1480057993"   # gh api repos/$REPO -q .id
 POOL="github"
 PROVIDER="switchback-repo"
 SA_NAME="switchback-refresh"
-ROLE_ID="switchbackKeepAlive"
+ROLE_ID="switchbackKeepAlive"   # name kept from the first design (D-038); IDs cannot be renamed
 SA_EMAIL="${SA_NAME}@${PROJECT_ID}.iam.gserviceaccount.com"
 
 gc() { gcloud --project "$PROJECT_ID" --quiet "$@"; }
@@ -29,13 +29,14 @@ echo "== APIs"
 gc services enable iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com \
   cloudresourcemanager.googleapis.com
 
-echo "== Custom role $ROLE_ID (metadata + table options only, no data access)"
-PERMISSIONS="bigquery.datasets.get,bigquery.tables.list,bigquery.tables.get,bigquery.tables.update,bigquery.jobs.create"
+echo "== Custom role $ROLE_ID (metadata read only)"
+PERMISSIONS="bigquery.datasets.get,bigquery.tables.list,bigquery.tables.get"
 if gc iam roles describe "$ROLE_ID" >/dev/null 2>&1; then
-  gc iam roles update "$ROLE_ID" --permissions "$PERMISSIONS" >/dev/null
+  gc iam roles update "$ROLE_ID" --permissions "$PERMISSIONS" --title "Switchback refresh check" \
+    --description "Read dataset and table metadata (expiry); no data, no changes." >/dev/null
 else
-  gc iam roles create "$ROLE_ID" --title "Switchback keep-alive" \
-    --description "List tables and extend their expiry; cannot read table data." \
+  gc iam roles create "$ROLE_ID" --title "Switchback refresh check" \
+    --description "Read dataset and table metadata (expiry); no data, no changes." \
     --permissions "$PERMISSIONS" --stage GA >/dev/null
 fi
 

@@ -1,18 +1,20 @@
-"""Scheduled refresh check (Phase 9, ADR 0008): keep sandbox tables alive, report freshness.
+"""Scheduled refresh check (Phase 9, ADR 0008): table expiry warning and upstream freshness.
 
 A full rebuild cannot run in GitHub Actions: two sources are manual downloads (import alerts,
-inspections) and firm resolution reads the staged files of every source from local disk. So the
-weekly job does the two things that can run unattended:
+inspections) and firm resolution reads the staged files of every source from local disk. Extending
+table expiry from CI was tried and rejected: the sandbox refused ``ALTER TABLE ... SET OPTIONS
+(expiration_timestamp)`` on existing tables even 50 days ahead (D-038). So the weekly job is
+read-only:
 
-1. **Keep-alive.** Extend the expiry of every BigQuery table in the Switchback datasets to
-   ``now + 59 days`` with ``ALTER TABLE ... SET OPTIONS``. The sandbox refuses 60 days or more
-   (measured, see the ADR). The data is not read, copied or changed; only the expiry moves.
+1. **Expiry.** List every table in the Switchback datasets with its expiry, and fail when one
+   expires within 14 days, so GitHub emails the owner to run the local rebuild (docs/runbook.md).
 2. **Freshness.** Compare openFDA's published export dates with the dates of the snapshot this
    repo was built from (``results/ingest_summary.json``). A newer upstream export is reported,
-   not loaded: loading it is the local rebuild in ``docs/runbook.md``.
+   not loaded.
 
-The job's service account has a custom role without ``bigquery.tables.getData``, so it cannot
-read table contents even by mistake.
+The job's service account has a custom role with metadata permissions only
+(``bigquery.datasets.get``, ``bigquery.tables.list``, ``bigquery.tables.get``): it cannot read
+table data, run queries, or change or delete anything.
 """
 
 from __future__ import annotations
@@ -26,12 +28,11 @@ from typing import Any
 
 from switchback.provenance import REPO_ROOT
 
-KEEP_ALIVE_DAYS = 59
-"""The sandbox rejects an expiry of 60 days or more from now."""
+WARN_DAYS = 14
 
-KEEP_ALIVE_DATASET_PREFIXES = ("raw_", "sb_")
+CHECKED_DATASET_PREFIXES = ("raw_", "sb_")
 SKIPPED_DATASETS = frozenset({"sb_spike"})
-"""Phase 0 feasibility scratch tables: left to expire."""
+"""Phase 0 feasibility scratch tables: left to expire, not checked."""
 
 OPENFDA_DOWNLOAD_INDEX = "https://api.fda.gov/download.json"
 
@@ -47,59 +48,45 @@ INGEST_SUMMARY = REPO_ROOT / "results" / "ingest_summary.json"
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 
 
-def keep_alive_datasets(dataset_ids: list[str]) -> list[str]:
-    """Datasets whose tables the job keeps alive (Switchback datasets, minus scratch)."""
+def checked_datasets(dataset_ids: list[str]) -> list[str]:
+    """Datasets whose table expiries the job checks (Switchback datasets, minus scratch)."""
     return sorted(
         d
         for d in dataset_ids
-        if d.startswith(KEEP_ALIVE_DATASET_PREFIXES) and d not in SKIPPED_DATASETS
+        if d.startswith(CHECKED_DATASET_PREFIXES) and d not in SKIPPED_DATASETS
     )
 
 
-def expiry_target(now: dt.datetime, days: int = KEEP_ALIVE_DAYS) -> dt.datetime:
-    """The new expiry: ``days`` after ``now``, truncated to whole seconds."""
-    return (now + dt.timedelta(days=days)).replace(microsecond=0)
+def table_expiries(client: Any) -> list[dict[str, Any]]:
+    """Expiry of every table (not view) in the checked datasets; metadata reads only."""
+    rows = []
+    for dataset in checked_datasets([d.dataset_id for d in client.list_datasets()]):
+        for item in client.list_tables(dataset):
+            if item.table_type != "TABLE":
+                continue
+            expires = client.get_table(item.reference).expires
+            rows.append(
+                {
+                    "table": f"{dataset}.{item.table_id}",
+                    "expires_utc": expires.isoformat() if expires else None,
+                }
+            )
+    return sorted(rows, key=lambda r: r["expires_utc"] or "9999")
 
 
-def alter_statement(project: str, dataset: str, table: str, expires: dt.datetime) -> str:
-    """One ``ALTER TABLE`` statement that sets the table's expiry (DDL, allowed in the sandbox)."""
-    for part in (project, dataset, table):
-        if not re.fullmatch(r"[A-Za-z0-9_\-]+", part):
-            raise ValueError(f"invalid BigQuery identifier: {part!r}")
-    stamp = expires.astimezone(dt.UTC).strftime("%Y-%m-%d %H:%M:%S")
-    return (
-        f"ALTER TABLE `{project}.{dataset}.{table}` "
-        f"SET OPTIONS (expiration_timestamp = TIMESTAMP '{stamp} UTC');"
-    )
-
-
-def keep_alive(client: Any, now: dt.datetime, dry_run: bool = False) -> dict[str, Any]:
-    """Extend the expiry of every table in the kept datasets; one script job per dataset."""
-    target = expiry_target(now)
-    datasets = keep_alive_datasets([d.dataset_id for d in client.list_datasets()])
-    per_dataset: dict[str, list[str]] = {}
-    for dataset in datasets:
-        tables = [t.table_id for t in client.list_tables(dataset) if t.table_type == "TABLE"]
-        per_dataset[dataset] = tables
-        if not tables or dry_run:
+def expiring(
+    rows: list[dict[str, Any]], now: dt.datetime, warn_days: int = WARN_DAYS
+) -> list[dict[str, Any]]:
+    """Tables that expire within ``warn_days`` of ``now``, with days left."""
+    flagged = []
+    for row in rows:
+        if row["expires_utc"] is None:
             continue
-        script = "\n".join(alter_statement(client.project, dataset, t, target) for t in tables)
-        client.query(script).result()
-    return {
-        "expiry_set_to_utc": target.isoformat(),
-        "days": KEEP_ALIVE_DAYS,
-        "dry_run": dry_run,
-        "tables_per_dataset": {d: len(t) for d, t in per_dataset.items()},
-        "tables_total": sum(len(t) for t in per_dataset.values()),
-        "tables": [f"{d}.{t}" for d, tables in per_dataset.items() for t in tables],
-    }
-
-
-def soonest_expiry(client: Any, tables: list[str]) -> str | None:
-    """The earliest expiry among ``tables`` ("dataset.table"), read back from table metadata."""
-    expiries = [client.get_table(t).expires for t in tables]
-    known = [e for e in expiries if e is not None]
-    return min(known).isoformat() if known else None
+        when = dt.datetime.fromisoformat(row["expires_utc"])
+        if when <= now + dt.timedelta(days=warn_days):
+            days_left = round((when - now).total_seconds() / 86400, 1)
+            flagged.append({**row, "days_left": days_left})
+    return flagged
 
 
 def snapshot_export_dates(summary: dict[str, Any]) -> dict[str, str | None]:
@@ -150,12 +137,15 @@ def load_summary(path: Path = INGEST_SUMMARY) -> dict[str, Any]:
 def markdown_report(report: dict[str, Any]) -> str:
     """Short Markdown summary for the GitHub Actions job page."""
     lines = ["## Switchback refresh check", ""]
-    alive = report["keep_alive"]
     lines.append(
-        f"Kept alive: {alive['tables_total']} tables, expiry set to {alive['expiry_set_to_utc']}"
-        + (" (dry run)" if alive["dry_run"] else "")
+        f"Tables checked: {report['tables_checked']}; soonest expiry {report['soonest_expiry_utc']}"
     )
-    lines.append(f"Soonest expiry after the run: {report['soonest_expiry_utc']}")
+    flagged = report["expiring_within_warn_days"]
+    if flagged:
+        lines.append(
+            f"**{len(flagged)} tables expire within {report['warn_days']} days.** "
+            "Run the rebuild in docs/runbook.md."
+        )
     lines += [
         "",
         "| Source | Snapshot export | Upstream export | Newer upstream |",

@@ -15,23 +15,24 @@ Large tables use integer-range partitions on a year column, never date partition
 sandbox expires date partitions by their partition date (D-010). Filter on `year` (SDUD) or
 `receive_year` (FAERS), and on the clustering columns, to keep scans small.
 
-## Scheduled keep-alive and freshness check (GitHub Actions)
+## Scheduled expiry and freshness check (GitHub Actions)
 
 The `refresh` workflow (`.github/workflows/refresh.yml`, ADR 0008) runs every Monday at 06:17
 UTC and on demand (`gh workflow run refresh`). It signs in with Workload Identity Federation
-(`infra/wif/setup.sh`; no key, no secret), then `switchback refresh-check`:
+(`infra/wif/setup.sh`; no key, no secret) as a service account that can read table metadata only,
+then `switchback refresh-check`:
 
-1. sets every `raw_*` and `sb_*` table's expiry to 59 days from now (metadata only, no data read);
+1. lists every `raw_*` and `sb_*` table's expiry and **fails if one expires within 14 days**
+   (GitHub then emails the owner): run the rebuild below;
 2. compares openFDA's export dates with the snapshot in `results/ingest_summary.json` and lists
-   newer upstream data in the job summary;
-3. fails if a kept table still expires within 14 days (GitHub then emails the owner).
+   newer upstream data in the job summary.
 
-It does **not** load new data. When the job summary shows newer upstream data and you want it,
-run the rebuild below locally, then `make export`, commit, and push: Vercel rebuilds the site.
-Run the same check locally with `uv run switchback refresh-check --dry-run` (changes nothing).
+It loads nothing and changes nothing. When you want newer public data, run the rebuild below
+locally, then `make export`, commit and push: Vercel rebuilds the site. The same check runs
+locally with `uv run switchback refresh-check`.
 
 GitHub disables scheduled workflows after 60 days without repository activity; re-enable it on
-the Actions tab if that happens. Until it runs again, the expiry rules below apply.
+the Actions tab if that happens.
 
 ## Table expiry: warning and rebuild
 

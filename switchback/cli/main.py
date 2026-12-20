@@ -423,24 +423,18 @@ def check_expiry(
 
 @app.command("refresh-check")
 def refresh_check(
-    dry_run: Annotated[
-        bool, typer.Option(help="List tables and check freshness; change no expiry.")
-    ] = False,
     output: Annotated[Path, typer.Option(help="Results file.")] = (
         REPO_ROOT / "results" / "refresh" / "refresh_check.json"
     ),
     summary: Annotated[
         Path | None, typer.Option(help="Also append a Markdown summary here.")
     ] = None,
-    warn_days: Annotated[
-        int, typer.Option(help="Fail if a kept table expires within N days.")
-    ] = 14,
+    warn_days: Annotated[int, typer.Option(help="Fail if a table expires within N days.")] = 14,
 ) -> None:
-    """Phase 9 scheduled job: keep sandbox tables alive and report upstream freshness (ADR 0008).
+    """Phase 9 scheduled job: table expiry warning and upstream freshness (ADR 0008). Read-only.
 
-    Extends every Switchback table's expiry to 59 days from now (metadata only, no data read),
-    then compares openFDA's export dates with this repo's snapshot. Exit 1 if a kept table
-    still expires within ``warn_days`` afterwards.
+    Lists every Switchback table's expiry (metadata only) and compares openFDA's export dates
+    with this repo's snapshot. Exit 1 if a table expires within ``warn_days``.
     """
     import datetime as dt
 
@@ -449,15 +443,16 @@ def refresh_check(
 
     client = bq.client_for(load_settings())
     now = dt.datetime.now(dt.UTC)
-    alive = refresh.keep_alive(client, now, dry_run=dry_run)
-    soonest = refresh.soonest_expiry(client, alive["tables"])
-
-    index = refresh.fetch_download_index()
+    expiries = refresh.table_expiries(client)
+    flagged = refresh.expiring(expiries, now, warn_days)
     snapshot = refresh.snapshot_export_dates(refresh.load_summary())
     report = {
-        "keep_alive": {k: v for k, v in alive.items() if k != "tables"},
-        "soonest_expiry_utc": soonest,
-        "freshness": refresh.freshness(snapshot, index),
+        "checked_at_utc": now.isoformat(timespec="seconds"),
+        "warn_days": warn_days,
+        "tables_checked": len(expiries),
+        "soonest_expiry_utc": expiries[0]["expires_utc"] if expiries else None,
+        "expiring_within_warn_days": flagged,
+        "freshness": refresh.freshness(snapshot, refresh.fetch_download_index()),
     }
     write_results(output, report, current_provenance(source_versions=snapshot))  # type: ignore[arg-type]
     text = refresh.markdown_report(report)
@@ -465,8 +460,8 @@ def refresh_check(
     if summary is not None:
         with summary.open("a", encoding="utf-8") as handle:
             handle.write(text)
-    if soonest and dt.datetime.fromisoformat(soonest) <= now + dt.timedelta(days=warn_days):
-        typer.echo(f"WARNING: a kept table expires on {soonest}", err=True)
+    if flagged:
+        typer.echo(f"WARNING: {len(flagged)} tables expire within {warn_days} days", err=True)
         raise typer.Exit(code=1)
 
 
