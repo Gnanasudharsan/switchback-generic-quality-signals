@@ -44,14 +44,23 @@ export function caveatTone(text: string): Tone {
   return "info";
 }
 
+/** Drop a leading "Label:" from caveat text when the callout already shows that label. */
+export function withoutLabel(text: string, label: string): string {
+  const prefix = `${label}:`;
+  return text.toLowerCase().startsWith(prefix.toLowerCase())
+    ? text.slice(prefix.length).trimStart()
+    : text;
+}
+
 export function Callout({ tone, children }: { tone: Tone; children: ReactNode }) {
   const t = TONE[tone];
+  const body = typeof children === "string" ? withoutLabel(children, t.label) : children;
   return (
     <aside
       className={`mt-4 rounded-md border-l-4 bg-surface px-4 py-3 text-sm leading-relaxed ${t.className}`}
     >
       <span className="font-semibold">{t.label}: </span>
-      {children}
+      {body}
     </aside>
   );
 }

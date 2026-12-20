@@ -37,6 +37,11 @@ for (const page of PAGES) {
     await expect(browser.locator("footer")).toContainText("not evidence of a quality defect");
     await expect(browser.locator("footer")).toContainText("Not medical advice");
 
+    // Callout labels are not repeated by the caveat text (D-039).
+    await expect(browser.locator("main")).not.toContainText(
+      /(Synthetic data|For review|Note): (Synthetic data|For review|Note):/,
+    );
+
     // No horizontal scrolling of the page itself (tables scroll inside their own box).
     const overflow = await browser.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
